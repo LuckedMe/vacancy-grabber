@@ -46,7 +46,7 @@
         @update:options="onTableOptionsUpdated"
     >
         <template #item.name="{ item: entry }">
-            {{ entry.name }}
+            <a :href="entry.url" target="_blank">{{ entry.name }}</a>
         </template>
 
         <template #item.url="{ item: entry }">
@@ -179,8 +179,8 @@
     const flashStore = useFlashStore();
 
     const headers = computed(() => [
-        {title: 'Name', key: 'name', sortable: sourcePageStore.hasSortBy('name'), width: '200px'},
-        {title: 'URL', key: 'url', sortable: sourcePageStore.hasSortBy('url')},
+        {title: 'Name / URL', key: 'name', sortable: sourcePageStore.hasSortBy('name'), width: '200px'},
+        //{title: 'URL', key: 'url', sortable: sourcePageStore.hasSortBy('url')},
         {title: 'Active', key: 'active', sortable: sourcePageStore.hasSortBy('active'), width: '100px'},
         {title: 'Grab', key: 'action-grab', sortable: false, width: '100px'},
 
