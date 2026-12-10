@@ -25,6 +25,11 @@ class AllUserAdmin extends AbstractUserAdmin
         return [];
     }
 
+    protected function resolveUserRolesChoices(): array
+    {
+        return [];
+    }
+
     protected function configureQuery(ProxyQueryInterface $query): ProxyQueryInterface
     {
         /** @var ProxyQueryInterface|QueryBuilder $query */

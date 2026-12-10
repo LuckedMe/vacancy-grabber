@@ -64,6 +64,7 @@ abstract class AbstractUserAdmin extends AbstractAdmin
      * @return string[]
      */
     abstract protected function resolveUserRoles(): array;
+    abstract protected function resolveUserRolesChoices(): array;
 
     protected UserRepository $userRepository;
 
@@ -116,7 +117,7 @@ abstract class AbstractUserAdmin extends AbstractAdmin
     {
         // return [];
         $choices = [];
-        $roles   = $this->resolveUserRoles();
+        $roles   = $this->resolveUserRolesChoices();
 
         foreach ($roles as $role) {
             $choices[$this->trans('USER_ENTITY.ROLE.' . strtoupper($role))] = $role;

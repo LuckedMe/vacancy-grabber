@@ -15,7 +15,14 @@ class SupervisorUserAdmin extends AbstractUserAdmin
     {
         return [
             UserRole::Supervisor->value,
+        ];
+    }
+
+    protected function resolveUserRolesChoices(): array
+    {
+        return [
             UserRole::Admin->value,
+            UserRole::Supervisor->value,
         ];
     }
 }

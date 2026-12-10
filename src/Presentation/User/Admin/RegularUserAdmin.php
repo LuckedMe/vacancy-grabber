@@ -17,4 +17,12 @@ class RegularUserAdmin extends AbstractUserAdmin
             UserRole::User->value,
         ];
     }
+
+    protected function resolveUserRolesChoices(): array
+    {
+        return [
+            UserRole::Admin->value,
+            UserRole::User->value,
+        ];
+    }
 }
