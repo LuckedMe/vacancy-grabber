@@ -46,6 +46,11 @@ framework:
             policy: fixed_window
             limit: 15
             interval: '1 hour'
+        # grabs started by one user, from the web app or Telegram
+        grab:
+            policy: fixed_window
+            limit: '%env(int:RATE_LIMIT_GRAB_MAX_REQUESTS)%'
+            interval: '%env(string:RATE_LIMIT_GRAB_INTERVAL)%'
         # all requests to the api domain, per IP
         api_request:
             policy: sliding_window

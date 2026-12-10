@@ -50,7 +50,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 
 ## Features
 
-- **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni or DOU); the grabber imports new vacancies and updates the ones that changed on the site.
+- **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni or DOU); the grabber imports new vacancies and updates the ones that changed on the site. Grabs started by users are [rate limited](#grab-limit).
 - **Vacancy tracking**: statuses, resume sent date, deadline, notes, companies, grab log per run.
 - **Dashboards** with vacancy status and resume statistics.
 - **Web app** (Vue 3) on top of a REST API secured with JWT, plus a **Sonata admin** at `/admin`.
@@ -163,6 +163,7 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 | `JWT_PASSPHRASE` | passphrase of the private key (**secret**) | set your own |
 | `JWT_TOKEN_TTL` | access token lifetime, seconds | `604800` (7 days) |
 | `RATE_LIMIT_*` | admin login, API login and API request limits | see `.env` |
+| `RATE_LIMIT_GRAB_MAX_REQUESTS`, `RATE_LIMIT_GRAB_INTERVAL` | grabs one user may start in the interval, from the web app and Telegram together | `2`, `15 minutes` |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile keys (the second is **secret**); sign-up, "forgot password" and "contact us" are refused while empty | empty; for development use the test keys from [Quick start](#quick-start) |
 | `TELEGRAM_API_TOKEN` | bot token (**secret**); empty switches Telegram off | empty |
 | `TELEGRAM_BOT_USERNAME` | bot name without `@`, for the "Connect Telegram" link; asked from Telegram when empty | empty |
@@ -202,6 +203,15 @@ From the console:
 bin/console app:source:grab-all        # all active sources, then the Telegram reports
 bin/console app:telegram:link-users    # fill in chat IDs from Telegram usernames (only without a webhook)
 ```
+
+#### Grab limit
+
+A user may start 2 grabs in 15 minutes (`RATE_LIMIT_GRAB_MAX_REQUESTS`, `RATE_LIMIT_GRAB_INTERVAL`). The web app and the Telegram bot share the count:
+
+- in the web app one grab is one source;
+- in Telegram one `/grab` queues all active sources and counts once; with no active sources it does not count.
+
+Grabs from the admin and the console are not limited.
 
 ## Accounts
 
@@ -279,7 +289,7 @@ Generate with `bin/console doctrine:migrations:diff`, then format the file with 
 - `config/jwt/` needs a keypair (`make jwt-keys`). With a passphrase-protected key put `JWT_PASSPHRASE` into **both** `.env.local` and `.env.test.local`; otherwise login returns 500.
 - The test environment uses `MESSENGER_TRANSPORT_DSN=sync://`, so async messages are handled immediately.
 - Tests never call Cloudflare, Telegram or the CMS: they use the fakes in `tests/Support/Fake/`.
-- Login and API rate limits are raised in `.env.test` (`RATE_LIMIT_*`).
+- Login, API and grab rate limits are raised in `.env.test` (`RATE_LIMIT_*`).
 
 ### Run a single test method
 
@@ -414,6 +424,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | Contact messages arrive in Telegram but not in the CMS | check the `LUCKED_ME_CMS_CLIENT_*` values, that the `worker` is running, and `bin/console messenger:failed:show` |
 | "Contact us" returns 500 in development after the Telegram message was sent | with `MESSENGER_TRANSPORT_DSN=sync://` the CMS is called during the request: make the CMS reachable, or use the `doctrine://` transport |
 | The homepage or contact page shows old or no CMS content | the content is cached, also when the CMS could not be reached: fix the CMS settings if needed, then [clear the cache](#cms-content-cache) |
+| "Too many grabs. Try again in ..." | the [grab limit](#grab-limit) is reached: wait, or raise `RATE_LIMIT_GRAB_MAX_REQUESTS` |
 | No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
 
 ## Documentation

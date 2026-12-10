@@ -6,8 +6,10 @@ namespace App\Presentation\User\Telegram;
 
 use App\Application\Shared\Bus\MessageBus;
 use App\Application\Source\Message\Command\GrabSourceAsyncCommand;
+use App\Domain\Source\Entity\Source;
 use App\Domain\Source\Repository\SourceRepository;
 use App\Domain\User\Repository\UserRepository;
+use App\Presentation\Shared\TooManyGrabsMessage;
 use Luzrain\TelegramBotApi\BotApi;
 use Luzrain\TelegramBotApi\Event;
 use Luzrain\TelegramBotApi\EventCallbackReturn;
@@ -19,8 +21,10 @@ use Luzrain\TelegramBotBundle\Attribute\OnCommand;
 use Luzrain\TelegramBotBundle\Attribute\OnEvent;
 use Luzrain\TelegramBotBundle\TelegramCommand;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Throwable;
 
+use function array_filter;
 use function rtrim;
 use function sprintf;
 
@@ -37,6 +41,8 @@ final class GrabCommandController extends TelegramCommand
         private readonly BotApi $botApi,
         #[Autowire('%env(DEFAULT_URI)%')]
         private readonly string $defaultUri,
+        #[Autowire(service: 'limiter.grab')]
+        private readonly RateLimiterFactoryInterface $grabLimiter,
     ) {
     }
 
@@ -67,13 +73,29 @@ final class GrabCommandController extends TelegramCommand
             return $this->reply('This chat is not linked to an account yet. Send /start first.');
         }
 
+        $sources = array_filter(
+            $this->sourceRepository->findAllSortByName($user->getId()),
+            static fn (Source $source): bool => $source->isActive() && $source->getUrl() !== null,
+        );
+
+        if ($sources === []) {
+            $link = rtrim($this->defaultUri, '/') . '/sources';
+
+            return $this->reply(sprintf(
+                "You have no active sources to grab. \nAdd your own sources here: \n%s",
+                $link,
+            ));
+        }
+
+        $limit = $this->grabLimiter->create((string) $user->getId())->consume();
+
+        if (!$limit->isAccepted()) {
+            return $this->reply(TooManyGrabsMessage::for($limit));
+        }
+
         $queued = $failed = 0;
 
-        foreach ($this->sourceRepository->findAllSortByName($user->getId()) as $source) {
-            if (!$source->isActive() || $source->getUrl() === null) {
-                continue;
-            }
-
+        foreach ($sources as $source) {
             try {
                 // async: the result is not returned, the grab runs in a worker
                 $this->messageBus->handleCommand(
@@ -84,15 +106,6 @@ final class GrabCommandController extends TelegramCommand
             } catch (Throwable) {
                 $failed++;
             }
-        }
-
-        if ($queued === 0 && $failed === 0) {
-            $link = rtrim($this->defaultUri, '/') . '/sources';
-
-            return $this->reply(sprintf(
-                "You have no active sources to grab. \nAdd your own sources here: \n%s",
-                $link,
-            ));
         }
 
         return $this->reply(

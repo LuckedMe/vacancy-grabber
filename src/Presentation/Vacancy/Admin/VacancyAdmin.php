@@ -144,7 +144,7 @@ class VacancyAdmin extends AbstractAdmin
             function (Source $item) {
                 $labels   = [];
                 $labels[] = $item->getName();
-                $labels[] = ' User: ' . $item->getUser()?->getEmail();
+                $labels[] = 'for User: ' . $item->getUser()?->getEmail();
                 $labels[] = $item->getUser()?->getFullName() ? '(' . $item->getUser()?->getFullName() . ')' : null;
                 $labels[] = !$item->getUser()?->isActive() ? '(inactive)' : null;
 
