@@ -3,7 +3,7 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        :title="`Mark vacancy as &quot;${item?.viewed ? &quot;none viewed&quot; : &quot;viewed&quot;}&quot;?`"
+        :title="(item?.viewed ? 'Mark as Viewed' : 'Mark as Not-Viewed') + ': ' + item?.name"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
