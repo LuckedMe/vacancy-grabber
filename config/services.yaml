@@ -100,3 +100,6 @@ when@test:
         # tests never call Cloudflare
         App\Application\Security\CaptchaVerifier:
             class: App\Tests\Support\Fake\FakeCaptchaVerifier
+        # nor Telegram
+        App\Application\Telegram\TelegramSender:
+            class: App\Tests\Support\Fake\FakeTelegramSender

@@ -14,6 +14,12 @@ REGISTER:
     CAPTCHA_FAILED: 'The check that you are human failed, please try again'
     TOO_MANY: 'Too many sign-ups from your address, try again in an hour'
 
+CONTACT:
+    CAPTCHA_FAILED: 'The check that you are human failed, please try again'
+    TOO_MANY: 'Too many messages from your address, try again in an hour'
+    NOT_SENT: 'Your message could not be sent, please try again later'
+    TELEGRAM_USERNAME_INVALID: 'Enter a Telegram username, like @name'
+
 PASSWORD_RESET:
     TOO_MANY: 'Too many requests from your address, try again in an hour'
     INVALID_LINK: 'This link is no longer valid. Ask for a new one'

@@ -10,7 +10,8 @@
                 </v-card-item>
                 <v-card-text class="text-center">
                     <a :href="forgotPasswordUrl">Forgot password?</a><br>
-                    No account yet? Please <a :href="registerUrl">register</a>.
+                    No account yet? Please <a :href="registerUrl">register</a>.<br>
+                    <a :href="contactUsUrl">Contact us</a>
                 </v-card-text>
             </v-card>
         </v-col>
@@ -22,5 +23,6 @@
     import RouteGenerator from '../../../module/RouteGenerator';
 
     const registerUrl = RouteGenerator.register();
+    const contactUsUrl = RouteGenerator.contactUs();
     const forgotPasswordUrl = RouteGenerator.forgotPasswordUrl();
 </script>

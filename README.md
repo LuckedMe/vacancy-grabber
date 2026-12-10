@@ -55,6 +55,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **Dashboards** with vacancy status and resume statistics.
 - **Web app** (Vue 3) on top of a REST API secured with JWT, plus a **Sonata admin** at `/admin`.
 - **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
+- **Contact us**: a public form that sends the message to admins and supervisors in Telegram.
 - **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.
 - **Scheduled grabbing** by cron and **async processing** by a Symfony Messenger worker.
 
@@ -66,7 +67,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 | Persistence | Doctrine ORM, MySQL | 3, 8.0 | entities with XML mappings, migrations |
 | Admin | Sonata Admin | 4 | back office, two-step login with Google Authenticator |
 | API auth | LexikJWTAuthenticationBundle, JWT refresh tokens | 3, 3 | login of the web app |
-| CAPTCHA | Cloudflare Turnstile | - | protects sign-up and "forgot password" |
+| CAPTCHA | Cloudflare Turnstile | - | protects sign-up, "forgot password" and "contact us" |
 | Telegram | `luzrain/telegram-bot-bundle` | 2 | reports, bot commands (webhook), reset links |
 | Frontend | Vue, Vuetify, Pinia, TypeScript | 3, 4, 4, 6 | web app |
 | Frontend build | Webpack Encore, Sass, Yarn on Node.js | 7, 1, 24 | assets |
@@ -161,7 +162,7 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 | `JWT_PASSPHRASE` | passphrase of the private key (**secret**) | set your own |
 | `JWT_TOKEN_TTL` | access token lifetime, seconds | `604800` (7 days) |
 | `RATE_LIMIT_*` | admin login, API login and API request limits | see `.env` |
-| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile keys (the second is **secret**); sign-up and "forgot password" are refused while empty | empty; for development use the test keys from [Quick start](#quick-start) |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile keys (the second is **secret**); sign-up, "forgot password" and "contact us" are refused while empty | empty; for development use the test keys from [Quick start](#quick-start) |
 | `TELEGRAM_API_TOKEN` | bot token (**secret**); empty switches Telegram off | empty |
 | `TELEGRAM_BOT_USERNAME` | bot name without `@`, for the "Connect Telegram" link; asked from Telegram when empty | empty |
 | `TELEGRAM_WEBHOOK_URL`, `TELEGRAM_WEBHOOK_SECRET` | where Telegram sends updates, and the secret it sends along (**secret**) | see [docs/telegram-webhook.md](docs/telegram-webhook.md) |
@@ -205,8 +206,10 @@ bin/console app:telegram:link-users    # fill in chat IDs from Telegram username
 | `/auth/forgot-password` | anyone | asks the bot to send a reset link |
 | `/auth/reset-password` | holder of a link | sets a new password; the link works once, for 30 minutes |
 | `/auth/profile` | logged-in user | name, email, Telegram settings, **Connect Telegram** |
+| `/contact-us` | anyone | sends a message to admins and supervisors (CAPTCHA, at most 5 per hour from one IP) |
 
 - **Approving a sign-up**: in the admin user list switch **Active** to yes. Filter by **Active: no** to see who is waiting. Admins with a linked Telegram chat get a message about each sign-up.
+- **Contact messages** are not stored: they go to every active admin and supervisor with a Telegram chat. If none of them gets it, the visitor sees an error.
 - **Password reset** works only for users who pressed **Connect Telegram** on their profile. A chat ID typed in by an admin, or matched by username, gets notifications but no reset links. For everybody else, set a new password in the admin.
 
 ## Development
@@ -394,7 +397,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |
 | [docs/ddd-structure-result.md](docs/ddd-structure-result.md) | result of the last DDD layer check |
-| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of the profile, sign-up and password reset pages |
+| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of the profile, sign-up, password reset and contact pages |
 
 ## License
 

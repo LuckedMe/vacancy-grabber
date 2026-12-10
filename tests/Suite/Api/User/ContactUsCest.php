@@ -1,0 +1,144 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Suite\Api\User;
+
+use App\Tests\Factory\UserFactory;
+use App\Tests\Support\ApiTester;
+use App\Tests\Support\Fake\FakeTelegramSender;
+use Codeception\Util\HttpCode;
+
+use function array_column;
+use function array_merge;
+use function random_int;
+use function str_repeat;
+
+class ContactUsCest
+{
+    public function _before(ApiTester $I): void
+    {
+        // the message limit is counted per IP and outlives a test
+        $I->haveServerParameter('REMOTE_ADDR', '203.' . random_int(0, 255) . '.' . random_int(0, 255) . '.' . random_int(1, 254));
+        FakeTelegramSender::reset();
+    }
+
+    public function messageIsSentToAdminsAndSupervisors(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+        UserFactory::createUser(['roles' => ['ROLE_SUPERVISOR'], 'telegramChatId' => '222']);
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '333', 'active' => false]);
+        UserFactory::createUser(['roles' => ['ROLE_USER'], 'telegramChatId' => '444']);
+
+        $this->send($I, [], HttpCode::CREATED);
+
+        $chats = array_column(FakeTelegramSender::$sent, 'chatId');
+        $I->assertContains('111', $chats);
+        $I->assertContains('222', $chats);
+        $I->assertNotContains('333', $chats);
+        $I->assertNotContains('444', $chats);
+        $I->assertSame(
+            "Contact us message\nFrom: Ann Lee <ann@example.com>\n\nHello <b>there</b>\nSecond line",
+            FakeTelegramSender::$sent[0]['text'],
+        );
+    }
+
+    public function telegramUsernameIsSentWhenGiven(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+
+        $this->send($I, ['telegram_username' => ' @ann_lee '], HttpCode::CREATED);
+
+        $I->assertStringContainsString("\nTelegram: @ann_lee\n", FakeTelegramSender::$sent[0]['text']);
+    }
+
+    public function wrongTelegramUsernameFailed(ApiTester $I): void
+    {
+        $this->send($I, ['telegram_username' => "ann\nFrom: boss"], HttpCode::UNPROCESSABLE_ENTITY);
+
+        $I->seeResponseJsonMatchesJsonPath('$.errors.fields.telegram_username');
+    }
+
+    public function blankFieldsFailed(ApiTester $I): void
+    {
+        $this->send($I, ['name' => '  ', 'email' => '  ', 'message' => " \n "], HttpCode::UNPROCESSABLE_ENTITY);
+
+        $I->seeResponseJsonMatchesJsonPath('$.errors.fields.name');
+        $I->seeResponseJsonMatchesJsonPath('$.errors.fields.email');
+        $I->seeResponseJsonMatchesJsonPath('$.errors.fields.message');
+        $I->assertSame([], FakeTelegramSender::$sent);
+    }
+
+    public function tooLongMessageFailed(ApiTester $I): void
+    {
+        $this->send($I, ['message' => str_repeat('a', 2001)], HttpCode::UNPROCESSABLE_ENTITY);
+
+        $I->seeResponseJsonMatchesJsonPath('$.errors.fields.message');
+    }
+
+    public function captchaFailureSendsNothing(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+
+        $this->send($I, ['captcha_token' => 'bot'], HttpCode::UNPROCESSABLE_ENTITY);
+
+        $I->seeResponseJsonMatchesJsonPath('$.errors.fields.captcha_token');
+        $I->assertSame([], FakeTelegramSender::$sent);
+    }
+
+    public function nobodyReachedFailed(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+        FakeTelegramSender::$down = true;
+
+        $this->send($I, [], HttpCode::UNPROCESSABLE_ENTITY);
+
+        $I->seeResponseContains('could not be sent');
+    }
+
+    public function sixthMessageWithinAnHourIsRefused(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+
+        for ($i = 1; $i <= 5; $i++) {
+            $this->send($I, [], HttpCode::CREATED);
+        }
+
+        $this->send($I, [], HttpCode::UNPROCESSABLE_ENTITY);
+        $I->seeResponseContains('Too many messages');
+    }
+
+    public function pageIsPublic(ApiTester $I): void
+    {
+        $I->sendGet('/contact-us');
+        $I->seeResponseCodeIs(HttpCode::OK);
+        $I->seeResponseContains('contact-us-page');
+    }
+
+    public function pageIsPrefilledForALoggedInUser(ApiTester $I): void
+    {
+        UserFactory::createUser(['email' => 'me@example.com', 'firstName' => 'Max', 'lastName' => 'Moe', 'telegramUsername' => 'max_moe']);
+
+        // the web pages use a session, which the login form opens with an API token
+        $I->assertJsonRequest(url: '/api/auth/login', method: 'POST', expectedCode: HttpCode::OK, data: ['username' => 'me@example.com', 'password' => 'password']);
+        $token = $I->grabDataFromResponseByJsonPath('$.token')[0];
+        $I->haveHttpHeader('Content-Type', 'application/x-www-form-urlencoded');
+        $I->sendPost('/auth/login', ['token' => $token]);
+
+        $I->sendGet('/contact-us');
+        $I->seeResponseCodeIs(HttpCode::OK);
+        $I->seeResponseContains('email="me@example.com"');
+        $I->seeResponseContains('name="Max Moe"');
+        $I->seeResponseContains('telegram-username="max_moe"');
+    }
+
+    private function send(ApiTester $I, array $override, int $expectedCode): void
+    {
+        $I->assertJsonRequest(url: '/api/contact-us', method: 'POST', expectedCode: $expectedCode, data: array_merge([
+            'name'          => 'Ann Lee',
+            'email'         => 'ann@example.com',
+            'message'       => "Hello <b>there</b>\nSecond line",
+            'captcha_token' => 'valid-token',
+        ], $override));
+    }
+}

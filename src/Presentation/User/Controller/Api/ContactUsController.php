@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Presentation\User\Controller\Api;
+
+use App\Application\Shared\Bus\MessageBus;
+use App\Application\User\Message\Command\SendContactMessageCommand;
+use App\Presentation\Shared\ApiDocTag;
+use App\Presentation\User\ControllerRequest\Api\ContactUsRequest;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use OpenApi\Attributes as OA;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class ContactUsController extends AbstractController
+{
+    #[Route(
+        path: '/api/contact-us',
+        name: 'api.contact_us',
+        options: ['expose' => true],
+        methods: ['POST']
+    )]
+    #[OA\Parameter(ref: '#/components/parameters/accept_language')]
+    #[OA\RequestBody(content: new OA\JsonContent(ref: new Model(type: ContactUsRequest::class)))]
+    #[OA\Response(response: Response::HTTP_CREATED, description: 'The message reached at least one administrator')]
+    #[OA\Response(ref: '#/components/responses/error', response: Response::HTTP_UNPROCESSABLE_ENTITY)]
+    #[OA\Response(ref: '#/components/responses/invalid_json', response: Response::HTTP_BAD_REQUEST)]
+    #[OA\Tag(name: ApiDocTag::CONTACT_US)]
+    public function __invoke(
+        ContactUsRequest $request,
+        Request $httpRequest,
+        MessageBus $messageBus,
+    ): JsonResponse {
+        $messageBus->handleCommand(new SendContactMessageCommand(
+            name: (string) $request->name,
+            email: (string) $request->email,
+            message: (string) $request->message,
+            captchaToken: (string) $request->captchaToken,
+            ip: $httpRequest->getClientIp(),
+            telegramUsername: $request->telegramUsername,
+        ));
+
+        return $this->json(data: [], status: Response::HTTP_CREATED);
+    }
+}

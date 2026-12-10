@@ -49,6 +49,10 @@ export default {
         return RouteGenerator.generate('web.auth.register', {});
     },
 
+    contactUs(): string {
+        return RouteGenerator.generate('web.contact_us', {});
+    },
+
     forgotPasswordUrl(): string {
         return RouteGenerator.generate('web.auth.forgot_password', {});
     },

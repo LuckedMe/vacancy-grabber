@@ -19,6 +19,9 @@
         <p style="text-align:center">
             No account yet? Please <a :href="registerUrl">register</a>.
         </p>
+        <p style="text-align:center">
+            Have a question? <a :href="contactUsUrl">Contact us</a>.
+        </p>
     </v-sheet>
 </template>
 
@@ -37,5 +40,6 @@
 
     const loginUrl = RouteGenerator.login();
     const registerUrl = RouteGenerator.register();
+    const contactUsUrl = RouteGenerator.contactUs();
 
 </script>
