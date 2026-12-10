@@ -5,9 +5,6 @@
         leave-open
         title="Add Details"
         :btn-confirm-active="btnConfirmActive"
-        width="50%"
-        min-width="515px"
-        max-width="50%"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"

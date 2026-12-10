@@ -128,7 +128,7 @@
                 :false-icon="mdiClose"
                 color="success"
                 size="x-large"
-                @update:model-value="handleDialogActivator('viewed', vacancyPageStore.items[index])"
+                @update:model-value="handleDialogActivator('viewed', entry)"
             ></v-switch>
         </template>
 

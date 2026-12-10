@@ -14,7 +14,7 @@
                 @submit.prevent="onSubmit"
             >
                 <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
+                    <v-col>
                         <v-autocomplete
                             v-model="formData.status"
                             :rules="formRules.status as string[]"
