@@ -94,3 +94,9 @@ services:
             $globalFactory: '@limiter.api_site_login_global'
             $localFactory: '@limiter.api_site_login_local'
             $secret: '%kernel.secret%'
+
+when@test:
+    services:
+        # tests never call Cloudflare
+        App\Application\Security\CaptchaVerifier:
+            class: App\Tests\Support\Fake\FakeCaptchaVerifier

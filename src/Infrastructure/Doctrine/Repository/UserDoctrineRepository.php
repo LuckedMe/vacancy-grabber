@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Doctrine\Repository;
 
 use App\Domain\User\Entity\User;
+use App\Domain\User\Entity\UserRole;
 use App\Domain\User\Repository\UserRepository;
 use App\Infrastructure\Doctrine\Repository\Trait\FindByIdTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\SaveRepositoryTrait;
@@ -75,6 +76,23 @@ class UserDoctrineRepository extends ServiceEntityRepository implements UserRepo
     public function findOneByTelegramLinkCodeHash(string $hash): ?User
     {
         return $this->findOneBy(['telegramLinkCodeHash' => $hash]);
+    }
+
+    public function findOneByPasswordResetTokenHash(string $hash): ?User
+    {
+        return $this->findOneBy(['passwordResetTokenHash' => $hash]);
+    }
+
+    public function findAllAdminsWithTelegramChat(): array
+    {
+        return $this->createQueryBuilder('u')
+            ->where('u.roles LIKE :admin OR u.roles LIKE :supervisor')
+            ->andWhere('u.active = true')
+            ->andWhere('u.telegramChatId IS NOT NULL')
+            ->setParameter('admin', '%' . UserRole::Admin->value . '%')
+            ->setParameter('supervisor', '%' . UserRole::Supervisor->value . '%')
+            ->getQuery()
+            ->getResult();
     }
 
     public function findAllByIds(array $ids = []): array

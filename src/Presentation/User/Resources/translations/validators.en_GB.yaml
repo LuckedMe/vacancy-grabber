@@ -7,3 +7,13 @@ PROFILE:
     TOO_MANY_PASSWORD_ATTEMPTS: 'Too many wrong passwords, try again in 15 minutes'
     TELEGRAM_USERNAME_TAKEN: 'This Telegram username is already used by another account'
     TELEGRAM_UNAVAILABLE: 'Telegram is not configured, so an account cannot be connected right now'
+
+REGISTER:
+    EMAIL_TAKEN: 'This email is already used by another account'
+    PASSWORDS_DIFFER: 'The passwords do not match'
+    CAPTCHA_FAILED: 'The check that you are human failed, please try again'
+    TOO_MANY: 'Too many sign-ups from your address, try again in an hour'
+
+PASSWORD_RESET:
+    TOO_MANY: 'Too many requests from your address, try again in an hour'
+    INVALID_LINK: 'This link is no longer valid. Ask for a new one'

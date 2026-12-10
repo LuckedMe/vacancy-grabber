@@ -48,7 +48,8 @@ What it does, in order:
    commit -> "already up to date", exit 0. The code is current but the marker is missing or older (first run, manual
    pull) -> it warns and rebuilds. `--force` rebuilds anyway, e.g. after a change of `.env.prod.local`.
 3. **Compares `.env.prod.dist` with `.env.prod.local`** and stops, **before** anything is changed, when a variable
-   is missing (it lists the names; add them and run again).
+   is missing (it lists the names; add them and run again). It only warns, and goes on, when the `TURNSTILE_*` keys
+   are empty or `DEFAULT_URI` does not start with `https://`.
 4. **Backs up the database** with `BACKUP_SCRIPT`, only when the release contains files in `migrations/`
    (`--no-backup` skips it).
 5. `git pull --ff-only`, then `make prod-up` (`docker compose up -d --build --remove-orphans`).
@@ -243,11 +244,52 @@ The release that adds the Telegram bot (`luzrain/telegram-bot-bundle`, docs: `do
 
    `telegram:webhook:info` must show the URL and no `last_error_message`.
 5. The cron entry for `app:source:grab-all` from `docs/crontab.md` and the folder `var/log/crontab`.
-   `app:telegram:link-users` (reads `getUpdates`) cannot work while a webhook is set: users are linked by
-   `/start` in the bot instead (their Telegram username must be filled in in the admin).
-6. Check in Telegram: send `/start` to the bot (the menu appears, the chat is linked), then **Status**.
+   `app:telegram:link-users` (reads `getUpdates`) cannot work while a webhook is set: users connect their chat with
+   **Connect Telegram** on `/auth/profile` instead.
+6. Check in Telegram: press **Connect Telegram** on your profile page, press Start in the bot (it answers "Your
+   account is connected"), then **Status**.
 
 Without the webhook variables the bot only sends notifications; it just does not answer messages.
+
+## Release notes: sign-up page
+
+The release that adds `/auth/register` (visitors sign up, an admin approves them) needs, besides the standard steps:
+
+1. **Create a Turnstile widget** in the Cloudflare dashboard (Turnstile → Add widget) with the production domain
+   `vacancy-grabber.lucked.me` as its hostname.
+2. **Add its keys to `.env.prod.local`**, before `make prod-up`:
+
+   | Variable | Value |
+   |---|---|
+   | `TURNSTILE_SITE_KEY` | the widget's site key |
+   | `TURNSTILE_SECRET_KEY` | the widget's secret key |
+
+   While they are empty, every sign-up is refused.
+3. **Deactivated accounts can no longer log in to the admin.** Before the deploy, make sure your own admin account
+   is active (`active` must be `1`):
+
+   ```bash
+   docker compose -f docker-compose.prod.yaml --env-file .env.prod.local exec -T php-fpm php bin/console dbal:run-sql \
+     "SELECT email, active FROM users WHERE roles LIKE '%ADMIN%' OR roles LIKE '%SUPERVISOR%'"
+   ```
+
+To approve somebody, switch **Active** to yes in the admin user list; filter by **Active: no** to see who is waiting.
+Admins with a linked Telegram chat get a message about each sign-up.
+
+## Release notes: forgot password
+
+The release that adds `/auth/forgot-password` (a reset link sent by the Telegram bot) needs, besides the standard
+steps:
+
+1. The Turnstile keys from the sign-up page notes above, and a working `TELEGRAM_API_TOKEN`.
+2. **Check `DEFAULT_URI` in `.env.prod.local`**: the reset link starts with it, so it must be the address users open,
+   with `https://`.
+3. `make prod-migrate` adds `users.password_reset_token_hash`, `users.password_reset_token_expires_at` and
+   `users.is_telegram_chat_verified`.
+
+Only users who connected Telegram themselves get a link: **everybody, you included, has to press "Connect Telegram"
+(or "Connect another chat") on the profile page once**, even if notifications already reach them. For anybody else,
+set a new password in the admin.
 
 ## Rollback
 
@@ -283,6 +325,8 @@ return to it: `git checkout main && git pull && make prod-up && make prod-migrat
 | Build killed / `exit code 137` during `yarn build` | Out of memory: check swap (VPS guide step 6), then `docker compose ... build --build-arg NODE_MAX_OLD_SPACE=1024` and `make prod-up` |
 | `no space left on device` | `docker image prune -f`; if still short, `docker builder prune -f` (the next build is slow) |
 | `yarn install` fails with a network timeout | Run `make prod-up` again, the yarn cache is kept between builds |
+| Sign-up or "forgot password" always fails the human check | `TURNSTILE_*` keys empty or wrong in `.env.prod.local`, or the domain is missing in the Turnstile widget; fix and `make prod-up` |
+| No password reset link arrives | The user never pressed **Connect Telegram**, the account is inactive, or the `worker` is not running |
 | 500 after deploy, log mentions an unknown column | `make prod-migrate` was not run |
 | 500, log mentions an environment variable not found | New variable missing in `.env.prod.local`, add it and `make prod-up` |
 | The bot does not answer in Telegram | `telegram:webhook:info`: wrong `url`, `last_error_message`, or pending updates. Check `TELEGRAM_WEBHOOK_URL` / `_SECRET` in `.env.prod.local`, `make prod-up`, then `telegram:webhook:update`. A 401/403 on `/telegram/webhook` means the secret differs from the one set in Telegram |

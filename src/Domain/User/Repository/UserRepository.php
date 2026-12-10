@@ -44,6 +44,15 @@ interface UserRepository extends FindOneById, FindOneByIdentifier
 
     public function findOneByTelegramLinkCodeHash(string $hash): ?User;
 
+    public function findOneByPasswordResetTokenHash(string $hash): ?User;
+
+    /**
+     * Active admins and supervisors who have a linked Telegram chat.
+     *
+     * @return array<int, User>
+     */
+    public function findAllAdminsWithTelegramChat(): array;
+
     /**
      * @return array<int, User>
      */

@@ -12,5 +12,6 @@ NAVIGATION:
     USER:
         USER: 'User'
         LOGIN: 'Login'
+        REGISTER: 'Register'
         LOGOUT: 'Logout'
         PROFILE: 'Profile'

@@ -31,6 +31,12 @@ class UserNavigationExtension extends AbstractNavigationExtension
             'title'       => 'NAVIGATION.USER.LOGIN',
             'prependIcon' => 'mdi-account-arrow-left',
         ],
+        [
+            'key'         => 'web.auth.register',
+            'route'       => 'web.auth.register',
+            'title'       => 'NAVIGATION.USER.REGISTER',
+            'prependIcon' => 'mdi-account-plus',
+        ],
     ];
 
     public function getFunctions(): array

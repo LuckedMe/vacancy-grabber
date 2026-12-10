@@ -45,6 +45,10 @@ export default {
         return RouteGenerator.generate('web.auth.login', {});
     },
 
+    register(): string {
+        return RouteGenerator.generate('web.auth.register', {});
+    },
+
     async loadRoutes() {
         const response = await fetch('/js/routing.json');
         const routes = await response.json();

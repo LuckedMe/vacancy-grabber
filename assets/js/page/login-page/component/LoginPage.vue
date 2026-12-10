@@ -8,6 +8,10 @@
                 <v-card-item>
                     <login-form></login-form>
                 </v-card-item>
+                <v-card-text class="text-center">
+                    <a :href="forgotPasswordUrl">Forgot password?</a><br>
+                    No account yet? <a :href="registerUrl">Register</a>
+                </v-card-text>
             </v-card>
         </v-col>
     </v-row>
@@ -15,4 +19,8 @@
 
 <script setup lang="ts">
     import LoginForm from './loginForm.vue';
+    import RouteGenerator from '../../../module/RouteGenerator';
+
+    const registerUrl = RouteGenerator.generate('web.auth.register', {});
+    const forgotPasswordUrl = RouteGenerator.generate('web.auth.forgot_password', {});
 </script>

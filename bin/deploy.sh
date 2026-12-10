@@ -163,6 +163,14 @@ main() {
     fi
     info "ok, no variables are missing"
 
+    # settings that do not stop the deploy but silently break a feature
+    if [[ -z "$(env_get TURNSTILE_SITE_KEY)" || -z "$(env_get TURNSTILE_SECRET_KEY)" ]]; then
+        warn "TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY are empty: sign-up and \"forgot password\" refuse everybody"
+    fi
+    if [[ "$(env_get DEFAULT_URI)" != https://* ]]; then
+        warn "DEFAULT_URI does not start with https://: password reset links are built from it"
+    fi
+
     # --- 3. backup before the migrations ----------------------------------------------------------------------
     if [[ "${MIGRATIONS}" -gt 0 && ${BACKUP} -eq 1 ]]; then
         step "Back up the database"

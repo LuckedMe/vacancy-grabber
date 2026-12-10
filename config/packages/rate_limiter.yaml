@@ -26,6 +26,21 @@ framework:
             policy: fixed_window
             limit: 5
             interval: '15 minutes'
+        # sign-ups that passed the CAPTCHA, per IP
+        register:
+            policy: fixed_window
+            limit: 5
+            interval: '1 hour'
+        # "forgot password" requests that passed the CAPTCHA, per IP
+        password_reset_request:
+            policy: fixed_window
+            limit: 5
+            interval: '1 hour'
+        # reset links sent to one account
+        password_reset_link:
+            policy: fixed_window
+            limit: 3
+            interval: '1 hour'
         # all requests to the api domain, per IP
         api_request:
             policy: sliding_window

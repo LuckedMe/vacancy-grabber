@@ -1,6 +1,6 @@
 # Vacancy Grabber
 
-Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up to date and helps you track your applications: status, resume sent date, deadline and notes. New and changed vacancies are reported to you in Telegram.
+Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up to date and helps you track your applications: status, resume sent date, deadline and notes. New and changed vacancies are reported to you in Telegram. Several people can use one installation: they sign up, and an admin approves them.
 
 **Backend**<br>
 [![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)](https://www.php.net)
@@ -10,6 +10,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 [![JWT](https://img.shields.io/badge/JWT-auth-000000?logo=jsonwebtokens&logoColor=white)](https://jwt.io)
 [![Telegram](https://img.shields.io/badge/Telegram-Bot-26A5E4?logo=telegram&logoColor=white)](https://core.telegram.org/bots)
 [![Composer](https://img.shields.io/badge/Composer-2-885630?logo=composer&logoColor=white)](https://getcomposer.org)
+[![Cloudflare Turnstile](https://img.shields.io/badge/Cloudflare-Turnstile-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/turnstile/)
 
 **Frontend**<br>
 [![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org)
@@ -36,6 +37,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - [Quick start](#quick-start)
 - [Configuration](#configuration)
 - [Usage](#usage)
+- [Accounts](#accounts)
 - [Development](#development)
 - [Testing](#testing)
 - [Architecture](#architecture)
@@ -52,22 +54,25 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **Vacancy tracking**: statuses, resume sent date, deadline, notes, companies, grab log per run.
 - **Dashboards** with vacancy status and resume statistics.
 - **Web app** (Vue 3) on top of a REST API secured with JWT, plus a **Sonata admin** at `/admin`.
+- **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
 - **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.
 - **Scheduled grabbing** by cron and **async processing** by a Symfony Messenger worker.
 
 ## Tech stack
 
-| Area | Technology |
-|---|---|
-| Backend | PHP 8.4, Symfony 8.1, Doctrine ORM 3, Symfony Messenger |
-| Admin | Sonata Admin (with Google Authenticator) |
-| API auth | LexikJWTAuthenticationBundle (JWT + refresh tokens) |
-| Frontend | Vue 3, Vuetify 4, Pinia, TypeScript, Sass, Webpack Encore, Yarn (Node 24) |
-| Database | MySQL 8 |
-| Telegram | `luzrain/telegram-bot-bundle` (webhook) and the Bot API |
-| Tests | Codeception 5 (unit, api, web, acceptance with Selenium) |
-| Code style | PHP-CS-Fixer, ESLint |
-| Runtime | Docker Compose (dev and production), Traefik on the server |
+| Layer | Technology | Version | Purpose |
+|---|---|---|---|
+| Backend | PHP, Symfony | 8.4, 8.1 | application, REST API, console, queues (Messenger) |
+| Persistence | Doctrine ORM, MySQL | 3, 8.0 | entities with XML mappings, migrations |
+| Admin | Sonata Admin | 4 | back office, two-step login with Google Authenticator |
+| API auth | LexikJWTAuthenticationBundle, JWT refresh tokens | 3, 3 | login of the web app |
+| CAPTCHA | Cloudflare Turnstile | - | protects sign-up and "forgot password" |
+| Telegram | `luzrain/telegram-bot-bundle` | 2 | reports, bot commands (webhook), reset links |
+| Frontend | Vue, Vuetify, Pinia, TypeScript | 3, 4, 4, 6 | web app |
+| Frontend build | Webpack Encore, Sass, Yarn on Node.js | 7, 1, 24 | assets |
+| Tests | Codeception, Selenium | 5 | unit, api, web and browser tests |
+| Code style | PHP-CS-Fixer, ESLint | 3, 10 | linting |
+| Runtime | Docker Compose, Traefik | - | development and production |
 
 ## Quick start
 
@@ -89,20 +94,45 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 ```bash
 git clone git@github.com:LuckedMe/vacancy-grabber.git
 cd vacancy-grabber
+```
 
+`.env` defaults to production, so create `.env.local` before the first run:
+
+```bash
+cat > .env.local <<'ENV'
+APP_ENV=dev
+MESSENGER_TRANSPORT_DSN=sync://
+# Cloudflare's public test keys: the CAPTCHA always passes
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+ENV
+```
+
+Then:
+
+```bash
 make docker-build     # build the images
 make docker-up        # start the containers
 make install          # composer install
 make jwt-keys         # one-time: JWT keypair into config/jwt/
 make migrate          # migrations for the dev AND the test database
-make yarn-install     # JS dependencies
-make yarn-dev         # build the frontend (or `make yarn-watch` while developing)
 ```
+
+The `nodejs` container installs the JS packages and rebuilds the frontend on every change (`make node-logs` shows the progress). After adding a new page entry point, restart it: `docker compose restart nodejs`.
 
 Open <https://vacancy-grabber.local>. `make help` lists all documented make targets.
 
 > **Note**
-> Every dev command runs inside the containers, so the stack must be up (`make docker-up`).
+> Every dev command runs inside the containers, so the stack must be up (`make docker-up`). Run `bin/console ...` commands in the shell opened by `make php-console`.
+
+### First admin account
+
+There are no default accounts. Sign up at <https://vacancy-grabber.local/auth/register> (with the test keys above the CAPTCHA always passes), then make that account an active admin, using your email:
+
+```bash
+docker compose exec php-fpm php bin/console dbal:run-sql \
+  "UPDATE users SET active = 1, roles = '[\"ROLE_ADMIN\"]' WHERE email = 'you@example.com'"
+```
 
 ## Configuration
 
@@ -118,17 +148,25 @@ Symfony loads the files in this order, the latter taking precedence:
 
 Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 
-| Variable | Meaning |
-|---|---|
-| `APP_ENV`, `APP_SECRET`, `TIMEZONE` | Symfony environment, secret, application time zone |
-| `DEFAULT_URI` | public base URL (used in Telegram links) |
-| `DATABASE_URL` | MySQL connection |
-| `MESSENGER_TRANSPORT_DSN` | queue transport (`doctrine://...` in production, `sync://` in tests and local dev) |
-| `JWT_SECRET_KEY`, `JWT_PUBLIC_KEY`, `JWT_PASSPHRASE`, `JWT_TOKEN_TTL` | JWT keypair, its passphrase and token lifetime |
-| `RATE_LIMIT_*` | login and API rate limits |
-| `TELEGRAM_API_TOKEN`, `TELEGRAM_WEBHOOK_URL`, `TELEGRAM_WEBHOOK_SECRET` | Telegram bot, see [Telegram notifications](#telegram-notifications) |
-| `LUCKED_ME_CMS_CLIENT_*` | CMS client that supplies the public homepage content |
-| `COMPOSE_PROJECT_NAME`, `COMPOSE_PHP_VERSION`, `COMPOSE_USER_ID`, `COMPOSE_GROUP_ID` | Docker Compose settings read from `.env`; after changing the PHP version or user/group id run `make docker-build`. Details: [docs/docker-env.md](docs/docker-env.md) |
+| Variable | Meaning | Default in `.env` |
+|---|---|---|
+| `APP_ENV` | Symfony environment | `prod` |
+| `APP_SECRET` | Symfony secret (**secret**) | set your own |
+| `TIMEZONE` | application time zone | `UTC` |
+| `DEFAULT_URI` | public base URL, used in the links sent to Telegram | `https://vacancy-grabber.local/` |
+| `CORS_ALLOW_ORIGIN` | origins allowed to call the API | localhost only |
+| `DATABASE_URL` | MySQL connection (**secret**) | the dev database |
+| `MESSENGER_TRANSPORT_DSN` | queue transport; `sync://` handles messages immediately | `doctrine://default?auto_setup=0` |
+| `JWT_SECRET_KEY`, `JWT_PUBLIC_KEY` | paths of the JWT keypair | `config/jwt/*.pem` |
+| `JWT_PASSPHRASE` | passphrase of the private key (**secret**) | set your own |
+| `JWT_TOKEN_TTL` | access token lifetime, seconds | `604800` (7 days) |
+| `RATE_LIMIT_*` | admin login, API login and API request limits | see `.env` |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile keys (the second is **secret**); sign-up and "forgot password" are refused while empty | empty; for development use the test keys from [Quick start](#quick-start) |
+| `TELEGRAM_API_TOKEN` | bot token (**secret**); empty switches Telegram off | empty |
+| `TELEGRAM_BOT_USERNAME` | bot name without `@`, for the "Connect Telegram" link; asked from Telegram when empty | empty |
+| `TELEGRAM_WEBHOOK_URL`, `TELEGRAM_WEBHOOK_SECRET` | where Telegram sends updates, and the secret it sends along (**secret**) | see [docs/telegram-webhook.md](docs/telegram-webhook.md) |
+| `LUCKED_ME_CMS_CLIENT_*` | CMS client that supplies the public homepage content (token and password are **secrets**) | see `.env` |
+| `COMPOSE_PROJECT_NAME`, `COMPOSE_PHP_VERSION`, `COMPOSE_USER_ID`, `COMPOSE_GROUP_ID` | Docker Compose settings; after changing the PHP version or user/group id run `make docker-build`. Details: [docs/docker-env.md](docs/docker-env.md) | `vacancy-grabber`, `8.4`, `1000`, `1000` |
 
 Optionally copy `docker-compose.override.yaml.dist` to `docker-compose.override.yaml` (git-ignored) to publish the MySQL port `3306` on the host.
 
@@ -138,6 +176,7 @@ Optionally copy `docker-compose.override.yaml.dist` to `docker-compose.override.
 |---|---|
 | Application | <https://vacancy-grabber.local> |
 | Admin | <https://vacancy-grabber.local/admin> |
+| API documentation | <https://vacancy-grabber.local/api/doc> (HTTP basic auth, user defined in `config/packages/security.yaml`) |
 | phpMyAdmin | <https://webmysql.vacancy-grabber.local> |
 | Adminer | <https://adminer.vacancy-grabber.local> |
 | Selenium viewer (acceptance tests) | <http://localhost:7900> |
@@ -154,7 +193,21 @@ From the console:
 
 ```bash
 bin/console app:source:grab-all        # all active sources, then the Telegram reports
+bin/console app:telegram:link-users    # fill in chat IDs from Telegram usernames (only without a webhook)
 ```
+
+## Accounts
+
+| Page | Who | What it does |
+|---|---|---|
+| `/auth/register` | anyone | creates an **inactive** account (CAPTCHA, at most 5 per hour from one IP) |
+| `/auth/login` | anyone | log in; an inactive account is told it needs approval |
+| `/auth/forgot-password` | anyone | asks the bot to send a reset link |
+| `/auth/reset-password` | holder of a link | sets a new password; the link works once, for 30 minutes |
+| `/auth/profile` | logged-in user | name, email, Telegram settings, **Connect Telegram** |
+
+- **Approving a sign-up**: in the admin user list switch **Active** to yes. Filter by **Active: no** to see who is waiting. Admins with a linked Telegram chat get a message about each sign-up.
+- **Password reset** works only for users who pressed **Connect Telegram** on their profile. A chat ID typed in by an admin, or matched by username, gets notifications but no reset links. For everybody else, set a new password in the admin.
 
 ## Development
 
@@ -167,7 +220,6 @@ bin/console app:source:grab-all        # all active sources, then the Telegram r
 | Shells | `make php-console` `node-console` `mysql-console` | shell in the php-fpm / nodejs container, mysql client |
 | Backend | `make install` `update` | `composer install` / `composer update` |
 | | `make migrate` | Doctrine migrations for the dev **and** the test database |
-| | `make fixtures` | load database fixtures |
 | | `make cache-clear` | clear the Symfony cache (dev and test) |
 | | `make jwt-keys` | generate the JWT keypair (one-time) |
 | | `make lint` `lint-fix` | PHP-CS-Fixer check / fix |
@@ -207,6 +259,7 @@ Generate with `bin/console doctrine:migrations:diff`, then format the file with 
 - `make migrate` creates the schema in the test database (`<dbname>_test`).
 - `config/jwt/` needs a keypair (`make jwt-keys`). With a passphrase-protected key put `JWT_PASSPHRASE` into **both** `.env.local` and `.env.test.local`; otherwise login returns 500.
 - The test environment uses `MESSENGER_TRANSPORT_DSN=sync://`, so async messages are handled immediately.
+- Tests never call Cloudflare: the CAPTCHA check is replaced by `tests/Support/Fake/FakeCaptchaVerifier.php`.
 - Login and API rate limits are raised in `.env.test` (`RATE_LIMIT_*`).
 
 ### Run a single test method
@@ -257,11 +310,11 @@ Presentation  ->  Infrastructure  ->  Application  ->  Domain
 | Layer | Path | Rule |
 |---|---|---|
 | Domain | `src/Domain/<Module>` | framework-free: entities, value objects, repository ports |
-| Application | `src/Application/<Module>` | use cases; depends on Domain and on **ports** only (for example `MessageBus`, `TelegramSender`) |
-| Infrastructure | `src/Infrastructure` | adapters implementing the ports: Doctrine repositories and XML mappings, Messenger, Telegram, source grabbers (`SourceGrabber`: Djinni, DOU) |
+| Application | `src/Application/<Module>` | use cases; depends on Domain and on **ports** only (for example `MessageBus`, `TelegramSender`, `CaptchaVerifier`) |
+| Infrastructure | `src/Infrastructure` | adapters implementing the ports: Doctrine repositories and XML mappings, Messenger, Telegram, Turnstile, source grabbers (`SourceGrabber`: Djinni, DOU) |
 | Presentation | `src/Presentation/<Module>` | REST controllers, Sonata admin, console commands, Telegram bot controllers |
 
-Modules: Company, GrabLog, Note, Source, User, Vacancy. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface` or `QueryHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.
+Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface` or `QueryHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.
 
 Other top-level folders: `assets/` (Vue + TypeScript), `templates/`, `translations/`, `migrations/`, `config/`, `bin/` (deploy and cron scripts), `docs/`, `tests/`.
 
@@ -283,6 +336,8 @@ After a grab, a user gets a report in Telegram: how many vacancies were created 
 
 Messages are sent **asynchronously**: `SendTelegramNotificationAsyncCommand($chatId, $message)` goes to the `queue_standard_priority` transport and is delivered by the `worker`. A failed delivery is retried 5 times with growing delays, then moved to the `failed` transport (`bin/console messenger:failed:show`). The bot also answers `/start`, `/grab` and other commands through a webhook.
 
+The bot also sends [password reset links](#accounts) and tells admins about new sign-ups.
+
 More: [docs/telegram-notifications.md](docs/telegram-notifications.md) (token, chat IDs, async sending) and [docs/telegram-webhook.md](docs/telegram-webhook.md) (webhook, bot commands).
 
 ## Scheduled grabbing
@@ -299,7 +354,7 @@ Full server setup (Ubuntu 24.04, Docker, Traefik, first deploy, backups, domains
 
 ```bash
 cd /home/dad/workspace/www/vacancy-grabber
-cp .env.prod.dist .env.prod.local   # fill in real values
+cp .env.prod.dist .env.prod.local   # fill in real values, including the Turnstile keys
 make prod-up                        # build images and start the stack
 make prod-jwt-keys                  # one-time: JWT keypair (stored in the "jwt" volume)
 make prod-migrate                   # DB migrations and Messenger transports
@@ -322,6 +377,9 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | Tests: `Table ... doesn't exist` | the test database has no schema, run `make migrate` |
 | Tests: `429 Too many requests` | clear the limiter: `bin/console cache:pool:clear cache.rate_limiter cache.app --env=test` |
 | Containers and volumes got new names | `COMPOSE_PROJECT_NAME` changed, run `docker compose down` with the old setup first ([docs/docker-env.md](docs/docker-env.md)) |
+| Sign-up always fails the human check | `TURNSTILE_*` keys are empty (in development put the test keys from [Quick start](#quick-start) into `.env.local`), or the domain is not added to the Turnstile widget in Cloudflare |
+| "Your account is not active" at login | an admin has to switch **Active** to yes on the user |
+| No password reset link arrives | the user never pressed **Connect Telegram**, the account is inactive, already got 3 links this hour, or the `worker` is not running |
 | No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
 
 ## Documentation
@@ -336,6 +394,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |
 | [docs/ddd-structure-result.md](docs/ddd-structure-result.md) | result of the last DDD layer check |
+| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of the profile, sign-up and password reset pages |
 
 ## License
 

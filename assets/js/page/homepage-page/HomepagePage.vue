@@ -16,6 +16,10 @@
         <p style="text-align:center">
             Please <a :href="RouteGenerator.login()">log in</a> to view updates.
         </p>
+        <p style="text-align:center">
+            No account yet? Please <a :href="RouteGenerator.register()">Register</a>.
+        </p>
+
     </v-sheet>
 </template>
 

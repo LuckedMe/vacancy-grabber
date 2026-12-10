@@ -25,7 +25,8 @@ use function trim;
 
 class User extends AbstractEntity
 {
-    private const string TELEGRAM_LINK_CODE_LIFETIME = '+15 minutes';
+    private const string TELEGRAM_LINK_CODE_LIFETIME   = '+15 minutes';
+    private const string PASSWORD_RESET_TOKEN_LIFETIME = '+30 minutes';
 
     private ?string $email = null;
 
@@ -52,11 +53,18 @@ class User extends AbstractEntity
 
     private bool $telegramNotificationsEnabled = false;
 
+    /** Whether the user connected the chat themselves, with a one-time code. */
+    private bool $telegramChatVerified = false;
+
     private bool $telegramUsernameSelfEntered = false;
 
     private ?string $telegramLinkCodeHash = null;
 
     private ?DateTimeImmutable $telegramLinkCodeExpiresAt = null;
+
+    private ?string $passwordResetTokenHash = null;
+
+    private ?DateTimeImmutable $passwordResetTokenExpiresAt = null;
 
     /**
      * @param list<UserRole|string> $roles
@@ -71,6 +79,17 @@ class User extends AbstractEntity
         $user->changeEmail($email);
         $user->rename($firstName, $lastName);
         $user->changeRoles($roles);
+
+        return $user;
+    }
+
+    /**
+     * A visitor creating their own account: a regular user who cannot log in until an admin activates it.
+     */
+    public static function signUp(string $email, ?string $firstName = null, ?string $lastName = null): self
+    {
+        $user         = self::register($email, $firstName, $lastName);
+        $user->active = false;
 
         return $user;
     }
@@ -124,6 +143,52 @@ class User extends AbstractEntity
     public function changePassword(string $plainPassword, PasswordHasher $passwordHasher): void
     {
         $this->password = $passwordHasher->hash($plainPassword);
+
+        // a reset link sent before this change must not undo it
+        $this->passwordResetTokenHash      = null;
+        $this->passwordResetTokenExpiresAt = null;
+    }
+
+    /**
+     * A reset link opens the account, so it goes only to a chat the user proved to own: one matched by username
+     * or typed in by an admin may be somebody else's. Inactive accounts cannot log in anyway.
+     */
+    public function canResetPasswordByTelegram(): bool
+    {
+        return $this->active && $this->telegramChatId !== null && $this->telegramChatVerified;
+    }
+
+    /**
+     * @return string the one-time token of the reset link; only its hash is kept
+     */
+    public function issuePasswordResetToken(DateTimeImmutable $now): string
+    {
+        $token = bin2hex(random_bytes(32));
+
+        $this->passwordResetTokenHash      = self::hashPasswordResetToken($token);
+        $this->passwordResetTokenExpiresAt = $now->modify(self::PASSWORD_RESET_TOKEN_LIFETIME);
+
+        return $token;
+    }
+
+    public function resetPassword(string $token, string $plainPassword, PasswordHasher $passwordHasher, DateTimeImmutable $now): bool
+    {
+        if (!$this->canResetPasswordByTelegram()
+            || $this->passwordResetTokenHash === null
+            || $this->passwordResetTokenExpiresAt < $now
+            || !hash_equals($this->passwordResetTokenHash, self::hashPasswordResetToken($token))
+        ) {
+            return false;
+        }
+
+        $this->changePassword($plainPassword, $passwordHasher);
+
+        return true;
+    }
+
+    public static function hashPasswordResetToken(string $token): string
+    {
+        return hash('sha256', $token);
     }
 
     /**
@@ -190,8 +255,14 @@ class User extends AbstractEntity
 
     public function changeTelegramChatId(?string $telegramChatId): void
     {
-        $telegramChatId       = $telegramChatId !== null ? trim($telegramChatId) : '';
-        $this->telegramChatId = $telegramChatId !== '' ? $telegramChatId : null;
+        $telegramChatId = $telegramChatId !== null ? trim($telegramChatId) : '';
+        $telegramChatId = $telegramChatId !== '' ? $telegramChatId : null;
+
+        if ($telegramChatId !== $this->telegramChatId) {
+            $this->telegramChatVerified = false;
+        }
+
+        $this->telegramChatId = $telegramChatId;
     }
 
     public function isTelegramNotificationsEnabled(): bool
@@ -274,6 +345,7 @@ class User extends AbstractEntity
         }
 
         $this->changeTelegramChatId($chatId);
+        $this->telegramChatVerified      = true;
         $this->telegramLinkCodeHash      = null;
         $this->telegramLinkCodeExpiresAt = null;
 
