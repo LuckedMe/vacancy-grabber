@@ -14,10 +14,10 @@
         ></app-html>
 
         <p style="text-align:center">
-            Please <a :href="RouteGenerator.login()">log in</a> to view updates.
+            Please <a :href="loginUrl">log in</a> to view updates.
         </p>
         <p style="text-align:center">
-            No account yet? Please <a :href="RouteGenerator.register()">Register</a>.
+            No account yet? Please <a :href="registerUrl">register.</a>
         </p>
 
     </v-sheet>
@@ -35,5 +35,8 @@
             default: () => null,
         },
     });
+
+    const loginUrl = RouteGenerator.login();
+    const registerUrl = RouteGenerator.register();
 
 </script>

@@ -49,6 +49,10 @@ export default {
         return RouteGenerator.generate('web.auth.register', {});
     },
 
+    forgotPasswordUrl(): string {
+        return RouteGenerator.generate('web.auth.forgot_password', {});
+    },
+    
     async loadRoutes() {
         const response = await fetch('/js/routing.json');
         const routes = await response.json();

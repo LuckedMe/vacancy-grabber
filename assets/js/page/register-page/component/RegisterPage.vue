@@ -77,7 +77,7 @@
                 </v-card-text>
 
                 <v-card-text class="text-center">
-                    Already have an account? <a :href="loginUrl">Log in</a>
+                    Already have an account? <a :href="loginUrl">Log in.</a>
                 </v-card-text>
             </v-card>
         </v-col>
