@@ -35,7 +35,7 @@
                 height: props.height,
                 zoom: {
                     type: 'x',
-                    enabled: true,
+                    enabled: false,
                     autoScaleYaxis: true,
                 },
                 toolbar: {

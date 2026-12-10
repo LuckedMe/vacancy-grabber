@@ -32,17 +32,6 @@
         </v-col>
     </v-row>
 
-    <v-row justify="center">
-        <v-col cols="12" md="12">
-            <v-card variant="outlined" class="mx-auto" min-height="200px">
-                <v-card-title>Vacancy Status</v-card-title>
-                <v-card-item>
-                    <dashboard-vacancy-status height="200" :vacancy-status-dashboard="vacancyStatusDashboard"></dashboard-vacancy-status>
-                </v-card-item>
-            </v-card>
-        </v-col>
-    </v-row>
-
 <!--    <v-row justify="center">-->
 <!--        <v-col cols="12" md="6">-->
 <!--            <v-card variant="outlined" class="mx-auto" min-height="550px">-->
@@ -96,11 +85,5 @@
             .then((data: ResumeSentDashboardInfoCollection) => {
                 monthlyItems.value = data.items;
             });
-
-
-        console.log('222222222222222222222');
     });
-
-
-
 </script>
