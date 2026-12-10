@@ -10,6 +10,7 @@ use App\Application\Shared\Bus\CommandHandlerInterface;
 use App\Application\Telegram\TelegramSender;
 use App\Application\User\Message\Command\SendContactMessageCommand;
 use App\Domain\User\Repository\UserRepository;
+use LuckedMe\CmsClientBundle\Service\ContactsService;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -32,6 +33,7 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
         private LoggerInterface $logger,
         #[Autowire(service: 'limiter.contact_us')]
         private RateLimiterFactoryInterface $contactUsLimiter,
+        private ContactsService $contactsService,
     ) {
     }
 
@@ -44,6 +46,16 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
         if (!$this->contactUsLimiter->create($command->ip ?? 'unknown')->consume()->isAccepted()) {
             $this->fail('CONTACT.TOO_MANY');
         }
+
+        $this->contactsService->postContacts(
+            fields: ['name', 'email', 'telegram_username', 'message'],
+            context: [
+                'name'              => $command->name,
+                'email'             => $command->email,
+                'telegram_username' => $command->telegramUsername,
+                'message'           => $command->message,
+            ],
+        );
 
         if (!$this->send(sprintf(
             "Contact us message\nFrom: %s <%s>\n%s\n%s",

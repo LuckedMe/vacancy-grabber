@@ -44,7 +44,7 @@ framework:
         # contact messages that passed the CAPTCHA, per IP
         contact_us:
             policy: fixed_window
-            limit: 5
+            limit: 15
             interval: '1 hour'
         # all requests to the api domain, per IP
         api_request:
