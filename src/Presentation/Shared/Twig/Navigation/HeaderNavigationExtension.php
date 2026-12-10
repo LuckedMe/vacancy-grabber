@@ -16,6 +16,11 @@ class HeaderNavigationExtension extends AbstractNavigationExtension
             'title' => 'NAVIGATION.ITEM.DASHBOARD',
         ],
         [
+            'key'   => 'web.contact_us',
+            'route' => 'web.contact_us',
+            'title' => 'NAVIGATION.CONTACT_US',
+        ],
+        [
             'key'   => 'vacancy-group',
             'route' => null,
             'title' => 'NAVIGATION.GROUP.VACANCY',

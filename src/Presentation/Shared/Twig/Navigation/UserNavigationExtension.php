@@ -37,6 +37,12 @@ class UserNavigationExtension extends AbstractNavigationExtension
             'title'       => 'NAVIGATION.USER.REGISTER',
             'prependIcon' => 'mdi-account-plus',
         ],
+        [
+            'key'         => 'web.contact_us',
+            'route'       => 'web.contact_us',
+            'title'       => 'NAVIGATION.CONTACT_US',
+            'prependIcon' => 'mdi-email-arrow-left',
+        ],
     ];
 
     public function getFunctions(): array

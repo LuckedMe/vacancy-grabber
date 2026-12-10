@@ -1,5 +1,5 @@
 import {defineStore} from 'pinia';
-import {mdiAccount, mdiAccountArrowLeft, mdiAccountArrowRight, mdiAccountPlus} from '@mdi/js';
+import {mdiAccount, mdiAccountArrowLeft, mdiAccountArrowRight, mdiAccountPlus, mdiEmailArrowLeft} from '@mdi/js';
 
 export const useHeaderStore = defineStore('header-store', () => {
 
@@ -8,6 +8,7 @@ export const useHeaderStore = defineStore('header-store', () => {
         'mdi-account-arrow-left': mdiAccountArrowLeft,
         'mdi-account-arrow-right': mdiAccountArrowRight,
         'mdi-account-plus': mdiAccountPlus,
+        'mdi-email-arrow-left': mdiEmailArrowLeft,
     };
 
     const getIcon = (icon: string) => iconsMap[icon] || null;
