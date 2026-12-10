@@ -14,7 +14,7 @@
                 @submit.prevent="onSubmit"
             >
                 <v-row>
-                    <v-col cols="6">
+                    <v-col cols="auto" style="min-width: 200px;">
                         Viewed:
                         <v-switch
                             v-model="formData.viewed"
@@ -28,7 +28,7 @@
                         ></v-switch>
                     </v-col>
 
-                    <v-col cols="6">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="formData.deadLineAt"
                             :rules="formRules.deadLineAt as string[]"
@@ -43,7 +43,7 @@
                 </v-row>
 
                 <v-row>
-                    <v-col cols="6">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-select
                             v-model="formData.status"
                             :rules="formRules.status as string[]"
@@ -55,7 +55,7 @@
                         ></v-select>
                     </v-col>
 
-                    <v-col cols="6">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="formData.resumeSentAt"
                             :rules="formRules.resumeSentAt as string[]"
@@ -71,7 +71,7 @@
                 </v-row>
 
                 <v-row>
-                    <v-col>
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="formData.notedAt"
                             :rules="formRules.notedAt as string[]"
@@ -86,7 +86,7 @@
                 </v-row>
 
                 <v-row>
-                    <v-col>
+                    <v-col cols="auto" style="min-width: 300px;">
                         <template v-for="(item, index) in noteTemplates" :key="item.key">
                             <a
                                 href="javascript:void(0)"
@@ -126,14 +126,11 @@
     import VacancyDetails from '../../../../model/vacancy/VacancyDetails';
     import {formatDateUrl} from '../../../../utils/DateUtils';
     import {itemsIsResumeStatusOptions} from '../types/itemsIsResumeStatusOptions';
-    //import {useSourcePageStore} from '../../../source-page/store';
     import {scrollToFormFieldError} from '../../../../utils/ScrollUtils';
     import {mdiCheck, mdiClose} from '@mdi/js';
     import dayjs from 'dayjs';
 
     const vacancyPageStore = useVacancyPageStore();
-    //const sourcePageStore = useSourcePageStore();
-    //const companyPageStore = useCompanyPageStore();
     const emit = defineEmits(['form:done', 'form:unable-load']);
     const loading = ref(false);
 

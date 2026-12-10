@@ -5,8 +5,6 @@
         leave-open
         title="Vacancy notes"
         :btn-confirm-active="btnConfirmActive"
-        min-width="700"
-        min-height="550"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"

@@ -3,10 +3,8 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        title="Create Vacancy Notes"
+        title="Add Notes"
         :btn-confirm-active="btnConfirmActive"
-        min-width="700"
-        min-height="500"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"

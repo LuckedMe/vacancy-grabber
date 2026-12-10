@@ -79,11 +79,11 @@
         loading: {type: Boolean, default: false},
         actions: {type: Boolean, default: true},
 
-        width: {type: [String, Number, null], default: 'auto'},
+        width: {type: [String, Number, null], default: '65%'},
         minWidth: {type: [String, Number, null], default: 350},
-        maxWidth: {type: [String, Number, null], default: 350},
-        maxHeight: {type: [String, Number, null], default: 500},
-        minHeight: {type: [String, Number, null], default: 100},
+        maxWidth: {type: [String, Number, null], default: '65%'},
+        maxHeight: {type: [String, Number, null], default: null},
+        minHeight: {type: [String, Number, null], default: null},
 
         title: {type: [String, null], default: null},
         subtitle: {type: [String, null], default: null},

@@ -3,7 +3,7 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        :title="`Mark vacancy as &quot;${item?.viewed ? &quot;none resume sent&quot; : &quot;resume sent&quot;}&quot;?`"
+        :title="`Mark vacancy as resume sent`"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"

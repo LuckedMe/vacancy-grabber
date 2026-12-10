@@ -14,7 +14,7 @@
                 @submit.prevent="onSubmit"
             >
                 <v-row>
-                    <v-col>
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="formData.resumeSentAt"
                             :rules="formRules.resumeSentAt as string[]"

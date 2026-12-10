@@ -5,8 +5,6 @@
         leave-open
         title="Update the vacancy"
         :btn-confirm-active="btnConfirmActive"
-        min-width="700"
-        min-height="700"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
