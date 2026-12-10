@@ -39,6 +39,7 @@ final readonly class UpdateSourceHandler implements CommandHandlerInterface
         $source->rename($command->name);
         $source->changeUrl(Url::fromNullable($command->url));
         $source->changeActive((bool) $command->active);
+        $source->useGrabber($command->grabber);
 
         $this->sourceRepository->save($source);
 

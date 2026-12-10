@@ -15,6 +15,7 @@ export const SourceDetailsValidator = {
 
 export const SourceDetailsSchema = YupObject({
     id: SourceDetailsValidator.id,
+    grabber: SourceDetailsValidator.text,
     name: SourceDetailsValidator.text,
     url: SourceDetailsValidator.url,
     active: SourceDetailsValidator.boolean,
@@ -39,6 +40,7 @@ export default class SourceDetailsFactory implements FactoryInterface<SourceDeta
 
         return new SourceDetails(
             data.id,
+            data.grabber,
             data.name as string | null,
             data.url as string | null,
             data.active as boolean | true,

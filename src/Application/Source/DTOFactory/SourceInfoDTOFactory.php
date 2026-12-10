@@ -14,6 +14,7 @@ final readonly class SourceInfoDTOFactory
     ): SourceInfoDTO {
         return new SourceInfoDTO(
             id: $entity->getId(),
+            grabber: $entity->getGrabber(),
             name: $entity->getName(),
             url: $entity->getUrl()?->toString(),
             active: $entity->isActive(),

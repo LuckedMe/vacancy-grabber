@@ -104,7 +104,7 @@
                     color="error"
                     variant="tonal"
                     :prepend-icon="mdiDelete"
-                    @click.prevent="handleDialogActivator('delete', item)"
+                    @click.prevent="handleDialogActivator('delete', sourcePageStore.items[index])"
                 ></v-btn>
             </v-card-actions>
         </template>
@@ -180,7 +180,7 @@
 
     const headers = computed(() => [
         {title: 'Name / URL', key: 'name', sortable: sourcePageStore.hasSortBy('name'), width: '200px'},
-        //{title: 'URL', key: 'url', sortable: sourcePageStore.hasSortBy('url')},
+        // {title: 'URL', key: 'url', sortable: sourcePageStore.hasSortBy('url')},
         {title: 'Active', key: 'active', sortable: sourcePageStore.hasSortBy('active'), width: '100px'},
         {title: 'Grab', key: 'action-grab', sortable: false, width: '100px'},
 

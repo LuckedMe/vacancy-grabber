@@ -29,6 +29,20 @@
 
                 <v-row>
                     <v-col>
+                        <v-select
+                            v-model="formData.grabber"
+                            :rules="formRules.grabber as string[]"
+                            :loading="loading"
+                            :items="itemsGrabberOptions"
+                            clearable
+                            label="Handler"
+                            placeholder="Grabber Handler"
+                        ></v-select>
+                    </v-col>
+                </v-row>
+
+                <v-row>
+                    <v-col>
                         <v-text-field
                             v-model="formData.url"
                             :rules="formRules.url as string[]"
@@ -65,7 +79,8 @@
     import FormGlobalError from '../../../../component/general/FormGlobalError.vue';
     import SourceDetailsFactory from '../../../../model-factory/source/SourceDetailsFactory';
     import SourceDetails from '../../../../model/source/SourceDetails';
-    
+    import {itemsGrabberOptions} from '../../types/itemsGrabberOptions';
+
     const sourcePageStore = useSourcePageStore();
     const emit = defineEmits(['form:done', 'form:unable-load']);
     const loading = ref(false);
@@ -77,6 +92,7 @@
     const form = useTemplateRef('form');
     const formView = ref(true);
     const formData = ref({
+        grabber: null as string || null,
         name: null as string || null,
         url: null as string || null,
         active: null as boolean || false,
@@ -84,12 +100,14 @@
     const formErrors = ref({
         message: null,
         fields: {
+            grabber: null,
             name: null,
             url: null,
             active: null,
         },
     });
     const formRules = computed(() => ({
+        grabber: [() => formErrors.value.fields.grabber ?? null],
         name: [() => formErrors.value.fields.name ?? null],
         url: [() => formErrors.value.fields.url ?? null],
         active: [() => formErrors.value.fields.active ?? null],
@@ -104,6 +122,7 @@
             await processApiResponse(sourcePageStore.loadDetails(props.id), formErrors.value, new SourceDetailsFactory())
                 .then((data: SourceDetails) => {
                     formView.value = true;
+                    formData.value.grabber = data.grabber;
                     formData.value.name = data.name;
                     formData.value.url = data.url;
                     formData.value.active = !!data.active;

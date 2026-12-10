@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\Source\DTO;
 
 use App\Application\Source\DTOFactory\SourceDetailsDTOFactory;
+use App\Domain\Source\Entity\SourceGrabber;
 use Carbon\CarbonImmutable;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -19,6 +20,11 @@ final readonly class SourceDetailsDTO
             'source_details',
         ])]
         public Uuid $id,
+
+        #[Groups([
+            'source_details',
+        ])]
+        public SourceGrabber $grabber,
 
         #[Groups([
             'source_details',

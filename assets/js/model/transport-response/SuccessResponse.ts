@@ -2,6 +2,7 @@ import {AxiosResponse, AxiosResponseHeaders, InternalAxiosRequestConfig, RawAxio
 import DataCollection from './DataCollection';
 import DataCollectionFactory from '../../model-factory/transport-response/DataCollectionFactory';
 import _toLower from 'lodash/toLower';
+import _isPlainObject from 'lodash/isPlainObject';
 
 export default class SuccessResponse implements AxiosResponse {
     private readonly _response: AxiosResponse;
@@ -9,8 +10,8 @@ export default class SuccessResponse implements AxiosResponse {
 
     constructor(response: AxiosResponse) {
         this._response = response;
-        // a list (such as the empty "[]" of an action) is never a collection, so it is not checked as one
-        this._dataCollection = !Array.isArray(response.data) && new DataCollectionFactory().supports(response.data)
+        // only an object can be a collection: actions answer with "[]" or, on 204, with an empty string
+        this._dataCollection = _isPlainObject(response.data) && new DataCollectionFactory().supports(response.data)
             ? new DataCollectionFactory().create(response.data)
             : null;
     }

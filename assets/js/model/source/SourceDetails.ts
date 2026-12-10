@@ -4,6 +4,7 @@ import SourceInfo from './SourceInfo';
 export default class SourceDetails extends SourceInfo {
     constructor(
         public readonly id: string,
+        public readonly grabber: string,
         public readonly name: string | null,
         public readonly url: string | null,
         public readonly active: boolean | null,
@@ -12,6 +13,7 @@ export default class SourceDetails extends SourceInfo {
     ) {
         super(
             id,
+            grabber,
             name,
             url,
             active,

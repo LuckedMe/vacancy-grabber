@@ -39,6 +39,7 @@ final readonly class CreateSourceHandler implements CommandHandlerInterface
             name: $command->name,
             url: Url::fromNullable($command->url),
             active: (bool) $command->active,
+            grabber: $command->grabber,
         );
 
         $this->sourceRepository->save($source);

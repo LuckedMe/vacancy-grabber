@@ -2,9 +2,9 @@
     <app-confirm-dialog
         v-if="dialog"
         v-model:dialog="dialog"
+        leave-open
         :title="`Delete the &quot;${item?.name}&quot; source?`"
         :text="`Are you sure you want to delete the &quot;${item?.name}&quot; source?`"
-        leave-open
         delete
         @confirmed="onConfirmed"
         @canceled="onCanceled"

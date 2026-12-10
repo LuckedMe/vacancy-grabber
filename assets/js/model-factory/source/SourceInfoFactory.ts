@@ -15,6 +15,7 @@ export const SourceInfoValidator = {
 
 export const SourceInfoSchema = YupObject({
     id: SourceInfoValidator.id,
+    grabber: SourceInfoValidator.text,
     name: SourceInfoValidator.text,
     url: SourceInfoValidator.url,
     active: SourceInfoValidator.boolean,
@@ -39,6 +40,7 @@ export default class SourceInfoFactory implements FactoryInterface<SourceInfo> {
 
         return new SourceInfo(
             data.id,
+            data.grabber,
             data.name as string | null,
             data.url as string | null,
             data.active as boolean | true,

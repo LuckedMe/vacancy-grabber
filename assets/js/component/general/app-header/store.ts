@@ -4,7 +4,7 @@ import {
     mdiAccountArrowLeft,
     mdiAccountArrowRight,
     mdiAccountPlus,
-    mdiEmailArrowRight
+    mdiEmailArrowRight,
 } from '@mdi/js';
 
 export const useHeaderStore = defineStore('header-store', () => {

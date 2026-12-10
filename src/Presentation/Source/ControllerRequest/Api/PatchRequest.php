@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Presentation\Source\ControllerRequest\Api;
 
+use App\Domain\Source\Entity\SourceGrabber;
 use App\Presentation\Shared\ControllerRequest\ControllerRequestInterface;
 use App\Presentation\Shared\ControllerRequestModifier\StripTagsModifier;
 use App\Presentation\Shared\ControllerRequestModifier\TrimModifier;
+use App\Presentation\Shared\Validator\Constraint\EnumValues;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class PatchRequest implements ControllerRequestInterface
@@ -20,6 +22,9 @@ final readonly class PatchRequest implements ControllerRequestInterface
         ])]
         public ?array $properties = [],
         // then each property validate separately
+
+        #[EnumValues(SourceGrabber::class)]
+        public ?string $grabber = null,
 
         #[TrimModifier]
         #[StripTagsModifier]

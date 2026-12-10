@@ -7,6 +7,7 @@ namespace App\Presentation\Source\Controller\Api;
 use App\Application\Shared\Bus\MessageBus;
 use App\Application\Source\DTO\SourceDetailsDTO;
 use App\Application\Source\Message\Command\CreateSourceCommand;
+use App\Domain\Source\Entity\SourceGrabber;
 use App\Infrastructure\Security\SecurityUser;
 use App\Presentation\Shared\ApiDocTag;
 use App\Presentation\Source\ControllerRequest\Api\CreateRequest;
@@ -49,6 +50,7 @@ final class CreateController extends AbstractController
         $dto = $messageBus->handleCommand(
             new CreateSourceCommand(
                 userId: $user->getId(),
+                grabber: SourceGrabber::from($request->grabber),
                 name: $request->name,
                 url: $request->url,
                 active: $request->active,

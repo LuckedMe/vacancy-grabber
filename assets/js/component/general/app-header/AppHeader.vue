@@ -23,16 +23,17 @@
         v-model="leftDrawer"
         :location="$vuetify.display.mobile ? 'top' : 'left'"
         temporary
+        style="height: 365px"
     >
         <slot name="header-navigation">
         </slot>
     </v-navigation-drawer>
 
-
     <v-navigation-drawer
         v-model="rightDrawer"
         :location="$vuetify.display.mobile ? 'top' : 'right'"
         temporary
+        style="height: 165px"
     >
         <slot name="user-navigation">
         </slot>
@@ -40,7 +41,6 @@
 </template>
 
 <script setup lang="ts">
-
     import {onMounted, ref} from 'vue';
     import {mdiAccount} from '@mdi/js';
 

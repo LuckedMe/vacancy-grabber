@@ -3,6 +3,7 @@ import {Dayjs} from 'dayjs';
 export default class SourceInfo {
     constructor(
         public readonly id: string,
+        public readonly grabber: string,
         public readonly name: string | null,
         public readonly url: string | null,
         public readonly active: boolean | null,
