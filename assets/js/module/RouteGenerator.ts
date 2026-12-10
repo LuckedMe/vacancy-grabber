@@ -3,6 +3,7 @@ import {EventBus, events as EVENTS} from './EventBus';
 import RouteParams from '../types/RouteParams';
 
 const defaultLocale = document.querySelector('html')?.getAttribute('data-default-locale') as string;
+
 EventBus.on(EVENTS.LOCALE_CHANGE, function (locale) {
     RouteGenerator.setLocale(locale as string);
 });
@@ -38,6 +39,10 @@ export default {
         return RouteGenerator.getLocale() === defaultLocale
             ? RouteGenerator.generate('homepage', {})
             : RouteGenerator.generate('web.homepage', {});
+    },
+
+    login(): string {
+        return RouteGenerator.generate('web.auth.login', {});
     },
 
     async loadRoutes() {
