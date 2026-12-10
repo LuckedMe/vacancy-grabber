@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="10">
+        <v-col cols="8">
             <v-expansion-panels :loading="loading">
                 <v-expansion-panel :loading="loading">
                     <template #title>
@@ -17,7 +17,7 @@
             </v-expansion-panels>
         </v-col>
 
-        <v-col cols="2">
+        <v-col cols="4" style="min-width: 220px;">
             <v-btn
                 text="All None Viewed Vacancies"
                 class="ml-1"

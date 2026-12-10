@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="11">
+        <v-col cols="9">
             <v-expansion-panels :loading="loading">
                 <v-expansion-panel :loading="loading">
                     <template #title>
@@ -18,7 +18,7 @@
             </v-expansion-panels>
         </v-col>
 
-        <v-col cols="1">
+        <v-col cols="3" style="min-width: 150px;">
             <v-btn
                 text="Create"
                 :loading="loading"

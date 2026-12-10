@@ -7,8 +7,16 @@
                 :loading="loading"
                 @submit.prevent="onSubmit"
             >
+                <v-row v-if="formErrors.message">
+                    <v-col cols="auto">
+                        <div class="text-red">
+                            {{ formErrors.message }}
+                        </div>
+                    </v-col>
+                </v-row>
+
                 <v-row>
-                    <v-col cols="2">
+                    <v-col cols="auto">
                         <v-text-field
                             v-model="sourcePageStore.filters.startDay"
                             :rules="formRules.startDay as string[]"
@@ -21,7 +29,7 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto">
                         <v-text-field
                             v-model="sourcePageStore.filters.endDay"
                             :rules="formRules.endDay as string[]"
@@ -34,8 +42,8 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="2">
-                        <v-select
+                    <v-col cols="auto" style="min-width: 200px;">
+                        <v-autocomplete
                             v-model="sourcePageStore.filters.active"
                             :rules="formRules.active as string[]"
                             :loading="loading"
@@ -45,20 +53,14 @@
                             label="Is Active?"
                             placeholder="All"
                             @update:model-value="onUpdate()"
-                        ></v-select>
-                    </v-col>
-
-                    <v-col cols="6">
-                        <div v-if="formErrors.message" class="text-red">
-                            {{ formErrors.message }}
-                        </div>
+                        ></v-autocomplete>
                     </v-col>
                 </v-row>
 
                 <v-divider class="my-2"></v-divider>
 
                 <v-row>
-                    <v-col cols="6">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="sourcePageStore.filters.query"
                             :rules="formRules.query as string[]"
@@ -70,7 +72,7 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-btn
                             text="Search"
                             :loading="loading"
@@ -81,7 +83,7 @@
                         ></v-btn>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-btn
                             text="Reset"
                             :loading="loading"
@@ -91,9 +93,6 @@
                             variant="tonal"
                             @click="onReset"
                         ></v-btn>
-                    </v-col>
-
-                    <v-col cols="2">
                     </v-col>
                 </v-row>
             </v-form>

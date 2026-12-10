@@ -7,8 +7,16 @@
                 :loading="loading"
                 @submit.prevent="onSubmit"
             >
+                <v-row v-if="formErrors.message">
+                    <v-col cols="auto">
+                        <div class="text-red">
+                            {{ formErrors.message }}
+                        </div>
+                    </v-col>
+                </v-row>
+
                 <v-row>
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.startDay"
                             :rules="formRules.startDay as string[]"
@@ -21,7 +29,7 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.endDay"
                             :rules="formRules.endDay as string[]"
@@ -34,7 +42,7 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.viewed"
                             :rules="formRules.viewed as string[]"
@@ -48,9 +56,11 @@
                             @update:model-value="onUpdate()"
                         ></v-autocomplete>
                     </v-col>
+                </v-row>
 
-                    <v-col cols="2">
-                        <v-select
+                <v-row>
+                    <v-col cols="auto" style="min-width: 200px;">
+                        <v-autocomplete
                             v-model="vacancyPageStore.filters.status"
                             :rules="formRules.status as string[]"
                             :loading="loading"
@@ -60,10 +70,10 @@
                             label="Status"
                             placeholder="All"
                             @update:model-value="onUpdate()"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.source"
                             :rules="formRules.source as string[]"
@@ -80,7 +90,7 @@
                         ></v-autocomplete>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.company"
                             :rules="formRules.company as string[]"
@@ -101,7 +111,7 @@
                 <v-divider class="my-2"></v-divider>
 
                 <v-row>
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.isResumeSent"
                             :rules="formRules.isResumeSent as string[]"
@@ -116,7 +126,7 @@
                         ></v-autocomplete>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.resumeSentStartDay"
                             :rules="formRules.resumeSentStartDay as string[]"
@@ -129,7 +139,7 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.resumeSentEndDay"
                             :rules="formRules.resumeSentEndDay as string[]"
@@ -141,17 +151,11 @@
                             @update:model-value="onUpdate()"
                         ></v-text-field>
                     </v-col>
-
-                    <v-col cols="5">
-                        <div v-if="formErrors.message" class="text-red">
-                            {{ formErrors.message }}
-                        </div>
-                    </v-col>
                 </v-row>
                 <v-divider class="my-2"></v-divider>
 
                 <v-row>
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.isDeadLine"
                             :rules="formRules.isDeadLine as string[]"
@@ -166,7 +170,7 @@
                         ></v-autocomplete>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.deadLineStartDay"
                             :rules="formRules.deadLineStartDay as string[]"
@@ -179,7 +183,7 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.deadLineEndDay"
                             :rules="formRules.deadLineEndDay as string[]"
@@ -191,14 +195,11 @@
                             @update:model-value="onUpdate()"
                         ></v-text-field>
                     </v-col>
-
-                    <v-col cols="5">
-                    </v-col>
                 </v-row>
                 <v-divider class="my-2"></v-divider>
 
                 <v-row>
-                    <v-col cols="6">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.query"
                             :rules="formRules.query as string[]"
@@ -210,7 +211,7 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-btn
                             text="Search"
                             :loading="loading"
@@ -221,7 +222,7 @@
                         ></v-btn>
                     </v-col>
 
-                    <v-col cols="2">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-btn
                             text="Reset"
                             :loading="loading"
@@ -231,9 +232,6 @@
                             variant="tonal"
                             @click="onReset"
                         ></v-btn>
-                    </v-col>
-
-                    <v-col cols="2">
                     </v-col>
                 </v-row>
             </v-form>

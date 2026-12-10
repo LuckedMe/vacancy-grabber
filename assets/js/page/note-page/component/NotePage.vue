@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="11">
+        <v-col cols="8">
             <v-expansion-panels :loading="loading">
                 <v-expansion-panel :loading="loading">
                     <template #title>
