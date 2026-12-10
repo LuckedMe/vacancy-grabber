@@ -10,7 +10,10 @@ use App\Application\User\Message\Command\NotifyAdminsOfSignUpCommand;
 use App\Domain\User\Repository\UserRepository;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
+use function http_build_query;
+use function rtrim;
 use function sprintf;
 
 final readonly class NotifyAdminsOfSignUpHandler implements CommandHandlerInterface
@@ -19,6 +22,8 @@ final readonly class NotifyAdminsOfSignUpHandler implements CommandHandlerInterf
         private UserRepository $userRepository,
         private TelegramSender $telegramSender,
         private LoggerInterface $logger,
+        #[Autowire('%env(DEFAULT_URI)%')]
+        private string $defaultUri,
     ) {
     }
 
@@ -28,7 +33,12 @@ final readonly class NotifyAdminsOfSignUpHandler implements CommandHandlerInterf
             return;
         }
 
-        $text = sprintf('New sign-up waiting for approval: %s', $command->email);
+        $link = sprintf(
+            '%s/admin/user-regular/list?%s',
+            rtrim($this->defaultUri, '/'),
+            http_build_query(['filter' => ['email' => ['value' => $command->email]]]),
+        );
+        $text = sprintf("New sign-up waiting for approval: %s\n%s", $command->email, $link);
 
         foreach ($this->userRepository->findAllAdminsWithTelegramChat() as $admin) {
             try {

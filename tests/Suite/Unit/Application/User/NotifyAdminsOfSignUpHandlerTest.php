@@ -36,8 +36,12 @@ final class NotifyAdminsOfSignUpHandlerTest extends Unit
             $sent[$chatId] = $text;
         });
 
-        (new NotifyAdminsOfSignUpHandler($repository, $sender, new NullLogger()))(new NotifyAdminsOfSignUpCommand('new@example.com'));
+        (new NotifyAdminsOfSignUpHandler($repository, $sender, new NullLogger(), 'https://example.com/'))(new NotifyAdminsOfSignUpCommand('new+tag@example.com'));
 
-        self::assertStringContainsString('new@example.com', $sent['2']);
+        self::assertStringContainsString('new+tag@example.com', $sent['2']);
+        self::assertStringContainsString(
+            'https://example.com/admin/user-regular/list?filter%5Bemail%5D%5Bvalue%5D=new%2Btag%40example.com',
+            $sent['2'],
+        );
     }
 }
