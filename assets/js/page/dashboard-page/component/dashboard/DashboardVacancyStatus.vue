@@ -2,7 +2,7 @@
     <div id="chart-dashboard-vacancy-status">
         <vue-apex-charts
             type="bar"
-            height="350"
+            :height="height"
             :options="chartOptions"
             :series="series"
         ></vue-apex-charts>
@@ -15,6 +15,7 @@
     import VacancyStatusDashboard from '../../../../model/dashboard/VacancyStatusDashboard';
 
     const props = defineProps({
+        height: {type: [Number], default: 350},
         vacancyStatusDashboard: {
             type: Object as PropType<VacancyStatusDashboard>,
             required: true,
@@ -26,7 +27,7 @@
 
             chart: {
                 type: 'bar',
-                height: 350,
+                height: props.height,
             },
             plotOptions: {
                 bar: {
@@ -83,7 +84,7 @@
 <style>
     #chart-dashboard-vacancy-status {
         padding: 0;
-        max-width: 480px;
+        max-width: 100%;
         margin: 35px auto;
     }
 </style>

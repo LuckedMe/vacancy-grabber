@@ -1,8 +1,8 @@
 <template>
-    <div id="chart-dashboard-sent-resume-to-all-resume-zoomable">
+    <div id="chart-dashboard-resume-sent-monthly">
         <vue-apex-charts
             type="area"
-            height="350"
+            :height="height"
             :options="chartOptions"
             :series="series"
         ></vue-apex-charts>
@@ -14,10 +14,13 @@
     import {computed, PropType} from 'vue';
     import ResumeSentDashboardInfo from '../../../../model/dashboard/ResumeSentDashboardInfo';
     import _forEach from 'lodash/forEach';
+    import _groupBy from 'lodash/groupBy';
+    import _sumBy from 'lodash/sumBy';
     import dayjs from 'dayjs';
-    import {formatDate, formatDateUrl} from '../../../../utils/DateUtils';
+    import {formatDate} from '../../../../utils/DateUtils';
 
     const props = defineProps({
+        height: {type: [Number], default: 350},
         items: {
             type: Array as PropType<ResumeSentDashboardInfo[]>,
             required: true,
@@ -29,7 +32,7 @@
             chart: {
                 type: 'area',
                 stacked: false,
-                height: 350,
+                height: props.height,
                 zoom: {
                     type: 'x',
                     enabled: true,
@@ -43,10 +46,10 @@
                 enabled: false,
             },
             markers: {
-                size: 0,
+                size: 4,
             },
             title: {
-                text: 'Resume Sent',
+                text: 'Resume Sent by Month',
                 align: 'left',
             },
             fill: {
@@ -73,7 +76,7 @@
                 type: 'datetime',
                 labels: {
                     formatter: (val) => {
-                        return formatDate(dayjs(val));
+                        return formatDate(dayjs(val), 'YYYY MMM');
                     },
                 },
             },
@@ -107,10 +110,14 @@
             data: [],
         };
 
-        _forEach(props.items, (item: ResumeSentDashboardInfo) => {
-            vacancies.data.push([formatDateUrl(item.date), item.vacancies]);
-            resumeSent.data.push([formatDateUrl(item.date), item.resumeSent]);
-            deadLine.data.push([formatDateUrl(item.date), item.deadLine]);
+        const months = _groupBy(props.items, (item: ResumeSentDashboardInfo) => item.date.startOf('month').valueOf());
+
+        _forEach(months, (items: ResumeSentDashboardInfo[], key: string) => {
+            const month = Number(key);
+
+            vacancies.data.push([month, _sumBy(items, 'vacancies')]);
+            resumeSent.data.push([month, _sumBy(items, 'resumeSent')]);
+            deadLine.data.push([month, _sumBy(items, 'deadLine')]);
         });
 
         return [
@@ -122,8 +129,8 @@
 </script>
 
 <style>
-    #chart-dashboard-sent-resume-to-all-resume-zoomable {
-        max-width: 650px;
+    #chart-dashboard-resume-sent-monthly {
+        max-width: 100%;
         margin: 35px auto;
     }
 </style>
