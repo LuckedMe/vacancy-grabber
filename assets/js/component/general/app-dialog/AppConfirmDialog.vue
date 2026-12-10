@@ -81,7 +81,7 @@
 
         width: {type: [String, Number, null], default: 'auto'},
         minWidth: {type: [String, Number, null], default: 420},
-        maxWidth: {type: [String, Number, null], default: 500},
+        maxWidth: {type: [String, Number, null], default: 450},
         maxHeight: {type: [String, Number, null], default: 500},
         minHeight: {type: [String, Number, null], default: 100},
 
