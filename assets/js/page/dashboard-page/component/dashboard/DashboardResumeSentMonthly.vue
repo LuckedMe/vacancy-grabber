@@ -42,7 +42,8 @@
                 },
             },
             dataLabels: {
-                enabled: false,
+                enabled: true,
+                offsetY: -6,
             },
             markers: {
                 size: 4,

@@ -14,8 +14,7 @@
     import {computed, PropType} from 'vue';
     import ResumeSentDashboardInfo from '../../../../model/dashboard/ResumeSentDashboardInfo';
     import _forEach from 'lodash/forEach';
-    import dayjs from 'dayjs';
-    import {formatDate, formatDateUrl} from '../../../../utils/DateUtils';
+    import {formatDateUrl} from '../../../../utils/DateUtils';
 
     const props = defineProps({
         height: {type: [Number], default: 350},
@@ -41,7 +40,13 @@
                 },
             },
             dataLabels: {
-                enabled: false,
+                enabled: true,
+                offsetY: -6,
+                // Days with nothing sent get no label.
+                formatter: (val: number) => val || '',
+                background: {
+                    enabled: true,
+                },
             },
             markers: {
                 size: 0,
@@ -72,14 +77,24 @@
             },
             xaxis: {
                 type: 'datetime',
+                // No custom formatter: it makes the ticks evenly spaced instead of falling on whole days.
                 labels: {
-                    formatter: (val) => {
-                        return formatDate(dayjs(val));
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'yyyy MMM',
+                        day: 'MMM dd',
                     },
                 },
             },
+            grid: {
+                // Room for the labels at the chart edges.
+                padding: {left: 20, right: 20},
+            },
             tooltip: {
                 shared: false,
+                x: {
+                    format: 'yyyy MMM dd',
+                },
                 // y: {
                 //     formatter: function (val) {
                 //         console.log('formatter:2:  ', val);
