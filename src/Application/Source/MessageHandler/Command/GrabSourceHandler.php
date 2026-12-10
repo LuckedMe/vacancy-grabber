@@ -39,7 +39,7 @@ final readonly class GrabSourceHandler implements CommandHandlerInterface
         private VacancySynchronizer $vacancySynchronizer,
         private MessageBus $messageBus,
         #[Autowire('%env(DEFAULT_URI)%')]
-        private string $baseUrl,
+        private string $defaultUri,
     ) {
     }
 
@@ -92,7 +92,7 @@ final readonly class GrabSourceHandler implements CommandHandlerInterface
                 '%source%'  => (string) $source->getName(),
                 '%created%' => $result->vacanciesCreated,
                 '%updated%' => $result->vacanciesUpdated,
-                '%link%'    => rtrim($this->baseUrl, '/') . '/vacancies?not-viewed',
+                '%link%'    => rtrim($this->defaultUri, '/') . '/vacancies?not-viewed',
             ];
 
             $message = ($result->vacanciesCreated > 0 || $result->vacanciesUpdated > 0)

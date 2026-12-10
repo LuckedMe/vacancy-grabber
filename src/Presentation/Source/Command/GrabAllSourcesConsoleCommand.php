@@ -36,7 +36,7 @@ final class GrabAllSourcesConsoleCommand extends Command
         private readonly TelegramNotifier $telegramNotifier,
         private readonly TranslatorInterface $translator,
         #[Autowire('%env(DEFAULT_URI)%')]
-        private readonly string $baseUrl,
+        private readonly string $defaultUri,
     ) {
         parent::__construct();
     }
@@ -109,7 +109,7 @@ final class GrabAllSourcesConsoleCommand extends Command
 
         $ids   = array_map(static fn (string $uuid) => Uuid::fromString($uuid), array_keys($notify));
         $users = $ids ? $this->userRepository->findAllByIds($ids) : [];
-        $link  = rtrim($this->baseUrl, '/') . '/vacancies?not-viewed';
+        $link  = rtrim($this->defaultUri, '/') . '/vacancies?not-viewed';
 
         foreach ($users as $user) {
             $chatId = $user->getTelegramChatId();

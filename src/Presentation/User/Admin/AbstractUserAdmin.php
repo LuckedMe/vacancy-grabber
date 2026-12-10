@@ -64,6 +64,7 @@ abstract class AbstractUserAdmin extends AbstractAdmin
      * @return string[]
      */
     abstract protected function resolveUserRoles(): array;
+
     abstract protected function resolveUserRolesChoices(): array;
 
     protected UserRepository $userRepository;

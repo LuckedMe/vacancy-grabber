@@ -18,8 +18,10 @@ use Luzrain\TelegramBotApi\Type;
 use Luzrain\TelegramBotBundle\Attribute\OnCommand;
 use Luzrain\TelegramBotBundle\Attribute\OnEvent;
 use Luzrain\TelegramBotBundle\TelegramCommand;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Throwable;
 
+use function rtrim;
 use function sprintf;
 
 /**
@@ -33,6 +35,8 @@ final class GrabCommandController extends TelegramCommand
         private readonly SourceRepository $sourceRepository,
         private readonly MessageBus $messageBus,
         private readonly BotApi $botApi,
+        #[Autowire('%env(DEFAULT_URI)%')]
+        private readonly string $defaultUri,
     ) {
     }
 
@@ -83,7 +87,12 @@ final class GrabCommandController extends TelegramCommand
         }
 
         if ($queued === 0 && $failed === 0) {
-            return $this->reply('You have no active sources to grab.');
+            $link = rtrim($this->defaultUri, '/') . '/sources';
+
+            return $this->reply(sprintf(
+                "You have no active sources to grab. \nAdd your own sources here: \n%s",
+                $link,
+            ));
         }
 
         return $this->reply(
