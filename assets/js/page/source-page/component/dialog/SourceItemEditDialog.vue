@@ -3,7 +3,7 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        :title="`Update the &quot;${item?.name}&quot; source`"
+        :title="`Update &quot;${item?.name}&quot; source`"
         :btn-confirm-active="btnConfirmActive"
         @confirmed="onConfirmed"
         @canceled="onCanceled"

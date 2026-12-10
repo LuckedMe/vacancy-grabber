@@ -4,7 +4,7 @@
         v-model:dialog="dialog"
         :loading="loading"
         leave-open
-        :title="`Grab the &quot;${item?.name}&quot; source`"
+        :title="`Grab &quot;${item?.name}&quot; source`"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"

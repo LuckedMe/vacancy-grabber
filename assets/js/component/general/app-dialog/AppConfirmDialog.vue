@@ -80,8 +80,8 @@
         actions: {type: Boolean, default: true},
 
         width: {type: [String, Number, null], default: 'auto'},
-        minWidth: {type: [String, Number, null], default: 420},
-        maxWidth: {type: [String, Number, null], default: 400},
+        minWidth: {type: [String, Number, null], default: 350},
+        maxWidth: {type: [String, Number, null], default: 350},
         maxHeight: {type: [String, Number, null], default: 500},
         minHeight: {type: [String, Number, null], default: 100},
 

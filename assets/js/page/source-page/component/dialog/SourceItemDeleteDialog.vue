@@ -3,7 +3,7 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        :title="`Delete the &quot;${item?.name}&quot; source?`"
+        :title="`Delete &quot;${item?.name}&quot; source?`"
         :text="`Are you sure you want to delete the &quot;${item?.name}&quot; source?`"
         delete
         @confirmed="onConfirmed"

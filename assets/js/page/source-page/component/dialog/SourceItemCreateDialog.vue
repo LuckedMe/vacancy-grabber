@@ -3,7 +3,7 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        title="Create a new source"
+        title="Create a source"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"

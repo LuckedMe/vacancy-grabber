@@ -3,7 +3,7 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        :title="(item?.active ? 'Deactivate' : 'Activate') + ' the source: ' + item?.name"
+        :title="(item?.active ? 'Deactivate' : 'Activate') + ': ' + item?.name"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
