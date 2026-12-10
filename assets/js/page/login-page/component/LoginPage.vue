@@ -10,7 +10,7 @@
                 </v-card-item>
                 <v-card-text class="text-center">
                     <a :href="forgotPasswordUrl">Forgot password?</a><br>
-                    No account yet? Please <a :href="registerUrl">register.</a>
+                    No account yet? Please <a :href="registerUrl">register</a>.
                 </v-card-text>
             </v-card>
         </v-col>

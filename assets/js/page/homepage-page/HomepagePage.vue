@@ -17,7 +17,7 @@
             Please <a :href="loginUrl">log in</a> to view updates.
         </p>
         <p style="text-align:center">
-            No account yet? Please <a :href="registerUrl">register.</a>
+            No account yet? Please <a :href="registerUrl">register</a>.
         </p>
 
     </v-sheet>
