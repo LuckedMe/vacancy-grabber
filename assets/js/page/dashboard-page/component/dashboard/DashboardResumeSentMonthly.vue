@@ -16,7 +16,6 @@
     import _forEach from 'lodash/forEach';
     import _groupBy from 'lodash/groupBy';
     import _sumBy from 'lodash/sumBy';
-    import dayjs from 'dayjs';
     import {formatDate} from '../../../../utils/DateUtils';
 
     const props = defineProps({
@@ -73,12 +72,9 @@
                 // title: {text: 'Count Sent Resume'},
             },
             xaxis: {
-                type: 'datetime',
-                labels: {
-                    formatter: (val) => {
-                        return formatDate(dayjs(val), 'YYYY MMM');
-                    },
-                },
+                // One tick per data point: a datetime axis spaces ticks evenly and can repeat a month.
+                type: 'category',
+                tickPlacement: 'on',
             },
             tooltip: {
                 shared: false,
@@ -110,11 +106,9 @@
             data: [],
         };
 
-        const months = _groupBy(props.items, (item: ResumeSentDashboardInfo) => item.date.startOf('month').valueOf());
+        const months = _groupBy(props.items, (item: ResumeSentDashboardInfo) => formatDate(item.date, 'YYYY MMM'));
 
-        _forEach(months, (items: ResumeSentDashboardInfo[], key: string) => {
-            const month = Number(key);
-
+        _forEach(months, (items: ResumeSentDashboardInfo[], month: string) => {
             vacancies.data.push([month, _sumBy(items, 'vacancies')]);
             resumeSent.data.push([month, _sumBy(items, 'resumeSent')]);
             deadLine.data.push([month, _sumBy(items, 'deadLine')]);
