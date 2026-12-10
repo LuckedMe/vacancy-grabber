@@ -12,7 +12,7 @@ class UserNavigationExtension extends AbstractNavigationExtension
     private const array LOGGED_IN_USER_MENU = [
         [
             'key'         => 'web.auth.profile',
-            'route'       => null/* 'web.auth.profile' */,
+            'route'       => 'web.auth.profile',
             'title'       => 'NAVIGATION.USER.PROFILE',
             'prependIcon' => 'mdi-account',
         ],

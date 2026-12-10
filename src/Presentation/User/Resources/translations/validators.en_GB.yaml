@@ -1,2 +1,8 @@
 USER:
     NOT_FOUND: 'User not found'
+
+PROFILE:
+    CURRENT_PASSWORD_INVALID: 'Enter your current password to change the email'
+    EMAIL_TAKEN: 'This email is already used by another account'
+    TOO_MANY_PASSWORD_ATTEMPTS: 'Too many wrong passwords, try again in 15 minutes'
+    TELEGRAM_USERNAME_TAKEN: 'This Telegram username is already used by another account'

@@ -28,6 +28,11 @@ interface UserRepository extends FindOneById, FindOneByIdentifier
      */
     public function findAllAwaitingTelegramLink(): array;
 
+    /**
+     * @return array<int, User>
+     */
+    public function findAllWithTelegramUsername(): array;
+
     public function findOneByTelegramUsername(string $telegramUsername): ?User;
 
     public function findOneByTelegramChatId(string $telegramChatId): ?User;

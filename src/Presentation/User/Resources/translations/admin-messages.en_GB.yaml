@@ -38,7 +38,7 @@ USER_ENTITY:
         TELEGRAM_USERNAME: 'Telegram Username'
         TELEGRAM_CHAT_ID: 'Telegram Chat ID'
         TELEGRAM_PHONE: 'Telegram Phone'
-        TELEGRAM_NOTIFICATIONS_ENABLED: 'Allow Telegram notifications'
+        TELEGRAM_NOTIFICATIONS_ENABLED: 'Telegram notifications Allowed'
         PASSWORD: 'Password'
         PASSWORD_REPEAT: 'Password repeat'
         ROLES: 'Role'

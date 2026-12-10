@@ -48,6 +48,14 @@ class UserDoctrineRepository extends ServiceEntityRepository implements UserRepo
             ->getResult();
     }
 
+    public function findAllWithTelegramUsername(): array
+    {
+        return $this->createQueryBuilder('u')
+            ->where('u.telegramUsername IS NOT NULL')
+            ->getQuery()
+            ->getResult();
+    }
+
     public function findOneByTelegramUsername(string $telegramUsername): ?User
     {
         return $this->findOneBy(['telegramUsername' => $telegramUsername]);

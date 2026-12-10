@@ -186,6 +186,7 @@ abstract class AbstractUserAdmin extends AbstractAdmin
             );
         }
 
+        $this->configureFilterFieldText($filter, 'telegramNotificationsEnabled', 'USER_ENTITY.LABEL.TELEGRAM_NOTIFICATIONS_ENABLED');
         $this->configureFilterFieldText($filter, 'telegramUsername', 'USER_ENTITY.LABEL.TELEGRAM_USERNAME');
         $this->configureFilterFieldText($filter, 'telegramChatId', 'USER_ENTITY.LABEL.TELEGRAM_CHAT_ID');
         $this->configureFilterFieldText($filter, 'telegramPhone', 'USER_ENTITY.LABEL.TELEGRAM_PHONE');
@@ -201,6 +202,12 @@ abstract class AbstractUserAdmin extends AbstractAdmin
         $this->configureListFieldText($list, 'email', 'USER_ENTITY.LABEL.EMAIL', $optionsEdit);
         $this->configureListFieldText($list, 'firstName', 'USER_ENTITY.LABEL.FIRST_NAME');
         $this->configureListFieldText($list, 'lastName', 'USER_ENTITY.LABEL.LAST_NAME');
+
+        $this->configureListFieldActive(
+            $list,
+            'telegramNotificationsEnabled',
+            'USER_ENTITY.LABEL.TELEGRAM_NOTIFICATIONS_ENABLED'
+        );
 
         $this->configureListFieldRoles($list);
 
