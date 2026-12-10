@@ -76,6 +76,10 @@
                 type: 'category',
                 tickPlacement: 'on',
             },
+            grid: {
+                // Room for the first and last month labels, which are centred on the chart edges.
+                padding: {left: 30, right: 40},
+            },
             tooltip: {
                 shared: false,
                 // y: {
@@ -109,9 +113,9 @@
         const months = _groupBy(props.items, (item: ResumeSentDashboardInfo) => formatDate(item.date, 'YYYY MMM'));
 
         _forEach(months, (items: ResumeSentDashboardInfo[], month: string) => {
-            vacancies.data.push([month, _sumBy(items, 'vacancies')]);
-            resumeSent.data.push([month, _sumBy(items, 'resumeSent')]);
-            deadLine.data.push([month, _sumBy(items, 'deadLine')]);
+            vacancies.data.push({x: month, y: _sumBy(items, 'vacancies')});
+            resumeSent.data.push({x: month, y: _sumBy(items, 'resumeSent')});
+            deadLine.data.push({x: month, y: _sumBy(items, 'deadLine')});
         });
 
         return [
