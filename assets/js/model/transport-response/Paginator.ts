@@ -46,18 +46,16 @@ export default class Paginator {
 
         return <number>Math.floor(perPage);
     }
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    static normalizeBoolean(value: any): boolean | null {
-        if (value === 'true' || value === '1' || value === 1) {
-            return true;
-        }
-
-        if (value === 'false' || value === '0' || value === 0) {
-            return false;
-        }
-
-        return null;
-    }
-
+    // // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // static normalizeBoolean(value: any): boolean | null {
+    //     if (value === 'true' || value === '1' || value === 1) {
+    //         return true;
+    //     }
+    //
+    //     if (value === 'false' || value === '0' || value === 0) {
+    //         return false;
+    //     }
+    //
+    //     return null;
+    // }
 }

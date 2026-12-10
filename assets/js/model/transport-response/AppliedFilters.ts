@@ -98,10 +98,7 @@ export default class AppliedFilters {
                 } else if (key === 'perPage') {
                     obj[key] = Paginator.normalizePerPage(params[key]);
                 } else if (key === 'active') {
-                    const value = Paginator.normalizeBoolean(params[key]);
-                    if (typeof value === 'boolean') {
-                        obj[key] = value;
-                    }
+                    obj[key] = params[key];
                 } else {
                     obj[key] = params[key];
                 }
