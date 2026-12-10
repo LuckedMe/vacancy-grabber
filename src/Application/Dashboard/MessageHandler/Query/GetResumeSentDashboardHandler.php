@@ -37,8 +37,8 @@ final readonly class GetResumeSentDashboardHandler implements QueryHandlerInterf
         }
 
         $items               = [];
-        $today               = CarbonImmutable::today();
-        $period              = CarbonPeriodImmutable::create($vacancy1st->getCreatedAt(), $today);
+        $today               = CarbonImmutable::today()->endOfDay();
+        $period              = CarbonPeriodImmutable::create($vacancy1st->getCreatedAt()->startOfDay(), $today);
         $countByCreatedAt    = $this->vacancyRepository->countByCreatedAt($query->userId);
         $countByResumeSentAt = $this->vacancyRepository->countByResumeSentAt($query->userId);
         $countByDeadLineAt   = $this->vacancyRepository->countByDeadLineAt($query->userId);
