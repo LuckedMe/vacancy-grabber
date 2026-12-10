@@ -168,6 +168,7 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 | `TELEGRAM_BOT_USERNAME` | bot name without `@`, for the "Connect Telegram" link; asked from Telegram when empty | empty |
 | `TELEGRAM_WEBHOOK_URL`, `TELEGRAM_WEBHOOK_SECRET` | where Telegram sends updates, and the secret it sends along (**secret**) | see [docs/telegram-webhook.md](docs/telegram-webhook.md) |
 | `LUCKED_ME_CMS_CLIENT_*` | CMS client: homepage and contact page content, saved contact messages (token and password are **secrets**) | see `.env` |
+| `LUCKED_ME_CMS_CLIENT_CACHING`, `LUCKED_ME_CMS_CLIENT_CACHE_DEFAULT_LIFETIME` | cache CMS content, and for how many seconds, see [CMS content cache](#cms-content-cache) | `true`, `86400` (1 day); `.env.prod.dist` has `2592000` (30 days) |
 | `COMPOSE_PROJECT_NAME`, `COMPOSE_PHP_VERSION`, `COMPOSE_USER_ID`, `COMPOSE_GROUP_ID` | Docker Compose settings; after changing the PHP version or user/group id run `make docker-build`. Details: [docs/docker-env.md](docs/docker-env.md) | `vacancy-grabber`, `8.4`, `1000`, `1000` |
 
 Optionally copy `docker-compose.override.yaml.dist` to `docker-compose.override.yaml` (git-ignored) to publish the MySQL port `3306` on the host.
@@ -362,6 +363,14 @@ More: [docs/telegram-notifications.md](docs/telegram-notifications.md) (token, c
 
 After a contact message is delivered in Telegram, `PostContactCommand` goes to the `queue_standard_priority` transport and the `worker` posts the name, email, Telegram username and message to the CMS. A failed request is retried like a Telegram delivery, then moved to the `failed` transport.
 
+### CMS content cache
+
+The homepage and contact page content from the CMS is cached, in production for 30 days with the value from `.env.prod.dist`. After editing a page in the CMS, clear the cache. The request needs the site token (`LUCKED_ME_CMS_CLIENT_SITE_TOKEN`); replace the host for production:
+
+```bash
+curl -X POST -H "X-API-KEY: <site token>" https://vacancy-grabber.local/lucked-me-cms-client/cache-clear
+```
+
 ## Scheduled grabbing
 
 In production cron runs `app:source:grab-all` every hour from 08:00 to 20:00 through `bin/source-grab-all.sh`. Installation and troubleshooting: [docs/crontab.md](docs/crontab.md).
@@ -404,6 +413,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | No password reset link arrives | the user never pressed **Connect Telegram**, the account is inactive, already got 3 links this hour, or the `worker` is not running |
 | Contact messages arrive in Telegram but not in the CMS | check the `LUCKED_ME_CMS_CLIENT_*` values, that the `worker` is running, and `bin/console messenger:failed:show` |
 | "Contact us" returns 500 in development after the Telegram message was sent | with `MESSENGER_TRANSPORT_DSN=sync://` the CMS is called during the request: make the CMS reachable, or use the `doctrine://` transport |
+| The homepage or contact page shows old or no CMS content | the content is cached, also when the CMS could not be reached: fix the CMS settings if needed, then [clear the cache](#cms-content-cache) |
 | No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
 
 ## Documentation

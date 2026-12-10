@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Presentation\Vacancy\Admin;
 
+use App\Domain\Source\Entity\Source;
 use App\Domain\Vacancy\Entity\Vacancy;
 use App\Presentation\Shared\Admin\AbstractAdmin;
 use App\Presentation\Shared\AdminTrait\ConfigureAdminFullTrait;
@@ -20,6 +21,9 @@ use Sonata\DoctrineORMAdminBundle\Filter\CallbackFilter;
 use Sonata\Form\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Validator\Constraints\Url;
+
+use function array_filter;
+use function implode;
 
 /**
  * @method Vacancy|null getSubject()
@@ -134,8 +138,22 @@ class VacancyAdmin extends AbstractAdmin
         $this->configureFilterFieldDateRange($filter, 'resumeSentAt', 'VACANCY_ENTITY.LABEL.RESUME_SENT_AT');
         $this->configureFilterFieldDateRange($filter, 'deadLineAt', 'VACANCY_ENTITY.LABEL.DEAD_LINE_AT');
 
+        $this->configureFilterFieldModel(
+            $filter,
+            'source',
+            function (Source $item) {
+                $labels   = [];
+                $labels[] = $item->getName();
+                $labels[] = ' User: ' . $item->getUser()?->getEmail();
+                $labels[] = $item->getUser()?->getFullName() ? '(' . $item->getUser()?->getFullName() . ')' : null;
+                $labels[] = !$item->getUser()?->isActive() ? '(inactive)' : null;
+
+                return implode(' ', array_filter($labels));
+            },
+            'VACANCY_ENTITY.LABEL.SOURCE'
+        );
+
         $filter
-            ->add('source', null, ['label' => 'VACANCY_ENTITY.LABEL.SOURCE'])
             ->add('company', null, ['label' => 'VACANCY_ENTITY.LABEL.COMPANY'])
             ->add('externalId', null, ['label' => 'VACANCY_ENTITY.LABEL.EXTERNAL_ID'])
             ->add('salary', null, ['label' => 'VACANCY_ENTITY.LABEL.SALARY'])
