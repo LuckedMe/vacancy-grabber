@@ -26,8 +26,11 @@ final readonly class LinkTelegramUserHandler implements CommandHandlerInterface
             return;
         }
 
-        // nothing to do: the chat is already known or there is no username to look for
-        if ($user->getTelegramChatId() || !($username = $user->resolveTelegramUsername())) {
+        // nothing to do: the chat is already known, the username is unproven or there is none to look for
+        if ($user->getTelegramChatId()
+            || $user->isTelegramUsernameSelfEntered()
+            || !($username = $user->resolveTelegramUsername())
+        ) {
             return;
         }
 

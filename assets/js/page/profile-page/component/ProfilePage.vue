@@ -72,7 +72,32 @@
                             color="primary"
                         ></v-switch>
                         <div>Phone: {{ profile.telegramPhone ?? 'not shared (send /contact to the bot)' }}</div>
-                        <div>Chat: {{ profile.telegramChatLinked ? 'linked' : 'not linked (send /start to the bot)' }}</div>
+                        <div>Chat: {{ profile.telegramChatLinked ? 'linked' : 'not linked' }}</div>
+
+                        <div class="mt-3">
+                            <v-btn
+                                v-if="!telegramLink"
+                                variant="outlined"
+                                color="primary"
+                                :loading="profilePageStore.loading"
+                                @click="connectTelegram"
+                            >
+                                {{ profile.telegramChatLinked ? 'Connect another chat' : 'Connect Telegram' }}
+                            </v-btn>
+                            <template v-else>
+                                <v-btn
+                                    :href="telegramLink"
+                                    target="_blank"
+                                    rel="noopener"
+                                    color="primary"
+                                >
+                                    Open Telegram
+                                </v-btn>
+                                <div class="mt-2">
+                                    Press Start in Telegram, then reload this page. The link works once, for 15 minutes.
+                                </div>
+                            </template>
+                        </div>
                     </v-card-text>
                 </v-card>
 
@@ -100,6 +125,7 @@
     const form = useTemplateRef<{validate: () => Promise<{valid: boolean}>, resetValidation: () => void}>('form');
     const profile = ref<Profile | null>(null);
     const saved = ref(false);
+    const telegramLink = ref<string | null>(null);
 
     const formData = ref({
         firstName: null as string | null,
@@ -156,6 +182,16 @@
     };
 
     onMounted(load);
+
+    // a second click opens the link: browsers block a window opened after waiting for the server
+    const connectTelegram = async () => {
+        clearFormErrors(formErrors.value);
+        const response = await handleApiResponse(profilePageStore.createTelegramLink(), formErrors.value);
+
+        if (response && !formErrors.value.message) {
+            telegramLink.value = (response.data as {url: string}).url;
+        }
+    };
 
     const onSubmit = async () => {
         saved.value = false;

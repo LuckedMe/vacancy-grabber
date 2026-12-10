@@ -6,10 +6,8 @@ namespace App\Application\User\MessageHandler\Command;
 
 use App\Application\Exception\Validation\ValidationFailedException;
 use App\Application\Shared\Bus\CommandHandlerInterface;
-use App\Application\Shared\Bus\MessageBus;
 use App\Application\User\DTO\ProfileDTO;
 use App\Application\User\DTOFactory\ProfileDTOFactory;
-use App\Application\User\Message\Command\LinkTelegramUserCommand;
 use App\Application\User\Message\Command\UpdateProfileCommand;
 use App\Domain\Shared\Exception\EntityNotFoundException;
 use App\Domain\User\Entity\User;
@@ -26,7 +24,6 @@ final readonly class UpdateProfileHandler implements CommandHandlerInterface
         private TranslatorInterface $translator,
         private UserRepository $userRepository,
         private PasswordVerifier $passwordVerifier,
-        private MessageBus $messageBus,
         private ProfileDTOFactory $profileDTOFactory,
         private RefreshTokenRevoker $refreshTokenRevoker,
         #[Autowire(service: 'limiter.profile_password_check')]
@@ -58,7 +55,7 @@ final readonly class UpdateProfileHandler implements CommandHandlerInterface
 
         $user->rename($command->firstName ?: null, $command->lastName ?: null);
         $user->changeEmail($command->email);
-        $user->changeTelegramUsername($command->telegramUsername);
+        $user->enterOwnTelegramUsername($command->telegramUsername);
         $user->changeTelegramNotificationsEnabled($command->telegramNotificationsEnabled);
 
         // the linked chat belongs to the previous Telegram account
@@ -71,10 +68,6 @@ final readonly class UpdateProfileHandler implements CommandHandlerInterface
         // tokens name the user by email: left alive, they would log in whoever takes the old address next
         if ($emailChanged) {
             $this->refreshTokenRevoker->revokeAll($previousEmail);
-        }
-
-        if ($usernameChanged && $newUsername !== null) {
-            $this->messageBus->handleCommand(new LinkTelegramUserCommand($user->getId()), dispatchAfterCurrentBus: true);
         }
 
         return $this->profileDTOFactory->fromEntity($user);

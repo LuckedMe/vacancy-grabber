@@ -34,6 +34,14 @@ final readonly class TelegramNotifier implements TelegramSender
     }
 
     /**
+     * @throws TelegramException
+     */
+    public function getBotUsername(): ?string
+    {
+        return $this->call('getMe', [])['username'] ?? null;
+    }
+
+    /**
      * Updates the bot has received and Telegram still keeps (about 24 hours); nothing is marked as read.
      *
      * @return list<array<string, mixed>>

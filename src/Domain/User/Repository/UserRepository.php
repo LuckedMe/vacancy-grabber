@@ -22,7 +22,7 @@ interface UserRepository extends FindOneById, FindOneByIdentifier
     public function refresh(User $user): void;
 
     /**
-     * Users who have a Telegram username but no chat ID yet.
+     * Users who have a trusted (not self-entered) Telegram username but no chat ID yet.
      *
      * @return array<int, User>
      */
@@ -36,6 +36,13 @@ interface UserRepository extends FindOneById, FindOneByIdentifier
     public function findOneByTelegramUsername(string $telegramUsername): ?User;
 
     public function findOneByTelegramChatId(string $telegramChatId): ?User;
+
+    /**
+     * @return array<int, User>
+     */
+    public function findAllByTelegramChatId(string $telegramChatId): array;
+
+    public function findOneByTelegramLinkCodeHash(string $hash): ?User;
 
     /**
      * @return array<int, User>

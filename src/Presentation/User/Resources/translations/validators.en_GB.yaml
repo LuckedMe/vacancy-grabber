@@ -6,3 +6,4 @@ PROFILE:
     EMAIL_TAKEN: 'This email is already used by another account'
     TOO_MANY_PASSWORD_ATTEMPTS: 'Too many wrong passwords, try again in 15 minutes'
     TELEGRAM_USERNAME_TAKEN: 'This Telegram username is already used by another account'
+    TELEGRAM_UNAVAILABLE: 'Telegram is not configured, so an account cannot be connected right now'

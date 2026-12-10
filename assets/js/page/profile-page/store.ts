@@ -25,10 +25,18 @@ export const useProfilePageStore = defineStore('profile-page-store', () => {
             .finally(() => isLoading.value = false);
     };
 
+    const createTelegramLink = async (): Promise<SuccessResponse> => {
+        isLoading.value = true;
+        return HttpClient
+            .post('api.profile.telegram_link')
+            .finally(() => isLoading.value = false);
+    };
+
     return {
         loading,
         // Actions
         load,
         update,
+        createTelegramLink,
     };
 });

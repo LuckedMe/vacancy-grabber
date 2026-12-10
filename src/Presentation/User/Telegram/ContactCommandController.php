@@ -42,7 +42,7 @@ final class ContactCommandController extends TelegramCommand
         $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
 
         if ($user === null) {
-            return $this->reply('This chat is not linked to an account yet. Send /start first.');
+            return $this->reply('This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.');
         }
 
         $phone = $user->getTelegramPhone();
@@ -79,7 +79,7 @@ final class ContactCommandController extends TelegramCommand
         $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
 
         if ($user === null) {
-            return $this->reply('This chat is not linked to an account yet. Send /start first.', replyMarkup: new Type\ReplyKeyboardRemove());
+            return $this->reply('This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.', replyMarkup: new Type\ReplyKeyboardRemove());
         }
 
         $previous = $user->getTelegramPhone();

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Presentation\User\Telegram;
 
+use App\Application\Shared\Bus\MessageBus;
+use App\Application\User\Message\Command\LinkTelegramChatCommand;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
 use Luzrain\TelegramBotApi\BotApi;
@@ -19,11 +21,10 @@ use Luzrain\TelegramBotBundle\TelegramCommand;
 
 use function in_array;
 use function sprintf;
-use function strtolower;
 
 /**
- * "/start": links the chat to the user whose Telegram username matches the sender, so notifications reach them
- * without app:telegram:link-users.
+ * "/start <code>" (the "Connect Telegram" link of the profile page) links the chat to the account that issued the code,
+ * so notifications reach it. A plain "/start" only shows the menu.
  */
 final class StartCommandController extends TelegramCommand
 {
@@ -52,30 +53,30 @@ final class StartCommandController extends TelegramCommand
     public function __construct(
         private readonly UserRepository $userRepository,
         private readonly BotApi $botApi,
+        private readonly MessageBus $messageBus,
     ) {
     }
 
     #[OnCommand(command: '/start', description: 'Start communications with the Vacancy Grabber bot', publish: true)]
-    public function __invoke(Type\Message $message): Method
+    public function __invoke(Type\Message $message, string $code = ''): Method
     {
-        $chatId   = (string) $message->chat->id;
-        $username = $message->from?->username;
+        $chatId = (string) $message->chat->id;
+        $text   = 'Choose an action using the buttons below the input field:';
 
-        // link telegram user (a Telegram user may have no public username)
-        if ($username !== null) {
-            foreach ($this->userRepository->findAllAwaitingTelegramLink() as $user) {
-                if ($user->resolveTelegramUsername() === strtolower($username)) {
-                    $user->changeTelegramChatId($chatId);
-                    $this->userRepository->save($user);
-                    $this->userRepository->refresh($user);
-                }
-            }
+        // a group must not receive the notifications of one person
+        if ($code !== '' && $message->chat->type === 'private') {
+            $text = $this->messageBus->handleCommand(new LinkTelegramChatCommand($code, $chatId))
+                ? "Your account is connected.\n\n" . $text
+                : 'This link has expired or was already used. Press "Connect Telegram" on your profile page again.';
         }
 
-        return $this->reply(
-            'Choose an action using the buttons below the input field:',
-            replyMarkup: $this->buildKeyboard($this->userRepository->findOneByTelegramChatId($chatId)),
-        );
+        $user = $this->userRepository->findOneByTelegramChatId($chatId);
+
+        if ($code === '' && $user === null) {
+            $text = "To connect your account, press \"Connect Telegram\" on your profile page.\n\n" . $text;
+        }
+
+        return $this->reply($text, replyMarkup: $this->buildKeyboard($user));
     }
 
     /**
@@ -145,7 +146,7 @@ final class StartCommandController extends TelegramCommand
             || $message->text === self::BUTTON_DISABLE_NOTIFICATIONS
         ) {
             if ($user === null) {
-                return $this->reply('This chat is not linked to an account yet. Send /start first.');
+                return $this->reply('This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.');
             }
 
             $enabled = $message->text === self::BUTTON_ENABLE_NOTIFICATIONS;
@@ -170,7 +171,7 @@ final class StartCommandController extends TelegramCommand
 
         if ($message->text === self::BUTTON_STATUS) {
             if ($user === null) {
-                return $this->reply('This chat is not linked to an account yet. Send /start first.');
+                return $this->reply('This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.');
             }
 
             return $this->reply(

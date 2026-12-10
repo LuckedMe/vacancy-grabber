@@ -6,20 +6,27 @@ namespace App\Domain\User\Entity;
 
 use App\Domain\Shared\AbstractEntity;
 use App\Domain\User\PasswordHasher;
+use DateTimeImmutable;
 
 use function array_filter;
 use function array_map;
 use function array_unique;
 use function array_values;
+use function bin2hex;
+use function hash;
+use function hash_equals;
 use function implode;
 use function in_array;
 use function ltrim;
 use function preg_replace;
+use function random_bytes;
 use function strtolower;
 use function trim;
 
 class User extends AbstractEntity
 {
+    private const string TELEGRAM_LINK_CODE_LIFETIME = '+15 minutes';
+
     private ?string $email = null;
 
     private ?string $password = null;
@@ -44,6 +51,12 @@ class User extends AbstractEntity
     private ?string $telegramPhone = null;
 
     private bool $telegramNotificationsEnabled = false;
+
+    private bool $telegramUsernameSelfEntered = false;
+
+    private ?string $telegramLinkCodeHash = null;
+
+    private ?DateTimeImmutable $telegramLinkCodeExpiresAt = null;
 
     /**
      * @param list<UserRole|string> $roles
@@ -213,10 +226,77 @@ class User extends AbstractEntity
         return $this->telegramUsername;
     }
 
+    /**
+     * A username entered by an admin: it is trusted, so a chat may be linked by matching it.
+     */
     public function changeTelegramUsername(?string $telegramUsername): void
     {
-        $telegramUsername       = $telegramUsername !== null ? trim($telegramUsername) : '';
-        $this->telegramUsername = $telegramUsername !== '' ? $telegramUsername : null;
+        if ($this->replaceTelegramUsername($telegramUsername)) {
+            $this->telegramUsernameSelfEntered = false;
+        }
+    }
+
+    /**
+     * A username users typed themselves: nothing proves it is theirs, so no chat is ever linked by matching it.
+     */
+    public function enterOwnTelegramUsername(?string $telegramUsername): void
+    {
+        if ($this->replaceTelegramUsername($telegramUsername)) {
+            $this->telegramUsernameSelfEntered = true;
+        }
+    }
+
+    public function isTelegramUsernameSelfEntered(): bool
+    {
+        return $this->telegramUsernameSelfEntered;
+    }
+
+    /**
+     * @return string the one-time code for "t.me/<bot>?start=<code>"; only its hash is kept
+     */
+    public function issueTelegramLinkCode(DateTimeImmutable $now): string
+    {
+        $code = bin2hex(random_bytes(16));
+
+        $this->telegramLinkCodeHash      = self::hashTelegramLinkCode($code);
+        $this->telegramLinkCodeExpiresAt = $now->modify(self::TELEGRAM_LINK_CODE_LIFETIME);
+
+        return $code;
+    }
+
+    public function linkTelegramByCode(string $code, string $chatId, DateTimeImmutable $now): bool
+    {
+        if ($this->telegramLinkCodeHash === null
+            || $this->telegramLinkCodeExpiresAt < $now
+            || !hash_equals($this->telegramLinkCodeHash, self::hashTelegramLinkCode($code))
+        ) {
+            return false;
+        }
+
+        $this->changeTelegramChatId($chatId);
+        $this->telegramLinkCodeHash      = null;
+        $this->telegramLinkCodeExpiresAt = null;
+
+        return true;
+    }
+
+    public static function hashTelegramLinkCode(string $code): string
+    {
+        return hash('sha256', $code);
+    }
+
+    /**
+     * @return bool whether the stored value changed
+     */
+    private function replaceTelegramUsername(?string $telegramUsername): bool
+    {
+        $telegramUsername = $telegramUsername !== null ? trim($telegramUsername) : '';
+        $telegramUsername = $telegramUsername !== '' ? $telegramUsername : null;
+        $changed          = $telegramUsername !== $this->telegramUsername;
+
+        $this->telegramUsername = $telegramUsername;
+
+        return $changed;
     }
 
     /**

@@ -278,7 +278,7 @@ It is also available as the Claude Code skill `/ddd-structure`; the last result 
 After a grab, a user gets a report in Telegram: how many vacancies were created and updated, with a link to the unviewed ones.
 
 1. Create a bot with [@BotFather](https://t.me/BotFather) and put the token into `.env.local` as `TELEGRAM_API_TOKEN` (empty = notifications are skipped).
-2. Give every user a chat ID: enter a Telegram username in the admin and run `bin/console app:telegram:link-users`, or let the bot link the user on `/start`.
+2. Give every user a chat ID: the user presses **Connect Telegram** on `/auth/profile`; or, without a webhook, enter a Telegram username in the admin, have the user press Start in the bot and run `bin/console app:telegram:link-users`.
 3. Enable **Allow Telegram notifications** on the user in the admin (off by default).
 
 Messages are sent **asynchronously**: `SendTelegramNotificationAsyncCommand($chatId, $message)` goes to the `queue_standard_priority` transport and is delivered by the `worker`. A failed delivery is retried 5 times with growing delays, then moved to the `failed` transport (`bin/console messenger:failed:show`). The bot also answers `/start`, `/grab` and other commands through a webhook.

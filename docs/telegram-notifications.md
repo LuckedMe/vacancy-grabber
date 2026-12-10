@@ -25,6 +25,9 @@ When the variable is empty, the command skips Telegram notifications and prints 
 
 ## 3. Get a chat ID for each user
 
+The simplest way: the user opens `/auth/profile`, presses **Connect Telegram** and then **Start** in the bot.
+The ways below are for an admin.
+
 1. The user opens the bot in Telegram and presses **Start** (a bot cannot message a user who has not written to it first).
 2. The user sends any message to the bot.
 3. Open `https://api.telegram.org/bot<TELEGRAM_API_TOKEN>/getUpdates` in a browser (or use `curl`).
@@ -48,7 +51,7 @@ Fill in the username, ask the user to press **Start** in the bot once, then run:
 bin/console app:telegram:link-users
 ```
 
-For every user with a username and an empty chat ID, the command reads the messages sent to the bot
+For every user with a username entered by an admin (not typed on the profile page) and an empty chat ID, the command reads the messages sent to the bot
 (`getUpdates`), matches private chats by username and saves the numeric chat ID into **Telegram chat ID**.
 The username field is not changed, and users who already have a chat ID are skipped.
 Run it before `app:source:grab-all` (e.g. in cron). Telegram keeps the bot's messages for about 24 hours.

@@ -44,6 +44,7 @@ class UserDoctrineRepository extends ServiceEntityRepository implements UserRepo
         return $this->createQueryBuilder('u')
             ->where('u.telegramUsername IS NOT NULL')
             ->andWhere('u.telegramChatId IS NULL')
+            ->andWhere('u.telegramUsernameSelfEntered = false')
             ->getQuery()
             ->getResult();
     }
@@ -64,6 +65,16 @@ class UserDoctrineRepository extends ServiceEntityRepository implements UserRepo
     public function findOneByTelegramChatId(string $telegramChatId): ?User
     {
         return $this->findOneBy(['telegramChatId' => $telegramChatId]);
+    }
+
+    public function findAllByTelegramChatId(string $telegramChatId): array
+    {
+        return $this->findBy(['telegramChatId' => $telegramChatId]);
+    }
+
+    public function findOneByTelegramLinkCodeHash(string $hash): ?User
+    {
+        return $this->findOneBy(['telegramLinkCodeHash' => $hash]);
     }
 
     public function findAllByIds(array $ids = []): array

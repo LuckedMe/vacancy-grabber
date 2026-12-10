@@ -54,16 +54,20 @@ bin/console telegram:polling:start    # alternative, no public URL needed
 
 `src/Presentation/User/Telegram/StartCommandController.php` (`#[OnCommand('/start')]`, autowired like any class in `src/`):
 
-- private chat + sender has a public username: finds users from `findAllAwaitingTelegramLink()` (username set,
-  chat ID empty) with the same username and saves the chat ID. Same effect as `app:telegram:link-users`, but instant.
-- already linked users and groups: just replies with the chat ID, nothing is changed.
-- unknown username: replies that no account is waiting and shows the chat ID for manual entry.
+- `/start <code>` in a private chat: links the chat to the account that issued the code with **Connect Telegram** on
+  `/auth/profile` (`t.me/<bot>?start=<code>`). The code works once and expires after 15 minutes; the chat is removed
+  from any other account.
+- plain `/start`: only shows the menu. A matching Telegram username no longer links anything, because a username typed
+  on the profile page proves nothing.
+
+The bot name in the link comes from `TELEGRAM_BOT_USERNAME`, or from Telegram (`getMe`) when it is empty.
+Apply the migration `Version20261210120000`.
 
 ## /contact handler
 
 `src/Presentation/User/Telegram/ContactCommandController.php`:
 
-1. `/contact` (private chat, chat already linked via `/start`) replies with a one-time keyboard button
+1. `/contact` (private chat, chat already linked from the profile page) replies with a one-time keyboard button
    **Share my phone** (`KeyboardButton(requestContact: true)`). Telegram asks the user to confirm sending.
 2. A second handler (`#[OnEvent(Event\Message::class)]`) catches messages with a `contact`. It accepts only the
    sender's own contact (`contact.user_id === from.id`), so a forwarded or typed contact is rejected.
@@ -118,7 +122,7 @@ enabled and the shared phone (or "not shared"), or says the chat is not linked; 
 
 Publish the commands to the bot menu button: `bin/console telegram:button:update` (done for `/start` and `/contact`).
 
-With the webhook active this replaces `app:telegram:link-users` (which needs `getUpdates`).
+`app:telegram:link-users` needs `getUpdates`, so it does not work while the webhook is active; use the profile link.
 
 Note: `bin/console` was not run while writing this (no `php` on the host), so verify inside the container:
 `bin/console debug:router telegram_webhook` and `bin/console lint:container`.
