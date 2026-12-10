@@ -41,7 +41,7 @@ class UserNavigationExtension extends AbstractNavigationExtension
             'key'         => 'web.contact_us',
             'route'       => 'web.contact_us',
             'title'       => 'NAVIGATION.CONTACT_US',
-            'prependIcon' => 'mdi-email-arrow-left',
+            'prependIcon' => 'mdi-email-arrow-right',
         ],
     ];
 

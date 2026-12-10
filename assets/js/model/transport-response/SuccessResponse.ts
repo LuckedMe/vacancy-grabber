@@ -9,7 +9,8 @@ export default class SuccessResponse implements AxiosResponse {
 
     constructor(response: AxiosResponse) {
         this._response = response;
-        this._dataCollection = new DataCollectionFactory().supports(response.data)
+        // a list (such as the empty "[]" of an action) is never a collection, so it is not checked as one
+        this._dataCollection = !Array.isArray(response.data) && new DataCollectionFactory().supports(response.data)
             ? new DataCollectionFactory().create(response.data)
             : null;
     }

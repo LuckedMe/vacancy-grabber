@@ -38,7 +38,9 @@
                             clearable
                             name="password"
                             label="Password"
-                            type="password"
+                            :type="passwordVisible ? 'text' : 'password'"
+                            :append-inner-icon="passwordVisible ? mdiEyeOff : mdiEye"
+                            @click:append-inner="passwordVisible = !passwordVisible"
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -68,7 +70,7 @@
     import {useLoginPageStore} from '../store';
     import {clearFormErrors} from '../../../module/HandleApiResponse';
     import FormGlobalError from '../../../component/general/FormGlobalError.vue';
-    import {mdiLoginVariant} from '@mdi/js';
+    import {mdiEye, mdiEyeOff, mdiLoginVariant} from '@mdi/js';
 
     const loginPageStore = useLoginPageStore();
     const emit = defineEmits(['form:done', 'form:unable-load']);
@@ -76,6 +78,7 @@
 
     const form = useTemplateRef('form');
     const formView = ref(true);
+    const passwordVisible = ref(false);
     const formData = ref({
         username: null as string || null,
         password: null as string || null,
