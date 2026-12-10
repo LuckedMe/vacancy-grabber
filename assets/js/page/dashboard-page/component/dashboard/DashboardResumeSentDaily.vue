@@ -1,5 +1,9 @@
 <template>
-    <div id="chart-dashboard-resume-sent-daily">
+    <div
+        id="chart-dashboard-resume-sent-daily"
+        @wheel.capture="zoomOnlyWithCtrl"
+        @mousedown.capture="zoomOnlyWithCtrl"
+    >
         <vue-apex-charts
             type="area"
             :height="height"
@@ -24,6 +28,13 @@
         },
     });
 
+    // Without Ctrl (Cmd on macOS) the event never reaches the chart, so the page scrolls as usual.
+    const zoomOnlyWithCtrl = (event: MouseEvent) => {
+        if (!event.ctrlKey && !event.metaKey) {
+            event.stopPropagation();
+        }
+    };
+
     const chartOptions = computed(() => {
         return {
             chart: {
@@ -32,7 +43,8 @@
                 height: props.height,
                 zoom: {
                     type: 'x',
-                    enabled: false,
+                    enabled: true,
+                    allowMouseWheelZoom: true,
                     autoScaleYaxis: true,
                 },
                 toolbar: {
