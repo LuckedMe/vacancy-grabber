@@ -6,7 +6,9 @@ namespace App\Tests\Suite\Unit\Application\User;
 
 use App\Application\Exception\Validation\ValidationFailedException;
 use App\Application\Security\CaptchaVerifier;
+use App\Application\Shared\Bus\MessageBus;
 use App\Application\Telegram\TelegramSender;
+use App\Application\User\Message\Command\PostContactCommand;
 use App\Application\User\Message\Command\SendContactMessageCommand;
 use App\Application\User\MessageHandler\Command\SendContactMessageHandler;
 use App\Domain\User\Entity\User;
@@ -26,12 +28,25 @@ final class SendContactMessageHandlerTest extends Unit
     /** @var array<string, string> */
     private array $sent = [];
 
+    /** @var list<object> */
+    private array $queued = [];
+
     public function testEveryRecipientGetsTheMessageAsTyped(): void
     {
         $this->handle(['1', '2']);
 
         $text = "Contact us message\nFrom: Ann Lee <ann@example.com>\n\nHello <b>there</b>\nSecond line";
         self::assertSame(['1' => $text, '2' => $text], $this->sent);
+    }
+
+    public function testTheContactIsQueuedForTheCms(): void
+    {
+        $this->handle(['1'], telegramUsername: 'ann_lee');
+
+        self::assertEquals(
+            [new PostContactCommand('Ann Lee', 'ann@example.com', "Hello <b>there</b>\nSecond line", 'ann_lee')],
+            $this->queued,
+        );
     }
 
     public function testTelegramUsernameIsShownAsAMention(): void
@@ -75,6 +90,7 @@ final class SendContactMessageHandlerTest extends Unit
             self::fail('The captcha was not checked');
         } catch (ValidationFailedException) {
             self::assertSame([], $this->sent);
+            self::assertSame([], $this->queued);
         }
     }
 
@@ -105,6 +121,13 @@ final class SendContactMessageHandlerTest extends Unit
 
         $limiter = new RateLimiterFactory(['id' => 'contact_us', 'policy' => 'fixed_window', 'limit' => 5, 'interval' => '1 hour'], new InMemoryStorage());
 
+        $messageBus = $this->createStub(MessageBus::class);
+        $messageBus->method('handleCommand')->willReturnCallback(function (object $message): null {
+            $this->queued[] = $message;
+
+            return null;
+        });
+
         $handler = new SendContactMessageHandler(
             $this->createStub(TranslatorInterface::class),
             $captcha,
@@ -112,6 +135,7 @@ final class SendContactMessageHandlerTest extends Unit
             $sender,
             new NullLogger(),
             $limiter,
+            $messageBus,
         );
 
         $handler(new SendContactMessageCommand('Ann Lee', 'ann@example.com', "Hello <b>there</b>\nSecond line", 'token', '203.0.113.' . random_int(1, 254), $telegramUsername));

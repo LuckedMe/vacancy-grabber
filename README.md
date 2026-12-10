@@ -50,12 +50,12 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 
 ## Features
 
-- **Grabbing by source URL**: each source is a search/list URL; the grabber imports new vacancies and updates the ones that changed on the site.
+- **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni or DOU); the grabber imports new vacancies and updates the ones that changed on the site.
 - **Vacancy tracking**: statuses, resume sent date, deadline, notes, companies, grab log per run.
 - **Dashboards** with vacancy status and resume statistics.
 - **Web app** (Vue 3) on top of a REST API secured with JWT, plus a **Sonata admin** at `/admin`.
 - **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
-- **Contact us**: a public form that sends the message to admins and supervisors in Telegram.
+- **Contact us**: a public form that sends the message to admins and supervisors in Telegram and saves it in the CMS.
 - **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.
 - **Scheduled grabbing** by cron and **async processing** by a Symfony Messenger worker.
 
@@ -69,6 +69,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 | API auth | LexikJWTAuthenticationBundle, JWT refresh tokens | 3, 3 | login of the web app |
 | CAPTCHA | Cloudflare Turnstile | - | protects sign-up, "forgot password" and "contact us" |
 | Telegram | `luzrain/telegram-bot-bundle` | 2 | reports, bot commands (webhook), reset links |
+| CMS | `lucked-me/cms-client-bundle` | dev-main | homepage and contact page content, saved contact messages |
 | Frontend | Vue, Vuetify, Pinia, TypeScript | 3, 4, 4, 6 | web app |
 | Frontend build | Webpack Encore, Sass, Yarn on Node.js | 7, 1, 24 | assets |
 | Tests | Codeception, Selenium | 5 | unit, api, web and browser tests |
@@ -166,7 +167,7 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 | `TELEGRAM_API_TOKEN` | bot token (**secret**); empty switches Telegram off | empty |
 | `TELEGRAM_BOT_USERNAME` | bot name without `@`, for the "Connect Telegram" link; asked from Telegram when empty | empty |
 | `TELEGRAM_WEBHOOK_URL`, `TELEGRAM_WEBHOOK_SECRET` | where Telegram sends updates, and the secret it sends along (**secret**) | see [docs/telegram-webhook.md](docs/telegram-webhook.md) |
-| `LUCKED_ME_CMS_CLIENT_*` | CMS client that supplies the public homepage content (token and password are **secrets**) | see `.env` |
+| `LUCKED_ME_CMS_CLIENT_*` | CMS client: homepage and contact page content, saved contact messages (token and password are **secrets**) | see `.env` |
 | `COMPOSE_PROJECT_NAME`, `COMPOSE_PHP_VERSION`, `COMPOSE_USER_ID`, `COMPOSE_GROUP_ID` | Docker Compose settings; after changing the PHP version or user/group id run `make docker-build`. Details: [docs/docker-env.md](docs/docker-env.md) | `vacancy-grabber`, `8.4`, `1000`, `1000` |
 
 Optionally copy `docker-compose.override.yaml.dist` to `docker-compose.override.yaml` (git-ignored) to publish the MySQL port `3306` on the host.
@@ -183,6 +184,10 @@ Optionally copy `docker-compose.override.yaml.dist` to `docker-compose.override.
 | Selenium viewer (acceptance tests) | <http://localhost:7900> |
 
 ### Grab vacancies
+
+In the web app, open <https://vacancy-grabber.local/sources>, add a source (choose **Djinni** or **DOU** and paste the search URL) and grab it.
+
+In the admin:
 
 1. Open [Vacancies ⇒ Sources](https://vacancy-grabber.local/admin/source/list) in the admin menu.
 2. Set the URL for each source you need.
@@ -206,10 +211,10 @@ bin/console app:telegram:link-users    # fill in chat IDs from Telegram username
 | `/auth/forgot-password` | anyone | asks the bot to send a reset link |
 | `/auth/reset-password` | holder of a link | sets a new password; the link works once, for 30 minutes |
 | `/auth/profile` | logged-in user | name, email, Telegram settings, **Connect Telegram** |
-| `/contact-us` | anyone | sends a message to admins and supervisors (CAPTCHA, at most 5 per hour from one IP) |
+| `/contact-us` | anyone | sends a message to admins and supervisors (CAPTCHA, at most 15 per hour from one IP) |
 
 - **Approving a sign-up**: in the admin user list switch **Active** to yes. Filter by **Active: no** to see who is waiting. Admins with a linked Telegram chat get a message about each sign-up.
-- **Contact messages** are not stored: they go to every active admin and supervisor with a Telegram chat. If none of them gets it, the visitor sees an error.
+- **Contact messages** go to every active admin and supervisor with a Telegram chat. If none of them gets it, the visitor sees an error. A delivered message is then [saved in the CMS](#contact-messages-in-the-cms); this application does not store it.
 - **Password reset** works only for users who pressed **Connect Telegram** on their profile. A chat ID typed in by an admin, or matched by username, gets notifications but no reset links. For everybody else, set a new password in the admin.
 
 ## Development
@@ -231,6 +236,16 @@ bin/console app:telegram:link-users    # fill in chat IDs from Telegram username
 | Tests | `make test` `test-unit` `test-api` `test-web` `test-acceptance` | see [Testing](#testing) |
 | | `make test-coverage` `test-coverage-html` | coverage reports |
 | Production | `make prod-build` `prod-up` `prod-down` `prod-migrate` `prod-jwt-keys` `prod-deploy` `prod-logs` `prod-ps` `prod-console` `prod-assets` | the same idea for `docker-compose.prod.yaml`, see [Deployment](#deployment) |
+
+### Queue worker
+
+The dev stack has no worker container. With `MESSENGER_TRANSPORT_DSN=sync://` (as in [Quick start](#quick-start)) nothing is needed. With the `doctrine://` transport, queued messages wait until you consume them:
+
+```bash
+docker compose exec php-fpm php bin/console messenger:consume queue_high_priority queue_standard_priority queue_low_priority -vv
+```
+
+Restart the command after changing a handler.
 
 ### Code style
 
@@ -262,7 +277,7 @@ Generate with `bin/console doctrine:migrations:diff`, then format the file with 
 - `make migrate` creates the schema in the test database (`<dbname>_test`).
 - `config/jwt/` needs a keypair (`make jwt-keys`). With a passphrase-protected key put `JWT_PASSPHRASE` into **both** `.env.local` and `.env.test.local`; otherwise login returns 500.
 - The test environment uses `MESSENGER_TRANSPORT_DSN=sync://`, so async messages are handled immediately.
-- Tests never call Cloudflare: the CAPTCHA check is replaced by `tests/Support/Fake/FakeCaptchaVerifier.php`.
+- Tests never call Cloudflare, Telegram or the CMS: they use the fakes in `tests/Support/Fake/`.
 - Login and API rate limits are raised in `.env.test` (`RATE_LIMIT_*`).
 
 ### Run a single test method
@@ -343,6 +358,10 @@ The bot also sends [password reset links](#accounts) and tells admins about new 
 
 More: [docs/telegram-notifications.md](docs/telegram-notifications.md) (token, chat IDs, async sending) and [docs/telegram-webhook.md](docs/telegram-webhook.md) (webhook, bot commands).
 
+### Contact messages in the CMS
+
+After a contact message is delivered in Telegram, `PostContactCommand` goes to the `queue_standard_priority` transport and the `worker` posts the name, email, Telegram username and message to the CMS. A failed request is retried like a Telegram delivery, then moved to the `failed` transport.
+
 ## Scheduled grabbing
 
 In production cron runs `app:source:grab-all` every hour from 08:00 to 20:00 through `bin/source-grab-all.sh`. Installation and troubleshooting: [docs/crontab.md](docs/crontab.md).
@@ -383,6 +402,8 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | Sign-up always fails the human check | `TURNSTILE_*` keys are empty (in development put the test keys from [Quick start](#quick-start) into `.env.local`), or the domain is not added to the Turnstile widget in Cloudflare |
 | "Your account is not active" at login | an admin has to switch **Active** to yes on the user |
 | No password reset link arrives | the user never pressed **Connect Telegram**, the account is inactive, already got 3 links this hour, or the `worker` is not running |
+| Contact messages arrive in Telegram but not in the CMS | check the `LUCKED_ME_CMS_CLIENT_*` values, that the `worker` is running, and `bin/console messenger:failed:show` |
+| "Contact us" returns 500 in development after the Telegram message was sent | with `MESSENGER_TRANSPORT_DSN=sync://` the CMS is called during the request: make the CMS reachable, or use the `doctrine://` transport |
 | No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
 
 ## Documentation

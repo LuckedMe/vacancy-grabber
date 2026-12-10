@@ -103,3 +103,8 @@ when@test:
         # nor Telegram
         App\Application\Telegram\TelegramSender:
             class: App\Tests\Support\Fake\FakeTelegramSender
+        # nor the CMS
+        lucked_me_cms_client.auth.http_client:
+            class: App\Tests\Support\Fake\FakeCmsHttpClient
+        lucked_me_cms_client.content.http_client:
+            class: App\Tests\Support\Fake\FakeCmsHttpClient

@@ -96,11 +96,11 @@ class ContactUsCest
         $I->seeResponseContains('could not be sent');
     }
 
-    public function sixthMessageWithinAnHourIsRefused(ApiTester $I): void
+    public function sixteenthMessageWithinAnHourIsRefused(ApiTester $I): void
     {
         UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
 
-        for ($i = 1; $i <= 5; $i++) {
+        for ($i = 1; $i <= 15; $i++) {
             $this->send($I, [], HttpCode::CREATED);
         }
 

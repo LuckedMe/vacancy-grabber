@@ -7,10 +7,11 @@ namespace App\Application\User\MessageHandler\Command;
 use App\Application\Exception\Validation\ValidationFailedException;
 use App\Application\Security\CaptchaVerifier;
 use App\Application\Shared\Bus\CommandHandlerInterface;
+use App\Application\Shared\Bus\MessageBus;
 use App\Application\Telegram\TelegramSender;
+use App\Application\User\Message\Command\PostContactCommand;
 use App\Application\User\Message\Command\SendContactMessageCommand;
 use App\Domain\User\Repository\UserRepository;
-use LuckedMe\CmsClientBundle\Service\ContactsService;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -21,7 +22,8 @@ use function preg_replace;
 use function sprintf;
 
 /**
- * The message is not stored: it is sent while the visitor waits, so they learn when it reached nobody.
+ * The message is sent while the visitor waits, so they learn when it reached nobody.
+ * A delivered message is then posted to the CMS by the worker.
  */
 final readonly class SendContactMessageHandler implements CommandHandlerInterface
 {
@@ -33,7 +35,7 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
         private LoggerInterface $logger,
         #[Autowire(service: 'limiter.contact_us')]
         private RateLimiterFactoryInterface $contactUsLimiter,
-        private ContactsService $contactsService,
+        private MessageBus $messageBus,
     ) {
     }
 
@@ -47,16 +49,6 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
             $this->fail('CONTACT.TOO_MANY');
         }
 
-        $this->contactsService->postContacts(
-            fields: ['name', 'email', 'telegram_username', 'message'],
-            context: [
-                'name'              => $command->name,
-                'email'             => $command->email,
-                'telegram_username' => $command->telegramUsername,
-                'message'           => $command->message,
-            ],
-        );
-
         if (!$this->send(sprintf(
             "Contact us message\nFrom: %s <%s>\n%s\n%s",
             $command->name,
@@ -66,6 +58,11 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
         ))) {
             $this->fail('CONTACT.NOT_SENT');
         }
+
+        $this->messageBus->handleCommand(
+            new PostContactCommand($command->name, $command->email, $command->message, $command->telegramUsername),
+            dispatchAfterCurrentBus: true,
+        );
     }
 
     /**
