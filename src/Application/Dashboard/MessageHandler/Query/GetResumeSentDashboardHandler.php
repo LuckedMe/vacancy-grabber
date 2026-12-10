@@ -48,7 +48,7 @@ final readonly class GetResumeSentDashboardHandler implements QueryHandlerInterf
             $totalResumeSentAt     = $countByResumeSentAt[$date->format('Y-m-d')]['total'] ?? 0;
             $totalDeadLineAt       = $countByDeadLineAt[$date->format('Y-m-d')]['total'] ?? 0;
 
-            if ($totalVacancyCreatedAt === 0 && $totalResumeSentAt === 0) {
+            if ($totalResumeSentAt === 0) {
                 continue;
             }
 
