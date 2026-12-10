@@ -16,7 +16,7 @@
                 </v-row>
 
                 <v-row>
-                    <v-col cols="auto">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="sourcePageStore.filters.startDay"
                             :rules="formRules.startDay as string[]"
@@ -29,7 +29,7 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="auto">
+                    <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="sourcePageStore.filters.endDay"
                             :rules="formRules.endDay as string[]"
