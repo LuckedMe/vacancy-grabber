@@ -19,7 +19,6 @@
         <p style="text-align:center">
             No account yet? Please <a :href="registerUrl">register</a>.
         </p>
-
     </v-sheet>
 </template>
 
