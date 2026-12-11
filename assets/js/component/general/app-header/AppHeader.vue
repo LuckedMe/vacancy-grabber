@@ -14,7 +14,6 @@
         <slot name="header-bar">
         </slot>
 
-
         <v-tooltip text="Dashboard" location="bottom">
             <template #activator="{ props }">
                 <v-app-bar-nav-icon
@@ -44,9 +43,6 @@
                 ></v-app-bar-nav-icon>
             </template>
         </v-tooltip>
-
-
-
 
         <v-tooltip text="Contact Us" location="bottom">
             <template #activator="{ props }">
