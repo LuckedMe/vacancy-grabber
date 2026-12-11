@@ -8,8 +8,10 @@ use App\Domain\Company\Entity\Company;
 use App\Domain\Company\Repository\CompanyCriteria;
 use App\Domain\Company\Repository\CompanyRepository;
 use App\Domain\Shared\Repository\PaginatedResult;
-use App\Infrastructure\Doctrine\Repository\Trait\FindByIdAndUserIdTrait;
-use App\Infrastructure\Doctrine\Repository\Trait\FindByIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\DeleteByUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindAllByUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindOneByIdAndUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindOneByIdTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\OrderByRepositoryTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\PaginatorRepositoryTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\QueryConditionBuilderRepositoryTrait;
@@ -19,14 +21,21 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Uid\Uuid;
 
+/**
+ * @method Company[]    findAllByUserId(Uuid $userId)
+ * @method Company|null findOneByIdAndUserId(Uuid $id, Uuid $userId)
+ * @method Company|null findOneById(Uuid $id)
+ */
 class CompanyDoctrineRepository extends ServiceEntityRepository implements CompanyRepository
 {
-    use SaveRepositoryTrait;
+    use DeleteByUserIdTrait;
+    use FindAllByUserIdTrait;
+    use FindOneByIdAndUserIdTrait;
+    use FindOneByIdTrait;
     use OrderByRepositoryTrait;
-    use FindByIdTrait;
-    use FindByIdAndUserIdTrait;
     use PaginatorRepositoryTrait;
     use QueryConditionBuilderRepositoryTrait;
+    use SaveRepositoryTrait;
 
     public function __construct(ManagerRegistry $registry)
     {

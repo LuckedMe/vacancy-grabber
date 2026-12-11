@@ -10,7 +10,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * @method EntityInterface|null findOneBy(array $criteria, array $orderBy = null)
  */
-trait FindByIdAndUserIdTrait
+trait FindOneByIdAndUserIdTrait
 {
     public function findOneByIdAndUserId(Uuid $id, Uuid $userId): ?EntityInterface
     {

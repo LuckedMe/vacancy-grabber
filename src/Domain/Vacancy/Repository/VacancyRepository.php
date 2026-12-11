@@ -23,6 +23,13 @@ interface VacancyRepository extends FindOneById, FindOneByIdAndUserId
 
     public function refresh(Source $source): void;
 
+    public function deleteByUserId(Uuid $userId): mixed;
+
+    /***
+     * @return list<Vacancy>
+     */
+    public function findAllByUserId(Uuid $userId): array;
+
     /**
      * @return PaginatedResult<Vacancy>
      */

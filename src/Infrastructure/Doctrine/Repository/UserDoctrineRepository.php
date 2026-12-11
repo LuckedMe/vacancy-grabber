@@ -7,7 +7,10 @@ namespace App\Infrastructure\Doctrine\Repository;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Entity\UserRole;
 use App\Domain\User\Repository\UserRepository;
-use App\Infrastructure\Doctrine\Repository\Trait\FindByIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindOneByIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\OrderByRepositoryTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\PaginatorRepositoryTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\QueryConditionBuilderRepositoryTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\SaveRepositoryTrait;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
@@ -16,10 +19,16 @@ use Symfony\Component\Uid\Uuid;
 
 use function array_map;
 
+/**
+ * @method User|null findOneById(Uuid $id)
+ */
 class UserDoctrineRepository extends ServiceEntityRepository implements UserRepository
 {
+    use FindOneByIdTrait;
+    use OrderByRepositoryTrait;
+    use PaginatorRepositoryTrait;
+    use QueryConditionBuilderRepositoryTrait;
     use SaveRepositoryTrait;
-    use FindByIdTrait;
 
     public function __construct(ManagerRegistry $registry)
     {

@@ -8,8 +8,10 @@ use App\Domain\Note\Entity\Note;
 use App\Domain\Note\Repository\NoteCriteria;
 use App\Domain\Note\Repository\NoteRepository;
 use App\Domain\Shared\Repository\PaginatedResult;
-use App\Infrastructure\Doctrine\Repository\Trait\FindByIdAndUserIdTrait;
-use App\Infrastructure\Doctrine\Repository\Trait\FindByIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\DeleteByUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindAllByUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindOneByIdAndUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindOneByIdTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\OrderByRepositoryTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\PaginatorRepositoryTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\QueryConditionBuilderRepositoryTrait;
@@ -21,14 +23,21 @@ use Symfony\Component\Uid\Uuid;
 
 use function array_map;
 
+/**
+ * @method Note[]    findAllByUserId(Uuid $userId)
+ * @method Note|null findOneByIdAndUserId(Uuid $id, Uuid $userId)
+ * @method Note|null findOneById(Uuid $id)
+ */
 class NoteDoctrineRepository extends ServiceEntityRepository implements NoteRepository
 {
-    use SaveRepositoryTrait;
+    use DeleteByUserIdTrait;
+    use FindAllByUserIdTrait;
+    use FindOneByIdAndUserIdTrait;
+    use FindOneByIdTrait;
     use OrderByRepositoryTrait;
-    use FindByIdTrait;
-    use FindByIdAndUserIdTrait;
     use PaginatorRepositoryTrait;
     use QueryConditionBuilderRepositoryTrait;
+    use SaveRepositoryTrait;
 
     public function __construct(ManagerRegistry $registry)
     {

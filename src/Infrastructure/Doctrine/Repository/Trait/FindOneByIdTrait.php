@@ -7,7 +7,7 @@ namespace App\Infrastructure\Doctrine\Repository\Trait;
 use App\Domain\Shared\EntityInterface;
 use Symfony\Component\Uid\Uuid;
 
-trait FindByIdTrait
+trait FindOneByIdTrait
 {
     public function findOneById(Uuid $id): ?EntityInterface
     {

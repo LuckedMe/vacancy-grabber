@@ -127,6 +127,14 @@ Open <https://vacancy-grabber.local>. `make help` lists all documented make targ
 > **Note**
 > Every dev command runs inside the containers, so the stack must be up (`make docker-up`). Run `bin/console ...` commands in the shell opened by `make php-console`.
 
+### Demo user
+
+Create an active regular user `demo@example.com` with password `demo`. Running it again restores the account's name, password and active status; the live server runs it once a day.
+
+```bash
+docker compose exec php-fpm php bin/console app-dev:create-demo-user
+```
+
 ### First admin account
 
 There are no default accounts. Sign up at <https://vacancy-grabber.local/auth/register> (with the test keys above the CAPTCHA always passes), then make that account an active admin, using your email:

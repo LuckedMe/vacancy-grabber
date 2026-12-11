@@ -23,6 +23,13 @@ interface GrabLogRepository extends FindOneById, FindOneByIdAndUserId
 
     public function refresh(Source $source): void;
 
+    public function deleteByUserId(Uuid $userId): mixed;
+
+    /***
+     * @return list<GrabLog>
+     */
+    public function findAllByUserId(Uuid $userId): array;
+
     /**
      * @return PaginatedResult<GrabLog>
      */

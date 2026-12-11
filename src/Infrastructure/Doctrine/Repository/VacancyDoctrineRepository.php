@@ -9,8 +9,10 @@ use App\Domain\Vacancy\Entity\Vacancy;
 use App\Domain\Vacancy\Entity\VacancyStatus;
 use App\Domain\Vacancy\Repository\VacancyCriteria;
 use App\Domain\Vacancy\Repository\VacancyRepository;
-use App\Infrastructure\Doctrine\Repository\Trait\FindByIdAndUserIdTrait;
-use App\Infrastructure\Doctrine\Repository\Trait\FindByIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\DeleteByUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindAllByUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindOneByIdAndUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindOneByIdTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\OrderByRepositoryTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\PaginatorRepositoryTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\QueryConditionBuilderRepositoryTrait;
@@ -20,14 +22,21 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Uid\Uuid;
 
+/**
+ * @method Vacancy[]    findAllByUserId(Uuid $userId)
+ * @method Vacancy|null findOneByIdAndUserId(Uuid $id, Uuid $userId)
+ * @method Vacancy|null findOneById(Uuid $id)
+ */
 class VacancyDoctrineRepository extends ServiceEntityRepository implements VacancyRepository
 {
-    use SaveRepositoryTrait;
+    use DeleteByUserIdTrait;
+    use FindAllByUserIdTrait;
+    use FindOneByIdAndUserIdTrait;
+    use FindOneByIdTrait;
     use OrderByRepositoryTrait;
-    use FindByIdTrait;
-    use FindByIdAndUserIdTrait;
     use PaginatorRepositoryTrait;
     use QueryConditionBuilderRepositoryTrait;
+    use SaveRepositoryTrait;
 
     public function __construct(ManagerRegistry $registry)
     {

@@ -8,8 +8,10 @@ use App\Domain\GrabLog\Entity\GrabLog;
 use App\Domain\GrabLog\Repository\GrabLogCriteria;
 use App\Domain\GrabLog\Repository\GrabLogRepository;
 use App\Domain\Shared\Repository\PaginatedResult;
-use App\Infrastructure\Doctrine\Repository\Trait\FindByIdAndUserIdTrait;
-use App\Infrastructure\Doctrine\Repository\Trait\FindByIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\DeleteByUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindAllByUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindOneByIdAndUserIdTrait;
+use App\Infrastructure\Doctrine\Repository\Trait\FindOneByIdTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\OrderByRepositoryTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\PaginatorRepositoryTrait;
 use App\Infrastructure\Doctrine\Repository\Trait\QueryConditionBuilderRepositoryTrait;
@@ -17,15 +19,23 @@ use App\Infrastructure\Doctrine\Repository\Trait\SaveRepositoryTrait;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Uid\Uuid;
 
+/**
+ * @method GrabLog[]    findAllByUserId(Uuid $userId)
+ * @method GrabLog|null findOneByIdAndUserId(Uuid $id, Uuid $userId)
+ * @method GrabLog|null findOneById(Uuid $id)
+ */
 class GrabLogDoctrineRepository extends ServiceEntityRepository implements GrabLogRepository
 {
-    use SaveRepositoryTrait;
+    use DeleteByUserIdTrait;
+    use FindAllByUserIdTrait;
+    use FindOneByIdAndUserIdTrait;
+    use FindOneByIdTrait;
     use OrderByRepositoryTrait;
-    use FindByIdTrait;
-    use FindByIdAndUserIdTrait;
     use PaginatorRepositoryTrait;
     use QueryConditionBuilderRepositoryTrait;
+    use SaveRepositoryTrait;
 
     public function __construct(ManagerRegistry $registry)
     {
