@@ -14,7 +14,7 @@
         <slot name="header-bar">
         </slot>
 
-        <v-tooltip text="Dashboard" location="bottom">
+        <v-tooltip v-if="userId" text="Dashboard" location="bottom">
             <template #activator="{ props }">
                 <v-app-bar-nav-icon
                     v-bind="props"
@@ -24,7 +24,7 @@
             </template>
         </v-tooltip>
 
-        <v-tooltip text="My Sources" location="bottom">
+        <v-tooltip v-if="userId" text="My Sources" location="bottom">
             <template #activator="{ props }">
                 <v-app-bar-nav-icon
                     v-bind="props"
@@ -34,7 +34,7 @@
             </template>
         </v-tooltip>
 
-        <v-tooltip text="My Vacancies" location="bottom">
+        <v-tooltip v-if="userId" text="My Vacancies" location="bottom">
             <template #activator="{ props }">
                 <v-app-bar-nav-icon
                     v-bind="props"
@@ -89,17 +89,15 @@
 </template>
 
 <script setup lang="ts">
-    import {onMounted, ref} from 'vue';
+    import {computed} from 'vue';
     import {mdiAccount, mdiEmailPlusOutline, mdiMonitorDashboard, mdiPlaylistEdit, mdiSourcePull} from '@mdi/js';
     import RouteGenerator from '../../../module/RouteGenerator';
+    import {useGlobalStore} from '../../global/store';
 
-    const userId = ref<string | null>(null);
+    const globalStore = useGlobalStore();
+    const userId = computed(() => globalStore.userId);
     const leftDrawer = defineModel('leftDrawer', {type: Boolean, default: false});
     const rightDrawer = defineModel('rightDrawer', {type: Boolean, default: false});
-
-    onMounted(() => {
-        userId.value = document.documentElement.dataset.userId || null;
-    });
 
     const onClickLeftDrawer = () => {
         rightDrawer.value = false;
@@ -109,10 +107,6 @@
     const onClickRightLeftDrawer = () => {
         leftDrawer.value = false;
         rightDrawer.value = !rightDrawer.value;
-    };
-
-    const onClickContactUs = () => {
-        window.location.href = RouteGenerator.contactUs();
     };
 
 </script>

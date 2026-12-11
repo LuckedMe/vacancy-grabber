@@ -19,8 +19,8 @@ import {EventBus, events} from '../module/EventBus';
 import {useHeaderStore} from '../component/general/app-header/store';
 
 export default function createApp(components: object = {}, mount = '#app') {
-    const locale = document.querySelector('html')?.getAttribute('lang') as string;
-    const lang = locale.split('_')[0] ?? 'en';
+    const locale = document.querySelector('html')?.getAttribute('lang') as string | null;
+    const lang = locale?.split('_')[0] ?? 'en';
     const userId = document.documentElement.dataset.userId || null;
 
     // import days locale
@@ -48,7 +48,8 @@ export default function createApp(components: object = {}, mount = '#app') {
                 },
 
                 created() {
-                    this.globalStore.init = false;
+                    this.globalStore.setInit(false);
+                    this.globalStore.setUserId(userId);
 
                     if (userId) {
                         if (Cookies.get('token')) {
@@ -77,7 +78,7 @@ export default function createApp(components: object = {}, mount = '#app') {
 
                     Promise
                         .all(tasks)
-                        .then(() => this.globalStore.init = true);
+                        .then(() => this.globalStore.setInit(true));
                 },
             }));
 
