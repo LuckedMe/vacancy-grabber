@@ -131,9 +131,6 @@ final class CreateDemoUserConsoleCommand extends Command
             // increase counters
             $vacanciesCreated += $result->vacanciesCreated;
             $vacanciesUpdated += $result->vacanciesUpdated;
-
-            $vacanciesCreated = 10;
-            $vacanciesUpdated = 12;
         }
 
         $io = new SymfonyStyle($input, $output);
