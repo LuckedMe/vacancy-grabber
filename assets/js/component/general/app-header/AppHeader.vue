@@ -14,12 +14,46 @@
         <slot name="header-bar">
         </slot>
 
+
+        <v-tooltip text="Dashboard" location="bottom">
+            <template #activator="{ props }">
+                <v-app-bar-nav-icon
+                    v-bind="props"
+                    :icon="mdiMonitorDashboard"
+                    :href="RouteGenerator.dashboard()"
+                ></v-app-bar-nav-icon>
+            </template>
+        </v-tooltip>
+
+        <v-tooltip text="My Sources" location="bottom">
+            <template #activator="{ props }">
+                <v-app-bar-nav-icon
+                    v-bind="props"
+                    :icon="mdiSourcePull"
+                    :href="RouteGenerator.source()"
+                ></v-app-bar-nav-icon>
+            </template>
+        </v-tooltip>
+
+        <v-tooltip text="My Vacancies" location="bottom">
+            <template #activator="{ props }">
+                <v-app-bar-nav-icon
+                    v-bind="props"
+                    :icon="mdiPlaylistEdit"
+                    :href="RouteGenerator.vacancy()"
+                ></v-app-bar-nav-icon>
+            </template>
+        </v-tooltip>
+
+
+
+
         <v-tooltip text="Contact Us" location="bottom">
             <template #activator="{ props }">
                 <v-app-bar-nav-icon
                     v-bind="props"
                     :icon="mdiEmailPlusOutline"
-                    @click="onClickContactUs"
+                    :href="RouteGenerator.contactUs()"
                 ></v-app-bar-nav-icon>
             </template>
         </v-tooltip>
@@ -60,7 +94,7 @@
 
 <script setup lang="ts">
     import {onMounted, ref} from 'vue';
-    import {mdiAccount, mdiEmailPlusOutline} from '@mdi/js';
+    import {mdiAccount, mdiEmailPlusOutline, mdiMonitorDashboard, mdiPlaylistEdit, mdiSourcePull} from '@mdi/js';
     import RouteGenerator from '../../../module/RouteGenerator';
 
     const userId = ref<string | null>(null);

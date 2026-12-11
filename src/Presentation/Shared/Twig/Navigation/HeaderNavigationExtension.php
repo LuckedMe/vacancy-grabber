@@ -20,13 +20,13 @@ class HeaderNavigationExtension extends AbstractNavigationExtension
             'route' => null,
             'title' => 'NAVIGATION.GROUP.VACANCY',
             'items' => [
-                ['key' => 'web.source', 'route' => 'web.source', 'title' => 'NAVIGATION.ITEM.SOURCE'],
-                ['key' => 'web.grab-log', 'route' => 'web.grab-log', 'title' => 'NAVIGATION.ITEM.GRAB_LOG'],
                 ['key'       => 'web.vacancy',
                     'route'  => 'web.vacancy',
                     'title'  => 'NAVIGATION.ITEM.VACANCY',
                     'params' => [], // ['viewed' => '0'],
                 ],
+                ['key' => 'web.source', 'route' => 'web.source', 'title' => 'NAVIGATION.ITEM.SOURCE'],
+                ['key' => 'web.grab-log', 'route' => 'web.grab-log', 'title' => 'NAVIGATION.ITEM.GRAB_LOG'],
             ],
         ],
         [

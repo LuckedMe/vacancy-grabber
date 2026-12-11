@@ -4,10 +4,10 @@ NAVIGATION:
         VACANCY: 'Vacancies'
     ITEM:
         DASHBOARD: 'Dashboard'
-        SOURCE: 'Sources'
+        SOURCE: 'My Sources'
         GRAB_LOG: 'Grab Logs'
         COMPANY: 'Companies'
-        VACANCY: 'Vacancies'
+        VACANCY: 'My Vacancies'
         NOTE: 'Notes'
     USER:
         USER: 'User'

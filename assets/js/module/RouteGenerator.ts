@@ -45,8 +45,28 @@ export default {
         return RouteGenerator.generate('web.auth.login', {});
     },
 
+    logout(): string {
+        return RouteGenerator.generate('web.auth.logout', {});
+    },
+
     register(): string {
         return RouteGenerator.generate('web.auth.register', {});
+    },
+
+    profile(): string {
+        return RouteGenerator.generate('web.auth.profile', {});
+    },
+
+    dashboard(): string {
+        return RouteGenerator.generate('web.dashboard', {});
+    },
+
+    source(): string {
+        return RouteGenerator.generate('web.source', {});
+    },
+
+    vacancy(): string {
+        return RouteGenerator.generate('web.vacancy', {});
     },
 
     contactUs(): string {
@@ -56,7 +76,7 @@ export default {
     forgotPasswordUrl(): string {
         return RouteGenerator.generate('web.auth.forgot_password', {});
     },
-    
+
     async loadRoutes() {
         const response = await fetch('/js/routing.json');
         const routes = await response.json();
