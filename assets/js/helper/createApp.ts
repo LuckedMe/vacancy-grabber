@@ -15,7 +15,7 @@ import {useGlobalStore} from '../component/global/store';
 import AppHeader from '../component/general/app-header/AppHeader.vue';
 import AppAlert from '../component/general/app-alert/AppAlert.vue';
 import AppFlash from '../component/general/app-flash/AppFlash.vue';
-import AppRecursiveMenuItem from '../component/general/app-header/AppRecursiveMenuItem.vue';
+import AppRecursiveMenu from '../component/general/app-header/AppRecursiveMenu.vue';
 import {EventBus, events} from '../module/EventBus';
 import {useHeaderStore} from '../component/general/app-header/store';
 import CmsPage from '../component/cms-page/CmsPage.vue';
@@ -107,7 +107,7 @@ export default function createApp(components: object = {}, mount = '#app') {
                     AppHeader,
                     AppAlert,
                     AppFlash,
-                    AppRecursiveMenuItem,
+                    AppRecursiveMenu,
 
                     // define CMS components
                     CmsPage,

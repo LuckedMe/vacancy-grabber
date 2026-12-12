@@ -115,9 +115,10 @@
         siteKey.value = document.documentElement.dataset.turnstileSiteKey || null;
 
         // prefill the form with the logged-in user's data
-        formData.value.name = document.querySelector('[data-user-name]')?.dataset.userName || null;
-        formData.value.email = document.querySelector('[data-user-name]')?.dataset.userEmail || null;
-        formData.value.telegramUsername = document.querySelector('[data-user-name]')?.dataset.userTelegramUsername || null;
+        const userData = document.querySelector<HTMLElement>('[data-user-name]')?.dataset;
+        formData.value.name = userData?.userName || null;
+        formData.value.email = userData?.userEmail || null;
+        formData.value.telegramUsername = userData?.userTelegramUsername || null;
 
         try {
             turnstile = await loadTurnstile();

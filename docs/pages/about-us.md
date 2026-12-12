@@ -79,7 +79,7 @@ The page at `/about-us`: why Vacancy Grabber exists, what it does and how it tre
     <h2 class="text-h5 mb-4">See it for yourself</h2>
     <v-btn color="primary" class="ma-2" href="/auth/register">Sign up</v-btn>
     <v-btn color="primary" class="ma-2" variant="outlined" href="/auth/login">Try the demo</v-btn>
-    <v-btn class="ma-2" variant="text" href="/contact-us">Contact us</v-btn>
+    <v-btn class="ma-2" variant="outlined" href="/contact-us">Contact us</v-btn>
     <p class="text-body-2 mt-4">Demo account: <strong>demo@example.com</strong> / <strong>demo</strong>.</p>
 </v-sheet>
 ```

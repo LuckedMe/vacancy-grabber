@@ -10,7 +10,7 @@ use Codeception\Util\HttpCode;
 use function array_map;
 use function html_entity_decode;
 use function json_decode;
-use function preg_match_all;
+use function preg_match;
 
 use const ENT_HTML5;
 use const ENT_QUOTES;
@@ -29,31 +29,32 @@ class CmsNavigationCest
         $items = $this->menuItems($I->grabResponse());
         $I->assertCount(2, $items);
 
-        // a page link; it is the current page, so it is active
+        // a page link; it is the current page, so it is active; known URLs get an icon
         $I->assertSame(
-            ['key' => 'contact-us', 'route' => null, 'url' => '/contact-us', 'title' => 'Contact us', 'active' => true, 'prependIcon' => null, 'items' => []],
+            ['key' => 'contact-us', 'route' => null, 'url' => '/contact-us', 'title' => 'Contact us', 'active' => true, 'prependIcon' => 'mdi-email-plus-outline', 'items' => []],
             $items[0],
         );
 
         // a group without a link, with a page and an external link
         $I->assertNull($items[1]['url']);
         $I->assertFalse($items[1]['active']);
+        $I->assertNull($items[1]['prependIcon']);
         $I->assertSame(
-            [['About us', '/about-us', false], ['Djinni', 'https://djinni.co/jobs/', false]],
-            array_map(static fn (array $item): array => [$item['title'], $item['url'], $item['active']], $items[1]['items']),
+            [
+                ['About us', '/about-us', false, 'mdi-book-open-page-variant-Outline'],
+                ['Djinni', 'https://djinni.co/jobs/', false, null],
+            ],
+            array_map(static fn (array $item): array => [$item['title'], $item['url'], $item['active'], $item['prependIcon']], $items[1]['items']),
         );
     }
 
     /**
-     * @return list<array<string, mixed>> the ":item" props of the top-level <app-recursive-menu-item> tags
+     * @return list<array<string, mixed>> the ":items" prop of the <app-recursive-menu> tag
      */
     private function menuItems(string $html): array
     {
-        preg_match_all('#<app-recursive-menu-item\s+:item="([^"]*)"#', $html, $matches);
+        preg_match('#<app-recursive-menu\s+:items="([^"]*)"#', $html, $matches);
 
-        return array_map(
-            static fn (string $json): array => json_decode(html_entity_decode($json, ENT_QUOTES | ENT_HTML5), true, flags: JSON_THROW_ON_ERROR),
-            $matches[1],
-        );
+        return json_decode(html_entity_decode($matches[1] ?? '[]', ENT_QUOTES | ENT_HTML5), true, flags: JSON_THROW_ON_ERROR);
     }
 }

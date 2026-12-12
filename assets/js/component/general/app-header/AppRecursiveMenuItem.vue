@@ -1,13 +1,42 @@
 <template>
-    <!-- an item with children: its submenu opens on mouse hover, at any depth -->
+    <!-- mobile: a tree in a list, a group expands on tap -->
+    <template v-if="variant === 'list'">
+        <v-list-group v-if="hasChildren" :value="value">
+            <template #activator="{ props: activatorProps }">
+                <v-list-item
+                    v-bind="activatorProps"
+                    :title="item.title ?? ''"
+                    :active="isActive"
+                    :prepend-icon="icon"
+                ></v-list-item>
+            </template>
+
+            <app-recursive-menu-item
+                v-for="child in item.items"
+                :key="itemValue(child)"
+                :item="child"
+                variant="list"
+            ></app-recursive-menu-item>
+        </v-list-group>
+
+        <v-list-item
+            v-else
+            :title="item.title ?? ''"
+            :href="item.url ?? undefined"
+            :active="isActive"
+            :prepend-icon="icon"
+        ></v-list-item>
+    </template>
+
+    <!-- desktop: a group opens its submenu on mouse hover, at any depth -->
     <v-menu
-        v-if="item.items?.length"
+        v-else-if="hasChildren"
         open-on-hover
-        :location="nested ? 'end' : 'bottom'"
+        :location="variant === 'menu' ? 'end' : 'bottom'"
     >
         <template #activator="{ props: activatorProps }">
             <v-list-item
-                v-if="nested"
+                v-if="variant === 'menu'"
                 v-bind="activatorProps"
                 :title="item.title ?? ''"
                 :active="isActive"
@@ -26,19 +55,19 @@
             </v-btn>
         </template>
 
-        <v-list density="compact">
+        <v-list density="compact" min-width="200">
             <app-recursive-menu-item
                 v-for="child in item.items"
-                :key="child.key ?? child.title ?? ''"
+                :key="itemValue(child)"
                 :item="child"
-                nested
+                variant="menu"
             ></app-recursive-menu-item>
         </v-list>
     </v-menu>
 
-    <!-- a leaf: a link -->
+    <!-- desktop: a link -->
     <v-list-item
-        v-else-if="nested"
+        v-else-if="variant === 'menu'"
         :title="item.title ?? ''"
         :href="item.url ?? undefined"
         :active="isActive"
@@ -58,29 +87,20 @@
 <script setup lang="ts">
     import {computed, PropType} from 'vue';
     import {useHeaderStore} from './store';
-
-    // the JSON of App\Application\Shared\DTO\Navigation\NavigationDTO
-    export interface NavigationItem {
-        key: string | null;
-        route: string | null;
-        url: string | null;
-        title: string | null;
-        active: boolean | null;
-        prependIcon: string | null;
-        items: NavigationItem[] | null;
-    }
+    import {hasActiveItem, itemValue, NavigationItem} from './navigation';
 
     const props = defineProps({
         item: {type: Object as PropType<NavigationItem>, required: true},
-        // false for the items in the app bar, true for the items inside a menu
-        nested: {type: Boolean, default: false},
+        // bar: a button in the app bar; menu: an item in a hover menu; list: an item of the mobile tree
+        variant: {type: String as PropType<'bar' | 'menu' | 'list'>, default: 'bar'},
     });
 
     const headerStore = useHeaderStore();
 
+    const hasChildren = computed(() => (props.item.items?.length ?? 0) > 0);
+    const value = computed(() => itemValue(props.item));
     const icon = computed(() => (props.item.prependIcon ? headerStore.getIcon(props.item.prependIcon) : null) ?? undefined);
 
     // a group is active when the current page is one of its descendants
-    const hasActive = (item: NavigationItem): boolean => !!item.active || (item.items ?? []).some(hasActive);
-    const isActive = computed(() => hasActive(props.item));
+    const isActive = computed(() => hasActiveItem(props.item));
 </script>

@@ -45,9 +45,8 @@ The page at `/contact-us` with the contact form. Messages go to the admins and s
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Already a user?</v-card-title>
             <v-card-text>
-                Start the Vacancy Grabber bot in Telegram with <code>/start</code> to get grab reports
+                Start the <a href="https://t.me/VacancyGrabberLuckedMeBot" target="_blank" rel="noopener">Vacancy Grabber bot</a> in Telegram with <code>/start</code> to get grab reports
                 and to use <code>/grab</code> for instant updates.
-                <!-- TODO: add the bot link, for example https://t.me/<bot_username> -->
             </v-card-text>
         </v-card>
     </v-col>

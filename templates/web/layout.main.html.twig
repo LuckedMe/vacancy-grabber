@@ -73,13 +73,10 @@
 
                         {% set items = getCmsMainNavigation() %}
                         {% if items %}
-                            <div class="d-none d-md-flex">
-                                {% for item in items %}
-                                    <app-recursive-menu-item
-                                        :item="{{ item|json_encode(constant('JSON_UNESCAPED_UNICODE'))|e('html_attr') }}"
-                                     ></app-recursive-menu-item>
-                                {% endfor %}
-                            </div>
+                            {# hover menus on desktop, one menu button with a tree on mobile #}
+                            <app-recursive-menu
+                                :items="{{ items|json_encode(constant('JSON_UNESCAPED_UNICODE'))|e('html_attr') }}"
+                            ></app-recursive-menu>
                         {% endif %}
 
                     {% endblock %}

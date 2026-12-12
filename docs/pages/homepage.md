@@ -23,14 +23,14 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
 ## content
 
 ```html
-<v-sheet class="text-center py-10" rounded="lg" color="primary" variant="tonal">
+<v-sheet class="text-center py-10" rounded="lg" color="info" variant="flat">
     <h1 class="text-h3 font-weight-bold mb-4">Stop refreshing job boards</h1>
     <p class="text-h6 mb-6 mx-auto" style="max-width: 720px;">
         Vacancy Grabber collects new vacancies from Djinni and DOU for you,
         keeps track of where you sent your resume and tells you in Telegram when something new appears.
     </p>
-    <v-btn color="primary" size="large" class="ma-2" href="/auth/register">Sign up</v-btn>
-    <v-btn color="primary" size="large" class="ma-2" variant="outlined" href="/auth/login">Try the demo</v-btn>
+    <v-btn color="primary" size="large" class="ma-2" style="border: 1px solid white;" href="/auth/register">Sign up</v-btn>
+    <v-btn color="white" size="large" class="ma-2" variant="outlined" href="/auth/login">Try the demo</v-btn>
     <p class="text-body-2 mt-4">
         Demo account: <strong>demo@example.com</strong> / <strong>demo</strong>.
         It is reset every day, so feel free to click around.
@@ -120,7 +120,7 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
     </p>
     <!-- TODO: check how users are told about approval (email or Telegram) and adjust the sentence above -->
     <v-btn color="primary" size="large" class="ma-2" href="/auth/register">Create an account</v-btn>
-    <v-btn size="large" class="ma-2" variant="text" href="/contact-us">Questions? Contact us</v-btn>
+    <v-btn size="large" class="ma-2" variant="outlined" href="/contact-us">Questions? Contact us</v-btn>
 </v-sheet>
 ```
 
