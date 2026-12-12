@@ -1,7 +1,6 @@
 <template>
     <v-app-bar color="primary">
         <v-app-bar-nav-icon
-            v-if="userId"
             variant="text"
             @click.stop="onClickLeftDrawer"
         ></v-app-bar-nav-icon>
@@ -26,11 +25,10 @@
     </v-app-bar>
 
     <v-navigation-drawer
-        v-if="userId"
         v-model="leftDrawer"
         :location="$vuetify.display.mobile ? 'top' : 'left'"
         temporary
-        style="height: 350px"
+        :style="{ height: userId ? '220px' : '65px' }"
     >
         <slot name="header-navigation">
         </slot>

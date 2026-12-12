@@ -31,18 +31,12 @@
         <v-app v-else>
 
             <app-header>
-                <template #header-title>
-                    {# todo: remove header_title #}
-                    {% block header_title %}
-                        {{ header_title ?? null }}
-                    {% endblock %}
-
+{#                <template #header-title>#}
 {#                    {% block breadcrumbs %}#}
 {#                        dddd-1 /#}
 {#                        dddd-2 /#}
 {#                        dddd-3 /#}
 {#                        dddd-4 /#}
-
 {#                        #}{# a page can pass its own "breadcrumbs" (v-breadcrumbs items) or override this block #}
 {#                        {% set breadcrumbs = breadcrumbs ?? getBreadcrumbs(getCmsMainNavigation()) %}#}
 {#                        {% if breadcrumbs %}#}
@@ -52,8 +46,7 @@
 {#                            ></v-breadcrumbs>#}
 {#                        {% endif %}#}
 {#                    {% endblock %}#}
-
-                </template>
+{#                </template>#}
 
                 <template #header-navigation>
                     {% block header_navigation %}

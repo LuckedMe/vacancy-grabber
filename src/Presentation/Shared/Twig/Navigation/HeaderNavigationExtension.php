@@ -9,25 +9,12 @@ use Twig\TwigFunction;
 
 class HeaderNavigationExtension extends AbstractNavigationExtension
 {
-    protected const array NAVIGATION = [
+    protected const array LOGGED_IN_USER_MENU = [
         [
-            'key'   => 'web.dashboard',
-            'route' => 'web.dashboard',
-            'title' => 'NAVIGATION.ITEM.DASHBOARD',
-        ],
-        [
-            'key'   => 'vacancy-group',
+            'key'   => 'VacancyGrabberLuckedMeBot',
             'route' => null,
-            'title' => 'NAVIGATION.GROUP.VACANCY',
-            'items' => [
-                ['key'       => 'web.vacancy',
-                    'route'  => 'web.vacancy',
-                    'title'  => 'NAVIGATION.ITEM.VACANCY',
-                    'params' => [], // ['viewed' => '0'],
-                ],
-                ['key' => 'web.source', 'route' => 'web.source', 'title' => 'NAVIGATION.ITEM.SOURCE'],
-                ['key' => 'web.grab-log', 'route' => 'web.grab-log', 'title' => 'NAVIGATION.ITEM.GRAB_LOG'],
-            ],
+            'url'   => 'https://t.me/VacancyGrabberLuckedMeBot',
+            'title' => 'Vacancy Grabber bot',
         ],
         [
             'key'   => 'company-group',
@@ -37,6 +24,15 @@ class HeaderNavigationExtension extends AbstractNavigationExtension
                 ['key' => 'web.company', 'route' => 'web.company', 'title' => 'NAVIGATION.ITEM.COMPANY'],
                 ['key' => 'web.note', 'route' => 'web.note', 'title' => 'NAVIGATION.ITEM.NOTE'],
             ],
+        ],
+    ];
+
+    private const array UNDEFINED_USER_MENU = [
+        [
+            'key'   => 'VacancyGrabberLuckedMeBot',
+            'route' => null,
+            'url'   => 'https://t.me/VacancyGrabberLuckedMeBot',
+            'title' => 'Vacancy Grabber bot',
         ],
     ];
 
@@ -56,8 +52,8 @@ class HeaderNavigationExtension extends AbstractNavigationExtension
         $user = $this->tokenStorage->getToken()?->getUser();
 
         return $user
-            ? $this->resolveNavigationWithSubItems(self::NAVIGATION)
-            : [];
+            ? $this->resolveNavigationWithSubItems(self::LOGGED_IN_USER_MENU)
+            : $this->resolveNavigationWithSubItems(self::UNDEFINED_USER_MENU);
     }
 
     /**
@@ -66,7 +62,8 @@ class HeaderNavigationExtension extends AbstractNavigationExtension
     public function getHeaderNavigationOpened(): array
     {
         $opened = [];
-        $items  = self::NAVIGATION;
+        $user   = $this->tokenStorage->getToken()?->getUser();
+        $items  = $user ? self::LOGGED_IN_USER_MENU : self::UNDEFINED_USER_MENU;
         $this->resolveNavigationOpenedParentKeys($opened, null, $items);
 
         return $opened;

@@ -50,7 +50,7 @@ abstract class AbstractNavigationExtension extends AbstractExtension
 
             $url = ($item['route'] ?? null)
                 ? $this->router->generate($item['route'], $item['params'] ?? [])
-                : null;
+                : $item['url'] ?? null;
 
             $items[] = new NavigationDTO(
                 key: $item['key'],
