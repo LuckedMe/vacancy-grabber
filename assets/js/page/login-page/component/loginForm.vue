@@ -97,26 +97,28 @@
 
     const onSubmit = async () => {
         loading.value = true;
-        clearFormErrors(formErrors.value);
-        form.value.resetValidation();
-        const {valid: formIsValid} = await form.value.validate();
 
-        if (!formIsValid) {
+        // the spinner and the disabled form are reset on every way out, an unexpected error included
+        try {
+            clearFormErrors(formErrors.value);
+            form.value.resetValidation();
+            const {valid: formIsValid} = await form.value.validate();
+
+            if (!formIsValid) {
+                return;
+            }
+
+            const result = await loginPageStore.apiLogin(formData.value.username, formData.value.password, formErrors.value);
+
+            if (!result || formErrors.value.message) {
+                await form.value.validate();
+                return;
+            }
+
+            emit('form:done');
+        } finally {
             loading.value = false;
-            return;
         }
-
-        loading.value = true;
-        const result = await loginPageStore.apiLogin(formData.value.username, formData.value.password, formErrors.value);
-
-        if (!result || formErrors.value.message) {
-            await form.value.validate();
-            loading.value = false;
-            return;
-        }
-
-        loading.value = false;
-        emit('form:done');
     };
 
     // Explicitly expose the method to the parent
