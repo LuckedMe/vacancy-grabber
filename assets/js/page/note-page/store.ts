@@ -15,14 +15,14 @@ export const useNotePageStore = defineStore('note-page-store', () => {
     const errors = ref<ErrorValidation>(new ErrorValidation());
     const paginator = ref<Paginator>(new Paginator());
     const availableSortBy = ref<string[]>([] as string[]);
-    const availableFilters = ref < {} as object > ({} as object);
-    const appliedFilters = ref < {} as object > ({} as object);
+    const availableFilters = ref<object>({});
+    const appliedFilters = ref<object>({});
 
     // Getters
     const loading = computed(() => isLoading.value);
     const hasSortBy = computed(() => (name: string): boolean => availableSortBy.value.includes(name as string));
 
-    const loadCollection = async (collectionFilters: NoteInfoFilters | null = filters.value): Promise<SuccessResponse> => {
+    const loadCollection = async (collectionFilters: NoteInfoFilters | null = filters.value as NoteInfoFilters): Promise<SuccessResponse> => {
         isLoading.value = true;
         return HttpClient
             .get('api.note.collection', collectionFilters?.normalizeUrlParams())

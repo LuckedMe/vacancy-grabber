@@ -115,7 +115,9 @@
     const emit = defineEmits(['deleted']);
 
     const loading = computed(() => notePageStore.loading);
-    const items = ref<NoteInfo[]>([] as NoteInfo[]);
+    // a note in the table, with the flag of its inline editor
+    type EditableNoteInfo = NoteInfo & {edit: boolean};
+    const items = ref<EditableNoteInfo[]>([]);
     // made a copy, items could be changed separated from original version
     const itemsLoaded = ref([] as NoteInfo[]); // original loaded items
     const cloneItems = () => _cloneDeep(itemsLoaded.value).map(item => ({...item, edit: false}));
@@ -132,7 +134,7 @@
 
     const loadNoteCollection = _debounce(async () => {
         clearFormErrors(errors.value);
-        await processApiResponse(notePageStore.loadCollection(filters.value), errors.value, new NoteInfoCollectionFactory())
+        await processApiResponse(notePageStore.loadCollection(filters.value as NoteInfoFilters), errors.value, new NoteInfoCollectionFactory())
             .then((data: NoteInfoCollection) => {
                 // update the originally loaded items
                 itemsLoaded.value = data.items;

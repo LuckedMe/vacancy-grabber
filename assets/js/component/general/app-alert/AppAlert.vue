@@ -3,10 +3,10 @@
         <v-alert
             v-for="(item, key) in alertStore.items"
             :key="key"
-            :color="item.color"
+            :color="item.color ?? undefined"
             :icon="item.icon as string"
-            :title="item.title"
-            :text="item.text"
+            :title="item.title ?? undefined"
+            :text="item.text ?? undefined"
             :closable="item.closable as boolean"
             class="mb-2"
             variant="tonal"

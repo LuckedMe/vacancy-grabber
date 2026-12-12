@@ -32,7 +32,7 @@
         </v-sheet>
     </template>
 
-    <template v-if="($slots['related-articles-title'] || relatedArticlesTitle) && ($slots['related-articles'] || relatedArticles.length > 0)">
+    <template v-if="($slots['related-articles-title'] || relatedArticlesTitle) && ($slots['related-articles'] || (relatedArticles && relatedArticles?.length > 0))">
         <v-sheet
             v-bind="$attrs"
             class="pa-4 mx-auto mt-5"
@@ -45,7 +45,7 @@
                 <h2>{{ relatedArticlesTitle }}</h2>
             </slot>
 
-            <slot v-if="$slots['related-articles'] || relatedArticles.length > 0" name="related-articles">
+            <slot v-if="$slots['related-articles'] || (relatedArticles && relatedArticles?.length > 0)" name="related-articles">
                 <!-- todo: add view relatedArticles -->
                 <pre>{{ relatedArticles }}</pre>
             </slot>
@@ -55,7 +55,7 @@
 
 <script setup lang="ts">
     import AppHtml from '../../../component/general/AppHtml.vue';
-    import {PropType} from 'vue';
+    import { PropType} from 'vue';
 
     defineOptions({inheritAttrs: false});
 
@@ -64,6 +64,6 @@
         content: {type: String, required: false, default: null},
         sources: {type: String, required: false, default: null},
         relatedArticlesTitle: {type: String, required: false, default: null},
-        relatedArticles: Array as PropType<[]>,
+        relatedArticles: {type: Array as PropType<object[]>, required: false, default: () => []},
     });
 </script>

@@ -115,7 +115,7 @@
                     color="primary"
                     @click.prevent="toggleExpanded(entry)"
                 >
-                    Latest Notes: {{ entry.notesCount + entry.companyNotesCount }}
+                    Latest Notes: {{ (entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0) }}
                 </v-btn>
             </v-card-actions>
         </template>
@@ -128,7 +128,7 @@
                 :false-icon="mdiClose"
                 color="success"
                 size="x-large"
-                @update:model-value="handleDialogActivator('viewed', entry)"
+                @update:model-value="handleDialogActivator('viewed', row)"
             ></v-switch>
         </template>
 
@@ -145,8 +145,8 @@
 
         <template #item.resume_sent_at="{ item: entry }">
             <v-switch
-                v-if="!entry.isResumeSent"
-                v-model="entry.isResumeSent"
+                v-if="!entry.resumeSentAt"
+                :model-value="false"
                 :loading="loading"
                 :true-icon="mdiCheck"
                 :false-icon="mdiClose"

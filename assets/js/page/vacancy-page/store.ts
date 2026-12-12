@@ -20,7 +20,7 @@ export const useVacancyPageStore = defineStore('vacancy-page-store', () => {
         company: [] as { id: string, name: string } | [] | null,
         status: [] as { value: string, name: string } | [] | null,
     });
-    const appliedFilters = ref < {} as object > ({} as object);
+    const appliedFilters = ref<object>({});
 
     // Getters
     const loading = computed(() => isLoading.value);

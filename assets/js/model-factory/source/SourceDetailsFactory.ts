@@ -40,7 +40,7 @@ export default class SourceDetailsFactory implements FactoryInterface<SourceDeta
 
         return new SourceDetails(
             data.id,
-            data.grabber,
+            data.grabber as string, // the API always sends the grabber of a source
             data.name as string | null,
             data.url as string | null,
             data.active as boolean | true,

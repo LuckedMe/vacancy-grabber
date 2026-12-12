@@ -115,7 +115,7 @@
         const wrapperEl = captcha.value?.closest<HTMLElement>('[data-turnstile-site-key]');
 
         // resolve siteKey
-        siteKey.value = wrapperEl?.dataset.turnstileSiteKey;
+        siteKey.value = wrapperEl?.dataset.turnstileSiteKey ?? null;
 
         // prefill the form with the logged-in user's data
         formData.value.name = wrapperEl?.dataset.userName || null;

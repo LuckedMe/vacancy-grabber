@@ -34,7 +34,7 @@ export default function createApp(components: object = {}, mount = '#app') {
     RouteGenerator.loadRoutes()
         .then(() => {
             RouteGenerator.setLocale(lang);
-            HttpClient.setLocale(locale);
+            HttpClient.setLocale(locale ?? lang);
 
             // create vue
             const app = createVueApp(defineComponent({

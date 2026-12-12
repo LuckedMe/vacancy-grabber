@@ -30,7 +30,9 @@ export default class VacancyDetails extends VacancyInfo {
             sourceName,
             companyId,
             companyName,
+            null, // companyNotesCount: not part of the details
             status,
+            null, // notesCount: not part of the details
             viewed,
             resumeSentAt,
             deadLineAt,

@@ -18,7 +18,7 @@
                         Viewed:
                         <v-switch
                             v-model="formData.viewed"
-                            :rules="formRules.viewed as string[]"
+                            :rules="formRules.viewed"
                             :loading="loading"
                             clearable
                             :true-icon="mdiCheck"
@@ -31,7 +31,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="formData.deadLineAt"
-                            :rules="formRules.deadLineAt as string[]"
+                            :rules="formRules.deadLineAt"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -46,7 +46,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-select
                             v-model="formData.status"
-                            :rules="formRules.status as string[]"
+                            :rules="formRules.status"
                             :loading="loading"
                             :items="itemsIsResumeStatusOptions"
                             clearable
@@ -58,7 +58,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="formData.resumeSentAt"
-                            :rules="formRules.resumeSentAt as string[]"
+                            :rules="formRules.resumeSentAt"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -74,7 +74,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="formData.notedAt"
-                            :rules="formRules.notedAt as string[]"
+                            :rules="formRules.notedAt"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -99,7 +99,7 @@
                         </template>
                         <v-textarea
                             v-model="formData.note"
-                            :rules="formRules.note as string[]"
+                            :rules="formRules.note"
                             :loading="loading"
                             clearable
                             label="Note"
@@ -141,12 +141,12 @@
     const form = useTemplateRef('form');
     const formView = ref(true);
     const formData = ref({
-        viewed: null as boolean || false,
-        status: null as string || null,
-        resumeSentAt: null as string || null,
-        deadLineAt: null as string || null,
-        notedAt: null as string || null,
-        note: null as string || null,
+        viewed: false,
+        status: null as string | null,
+        resumeSentAt: null as string | null,
+        deadLineAt: null as string | null,
+        notedAt: null as string | null,
+        note: null as string | null,
     });
     const formErrors = ref({
         message: null,
@@ -160,12 +160,12 @@
         },
     });
     const formRules = computed(() => ({
-        viewed: [() => formErrors.value.fields.viewed ?? null],
-        status: [() => formErrors.value.fields.status ?? null],
-        resumeSentAt: [() => formErrors.value.fields.resumeSentAt ?? null],
-        deadLineAt: [() => formErrors.value.fields.deadLineAt ?? null],
-        notedAt: [() => formErrors.value.fields.notedAt ?? null],
-        note: [() => formErrors.value.fields.note ?? null],
+        viewed: [() => formErrors.value.fields.viewed ?? true],
+        status: [() => formErrors.value.fields.status ?? true],
+        resumeSentAt: [() => formErrors.value.fields.resumeSentAt ?? true],
+        deadLineAt: [() => formErrors.value.fields.deadLineAt ?? true],
+        notedAt: [() => formErrors.value.fields.notedAt ?? true],
+        note: [() => formErrors.value.fields.note ?? true],
     }));
 
     const noteTemplates = computed(() => [
@@ -260,8 +260,8 @@
     const onSubmit = async () => {
         loading.value = true;
         clearFormErrors(formErrors.value);
-        form.value.resetValidation();
-        const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         if (!formIsValid) {
             loading.value = true;
@@ -278,7 +278,7 @@
         const result = await handleApiResponse(vacancyPageStore.createDetails(props.id as string, data), formErrors.value);
 
         if (!result || formErrors.value.message) {
-            await form.value.validate();
+            await form.value?.validate();
             loading.value = false;
             scrollToFormFieldError();
             return;

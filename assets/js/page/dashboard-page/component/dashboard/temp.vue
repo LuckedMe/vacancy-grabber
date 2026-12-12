@@ -11,6 +11,7 @@
 
 <script setup lang="ts">
     import VueApexCharts from 'vue3-apexcharts';
+    import type {ApexOptions} from 'apexcharts';
     import {computed} from 'vue';
     
     // const dashboardPageStore = useDashboardPageStore();
@@ -22,7 +23,7 @@
     //     totalDone: 0,
     // } as VacancyStatusDashboard);
 
-    const chartOptions = computed(() => {
+    const chartOptions = computed((): ApexOptions => {
         return {
 
             chart: {
@@ -47,9 +48,9 @@
                 ],
                 labels: {
                     formatter: (label: string, param, opts?: { i?: number, w?: object }) => {
-                        const w = opts?.w as { config?: { series?: [] } }; // ApexCharts
+                        const w = opts?.w as { config?: { series?: { data?: number[] }[] } }; // ApexCharts
                         const index = opts?.i;
-                        const total = w?.config?.series?.[index]?.data?.[0] ?? 0;
+                        const total = index === undefined ? 0 : (w?.config?.series?.[index]?.data?.[0] ?? 0);
 
                         return `${label}: ${total}`;
                     },

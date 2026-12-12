@@ -19,7 +19,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="notePageStore.filters.company"
-                            :rules="formRules.company as string[]"
+                            :rules="formRules.company"
                             :loading="loading"
                             :disabled="loading"
                             :items="companySummaryItems"
@@ -38,7 +38,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="notePageStore.filters.query"
-                            :rules="formRules.query as string[]"
+                            :rules="formRules.query"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -95,7 +95,7 @@
 
     onMounted(async () => {
         parseErrorValidation(notePageStore.errors, formErrors.value);
-        await form.value.validate();
+        await form.value?.validate();
 
         // load company
         await processApiResponse(companyPageStore.loadSummary({with_note_only: true}), formErrors.value, new CompanySummaryCollectionFactory())
@@ -125,15 +125,15 @@
     });
 
     const formRules = computed(() => ({
-        query: [() => formErrors.value.fields.query ?? null],
-        company: [() => formErrors.value.fields.company ?? null],
+        query: [() => formErrors.value.fields.query ?? true],
+        company: [() => formErrors.value.fields.company ?? true],
     }));
 
     watch(
         () => notePageStore.errors,
         async () => {
             parseErrorValidation(notePageStore.errors, formErrors.value);
-            await form.value.validate();
+            await form.value?.validate();
         },
         {deep: true},
     );
@@ -144,16 +144,16 @@
     };
 
     const onUpdate = async () => {
-        form.value.resetValidation();
-        // const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        // const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         emit('filters:update');
     };
 
     const onSubmit = async () => {
         clearFormErrors(formErrors.value);
-        form.value.resetValidation();
-        const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         if (!formIsValid) {
             flashStore.addError({text: formErrors.value.message});

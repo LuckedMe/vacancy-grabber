@@ -9,7 +9,7 @@ export const scrollToTop = (
     top: number | undefined = 0,
 ): void => {
     setTimeout((): void => {
-        window.scrollTo({top: top, behavior: 'smooth', inline: 'nearest'});
+        window.scrollTo({top: top, behavior: 'smooth'});
     }, SCROLL_TIMEOUT);
 };
 

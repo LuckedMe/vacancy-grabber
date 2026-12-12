@@ -15,6 +15,7 @@
 
 <script setup lang="ts">
     import VueApexCharts from 'vue3-apexcharts';
+    import type {ApexOptions} from 'apexcharts';
     import {computed, PropType} from 'vue';
     import ResumeSentDashboardInfo from '../../../../model/dashboard/ResumeSentDashboardInfo';
     import _forEach from 'lodash/forEach';
@@ -35,7 +36,7 @@
         }
     };
 
-    const chartOptions = computed(() => {
+    const chartOptions = computed((): ApexOptions => {
         return {
             chart: {
                 type: 'area',
@@ -122,17 +123,17 @@
 
         const vacancies = {
             name: 'Vacancies Created',
-            data: [],
+            data: [] as [string | null, number | null][],
         };
 
         const resumeSent = {
             name: 'Resume Sent',
-            data: [],
+            data: [] as [string | null, number | null][],
         };
 
         const deadLine = {
             name: 'Dead Line',
-            data: [],
+            data: [] as [string | null, number | null][],
         };
 
         _forEach(props.items, (item: ResumeSentDashboardInfo) => {

@@ -19,7 +19,7 @@ export default class VacancyNoteFilters extends AppliedFilters {
             sort,
         );
 
-        this.processFromUrlParams(this);
+        this.processFromUrlParams();
     }
     processFromUrlParams(/*obj: AppliedFilters*/) {
         // super.processFromUrlParams(obj);

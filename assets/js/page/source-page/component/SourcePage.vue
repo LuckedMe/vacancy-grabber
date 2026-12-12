@@ -46,12 +46,12 @@
         @update:options="onTableOptionsUpdated"
     >
         <template #item.name="{ item: entry }">
-            <a :href="entry.url" target="_blank">{{ entry.name }}</a>
+            <a :href="entry.url ?? undefined" target="_blank">{{ entry.name }}</a>
         </template>
 
         <template #item.url="{ item: entry }">
             <div style="max-width: 300px; overflow-wrap: break-word; white-space: normal;">
-                <a :href="entry.url" target="_blank">{{ entry.url }}</a>
+                <a :href="entry.url ?? undefined" target="_blank">{{ entry.url }}</a>
             </div>
         </template>
 

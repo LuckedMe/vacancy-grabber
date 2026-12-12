@@ -51,7 +51,7 @@
             return;
         }
 
-        const {counterVacancyCreated, counterVacancyUpdated} = camelizeArrayKeys(result.data);
+        const {counterVacancyCreated, counterVacancyUpdated} = camelizeArrayKeys(result.data) as {counterVacancyCreated: number, counterVacancyUpdated: number};
 
         if (counterVacancyCreated > 0 || counterVacancyUpdated > 0) {
             flashStore.addSuccess({

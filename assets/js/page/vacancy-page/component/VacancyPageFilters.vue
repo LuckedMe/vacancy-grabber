@@ -19,7 +19,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.startDay"
-                            :rules="formRules.startDay as string[]"
+                            :rules="formRules.startDay"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -32,7 +32,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.endDay"
-                            :rules="formRules.endDay as string[]"
+                            :rules="formRules.endDay"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -45,7 +45,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.viewed"
-                            :rules="formRules.viewed as string[]"
+                            :rules="formRules.viewed"
                             :loading="loading"
                             :disabled="loading"
                             :items="itemsViewedFiltersOptions"
@@ -62,7 +62,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.status"
-                            :rules="formRules.status as string[]"
+                            :rules="formRules.status"
                             :loading="loading"
                             :disabled="loading"
                             :items="itemsIsResumeStatusOptions"
@@ -76,7 +76,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.source"
-                            :rules="formRules.source as string[]"
+                            :rules="formRules.source"
                             :loading="loading"
                             :disabled="loading"
                             :items="sourceSummaryItems"
@@ -93,7 +93,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.company"
-                            :rules="formRules.company as string[]"
+                            :rules="formRules.company"
                             :loading="loading"
                             :disabled="loading"
                             :items="companySummaryItems"
@@ -114,7 +114,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.isResumeSent"
-                            :rules="formRules.isResumeSent as string[]"
+                            :rules="formRules.isResumeSent"
                             :loading="loading"
                             :disabled="loading"
                             :items="itemsIsResumeSentOptions"
@@ -129,7 +129,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.resumeSentStartDay"
-                            :rules="formRules.resumeSentStartDay as string[]"
+                            :rules="formRules.resumeSentStartDay"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -142,7 +142,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.resumeSentEndDay"
-                            :rules="formRules.resumeSentEndDay as string[]"
+                            :rules="formRules.resumeSentEndDay"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -158,7 +158,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="vacancyPageStore.filters.isDeadLine"
-                            :rules="formRules.isDeadLine as string[]"
+                            :rules="formRules.isDeadLine"
                             :loading="loading"
                             :disabled="loading"
                             :items="itemsIsDeadLineOptions"
@@ -173,7 +173,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.deadLineStartDay"
-                            :rules="formRules.deadLineStartDay as string[]"
+                            :rules="formRules.deadLineStartDay"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -186,7 +186,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.deadLineEndDay"
-                            :rules="formRules.deadLineEndDay as string[]"
+                            :rules="formRules.deadLineEndDay"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -202,7 +202,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="vacancyPageStore.filters.query"
-                            :rules="formRules.query as string[]"
+                            :rules="formRules.query"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -269,7 +269,7 @@
 
     onMounted(async () => {
         parseErrorValidation(vacancyPageStore.errors, formErrors.value);
-        await form.value.validate();
+        await form.value?.validate();
 
         // load source
         await processApiResponse(sourcePageStore.loadSummary(), formErrors.value, new SourceSummaryCollectionFactory())
@@ -319,29 +319,29 @@
     });
 
     const formRules = computed(() => ({
-        query: [() => formErrors.value.fields.query ?? null],
-        viewed: [() => formErrors.value.fields.viewed ?? null],
-        startDay: [() => formErrors.value.fields.startDay ?? null],
-        endDay: [() => formErrors.value.fields.endDay ?? null],
+        query: [() => formErrors.value.fields.query ?? true],
+        viewed: [() => formErrors.value.fields.viewed ?? true],
+        startDay: [() => formErrors.value.fields.startDay ?? true],
+        endDay: [() => formErrors.value.fields.endDay ?? true],
 
-        isResumeSent: [() => formErrors.value.fields.isResumeSent ?? null],
-        resumeSentStartDay: [() => formErrors.value.fields.resumeSentStartDay ?? null],
-        resumeSentEndDay: [() => formErrors.value.fields.resumeSentEndDay ?? null],
+        isResumeSent: [() => formErrors.value.fields.isResumeSent ?? true],
+        resumeSentStartDay: [() => formErrors.value.fields.resumeSentStartDay ?? true],
+        resumeSentEndDay: [() => formErrors.value.fields.resumeSentEndDay ?? true],
 
-        isDeadLine: [() => formErrors.value.fields.isDeadLine ?? null],
-        deadLineStartDay: [() => formErrors.value.fields.deadLineStartDay ?? null],
-        deadLineEndDay: [() => formErrors.value.fields.deadLineEndDay ?? null],
+        isDeadLine: [() => formErrors.value.fields.isDeadLine ?? true],
+        deadLineStartDay: [() => formErrors.value.fields.deadLineStartDay ?? true],
+        deadLineEndDay: [() => formErrors.value.fields.deadLineEndDay ?? true],
 
-        source: [() => formErrors.value.fields.source ?? null],
-        company: [() => formErrors.value.fields.company ?? null],
-        status: [() => formErrors.value.fields.status ?? null],
+        source: [() => formErrors.value.fields.source ?? true],
+        company: [() => formErrors.value.fields.company ?? true],
+        status: [() => formErrors.value.fields.status ?? true],
     }));
 
     watch(
         () => vacancyPageStore.errors,
         async () => {
             parseErrorValidation(vacancyPageStore.errors, formErrors.value);
-            await form.value.validate();
+            await form.value?.validate();
         },
         {deep: true},
     );
@@ -352,16 +352,16 @@
     };
 
     const onUpdate = async () => {
-        form.value.resetValidation();
-        // const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        // const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         emit('filters:update');
     };
 
     const onSubmit = async () => {
         clearFormErrors(formErrors.value);
-        form.value.resetValidation();
-        const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         if (!formIsValid) {
             flashStore.addError({text: formErrors.value.message});

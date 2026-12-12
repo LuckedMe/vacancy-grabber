@@ -17,7 +17,7 @@
                     <v-col>
                         <v-text-field
                             v-model="formData.notedAt"
-                            :rules="formRules.notedAt as string[]"
+                            :rules="formRules.notedAt"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -31,7 +31,7 @@
                     <v-col>
                         <v-textarea
                             v-model="formData.description"
-                            :rules="formRules.description as string[]"
+                            :rules="formRules.description"
                             :loading="loading"
                             :autofocus="true"
                             clearable
@@ -68,8 +68,8 @@
     const form = useTemplateRef('form');
     const formView = ref(true);
     const formData = ref({
-        description: null as string || null,
-        notedAt: null as string || formatDateUrl(dayjs()),
+        description: null as string | null,
+        notedAt: formatDateUrl(dayjs()) as string | null,
     });
     const formErrors = ref({
         message: null,
@@ -79,8 +79,8 @@
         },
     });
     const formRules = computed(() => ({
-        description: [() => formErrors.value.fields.description ?? null],
-        notedAt: [() => formErrors.value.fields.notedAt ?? null],
+        description: [() => formErrors.value.fields.description ?? true],
+        notedAt: [() => formErrors.value.fields.notedAt ?? true],
     }));
 
     onMounted(async () => {
@@ -106,8 +106,8 @@
     const onSubmit = async () => {
         loading.value = true;
         clearFormErrors(formErrors.value);
-        form.value.resetValidation();
-        const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         if (!formIsValid) {
             loading.value = true;
@@ -122,7 +122,7 @@
             : await handleApiResponse(vacancyPageStore.createNote(props.id as string, data), formErrors.value);
 
         if (!result || formErrors.value.message) {
-            await form.value.validate();
+            await form.value?.validate();
             loading.value = false;
             scrollToFormFieldError();
             return;

@@ -29,9 +29,9 @@ export default class VacancyStatusDashboardFactory implements FactoryInterface<V
         data = VacancyStatusDashboardSchema.validateSync(data);
 
         return new VacancyStatusDashboard(
-            data.total_pending,
-            data.total_in_progress,
-            data.total_done,
+            data.total_pending ?? 0,
+            data.total_in_progress ?? 0,
+            data.total_done ?? 0,
         );
     }
 }

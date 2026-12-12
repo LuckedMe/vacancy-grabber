@@ -37,7 +37,7 @@ export const parseFormErrors = (
     if (errors.fields) {
         _forEach(response.errors?.fields, (message: object | string | null, key: string) => {
             if (_isObject(message)) {
-                assignErrors(errors.fields![_camelCase(key as string)], message as Violation);
+                assignErrors(errors.fields![_camelCase(key as string)] as unknown as object, message as Violation);
             } else if (message) {
                 errors.fields![_camelCase(key as string)] = message as string;
             }
@@ -84,9 +84,8 @@ export const normalizeFormToRequest = obj => _transform(obj, (result: any[] | {
 export const processApiResponse = async <T>(
     request: Promise<SuccessResponse>,
     errors: ClientValidationErrorInterface,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    factory: FactoryInterface<any>,
-): Promise<T | null> => {
+    factory: FactoryInterface<T>,
+): Promise<T> => {
     const response = await handleApiResponse(request, errors);
 
     // catch client error responses

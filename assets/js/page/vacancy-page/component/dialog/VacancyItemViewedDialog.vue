@@ -3,7 +3,7 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        :title="(item?.viewed ? 'Mark as Viewed' : 'Mark as Not-Viewed') + ': ' + item?.name"
+        :title="(item?.viewed ? 'Mark as Viewed' : 'Mark as Not-Viewed') + ': ' + item?.title"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"

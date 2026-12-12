@@ -11,6 +11,7 @@
 
 <script setup lang="ts">
     import VueApexCharts from 'vue3-apexcharts';
+    import type {ApexOptions} from 'apexcharts';
     import {computed, PropType} from 'vue';
     import VacancyStatusDashboard from '../../../../model/dashboard/VacancyStatusDashboard';
 
@@ -22,7 +23,7 @@
         },
     });
 
-    const chartOptions = computed(() => {
+    const chartOptions = computed((): ApexOptions => {
         return {
 
             chart: {

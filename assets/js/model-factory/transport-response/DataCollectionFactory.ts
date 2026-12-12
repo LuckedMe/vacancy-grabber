@@ -34,7 +34,7 @@ export default class DataCollectionFactory implements FactoryInterface<DataColle
 
         return new DataCollection(
             data.items as [],
-            new PaginatorFactory().create(data.meta.paginator),
+            new PaginatorFactory().create(data.meta.paginator ?? PaginatorSchema.getDefault()),
             data.meta.filters ? new FiltersFactory().create(data.meta.filters) : null,
         );
     }

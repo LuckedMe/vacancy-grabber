@@ -1,18 +1,18 @@
 <template>
     <v-snackbar-queue
         ref="flash-message-queue"
-        v-model="flashStore.items"
+        v-model="flashItems"
         :absolute="absolute"
         :timeout="timeout"
         :total-visible="totalVisible"
         transition="bouncy-slide-auto"
     >
-        <template #text="{ item, props}">
-            <div v-html="nl2br(item.text)"></div>
+        <template #text="{ item }">
+            <div v-html="nl2br(textOf(item))"></div>
         </template>
         <template #actions="{ item, props }">
             <v-icon-btn
-                v-if="!item.vertical"
+                v-if="!isVertical(item)"
                 aria-label="Close"
                 icon="$close"
                 size="small"
@@ -48,8 +48,13 @@
 
 <script setup lang="ts">
 
-    import {FLASH_TIMEOUT, useFlashStore} from './store';
+    import {computed} from 'vue';
+    import {VSnackbarQueue} from 'vuetify/components';
+    import {FLASH_TIMEOUT, FlashInterface, useFlashStore} from './store';
     import {nl2br} from '../../../utils/HtmlUtils';
+
+    // Vuetify does not export its message type; take it from the component's props
+    type SnackbarMessage = NonNullable<InstanceType<typeof VSnackbarQueue>['$props']['modelValue']>[number];
 
     defineProps({
         example: {type: Boolean, default: false},
@@ -60,5 +65,13 @@
     });
 
     const flashStore = useFlashStore();
+
+    // the store keeps null for missing fields, which Vuetify renders like undefined
+    const flashItems = computed({
+        get: () => flashStore.items as unknown as SnackbarMessage[],
+        set: (items: SnackbarMessage[]) => flashStore.items = items as unknown as FlashInterface[],
+    });
+    const textOf = (item: SnackbarMessage): string | null | undefined => typeof item === 'string' ? item : item.text;
+    const isVertical = (item: SnackbarMessage): boolean => typeof item !== 'string' && !!item.vertical;
 
 </script>

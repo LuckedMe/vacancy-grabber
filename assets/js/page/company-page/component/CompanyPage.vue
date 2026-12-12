@@ -50,7 +50,7 @@
 
         <template #item.url="{ item }">
             <div style="max-width: 300px; overflow-wrap: break-word; white-space: normal;">
-                <a :href="item.url" target="_blank">{{ item.url }}</a>
+                <a :href="item.url ?? undefined" target="_blank">{{ item.url }}</a>
             </div>
         </template>
 

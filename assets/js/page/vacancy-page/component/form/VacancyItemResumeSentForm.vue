@@ -17,7 +17,7 @@
                     <v-col>
                         <v-text-field
                             v-model="formData.resumeSentAt"
-                            :rules="formRules.resumeSentAt as string[]"
+                            :rules="formRules.resumeSentAt"
                             :loading="loading"
                             :autofocus="true"
                             clearable
@@ -52,7 +52,7 @@
     const form = useTemplateRef('form');
     const formView = ref(true);
     const formData = ref({
-        resumeSentAt: null as string || null,
+        resumeSentAt: null as string | null,
     });
     const formErrors = ref({
         message: null,
@@ -61,7 +61,7 @@
         },
     });
     const formRules = computed(() => ({
-        resumeSentAt: [() => formErrors.value.fields.resumeSentAt ?? null],
+        resumeSentAt: [() => formErrors.value.fields.resumeSentAt ?? true],
     }));
 
     onMounted(async () => {
@@ -83,8 +83,8 @@
     const onSubmit = async () => {
         loading.value = true;
         clearFormErrors(formErrors.value);
-        form.value.resetValidation();
-        const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         if (!formIsValid) {
             loading.value = true;
@@ -96,7 +96,7 @@
         const result = await handleApiResponse(vacancyPageStore.patch(props.id as string, data), formErrors.value);
 
         if (!result || formErrors.value.message) {
-            await form.value.validate();
+            await form.value?.validate();
             loading.value = false;
             return;
         }

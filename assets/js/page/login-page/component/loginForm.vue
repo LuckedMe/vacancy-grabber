@@ -18,7 +18,7 @@
                     <v-col>
                         <v-text-field
                             v-model="formData.username"
-                            :rules="formRules.username as string[]"
+                            :rules="formRules.username"
                             :loading="loading"
                             :autofocus="true"
                             clearable
@@ -33,7 +33,7 @@
                     <v-col>
                         <v-text-field
                             v-model="formData.password"
-                            :rules="formRules.password as string[]"
+                            :rules="formRules.password"
                             :loading="loading"
                             clearable
                             name="password"
@@ -80,8 +80,8 @@
     const formView = ref(true);
     const passwordVisible = ref(false);
     const formData = ref({
-        username: null as string || null,
-        password: null as string || null,
+        username: null as string | null,
+        password: null as string | null,
     });
     const formErrors = ref({
         message: null,
@@ -91,8 +91,8 @@
         },
     });
     const formRules = computed(() => ({
-        username: [() => formErrors.value.fields.username ?? null],
-        password: [() => formErrors.value.fields.password ?? null],
+        username: [() => formErrors.value.fields.username ?? true],
+        password: [() => formErrors.value.fields.password ?? true],
     }));
 
     const onSubmit = async () => {
@@ -101,17 +101,18 @@
         // the spinner and the disabled form are reset on every way out, an unexpected error included
         try {
             clearFormErrors(formErrors.value);
-            form.value.resetValidation();
-            const {valid: formIsValid} = await form.value.validate();
+            form.value?.resetValidation();
+            const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
             if (!formIsValid) {
                 return;
             }
 
-            const result = await loginPageStore.apiLogin(formData.value.username, formData.value.password, formErrors.value);
+            // apiLogin reports a failure in formErrors; after a successful login webLogin redirects the page
+            await loginPageStore.apiLogin(formData.value.username ?? '', formData.value.password ?? '', formErrors.value);
 
-            if (!result || formErrors.value.message) {
-                await form.value.validate();
+            if (formErrors.value.message || Object.values(formErrors.value.fields).some(Boolean)) {
+                await form.value?.validate();
                 return;
             }
 

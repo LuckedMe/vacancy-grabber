@@ -5,7 +5,7 @@ import GrabLogInfoCollection from '../../model/grab-log/GrabLogInfoCollection';
 import PaginatorFactory, {PaginatorSchema} from '../transport-response/PaginatorFactory';
 import FiltersFactory, {FiltersSchema} from '../transport-response/FiltersFactory';
 import GrabLogInfoFactory, {GrabLogInfoSchema} from './GrabLogInfoFactory';
-import VacancyInfo from '../../model/vacancy/VacancyInfo';
+import GrabLogInfo from '../../model/grab-log/GrabLogInfo';
 
 export const GrabLogInfoCollectionSchema = YupObject({
     items: YupArray(GrabLogInfoSchema.required()).required(),
@@ -32,11 +32,11 @@ export default class GrabLogInfoCollectionFactory implements FactoryInterface<Gr
 
         const items = data.items
             ? data.items.map(item => new GrabLogInfoFactory().create(item as Yup.InferType<typeof GrabLogInfoSchema>))
-            : [] as VacancyInfo[];
+            : [] as GrabLogInfo[];
 
         return new GrabLogInfoCollection(
             items,
-            new PaginatorFactory().create(data.meta.paginator),
+            new PaginatorFactory().create(data.meta.paginator ?? PaginatorSchema.getDefault()),
             data.meta.filters ? new FiltersFactory().create(data.meta.filters) : null,
         );
     }

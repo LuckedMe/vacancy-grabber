@@ -29,7 +29,7 @@
                 <v-tabs-window v-model="tab" class="flex-fill">
                     <v-tabs-window-item value="one">
                         <v-sheet class="pa-5">
-                            <v-data-table-server></v-data-table-server>
+                            <v-data-table-server :items-length="0"></v-data-table-server>
                         </v-sheet>
                         <!--                        v-model:page="vacancyPageStore.filters.page as number"-->
                         <!--                        v-model:items-per-page="vacancyPageStore.filters.perPage as number"-->

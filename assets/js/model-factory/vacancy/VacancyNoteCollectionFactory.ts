@@ -36,7 +36,7 @@ export default class VacancyNoteCollectionFactory implements FactoryInterface<Va
 
         return new VacancyNoteCollection(
             items,
-            new PaginatorFactory().create(data.meta.paginator),
+            new PaginatorFactory().create(data.meta.paginator ?? PaginatorSchema.getDefault()),
             data.meta.filters ? new FiltersFactory().create(data.meta.filters) : null,
         );
     }

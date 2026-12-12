@@ -126,7 +126,7 @@
                 grabLogPageStore.items = data.items;
                 grabLogPageStore.paginator = data.paginator;
                 grabLogPageStore.availableSortBy = data.filters?.availableSortBy || [];
-                grabLogPageStore.availableFilters = {...grabLogPageStore.availableFilters.value, ...data.filters?.availableFilters ?? {}};
+                grabLogPageStore.availableFilters = {...grabLogPageStore.availableFilters, ...data.filters?.availableFilters ?? {}};
                 // update sort
                 grabLogPageStore.filters.sort = data.filters?.sort ?? null;
                 tableSortBy.value = grabLogPageStore.filters.sortBy;

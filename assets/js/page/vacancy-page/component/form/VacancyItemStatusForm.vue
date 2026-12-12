@@ -17,7 +17,7 @@
                     <v-col>
                         <v-autocomplete
                             v-model="formData.status"
-                            :rules="formRules.status as string[]"
+                            :rules="formRules.status"
                             :loading="loading"
                             :disabled="loading"
                             :items="itemsIsResumeStatusOptions"
@@ -52,7 +52,7 @@
     const form = useTemplateRef('form');
     const formView = ref(true);
     const formData = ref({
-        status: null as string || null,
+        status: null as string | null,
     });
     const formErrors = ref({
         message: null,
@@ -61,7 +61,7 @@
         },
     });
     const formRules = computed(() => ({
-        status: [() => formErrors.value.fields.status ?? null],
+        status: [() => formErrors.value.fields.status ?? true],
     }));
 
     onMounted(async () => {
@@ -82,8 +82,8 @@
     const onSubmit = async () => {
         loading.value = true;
         clearFormErrors(formErrors.value);
-        form.value.resetValidation();
-        const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         if (!formIsValid) {
             loading.value = true;
@@ -95,7 +95,7 @@
         const result = await handleApiResponse(vacancyPageStore.patch(props.id as string, data), formErrors.value);
 
         if (!result || formErrors.value.message) {
-            await form.value.validate();
+            await form.value?.validate();
             loading.value = false;
             return;
         }

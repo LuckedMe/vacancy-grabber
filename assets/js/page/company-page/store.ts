@@ -16,8 +16,8 @@ export const useCompanyPageStore = defineStore('company-page-store', () => {
     const errors = ref<ErrorValidation>(new ErrorValidation());
     const paginator = ref<Paginator>(new Paginator());
     const availableSortBy = ref<string[]>([] as string[]);
-    const availableFilters = ref < {} as object > ({} as object);
-    const appliedFilters = ref < {} as object > ({} as object);
+    const availableFilters = ref<object>({});
+    const appliedFilters = ref<object>({});
 
     // Getters
     const loading = computed(() => isLoading.value);

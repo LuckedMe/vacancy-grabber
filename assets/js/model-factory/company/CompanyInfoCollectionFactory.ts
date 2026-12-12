@@ -36,7 +36,7 @@ export default class CompanyInfoCollectionFactory implements FactoryInterface<Co
 
         return new CompanyInfoCollection(
             items,
-            new PaginatorFactory().create(data.meta.paginator),
+            new PaginatorFactory().create(data.meta.paginator ?? PaginatorSchema.getDefault()),
             data.meta.filters ? new FiltersFactory().create(data.meta.filters) : null,
         );
     }

@@ -19,7 +19,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="grabLogPageStore.filters.startDay"
-                            :rules="formRules.startDay as string[]"
+                            :rules="formRules.startDay"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -32,7 +32,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="grabLogPageStore.filters.endDay"
-                            :rules="formRules.endDay as string[]"
+                            :rules="formRules.endDay"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -45,7 +45,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-autocomplete
                             v-model="grabLogPageStore.filters.source"
-                            :rules="formRules.source as string[]"
+                            :rules="formRules.source"
                             :loading="loading"
                             :disabled="loading"
                             :items="sourceSummaryItems"
@@ -66,7 +66,7 @@
                     <v-col cols="auto" style="min-width: 200px;">
                         <v-text-field
                             v-model="grabLogPageStore.filters.query"
-                            :rules="formRules.query as string[]"
+                            :rules="formRules.query"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -124,7 +124,7 @@
 
     onMounted(async () => {
         parseErrorValidation(grabLogPageStore.errors, formErrors.value);
-        await form.value.validate();
+        await form.value?.validate();
 
         // load source
         await processApiResponse(sourcePageStore.loadSummary(), formErrors.value, new SourceSummaryCollectionFactory())
@@ -158,19 +158,19 @@
     });
 
     const formRules = computed(() => ({
-        query: [() => formErrors.value.fields.query ?? null],
-        viewed: [() => formErrors.value.fields.viewed ?? null],
-        startDay: [() => formErrors.value.fields.startDay ?? null],
-        endDay: [() => formErrors.value.fields.endDay ?? null],
+        query: [() => formErrors.value.fields.query ?? true],
+        viewed: [() => formErrors.value.fields.viewed ?? true],
+        startDay: [() => formErrors.value.fields.startDay ?? true],
+        endDay: [() => formErrors.value.fields.endDay ?? true],
 
-        source: [() => formErrors.value.fields.source ?? null],
+        source: [() => formErrors.value.fields.source ?? true],
     }));
 
     watch(
         () => grabLogPageStore.errors,
         async () => {
             parseErrorValidation(grabLogPageStore.errors, formErrors.value);
-            await form.value.validate();
+            await form.value?.validate();
         },
         {deep: true},
     );
@@ -181,16 +181,16 @@
     };
 
     const onUpdate = async () => {
-        form.value.resetValidation();
-        // const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        // const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         emit('filters:update');
     };
 
     const onSubmit = async () => {
         clearFormErrors(formErrors.value);
-        form.value.resetValidation();
-        const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         if (!formIsValid) {
             flashStore.addError({text: formErrors.value.message});

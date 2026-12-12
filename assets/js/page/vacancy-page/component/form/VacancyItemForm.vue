@@ -17,7 +17,7 @@
                     <v-col>
                         <v-text-field
                             v-model="formData.title"
-                            :rules="formRules.title as string[]"
+                            :rules="formRules.title"
                             :loading="loading"
                             :autofocus="true"
                             clearable
@@ -31,7 +31,7 @@
                     <v-col>
                         <v-text-field
                             v-model="formData.externalId"
-                            :rules="formRules.externalId as string[]"
+                            :rules="formRules.externalId"
                             :loading="loading"
                             clearable
                             label="External Id"
@@ -44,7 +44,7 @@
                     <v-col>
                         <v-textarea
                             v-model="formData.description"
-                            :rules="formRules.description as string[]"
+                            :rules="formRules.description"
                             :loading="loading"
                             clearable
                             label="Description"
@@ -57,7 +57,7 @@
                     <v-col>
                         <v-text-field
                             v-model="formData.url"
-                            :rules="formRules.url as string[]"
+                            :rules="formRules.url"
                             :loading="loading"
                             clearable
                             label="URL"
@@ -70,7 +70,7 @@
                     <v-col>
                         <v-text-field
                             v-model="formData.salary"
-                            :rules="formRules.salary as string[]"
+                            :rules="formRules.salary"
                             :loading="loading"
                             clearable
                             label="Salary"
@@ -83,7 +83,7 @@
                     <v-col>
                         <v-autocomplete
                             v-model="formData.sourceId"
-                            :rules="formRules.sourceId as string[]"
+                            :rules="formRules.sourceId"
                             :loading="loading"
                             :items="sourceSummaryItems"
                             item-value="id"
@@ -99,7 +99,7 @@
                     <v-col>
                         <v-autocomplete
                             v-model="formData.companyId"
-                            :rules="formRules.companyId as string[]"
+                            :rules="formRules.companyId"
                             :loading="loading"
                             :items="companySummaryItems"
                             item-value="id"
@@ -115,7 +115,7 @@
                     <v-col>
                         <v-select
                             v-model="formData.status"
-                            :rules="formRules.status as string[]"
+                            :rules="formRules.status"
                             :loading="loading"
                             :items="itemsIsResumeStatusOptions"
                             clearable
@@ -128,7 +128,7 @@
                     <v-col>
                         <v-select
                             v-model="formData.viewed"
-                            :rules="formRules.viewed as string[]"
+                            :rules="formRules.viewed"
                             :loading="loading"
                             :items="itemsViewedFormOptions"
                             clearable
@@ -141,7 +141,7 @@
                     <v-col>
                         <v-text-field
                             v-model="formData.resumeSentAt"
-                            :rules="formRules.resumeSentAt as string[]"
+                            :rules="formRules.resumeSentAt"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -155,7 +155,7 @@
                     <v-col>
                         <v-text-field
                             v-model="formData.deadLineAt"
-                            :rules="formRules.deadLineAt as string[]"
+                            :rules="formRules.deadLineAt"
                             :loading="loading"
                             :disabled="loading"
                             clearable
@@ -206,17 +206,17 @@
     const form = useTemplateRef('form');
     const formView = ref(true);
     const formData = ref({
-        title: null as string || null,
-        description: null as string || null,
-        externalId: null as string || null,
-        url: null as string || null,
-        salary: null as string || null,
-        sourceId: null as string || null,
-        companyId: null as string || null,
-        status: null as string || null,
-        viewed: null as boolean || false,
-        resumeSentAt: null as string || null,
-        deadLineAt: null as string || null,
+        title: null as string | null,
+        description: null as string | null,
+        externalId: null as string | null,
+        url: null as string | null,
+        salary: null as string | null,
+        sourceId: null as string | null,
+        companyId: null as string | null,
+        status: null as string | null,
+        viewed: false,
+        resumeSentAt: null as string | null,
+        deadLineAt: null as string | null,
     });
     const formErrors = ref({
         message: null,
@@ -235,17 +235,17 @@
         },
     });
     const formRules = computed(() => ({
-        title: [() => formErrors.value.fields.title ?? null],
-        description: [() => formErrors.value.fields.description ?? null],
-        externalId: [() => formErrors.value.fields.externalId ?? null],
-        url: [() => formErrors.value.fields.url ?? null],
-        salary: [() => formErrors.value.fields.salary ?? null],
-        sourceId: [() => formErrors.value.fields.sourceId ?? null],
-        companyId: [() => formErrors.value.fields.companyId ?? null],
-        status: [() => formErrors.value.fields.status ?? null],
-        viewed: [() => formErrors.value.fields.viewed ?? null],
-        resumeSentAt: [() => formErrors.value.fields.resumeSentAt ?? null],
-        deadLineAt: [() => formErrors.value.fields.deadLineAt ?? null],
+        title: [() => formErrors.value.fields.title ?? true],
+        description: [() => formErrors.value.fields.description ?? true],
+        externalId: [() => formErrors.value.fields.externalId ?? true],
+        url: [() => formErrors.value.fields.url ?? true],
+        salary: [() => formErrors.value.fields.salary ?? true],
+        sourceId: [() => formErrors.value.fields.sourceId ?? true],
+        companyId: [() => formErrors.value.fields.companyId ?? true],
+        status: [() => formErrors.value.fields.status ?? true],
+        viewed: [() => formErrors.value.fields.viewed ?? true],
+        resumeSentAt: [() => formErrors.value.fields.resumeSentAt ?? true],
+        deadLineAt: [() => formErrors.value.fields.deadLineAt ?? true],
     }));
 
     const sourceSummaryItems = ref([] as SourceSummary[]);
@@ -296,8 +296,8 @@
     const onSubmit = async () => {
         loading.value = true;
         clearFormErrors(formErrors.value);
-        form.value.resetValidation();
-        const {valid: formIsValid} = await form.value.validate();
+        form.value?.resetValidation();
+        const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
 
         if (!formIsValid) {
             loading.value = true;
@@ -312,7 +312,7 @@
             : await handleApiResponse(vacancyPageStore.create(data), formErrors.value);
 
         if (!result || formErrors.value.message) {
-            await form.value.validate();
+            await form.value?.validate();
             loading.value = false;
             scrollToFormFieldError();
             return;
