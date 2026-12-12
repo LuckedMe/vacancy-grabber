@@ -55,7 +55,8 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **Dashboards** with vacancy status and resume statistics.
 - **Web app** (Vue 3) on top of a REST API secured with JWT, plus a **Sonata admin** at `/admin`.
 - **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
-- **Contact us**: a public form that sends the message to admins and supervisors in Telegram and saves it in the CMS.
+- **CMS pages**: the homepage content and public pages such as `/contact-us` come from the CMS (any `/<slug>` that the CMS knows).
+- **Contact us**: a form embedded in the CMS page `/contact-us` that sends the message to admins and supervisors in Telegram and saves it in the CMS.
 - **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.
 - **Scheduled grabbing** by cron and **async processing** by a Symfony Messenger worker.
 
@@ -69,7 +70,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 | API auth | LexikJWTAuthenticationBundle, JWT refresh tokens | 3, 3 | login of the web app |
 | CAPTCHA | Cloudflare Turnstile | - | protects sign-up, "forgot password" and "contact us" |
 | Telegram | `luzrain/telegram-bot-bundle` | 2 | reports, bot commands (webhook), reset links |
-| CMS | `lucked-me/cms-client-bundle` | dev-main | homepage and contact page content, saved contact messages |
+| CMS | `lucked-me/cms-client-bundle` | dev-main | homepage content, CMS pages (`/<slug>`), saved contact messages |
 | Frontend | Vue, Vuetify, Pinia, TypeScript | 3, 4, 4, 6 | web app |
 | Frontend build | Webpack Encore, Sass, Yarn on Node.js | 7, 1, 24 | assets |
 | Tests | Codeception, Selenium | 5 | unit, api, web and browser tests |
@@ -129,7 +130,7 @@ Open <https://vacancy-grabber.local>. `make help` lists all documented make targ
 
 ### Demo user
 
-Create an active regular user `demo@example.com` with password `demo`. Running it again restores the account's name, password and active status; the live server runs it once a day.
+Create an active regular user `demo@example.com` with password `demo`, with two demo sources (DOU and Djinni, remote Unity vacancies) that are grabbed right away, so the command needs internet access. Running it again deletes the demo user with all its sources, vacancies, notes and grab logs and creates them anew; the live server runs it once a day.
 
 ```bash
 docker compose exec php-fpm php bin/console app-dev:create-demo-user
@@ -177,7 +178,7 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 | `TELEGRAM_API_TOKEN` | bot token (**secret**); empty switches Telegram off | empty |
 | `TELEGRAM_BOT_USERNAME` | bot name without `@`, for the "Connect Telegram" link; asked from Telegram when empty | empty |
 | `TELEGRAM_WEBHOOK_URL`, `TELEGRAM_WEBHOOK_SECRET` | where Telegram sends updates, and the secret it sends along (**secret**) | see [docs/telegram-webhook.md](docs/telegram-webhook.md) |
-| `LUCKED_ME_CMS_CLIENT_*` | CMS client: homepage and contact page content, saved contact messages (token and password are **secrets**) | see `.env` |
+| `LUCKED_ME_CMS_CLIENT_*` | CMS client: homepage content, CMS pages, saved contact messages (token and password are **secrets**) | see `.env` |
 | `LUCKED_ME_CMS_CLIENT_CACHING`, `LUCKED_ME_CMS_CLIENT_CACHE_DEFAULT_LIFETIME` | cache CMS content, and for how many seconds, see [CMS content cache](#cms-content-cache) | `true`, `86400` (1 day); `.env.prod.dist` has `2592000` (30 days) |
 | `COMPOSE_PROJECT_NAME`, `COMPOSE_PHP_VERSION`, `COMPOSE_USER_ID`, `COMPOSE_GROUP_ID` | Docker Compose settings; after changing the PHP version or user/group id run `make docker-build`. Details: [docs/docker-env.md](docs/docker-env.md) | `vacancy-grabber`, `8.4`, `1000`, `1000` |
 
@@ -234,6 +235,7 @@ Grabs from the admin and the console are not limited.
 | `/contact-us` | anyone | sends a message to admins and supervisors (CAPTCHA, at most 15 messages and 30 attempts per hour from one IP) |
 
 - **Approving a sign-up**: in the admin user list switch **Active** to yes. Filter by **Active: no** to see who is waiting. Admins with a linked Telegram chat get a message about each sign-up.
+- **Contact page**: `/contact-us` is a CMS page; its content in the CMS must contain `<contact-us-form></contact-us-form>`, where the form is shown. The form posts to `POST /api/cms/contact-us` (route `api.cms.contact_us`); a logged-in user's name, email and Telegram username are prefilled.
 - **Contact messages** go to every active admin and supervisor with a Telegram chat. If none of them gets it, the visitor sees an error. A delivered message is then [saved in the CMS](#contact-messages-in-the-cms); this application does not store it.
 - **Password reset** works only for users who pressed **Connect Telegram** on their profile. A chat ID typed in by an admin, or matched by username, gets notifications but no reset links. For everybody else, set a new password in the admin.
 
@@ -352,7 +354,7 @@ Presentation  ->  Infrastructure  ->  Application  ->  Domain
 | Infrastructure | `src/Infrastructure` | adapters implementing the ports: Doctrine repositories and XML mappings, Messenger, Telegram, Turnstile, source grabbers (`SourceGrabber`: Djinni, DOU) |
 | Presentation | `src/Presentation/<Module>` | REST controllers, Sonata admin, console commands, Telegram bot controllers |
 
-Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface` or `QueryHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.
+Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy; the Application layer also has Security (voters, CAPTCHA port) and Telegram. Code shared by modules, such as the CMS controllers and rate-limit listeners, is in `Shared`. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface` or `QueryHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.
 
 Other top-level folders: `assets/` (Vue + TypeScript), `templates/`, `translations/`, `migrations/`, `config/`, `bin/` (deploy and cron scripts), `docs/`, `tests/`.
 
@@ -434,6 +436,9 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | "Contact us" returns 500 in development after the Telegram message was sent | with `MESSENGER_TRANSPORT_DSN=sync://` the CMS is called during the request: make the CMS reachable, or use the `doctrine://` transport |
 | The homepage or contact page shows old or no CMS content | the content is cached, also when the CMS could not be reached: fix the CMS settings if needed, then [clear the cache](#cms-content-cache) |
 | "Too many grabs. Try again in ..." | the [grab limit](#grab-limit) is reached: wait, or raise `RATE_LIMIT_GRAB_MAX_REQUESTS` |
+| Contact form: "Too many messages. Try again in ..." (429) | more than `RATE_LIMIT_CONTACT_US_MAX_REQUESTS` requests from one IP in the interval, valid or not: wait, or raise the limit |
+| Contact form: "Too many messages from your address" (422) | 15 messages that passed the CAPTCHA were sent from one IP this hour (limiter `contact_us` in `config/packages/rate_limiter.yaml`) |
+| `/contact-us` shows the page text but no form | the CMS page content lacks `<contact-us-form></contact-us-form>` |
 | No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
 
 ## Documentation
@@ -448,7 +453,8 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |
 | [docs/ddd-structure-result.md](docs/ddd-structure-result.md) | result of the last DDD layer check |
-| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of the profile, sign-up, password reset and contact pages |
+| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of the profile, sign-up, password reset and contact pages and the Telegram one-time link |
+| [docs/superpowers/plans/](docs/superpowers/plans/) | implementation plans of the profile, sign-up, password reset and contact pages |
 
 ## License
 
