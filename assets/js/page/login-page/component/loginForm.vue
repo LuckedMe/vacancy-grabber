@@ -102,7 +102,7 @@
         const {valid: formIsValid} = await form.value.validate();
 
         if (!formIsValid) {
-            loading.value = true;
+            loading.value = false;
             return;
         }
 
