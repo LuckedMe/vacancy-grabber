@@ -445,6 +445,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 
 | File | Topic |
 |---|---|
+| [docs/AGENTS.md](docs/AGENTS.md) | rules for coding agents: Docker commands, DDD layers, conventions, tests (imported for Claude Code by `CLAUDE.md`) |
 | [docs/docker-env.md](docs/docker-env.md) | `COMPOSE_*` variables and how they are used |
 | [docs/telegram-notifications.md](docs/telegram-notifications.md) | bot token, chat IDs, async sending |
 | [docs/telegram-webhook.md](docs/telegram-webhook.md) | Telegram webhook and bot commands |
