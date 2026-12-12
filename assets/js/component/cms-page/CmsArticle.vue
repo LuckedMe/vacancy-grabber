@@ -42,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-    import AppHtml from '../../../component/general/AppHtml.vue';
+    import AppHtml from '../general/AppHtml.vue';
 
     defineOptions({inheritAttrs: false});
 

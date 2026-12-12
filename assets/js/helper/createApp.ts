@@ -18,6 +18,8 @@ import AppFlash from '../component/general/app-flash/AppFlash.vue';
 import AppRecursiveMenuItem from '../component/general/app-header/AppRecursiveMenuItem.vue';
 import {EventBus, events} from '../module/EventBus';
 import {useHeaderStore} from '../component/general/app-header/store';
+import CmsPage from '../component/cms-page/CmsPage.vue';
+import CmsArticle from '../component/cms-page/CmsArticle.vue';
 
 export default function createApp(components: object = {}, mount = '#app') {
     const locale = document.querySelector('html')?.getAttribute('lang') as string | null;
@@ -106,6 +108,10 @@ export default function createApp(components: object = {}, mount = '#app') {
                     AppAlert,
                     AppFlash,
                     AppRecursiveMenuItem,
+
+                    // define CMS components
+                    CmsPage,
+                    CmsArticle,
 
                     // define CMS Embed Components as async Components
                     ContactUsForm: defineAsyncComponent(() => import('../component/cms-embed/contact-us-form/ContactUsForm.vue')),
