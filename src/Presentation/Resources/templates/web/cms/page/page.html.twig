@@ -13,13 +13,17 @@
         :related-articles-title="{{ page?.relatedArticlesTitle | json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
         :related-articles="{{ page?.relatedArticles | json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
     >
-        <template #content>
-            {{ page?.content | raw }}
-        </template>
+        {% if page?.content %}
+            <template #content>
+                {{ page?.content | raw }}
+            </template>
+        {% endif %}
 
-        <template #sources>
-            {{ page?.sources | raw }}
-        </template>
+        {% if page?.sources %}
+            <template #sources>
+                {{ page?.sources | raw }}
+            </template>
+        {% endif %}
 
         {#        <template #related-articles> #}
         {#            {{ dump(page.relatedArticles) }} #}

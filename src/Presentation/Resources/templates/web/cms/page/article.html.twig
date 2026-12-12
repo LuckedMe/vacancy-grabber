@@ -13,17 +13,23 @@
         :image="{{ page?.image | json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
         :image-alt="{{ page?.imageAlt | json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
     >
-        <template #description>
-            {{ page?.description | raw }}
-        </template>
+        {% if page?.description %}
+            <template #description>
+                {{ page?.description | raw }}
+            </template>
+        {% endif %}
 
-        <template #content>
-            {{ page?.content | raw }}
-        </template>
+        {% if page?.content %}
+            <template #content>
+                {{ page?.content | raw }}
+            </template>
+        {% endif %}
 
-        <template #sources>
-            {{ page?.sources | raw }}
-        </template>
+        {% if page?.sources %}
+            <template #sources>
+                {{ page?.sources | raw }}
+            </template>
+        {% endif %}
 
     </cms-article>
 {% endblock %}
