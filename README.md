@@ -38,6 +38,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - [Configuration](#configuration)
 - [Usage](#usage)
 - [Accounts](#accounts)
+- [CMS pages and navigation](#cms-pages-and-navigation)
 - [Development](#development)
 - [Testing](#testing)
 - [Architecture](#architecture)
@@ -55,7 +56,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **Dashboards** with vacancy status and resume statistics.
 - **Web app** (Vue 3) on top of a REST API secured with JWT, plus a **Sonata admin** at `/admin`.
 - **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
-- **CMS pages**: the homepage content and public pages such as `/contact-us` come from the CMS (any `/<slug>` that the CMS knows).
+- **CMS pages and menu**: page texts, SEO fields and the main menu come from an external CMS; the menu has hover submenus on desktop and a tree menu on mobile. See [CMS pages and navigation](#cms-pages-and-navigation).
 - **Contact us**: a form embedded in the CMS page `/contact-us` that sends the message to admins and supervisors in Telegram and saves it in the CMS.
 - **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.
 - **Scheduled grabbing** by cron and **async processing** by a Symfony Messenger worker.
@@ -70,8 +71,9 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 | API auth | LexikJWTAuthenticationBundle, JWT refresh tokens | 3, 3 | login of the web app |
 | CAPTCHA | Cloudflare Turnstile | - | protects sign-up, "forgot password" and "contact us" |
 | Telegram | `luzrain/telegram-bot-bundle` | 2 | reports, bot commands (webhook), reset links |
-| CMS | `lucked-me/cms-client-bundle` | dev-main | homepage content, CMS pages (`/<slug>`), saved contact messages |
+| CMS | `lucked-me/cms-client-bundle` | dev-main | page content, main menu, CMS pages (`/<slug>`), saved contact messages |
 | Frontend | Vue, Vuetify, Pinia, TypeScript | 3, 4, 4, 6 | web app |
+| Charts | ApexCharts, `vue3-apexcharts` | 7, 1 | dashboard charts |
 | Frontend build | Webpack Encore, Sass, Yarn on Node.js | 7, 1, 24 | assets |
 | Tests | Codeception, Selenium | 5 | unit, api, web and browser tests |
 | Code style | PHP-CS-Fixer, ESLint | 3, 10 | linting |
@@ -239,6 +241,35 @@ Grabs from the admin and the console are not limited.
 - **Contact messages** go to every active admin and supervisor with a Telegram chat. If none of them gets it, the visitor sees an error. A delivered message is then [saved in the CMS](#contact-messages-in-the-cms); this application does not store it.
 - **Password reset** works only for users who pressed **Connect Telegram** on their profile. A chat ID typed in by an admin, or matched by username, gets notifications but no reset links. For everybody else, set a new password in the admin.
 
+## CMS pages and navigation
+
+The texts of the site live in an external CMS, read through `lucked-me/cms-client-bundle` (`LUCKED_ME_CMS_CLIENT_*`, see [Configuration](#configuration)). Each web page asks the CMS for the page with a fixed slug:
+
+| URL | CMS slug |
+|---|---|
+| `/` | `homepage` |
+| `/dashboard`, `/vacancies`, `/sources`, `/notes`, `/companies`, `/grab-logs` | the path without `/` |
+| `/auth/register`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/profile` | `auth-register`, `auth-forgot-password`, `auth-reset-password`, `auth-profile` |
+| `/<slug>` | `<slug>` (`CmsController`) |
+
+Of the `/<slug>` pages, `/about-us`, `/contact-us` and `/article-*` are public; the others need a login (`access_control` in `config/packages/security.yaml`).
+
+The top bar shows the CMS **main navigation**. Items that lead to `/dashboard`, `/vacancies`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
+
+Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site.
+
+### Contact messages in the CMS
+
+After a contact message is delivered in Telegram, `PostContactCommand` goes to the `queue_standard_priority` transport and the `worker` posts the name, email, Telegram username and message to the CMS. A failed request is retried like a Telegram delivery, then moved to the `failed` transport.
+
+### CMS content cache
+
+Content from the CMS (pages and menu) is cached, in production for 30 days with the value from `.env.prod.dist`. After editing a page in the CMS, clear the cache. The request needs the site token (`LUCKED_ME_CMS_CLIENT_SITE_TOKEN`); replace the host for production:
+
+```bash
+curl -X POST -H "X-API-KEY: <site token>" https://vacancy-grabber.local/lucked-me-cms-client/cache-clear
+```
+
 ## Development
 
 ### Make targets
@@ -292,7 +323,7 @@ Generate with `bin/console doctrine:migrations:diff`, then format the file with 
 | Unit | `make test-unit` | Domain and Application classes, no framework, no database |
 | Api | `make test-api` | REST API (`/api/...`) on the test database, JSON-schema checks in `tests/_data/schemas` |
 | Web | `make test-web` | server-rendered pages and redirects |
-| Acceptance | `make test-acceptance` | browser tests in the `selenium` container (watch at <http://localhost:7900>); filter with `make test-acceptance ARGS="LoginPageCest"` |
+| Acceptance | `make test-acceptance` | browser tests in the `selenium` container (watch at <http://localhost:7900>); filter with `make test-acceptance ARGS="SecurityPageCest"` |
 
 `make test` runs everything **except** acceptance (unit, api, web). `make test-coverage` and `make test-coverage-html` (report in `tests/_output/coverage`) build coverage reports.
 
@@ -356,9 +387,19 @@ Presentation  ->  Infrastructure  ->  Application  ->  Domain
 | Infrastructure | `src/Infrastructure` | adapters implementing the ports: Doctrine repositories and XML mappings, Messenger, Telegram, Turnstile, source grabbers (`SourceGrabber`: Djinni, DOU) |
 | Presentation | `src/Presentation/<Module>` | REST controllers, Sonata admin, console commands, Telegram bot controllers |
 
-Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy; the Application layer also has Security (voters, CAPTCHA port) and Telegram. Code shared by modules, such as the CMS controllers and rate-limit listeners, is in `Shared`. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface` or `QueryHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.
+Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy; the Application layer also has Security (voters, CAPTCHA port) and Telegram. Code shared by modules, such as the CMS controllers and rate-limit listeners, is in `Shared`. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface`, `QueryHandlerInterface` or `EventHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.
 
-Other top-level folders: `assets/` (Vue + TypeScript), `templates/`, `translations/`, `migrations/`, `config/`, `bin/` (deploy and cron scripts), `docs/`, `tests/`.
+```text
+assets/       Vue + TypeScript: component/, page/ (one Webpack entry per page), helper/, module/
+bin/          console, deploy and cron scripts
+config/       Symfony configuration
+docs/         guides, CMS page drafts, design notes
+migrations/   Doctrine migrations
+src/          Domain/, Application/, Infrastructure/, Presentation/
+templates/    base layout (module templates are in src/Presentation/<Module>/Resources)
+tests/        Codeception suites, fakes and factories
+translations/ translation files
+```
 
 The layer rules are enforced by a script that runs on the host:
 
@@ -381,18 +422,6 @@ Messages are sent **asynchronously**: `SendTelegramNotificationAsyncCommand($cha
 The bot also sends [password reset links](#accounts) and tells admins about new sign-ups.
 
 More: [docs/telegram-notifications.md](docs/telegram-notifications.md) (token, chat IDs, async sending) and [docs/telegram-webhook.md](docs/telegram-webhook.md) (webhook, bot commands).
-
-### Contact messages in the CMS
-
-After a contact message is delivered in Telegram, `PostContactCommand` goes to the `queue_standard_priority` transport and the `worker` posts the name, email, Telegram username and message to the CMS. A failed request is retried like a Telegram delivery, then moved to the `failed` transport.
-
-### CMS content cache
-
-The homepage and contact page content from the CMS is cached, in production for 30 days with the value from `.env.prod.dist`. After editing a page in the CMS, clear the cache. The request needs the site token (`LUCKED_ME_CMS_CLIENT_SITE_TOKEN`); replace the host for production:
-
-```bash
-curl -X POST -H "X-API-KEY: <site token>" https://vacancy-grabber.local/lucked-me-cms-client/cache-clear
-```
 
 ## Scheduled grabbing
 
@@ -436,10 +465,11 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | No password reset link arrives | the user never pressed **Connect Telegram**, the account is inactive, already got 3 links this hour, or the `worker` is not running |
 | Contact messages arrive in Telegram but not in the CMS | check the `LUCKED_ME_CMS_CLIENT_*` values, that the `worker` is running, and `bin/console messenger:failed:show` |
 | "Contact us" returns 500 in development after the Telegram message was sent | with `MESSENGER_TRANSPORT_DSN=sync://` the CMS is called during the request: make the CMS reachable, or use the `doctrine://` transport |
-| The homepage or contact page shows old or no CMS content | the content is cached, also when the CMS could not be reached: fix the CMS settings if needed, then [clear the cache](#cms-content-cache) |
+| A page or the menu shows old or no CMS content | the content is cached, also when the CMS could not be reached: fix the CMS settings if needed, then [clear the cache](#cms-content-cache) |
 | "Too many grabs. Try again in ..." | the [grab limit](#grab-limit) is reached: wait, or raise `RATE_LIMIT_GRAB_MAX_REQUESTS` |
 | Contact form: "Too many messages. Try again in ..." (429) | more than `RATE_LIMIT_CONTACT_US_MAX_REQUESTS` requests from one IP in the interval, valid or not: wait, or raise the limit |
 | Contact form: "Too many messages from your address" (422) | 15 messages that passed the CAPTCHA were sent from one IP this hour (limiter `contact_us` in `config/packages/rate_limiter.yaml`) |
+| The top bar has no menu | the CMS site has no main navigation, or it was cached while the CMS was unreachable: then [clear the cache](#cms-content-cache) |
 | `/contact-us` shows the page text but no form | the CMS page content lacks `<contact-us-form></contact-us-form>` |
 | No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
 
@@ -452,6 +482,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/telegram-notifications.md](docs/telegram-notifications.md) | bot token, chat IDs, async sending |
 | [docs/telegram-webhook.md](docs/telegram-webhook.md) | Telegram webhook and bot commands |
 | [docs/crontab.md](docs/crontab.md) | scheduled grabbing on the server |
+| [docs/pages/](docs/pages/README.md) | drafts and authoring rules of the CMS pages |
 | [docs/deploy.md](docs/deploy.md) | production deploy |
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |

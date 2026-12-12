@@ -25,6 +25,8 @@ stack.
   is no `composer install` or `cache:clear` step on the server.
 - `.env.prod.local` is read when a container is **created**. Changing it requires `make prod-up` (recreate), a
   restart is not enough for a new value to be applied.
+- Page texts and the main menu are **not** part of a deploy: they come from the external CMS and are cached by the
+  application. See "Release notes: CMS pages and menu".
 - Data survives a deploy: the database is in the `mysql-data` volume, JWT keys in the `jwt` volume.
 
 ## Deploy script (recommended)
@@ -49,7 +51,8 @@ What it does, in order:
    pull) -> it warns and rebuilds. `--force` rebuilds anyway, e.g. after a change of `.env.prod.local`.
 3. **Compares `.env.prod.dist` with `.env.prod.local`** and stops, **before** anything is changed, when a variable
    is missing (it lists the names; add them and run again). It only warns, and goes on, when the `TURNSTILE_*` keys
-   are empty or `DEFAULT_URI` does not start with `https://`.
+   are empty, `DEFAULT_URI` does not start with `https://`, or a `LUCKED_ME_CMS_CLIENT_*` connection value is empty
+   or still the placeholder.
 4. **Backs up the database** with `BACKUP_SCRIPT`, only when the release contains files in `migrations/`
    (`--no-backup` skips it).
 5. `git pull --ff-only`, then `make prod-up` (`docker compose up -d --build --remove-orphans`).
@@ -205,6 +208,7 @@ cd /home/dad/workspace/www/vacancy-grabber && git pull && make prod-up && make p
 | `.env.prod.dist` (new variable) | add it to `.env.prod.local`, then `make prod-up` |
 | Only `.env.prod.local` | `make prod-up` (recreates the containers with the new env) |
 | `docker-compose.prod.yaml` / `Dockerfile` | `make prod-up` |
+| A page or the menu in the CMS | no deploy: clear the CMS cache (see "Release notes: CMS pages and menu") |
 | A new CLI command to run on a schedule | add it to the crontab, see `docs/crontab.md` |
 | `.docker/mysql/config/mysqld.cnf` | `make prod-up`, then `docker compose ... restart mysql` |
 
@@ -291,6 +295,24 @@ Only users who connected Telegram themselves get a link: **everybody, you includ
 (or "Connect another chat") on the profile page once**, even if notifications already reach them. For anybody else,
 set a new password in the admin.
 
+## Release notes: CMS pages and menu
+
+The releases in which the web pages and the top menu take their content from the CMS need, besides the standard
+steps:
+
+1. **CMS connection in `.env.prod.local`**, before `make prod-up`: `LUCKED_ME_CMS_CLIENT_SITE_ID`, `_SITE_TOKEN`,
+   `_CLIENT_USERNAME`, `_CLIENT_PASSWORD`, `_API_AUTH_URL` and `_API_CONTENT_URL`. The values in `.env.prod.dist`
+   are placeholders.
+2. **Pages in the CMS** with the slugs listed in the [README](../README.md#cms-pages-and-navigation). The homepage
+   is asked for as `homepage`. Drafts of the public pages are in [pages/](pages/README.md).
+3. **Main navigation** in the CMS site: it is the menu in the top bar.
+4. **After editing anything in the CMS**, clear the cache (no deploy needed; the token is
+   `LUCKED_ME_CMS_CLIENT_SITE_TOKEN`):
+
+   ```bash
+   curl -X POST -H "X-API-KEY: <site token>" https://vacancy-grabber.lucked.me/lucked-me-cms-client/cache-clear
+   ```
+
 ## Rollback
 
 If the new version is broken:
@@ -326,6 +348,7 @@ return to it: `git checkout main && git pull && make prod-up && make prod-migrat
 | `no space left on device` | `docker image prune -f`; if still short, `docker builder prune -f` (the next build is slow) |
 | `yarn install` fails with a network timeout | Run `make prod-up` again, the yarn cache is kept between builds |
 | Sign-up or "forgot password" always fails the human check | `TURNSTILE_*` keys empty or wrong in `.env.prod.local`, or the domain is missing in the Turnstile widget; fix and `make prod-up` |
+| Pages are empty or the top menu is missing | Wrong `LUCKED_ME_CMS_CLIENT_*` values, or no such page in the CMS; fix it, `make prod-up` if `.env.prod.local` changed, then clear the CMS cache |
 | No password reset link arrives | The user never pressed **Connect Telegram**, the account is inactive, or the `worker` is not running |
 | 500 after deploy, log mentions an unknown column | `make prod-migrate` was not run |
 | 500, log mentions an environment variable not found | New variable missing in `.env.prod.local`, add it and `make prod-up` |

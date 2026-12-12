@@ -170,6 +170,14 @@ main() {
     if [[ "$(env_get DEFAULT_URI)" != https://* ]]; then
         warn "DEFAULT_URI does not start with https://: password reset links are built from it"
     fi
+    # page texts and the main menu come from the CMS: without it the pages are empty
+    local name value
+    for name in SITE_ID SITE_TOKEN CLIENT_USERNAME CLIENT_PASSWORD API_AUTH_URL API_CONTENT_URL; do
+        value="$(env_get "LUCKED_ME_CMS_CLIENT_${name}")"
+        if [[ -z "${value}" || "${value}" == '!ChangeMe!' || "${value}" == *cms-admin.local* ]]; then
+            warn "LUCKED_ME_CMS_CLIENT_${name} is empty or still the placeholder: pages and menu from the CMS will be missing"
+        fi
+    done
 
     # --- 3. backup before the migrations ----------------------------------------------------------------------
     if [[ "${MIGRATIONS}" -gt 0 && ${BACKUP} -eq 1 ]]; then
