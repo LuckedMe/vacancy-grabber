@@ -1,6 +1,28 @@
 {% extends 'base.html.twig' %}
 {% import '@general_templates/web/macros/navigation-drawer.html.twig' as functions %}
 
+
+{%- block before_head_end -%}
+    {% if app.environment == 'prod' and ga_tag_manager_id is not empty %}
+        <!-- Google Tag Manager -->
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+        </script>
+        <script async src="https://www.googletagmanager.com/gtm.js?id={{ ga_tag_manager_id }}"></script>
+        <!-- End Google Tag Manager -->
+    {% endif %}
+{%- endblock -%}
+
+{%- block after_body_start -%}
+    {% if app.environment == 'prod' and ga_tag_manager_id is not empty %}
+        <!-- Google tag (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ ga_tag_manager_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    {% endif %}
+{%- endblock -%}
+
+
 {%- block body -%}
 
     <div id="app">

@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace App\Presentation\User\ControllerRequest\Api;
+namespace App\Presentation\Shared\ControllerRequest;
 
-use App\Presentation\Shared\ControllerRequest\ControllerRequestInterface;
 use App\Presentation\Shared\ControllerRequestModifier\StripTagsModifier;
 use App\Presentation\Shared\ControllerRequestModifier\TrimModifier;
 use Symfony\Component\Serializer\Attribute\SerializedName;

@@ -126,10 +126,12 @@ security:
         - { path: '^/admin', roles: ROLE_ADMIN }
         - { path: '^/api/doc', roles: ROLE_API_DOC }
         - { path: '^/api/auth/(login|refresh-token|register|forgot-password|reset-password)', roles: PUBLIC_ACCESS }
-        - { path: '^/api/contact-us$', roles: PUBLIC_ACCESS }
+        - { path: '^/api/cms', roles: PUBLIC_ACCESS }
         - { path: '^/api', roles: IS_AUTHENTICATED_FULLY }
         - { path: '^/auth/(login|forgot-password|reset-password|register)', roles: PUBLIC_ACCESS }
+        - { path: '^/about-us$', roles: PUBLIC_ACCESS }
         - { path: '^/contact-us$', roles: PUBLIC_ACCESS }
+        - { path: '^/article-.*', roles: PUBLIC_ACCESS }
         - { path: '^/$', roles: PUBLIC_ACCESS }
         - { path: '^/',  roles: ROLE_USER }
 

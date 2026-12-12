@@ -63,7 +63,6 @@
                 ></v-app-bar-nav-icon>
             </template>
         </v-tooltip>
-
     </v-app-bar>
 
     <v-navigation-drawer

@@ -7,16 +7,59 @@ namespace App\Tests\Support\Fake;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
+use function json_encode;
+use function parse_url;
+use function preg_match;
+use function str_ends_with;
+
+use const PHP_URL_PATH;
+
 /**
- * Answers both the login and the content requests of the CMS client.
+ * Answers the login, site and page requests of the CMS client.
  */
 final class FakeCmsHttpClient extends MockHttpClient
 {
+    private const string BASE_URI = 'https://cms.test/';
+
+    /**
+     * CMS pages by slug, as the CMS API returns them.
+     */
+    private const array PAGES = [
+        'contact-us' => [
+            'id'      => '1',
+            'slug'    => 'contact-us',
+            'type'    => 'page',
+            'title'   => 'Contact us',
+            'content' => '<contact-us-form></contact-us-form>',
+        ],
+    ];
+
     public function __construct()
     {
         parent::__construct(
-            static fn (): MockResponse => new MockResponse('{"token":"t","refresh_token":"r","refresh_token_expiration":2000000000}'),
-            'https://cms.test/',
+            static function (string $method, string $url): MockResponse {
+                // the real base URIs from the config are kept, so only the end of the path is matched
+                $path = (string) parse_url($url, PHP_URL_PATH);
+
+                return match (true) {
+                    str_ends_with($path, '/login')                    => self::json(['token' => 't', 'refresh_token' => 'r', 'refresh_token_expiration' => 2000000000]),
+                    $method === 'POST'                                => self::json([], 201),
+                    (bool) preg_match('#/pages/([^/]+)$#', $path, $m) => isset(self::PAGES[$m[1]]) ? self::json(self::PAGES[$m[1]]) : self::notFound(),
+                    str_ends_with($path, '/')                         => self::json(['domain' => 'vacancy-grabber.test', 'title' => 'Vacancy Grabber', 'homepage' => 'home']),
+                    default                                           => self::notFound(),
+                };
+            },
+            self::BASE_URI,
         );
+    }
+
+    private static function json(array $data, int $code = 200): MockResponse
+    {
+        return new MockResponse((string) json_encode($data), ['http_code' => $code]);
+    }
+
+    private static function notFound(): MockResponse
+    {
+        return self::json(['message' => 'Not Found'], 404);
     }
 }

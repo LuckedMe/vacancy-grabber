@@ -46,6 +46,11 @@ framework:
             policy: fixed_window
             limit: 15
             interval: '1 hour'
+        # every POST to the contact form API, per IP, counted before the CAPTCHA and validation
+        contact_us_request:
+            policy: fixed_window
+            limit: '%env(int:RATE_LIMIT_CONTACT_US_MAX_REQUESTS)%'
+            interval: '%env(string:RATE_LIMIT_CONTACT_US_INTERVAL)%'
         # grabs started by one user, from the web app or Telegram
         grab:
             policy: fixed_window

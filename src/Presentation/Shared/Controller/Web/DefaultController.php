@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Presentation\Shared\Controller;
+namespace App\Presentation\Shared\Controller\Web;
 
 use LuckedMe\CmsClientBundle\Service\PageService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,7 +17,7 @@ class DefaultController extends AbstractController
         options: ['expose' => true],
         methods: ['GET'],
     )]
-    public function index(PageService $pageService): Response
+    public function __invoke(PageService $pageService): Response
     {
         if ($this->getUser()) {
             return $this->redirectToRoute('web.dashboard');

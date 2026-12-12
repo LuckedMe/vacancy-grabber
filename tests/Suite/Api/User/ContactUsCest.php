@@ -108,11 +108,25 @@ class ContactUsCest
         $I->seeResponseContains('Too many messages');
     }
 
+    public function twentyFirstRequestWithinAnHourIsRefused(ApiTester $I): void
+    {
+        // every request counts, also an invalid one (RATE_LIMIT_CONTACT_US_MAX_REQUESTS=20 in .env.test)
+        for ($i = 1; $i <= 20; $i++) {
+            $this->send($I, ['name' => ''], HttpCode::UNPROCESSABLE_ENTITY);
+        }
+
+        $this->send($I, [], HttpCode::TOO_MANY_REQUESTS);
+        $I->seeResponseContains('Too many messages. Try again in 60 minutes.');
+        $I->seeHttpHeaderOnce('Retry-After');
+    }
+
     public function pageIsPublic(ApiTester $I): void
     {
         $I->sendGet('/contact-us');
         $I->seeResponseCodeIs(HttpCode::OK);
-        $I->seeResponseContains('contact-us-page');
+        $I->seeResponseContains('<contact-us-form></contact-us-form>');
+        $I->seeResponseContains('data-turnstile-site-key="1x00000000000000000000AA"');
+        $I->seeResponseContains('data-user-email=""');
     }
 
     public function pageIsPrefilledForALoggedInUser(ApiTester $I): void
@@ -127,14 +141,14 @@ class ContactUsCest
 
         $I->sendGet('/contact-us');
         $I->seeResponseCodeIs(HttpCode::OK);
-        $I->seeResponseContains('email="me@example.com"');
-        $I->seeResponseContains('name="Max Moe"');
-        $I->seeResponseContains('telegram-username="max_moe"');
+        $I->seeResponseContains('data-user-email="me@example.com"');
+        $I->seeResponseContains('data-user-name="Max Moe"');
+        $I->seeResponseContains('data-user-telegram-username="max_moe"');
     }
 
     private function send(ApiTester $I, array $override, int $expectedCode): void
     {
-        $I->assertJsonRequest(url: '/api/contact-us', method: 'POST', expectedCode: $expectedCode, data: array_merge([
+        $I->assertJsonRequest(url: '/api/cms/contact-us', method: 'POST', expectedCode: $expectedCode, data: array_merge([
             'name'          => 'Ann Lee',
             'email'         => 'ann@example.com',
             'message'       => "Hello <b>there</b>\nSecond line",

@@ -9,3 +9,8 @@
 
 controllers:
     resource: routing.controllers
+
+# must be always last
+cms_routes:
+    resource: ../src/Presentation/Shared/Controller/Web/CmsController.php
+    type: attribute

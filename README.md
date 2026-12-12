@@ -172,6 +172,7 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 | `JWT_TOKEN_TTL` | access token lifetime, seconds | `604800` (7 days) |
 | `RATE_LIMIT_*` | admin login, API login and API request limits | see `.env` |
 | `RATE_LIMIT_GRAB_MAX_REQUESTS`, `RATE_LIMIT_GRAB_INTERVAL` | grabs one user may start in the interval, from the web app and Telegram together | `2`, `15 minutes` |
+| `RATE_LIMIT_CONTACT_US_MAX_REQUESTS`, `RATE_LIMIT_CONTACT_US_INTERVAL` | contact form requests from one IP in the interval, counted before the CAPTCHA; above it the API answers 429 | `30`, `1 hour` |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile keys (the second is **secret**); sign-up, "forgot password" and "contact us" are refused while empty | empty; for development use the test keys from [Quick start](#quick-start) |
 | `TELEGRAM_API_TOKEN` | bot token (**secret**); empty switches Telegram off | empty |
 | `TELEGRAM_BOT_USERNAME` | bot name without `@`, for the "Connect Telegram" link; asked from Telegram when empty | empty |
@@ -230,7 +231,7 @@ Grabs from the admin and the console are not limited.
 | `/auth/forgot-password` | anyone | asks the bot to send a reset link |
 | `/auth/reset-password` | holder of a link | sets a new password; the link works once, for 30 minutes |
 | `/auth/profile` | logged-in user | name, email, Telegram settings, **Connect Telegram** |
-| `/contact-us` | anyone | sends a message to admins and supervisors (CAPTCHA, at most 15 per hour from one IP) |
+| `/contact-us` | anyone | sends a message to admins and supervisors (CAPTCHA, at most 15 messages and 30 attempts per hour from one IP) |
 
 - **Approving a sign-up**: in the admin user list switch **Active** to yes. Filter by **Active: no** to see who is waiting. Admins with a linked Telegram chat get a message about each sign-up.
 - **Contact messages** go to every active admin and supervisor with a Telegram chat. If none of them gets it, the visitor sees an error. A delivered message is then [saved in the CMS](#contact-messages-in-the-cms); this application does not store it.
@@ -297,7 +298,7 @@ Generate with `bin/console doctrine:migrations:diff`, then format the file with 
 - `config/jwt/` needs a keypair (`make jwt-keys`). With a passphrase-protected key put `JWT_PASSPHRASE` into **both** `.env.local` and `.env.test.local`; otherwise login returns 500.
 - The test environment uses `MESSENGER_TRANSPORT_DSN=sync://`, so async messages are handled immediately.
 - Tests never call Cloudflare, Telegram or the CMS: they use the fakes in `tests/Support/Fake/`.
-- Login, API and grab rate limits are raised in `.env.test` (`RATE_LIMIT_*`).
+- Login, API, grab and contact form rate limits are set in `.env.test` (`RATE_LIMIT_*`).
 
 ### Run a single test method
 

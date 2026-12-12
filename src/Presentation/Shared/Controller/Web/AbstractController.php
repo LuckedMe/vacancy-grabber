@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Presentation\Shared\Controller;
+namespace App\Presentation\Shared\Controller\Web;
 
 use Carbon\Carbon;
 use SplFileInfo;

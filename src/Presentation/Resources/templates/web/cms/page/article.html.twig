@@ -1,0 +1,29 @@
+{% extends '@general_templates/web/cms/layout.cms.html.twig' %}
+{# @var \LuckedMe\CmsClientBundle\DTO\Data\SiteDTO site #}
+{# @var \LuckedMe\CmsClientBundle\DTO\Data\Page\ArticleDetailsDTO page #}
+
+
+{% block content %}
+    <cms-article
+        data-turnstile-site-key="{{ turnstile_site_key }}"
+        data-user-name="{{ app.user?.user?.fullName }}"
+        data-user-email="{{ app.user?.user?.email }}"
+        data-user-telegram-username="{{ app.user?.user?.telegramUsername }}"
+        :title="{{ page?.title | json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
+        :image="{{ page?.image | json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
+        :image-alt="{{ page?.imageAlt | json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
+    >
+        <template #description>
+            {{ page?.description | raw }}
+        </template>
+
+        <template #content>
+            {{ page?.content | raw }}
+        </template>
+
+        <template #sources>
+            {{ page?.sources | raw }}
+        </template>
+
+    </cms-article>
+{% endblock %}

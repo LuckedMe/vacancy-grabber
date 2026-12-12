@@ -7,7 +7,7 @@ export default class Page {
         public readonly title: string | null = null,
         public readonly content: string | null = null,
         public readonly relatedArticlesTitle: string | null = null,
-        //public readonly relatedArticles: string | null = null,
+        public readonly relatedArticles: [] | [],
         public readonly sources: string | null = null,
         public readonly redirect: string | null = null,
         public readonly codeBlock: string | null = null,

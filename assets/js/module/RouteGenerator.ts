@@ -70,7 +70,7 @@ export default {
     },
 
     contactUs(): string {
-        return RouteGenerator.generate('web.contact_us', {});
+        return RouteGenerator.generate('web.cms', {slug: 'contact-us'});
     },
 
     forgotPasswordUrl(): string {

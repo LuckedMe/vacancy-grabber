@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Presentation\User\Controller\Api;
+namespace App\Presentation\Shared\Controller\Api\Cms;
 
 use App\Application\Shared\Bus\MessageBus;
 use App\Application\User\Message\Command\SendContactMessageCommand;
 use App\Presentation\Shared\ApiDocTag;
-use App\Presentation\User\ControllerRequest\Api\ContactUsRequest;
+use App\Presentation\Shared\ControllerRequest\ContactUsRequest;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -19,8 +19,8 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ContactUsController extends AbstractController
 {
     #[Route(
-        path: '/api/contact-us',
-        name: 'api.contact_us',
+        path: '/api/cms/contact-us',
+        name: 'api.cms.contact_us',
         options: ['expose' => true],
         methods: ['POST']
     )]
@@ -29,7 +29,8 @@ final class ContactUsController extends AbstractController
     #[OA\Response(response: Response::HTTP_CREATED, description: 'The message reached at least one administrator')]
     #[OA\Response(ref: '#/components/responses/error', response: Response::HTTP_UNPROCESSABLE_ENTITY)]
     #[OA\Response(ref: '#/components/responses/invalid_json', response: Response::HTTP_BAD_REQUEST)]
-    #[OA\Tag(name: ApiDocTag::CONTACT_US)]
+    #[OA\Response(response: Response::HTTP_TOO_MANY_REQUESTS, description: 'Too many requests from this IP, see the Retry-After header')]
+    #[OA\Tag(name: ApiDocTag::CMS)]
     public function __invoke(
         ContactUsRequest $request,
         Request $httpRequest,

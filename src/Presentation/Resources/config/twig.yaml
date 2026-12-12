@@ -1,3 +1,5 @@
 twig:
+    globals:
+        ga_tag_manager_id: '%env(default::GA_TAG_MANAGER_ID)%'
     paths:
         '%kernel.project_dir%/src/Presentation/Resources/templates': general_templates

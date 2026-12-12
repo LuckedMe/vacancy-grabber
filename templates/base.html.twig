@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Welcome!{% endblock %}</title>
+    <title>{%- block title -%}Welcome!{%- endblock -%}</title>
+
+    {% block seo %}
+    {% endblock %}
 
     {% block stylesheets %}
         {{ encore_entry_link_tags('css/main') }}
@@ -13,9 +16,17 @@
         {# {{ encore_entry_script_tags('app') }} #}
     {% endblock %}
 
+    {%- block before_head_end -%}
+    {% endblock %}
 </head>
 <body>
+{% block after_body_start %}
+{% endblock %}
+
 {% block body %}
+{% endblock %}
+
+{% block before_body_end %}
 {% endblock %}
 </body>
 </html>
