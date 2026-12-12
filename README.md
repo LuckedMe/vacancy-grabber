@@ -252,7 +252,7 @@ Grabs from the admin and the console are not limited.
 | | `make migrate` | Doctrine migrations for the dev **and** the test database |
 | | `make cache-clear` | clear the Symfony cache (dev and test) |
 | | `make jwt-keys` | generate the JWT keypair (one-time) |
-| | `make lint` `lint-fix` | PHP-CS-Fixer check / fix |
+| | `make lint` `lint-fix` | PHP-CS-Fixer check (plus `yarn type-check`) / fix |
 | Frontend | `make yarn-install` `yarn-dev` `yarn-watch` `yarn-build` | install packages, build for dev, watch, build for production |
 | | `make yarn-lint` `yarn-lint-fix` | ESLint check / fix |
 | | `make yarn-type-check` | TypeScript check of `assets/js` with `vue-tsc`; the build only transpiles and does not check types |
@@ -273,7 +273,7 @@ Restart the command after changing a handler.
 ### Code style
 
 ```bash
-make lint          # check (composer run lint inside the container)
+make lint          # check (composer run lint inside the container, then yarn type-check)
 make lint-fix      # fix
 make yarn-lint     # frontend
 make yarn-type-check   # frontend types (vue-tsc)

@@ -105,8 +105,9 @@ test-coverage: ## Run all suites with HTML coverage
 test-coverage-html: ## Run all suites except acceptance and web with HTML coverage (tests/_output/coverage)
 	$(PHP) composer run test:coverage-html
 
-lint:
+lint: ## PHP-CS-Fixer check, then the frontend type check
 	$(PHP) composer run lint
+	$(NODE) yarn run type-check
 
 lint-fix:
 	$(PHP) composer run lint:fix

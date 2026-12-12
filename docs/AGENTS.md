@@ -99,7 +99,7 @@ docker compose exec -T php-fpm ./vendor/bin/codecept run api User/ContactUsCest:
 ## Code style
 
 ```bash
-make lint        # PHP-CS-Fixer check (composer run lint), config .php-cs-fixer.php on top of @Symfony
+make lint        # PHP-CS-Fixer check (composer run lint, config .php-cs-fixer.php on top of @Symfony), then yarn type-check
 make lint-fix    # fix
 make yarn-lint   # ESLint for assets/
 make yarn-type-check   # vue-tsc; the webpack build only transpiles TypeScript and never reports type errors
