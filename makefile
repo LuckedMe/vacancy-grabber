@@ -135,6 +135,9 @@ yarn-lint:
 yarn-lint-fix:
 	$(NODE) yarn run lint:fix
 
+yarn-type-check: ## Type-check the frontend (vue-tsc), the build itself does not
+	$(NODE) yarn run type-check
+
 ## --- Production (VPS) -------------------------------------------------------
 
 PROD     = docker compose -f docker-compose.prod.yaml --env-file .env.prod.local

@@ -102,6 +102,7 @@ docker compose exec -T php-fpm ./vendor/bin/codecept run api User/ContactUsCest:
 make lint        # PHP-CS-Fixer check (composer run lint), config .php-cs-fixer.php on top of @Symfony
 make lint-fix    # fix
 make yarn-lint   # ESLint for assets/
+make yarn-type-check   # vue-tsc; the webpack build only transpiles TypeScript and never reports type errors
 ```
 
 For one file: `docker compose exec -T php-fpm sh -c 'PHP_CS_FIXER_IGNORE_ENV=1 php ./vendor/friendsofphp/php-cs-fixer/php-cs-fixer fix --path-mode=intersection <file>'`.

@@ -61,7 +61,8 @@
         "analyze": "ANALYZE=1 encore production --progress",
         "lint": "eslint ./assets/js",
         "lint:checkstyle": "eslint --format=checkstyle -o js-checkstyle-result.xml ./assets/js",
-        "lint:fix": "eslint --fix ./assets/js"
+        "lint:fix": "eslint --fix ./assets/js",
+        "type-check": "vue-tsc --noEmit"
     },
     "browserslist": [
         "> 0.2%",
@@ -72,6 +73,7 @@
     "devDependencies": {
         "@hotwired/stimulus": "^3.0.0",
         "eslint-plugin-unused-imports": "^4.4.1",
+        "vue-tsc": "^3.4.1",
         "webpack-cli": "^7.2.3"
     }
 }

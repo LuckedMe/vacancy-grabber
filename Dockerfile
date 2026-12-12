@@ -64,8 +64,8 @@ COPY --from=vendor /var/www/html/vendor/friendsofsymfony ./vendor/friendsofsymfo
 COPY webpack.config.js tsconfig.json .env ./
 COPY assets ./assets
 
-# TS_TRANSPILE_ONLY: compile without type-checking (see webpack.config.js)
-RUN NODE_ENV=production TS_TRANSPILE_ONLY=1 yarn build
+# ts-loader only transpiles (see webpack.config.js); type-checking is `yarn type-check`, not part of the build
+RUN NODE_ENV=production yarn build
 
 ########## Application (PHP-FPM) ##########
 FROM php-base AS app

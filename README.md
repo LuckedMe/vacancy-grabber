@@ -255,6 +255,7 @@ Grabs from the admin and the console are not limited.
 | | `make lint` `lint-fix` | PHP-CS-Fixer check / fix |
 | Frontend | `make yarn-install` `yarn-dev` `yarn-watch` `yarn-build` | install packages, build for dev, watch, build for production |
 | | `make yarn-lint` `yarn-lint-fix` | ESLint check / fix |
+| | `make yarn-type-check` | TypeScript check of `assets/js` with `vue-tsc`; the build only transpiles and does not check types |
 | Tests | `make test` `test-unit` `test-api` `test-web` `test-acceptance` | see [Testing](#testing) |
 | | `make test-coverage` `test-coverage-html` | coverage reports |
 | Production | `make prod-build` `prod-up` `prod-down` `prod-migrate` `prod-jwt-keys` `prod-deploy` `prod-logs` `prod-ps` `prod-console` `prod-assets` | the same idea for `docker-compose.prod.yaml`, see [Deployment](#deployment) |
@@ -275,6 +276,7 @@ Restart the command after changing a handler.
 make lint          # check (composer run lint inside the container)
 make lint-fix      # fix
 make yarn-lint     # frontend
+make yarn-type-check   # frontend types (vue-tsc)
 ```
 
 ### Database migrations

@@ -64,12 +64,9 @@ Encore
     })
     .enableVueLoader(() => {}, { runtimeCompilerBuild: true })
     .enableTypeScriptLoader(function(tsConfig) {
-        tsConfig.ignoreDiagnostics = [2322, 2731, 2590];
-        // Docker production build skips type-checking (set in Dockerfile)
-        if (process.env.TS_TRANSPILE_ONLY) {
-            tsConfig.transpileOnly = true;
-            tsConfig.compilerOptions = { ignoreDeprecations: '6.0' };
-        }
+        // ts-loader only transpiles: it cannot type-check Vue templates and reports false errors on the code
+        // vue-loader generates. Type-checking is a separate step: `yarn type-check` (vue-tsc).
+        tsConfig.transpileOnly = true;
     })
     .enableIntegrityHashes(Encore.isProduction())
 
