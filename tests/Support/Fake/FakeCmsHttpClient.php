@@ -34,6 +34,17 @@ final class FakeCmsHttpClient extends MockHttpClient
         ],
     ];
 
+    /**
+     * The main navigation of the site, as the CMS API returns it.
+     */
+    private const array MAIN_NAVIGATION = [
+        ['title' => 'Contact us', 'link' => ['type' => 'page', 'slug' => 'contact-us']],
+        ['title' => 'More', 'link' => ['type' => 'none'], 'children' => [
+            ['title' => 'About us', 'link' => ['type' => 'page', 'slug' => 'about-us']],
+            ['title' => 'Djinni', 'link' => ['type' => 'link', 'url' => 'https://djinni.co/jobs/']],
+        ]],
+    ];
+
     public function __construct()
     {
         parent::__construct(
@@ -45,7 +56,7 @@ final class FakeCmsHttpClient extends MockHttpClient
                     str_ends_with($path, '/login')                    => self::json(['token' => 't', 'refresh_token' => 'r', 'refresh_token_expiration' => 2000000000]),
                     $method === 'POST'                                => self::json([], 201),
                     (bool) preg_match('#/pages/([^/]+)$#', $path, $m) => isset(self::PAGES[$m[1]]) ? self::json(self::PAGES[$m[1]]) : self::notFound(),
-                    str_ends_with($path, '/')                         => self::json(['domain' => 'vacancy-grabber.test', 'title' => 'Vacancy Grabber', 'homepage' => 'home']),
+                    str_ends_with($path, '/')                         => self::json(['domain' => 'vacancy-grabber.test', 'title' => 'Vacancy Grabber', 'homepage' => 'home', 'main_navigation' => self::MAIN_NAVIGATION]),
                     default                                           => self::notFound(),
                 };
             },

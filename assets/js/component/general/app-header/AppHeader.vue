@@ -14,46 +14,6 @@
         <slot name="header-bar">
         </slot>
 
-        <v-tooltip v-if="userId" text="Dashboard" location="bottom">
-            <template #activator="{ props }">
-                <v-app-bar-nav-icon
-                    v-bind="props"
-                    :icon="mdiMonitorDashboard"
-                    :href="RouteGenerator.dashboard()"
-                ></v-app-bar-nav-icon>
-            </template>
-        </v-tooltip>
-
-        <v-tooltip v-if="userId" text="My Sources" location="bottom">
-            <template #activator="{ props }">
-                <v-app-bar-nav-icon
-                    v-bind="props"
-                    :icon="mdiSourcePull"
-                    :href="RouteGenerator.source()"
-                ></v-app-bar-nav-icon>
-            </template>
-        </v-tooltip>
-
-        <v-tooltip v-if="userId" text="My Vacancies" location="bottom">
-            <template #activator="{ props }">
-                <v-app-bar-nav-icon
-                    v-bind="props"
-                    :icon="mdiPlaylistEdit"
-                    :href="RouteGenerator.vacancy()"
-                ></v-app-bar-nav-icon>
-            </template>
-        </v-tooltip>
-
-        <v-tooltip text="Contact Us" location="bottom">
-            <template #activator="{ props }">
-                <v-app-bar-nav-icon
-                    v-bind="props"
-                    :icon="mdiEmailPlusOutline"
-                    :href="RouteGenerator.contactUs()"
-                ></v-app-bar-nav-icon>
-            </template>
-        </v-tooltip>
-
         <v-tooltip text="Profile" location="bottom">
             <template #activator="{ props }">
                 <v-app-bar-nav-icon
@@ -89,8 +49,7 @@
 
 <script setup lang="ts">
     import {computed} from 'vue';
-    import {mdiAccount, mdiEmailPlusOutline, mdiMonitorDashboard, mdiPlaylistEdit, mdiSourcePull} from '@mdi/js';
-    import RouteGenerator from '../../../module/RouteGenerator';
+    import {mdiAccount} from '@mdi/js';
     import {useGlobalStore} from '../../global/store';
 
     const globalStore = useGlobalStore();

@@ -6,13 +6,6 @@
         rounded="lg"
         width="100%"
     >
-        <app-html
-            :html="page?.content"
-            no-nl2br
-            :max-width="null"
-            :max-height="null"
-        ></app-html>
-
         <p style="text-align:center">
             Please <a :href="loginUrl">log in</a> to view updates.
         </p>
@@ -26,17 +19,7 @@
 </template>
 
 <script setup lang="ts">
-    import Page from '../../model/page/Page';
-    import AppHtml from '../../component/general/AppHtml.vue';
     import RouteGenerator from '../../module/RouteGenerator';
-
-    defineProps({
-        page: {
-            type: Page,
-            required: false,
-            default: () => null,
-        },
-    });
 
     const loginUrl = RouteGenerator.login();
     const registerUrl = RouteGenerator.register();

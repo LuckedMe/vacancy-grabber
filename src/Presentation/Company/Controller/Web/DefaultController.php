@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Presentation\Company\Controller\Web;
 
 use App\Infrastructure\Security\SecurityUser;
+use LuckedMe\CmsClientBundle\Service\CmsService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class DefaultController extends AbstractController
 {
@@ -21,10 +21,11 @@ class DefaultController extends AbstractController
     )]
     public function __invoke(
         #[CurrentUser] SecurityUser $user,
-        TranslatorInterface $translator,
+        CmsService $cmsService,
     ): Response {
-        return $this->render('@company_templates/web/index.html.twig', [
-            'header_title' => $translator->trans('COMPANY.HEADER_TITLE'),
-        ]);
+        return $this->render(
+            '@company_templates/web/index.html.twig',
+            $cmsService->getPage('companies')
+        );
     }
 }

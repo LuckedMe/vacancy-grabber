@@ -4,6 +4,13 @@ import {
     mdiAccountArrowLeft,
     mdiAccountArrowRight,
     mdiAccountPlus,
+    mdiHomeOutline,
+    mdiBookOpenPageVariantOutline,
+    mdiEmailPlusOutline,
+    mdiMonitorDashboard,
+    mdiPlaylistEdit,
+    mdiSourcePull,
+    mdiBookmarkOutline,
 } from '@mdi/js';
 
 export const useHeaderStore = defineStore('header-store', () => {
@@ -13,6 +20,13 @@ export const useHeaderStore = defineStore('header-store', () => {
         'mdi-account-arrow-left': mdiAccountArrowLeft,
         'mdi-account-arrow-right': mdiAccountArrowRight,
         'mdi-account-plus': mdiAccountPlus,
+        'mdi-home-outline': mdiHomeOutline,
+        'mdi-book-open-page-variant-Outline': mdiBookOpenPageVariantOutline,
+        'mdi-email-plus-outline': mdiEmailPlusOutline,
+        'mdi-monitor-dashboard': mdiMonitorDashboard,
+        'mdi-source-pull': mdiSourcePull,
+        'mdi-play-list-edit': mdiPlaylistEdit,
+        'mdi-bookmark-outline': mdiBookmarkOutline,
     };
 
     const getIcon = (icon: string) => iconsMap[icon] || null;

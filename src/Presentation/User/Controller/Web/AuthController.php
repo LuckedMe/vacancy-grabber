@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Presentation\User\Controller\Web;
 
 use App\Infrastructure\Security\SecurityUser;
+use LuckedMe\CmsClientBundle\Service\CmsService;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
@@ -38,14 +38,17 @@ class AuthController extends AbstractController
     )]
     public function register(
         #[CurrentUser] ?SecurityUser $user,
-        #[Autowire('%env(string:TURNSTILE_SITE_KEY)%')] string $turnstileSiteKey,
+        CmsService $cmsService,
     ): Response {
         if ($user !== null) {
-            return $this->redirectToRoute('web.homepage');
+            return $this->redirectToRoute('web.auth.profile');
         }
 
+        [$site, $page] = $cmsService->getPage('auth-register');
+
         return $this->render('@user_templates/web/register.html.twig', [
-            'turnstile_site_key' => $turnstileSiteKey,
+            'site' => $site,
+            'page' => $page,
         ]);
     }
 
@@ -68,14 +71,17 @@ class AuthController extends AbstractController
     )]
     public function forgotPassword(
         #[CurrentUser] ?SecurityUser $user,
-        #[Autowire('%env(string:TURNSTILE_SITE_KEY)%')] string $turnstileSiteKey,
+        CmsService $cmsService,
     ): Response {
         if ($user !== null) {
             return $this->redirectToRoute('web.homepage');
         }
 
+        [$site, $page] = $cmsService->getPage('auth-forgot-password');
+
         return $this->render('@user_templates/web/forgot-password.html.twig', [
-            'turnstile_site_key' => $turnstileSiteKey,
+            'site' => $site,
+            'page' => $page,
         ]);
     }
 
@@ -88,8 +94,14 @@ class AuthController extends AbstractController
         options: ['expose' => true],
         methods: ['GET'],
     )]
-    public function resetPassword(): Response
-    {
-        return $this->render('@user_templates/web/reset-password.html.twig');
+    public function resetPassword(
+        CmsService $cmsService,
+    ): Response {
+        [$site, $page] = $cmsService->getPage('auth-reset-password');
+
+        return $this->render('@user_templates/web/reset-password.html.twig', [
+            'site' => $site,
+            'page' => $page,
+        ]);
     }
 }

@@ -1,4 +1,7 @@
-{% extends 'web/layout.main.html.twig' %}
+{% extends '@general_templates/web/cms/page/page.html.twig' %}
+{# @var \LuckedMe\CmsClientBundle\DTO\Data\SiteDTO site #}
+{# @var \LuckedMe\CmsClientBundle\DTO\Data\Page\PageDetailsDTO page #}
+
 
 {% block stylesheets %}
     {{ parent() }}
@@ -6,10 +9,10 @@
 {% endblock %}
 
 {% block javascripts %}
-    {{ parent() }}
+    {# {{ parent() }}#}
     {{ encore_entry_script_tags('js/page/homepage-page') }}
 {% endblock %}
 
 {% block content %}
-    <homepage-page :page="{{ page|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"></homepage-page>
+    {{ parent() }}
 {% endblock %}

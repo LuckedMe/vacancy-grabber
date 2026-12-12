@@ -1,5 +1,6 @@
 twig:
     globals:
         ga_tag_manager_id: '%env(default::GA_TAG_MANAGER_ID)%'
+        turnstile_site_key: '%env(default::TURNSTILE_SITE_KEY)%'
     paths:
         '%kernel.project_dir%/src/Presentation/Resources/templates': general_templates

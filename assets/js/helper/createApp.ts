@@ -1,4 +1,4 @@
-import {createApp as createVueApp, defineComponent} from 'vue';
+import {createApp as createVueApp, defineAsyncComponent, defineComponent} from 'vue';
 import dayjs from 'dayjs';
 import Cookies from 'js-cookie';
 // Vuetify
@@ -15,6 +15,7 @@ import {useGlobalStore} from '../component/global/store';
 import AppHeader from '../component/general/app-header/AppHeader.vue';
 import AppAlert from '../component/general/app-alert/AppAlert.vue';
 import AppFlash from '../component/general/app-flash/AppFlash.vue';
+import AppRecursiveMenuItem from '../component/general/app-header/AppRecursiveMenuItem.vue';
 import {EventBus, events} from '../module/EventBus';
 import {useHeaderStore} from '../component/general/app-header/store';
 
@@ -104,7 +105,12 @@ export default function createApp(components: object = {}, mount = '#app') {
                     AppHeader,
                     AppAlert,
                     AppFlash,
+                    AppRecursiveMenuItem,
+
+                    // define CMS Embed Components as async Components
+                    ContactUsForm: defineAsyncComponent(() => import('../component/cms-embed/contact-us-form/ContactUsForm.vue')),
                 },
+
                 directives: vuetifyDirectives,
             }));
 

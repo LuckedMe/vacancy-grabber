@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ app.request.locale }}" data-default-locale="{{ app.request.locale }}" data-user-id="{{ app.user?.id }}">
+<html
+    lang="{{ app.request.locale ?? null }}"
+    data-default-locale="{{ app.request.locale ?? null }}"
+    data-user-id="{{ app.user?.id ?? null }}"
+    data-turnstile-site-key="{{ turnstile_site_key ?? null }}"
+>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

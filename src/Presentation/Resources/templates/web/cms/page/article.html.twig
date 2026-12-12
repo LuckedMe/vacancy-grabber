@@ -5,27 +5,26 @@
 
 {% block content %}
     <cms-article
-        data-turnstile-site-key="{{ turnstile_site_key }}"
         data-user-name="{{ app.user?.user?.fullName }}"
         data-user-email="{{ app.user?.user?.email }}"
         data-user-telegram-username="{{ app.user?.user?.telegramUsername }}"
-        :title="{{ page?.title | json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
-        :image="{{ page?.image | json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
-        :image-alt="{{ page?.imageAlt | json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
+        :title="{{ (page?.title ?? '')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
+        :image="{{ (page?.image ?? '')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
+        :image-alt="{{ (page?.imageAlt ?? '')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
     >
-        {% if page?.description %}
+        {% if page?.description ?? null %}
             <template #description>
                 {{ page?.description | raw }}
             </template>
         {% endif %}
 
-        {% if page?.content %}
+        {% if page?.content ?? null %}
             <template #content>
                 {{ page?.content | raw }}
             </template>
         {% endif %}
 
-        {% if page?.sources %}
+        {% if page?.sources ?? null %}
             <template #sources>
                 {{ page?.sources | raw }}
             </template>

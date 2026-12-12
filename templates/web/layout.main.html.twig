@@ -32,9 +32,27 @@
 
             <app-header>
                 <template #header-title>
+                    {# todo: remove header_title #}
                     {% block header_title %}
                         {{ header_title ?? null }}
                     {% endblock %}
+
+{#                    {% block breadcrumbs %}#}
+{#                        dddd-1 /#}
+{#                        dddd-2 /#}
+{#                        dddd-3 /#}
+{#                        dddd-4 /#}
+
+{#                        #}{# a page can pass its own "breadcrumbs" (v-breadcrumbs items) or override this block #}
+{#                        {% set breadcrumbs = breadcrumbs ?? getBreadcrumbs(getCmsMainNavigation()) %}#}
+{#                        {% if breadcrumbs %}#}
+{#                            <v-breadcrumbs#}
+{#                                :items="{{ breadcrumbs|json_encode(constant('JSON_UNESCAPED_UNICODE'))|e('html_attr') }}"#}
+{#                                class="px-4"#}
+{#                            ></v-breadcrumbs>#}
+{#                        {% endif %}#}
+{#                    {% endblock %}#}
+
                 </template>
 
                 <template #header-navigation>
@@ -50,6 +68,21 @@
                 </template>
 
                 <template #header-bar>
+                    {# infinity menu tree activated by mouse hover #}
+                    {% block header_bar %}
+
+                        {% set items = getCmsMainNavigation() %}
+                        {% if items %}
+                            <div class="d-none d-md-flex">
+                                {% for item in items %}
+                                    <app-recursive-menu-item
+                                        :item="{{ item|json_encode(constant('JSON_UNESCAPED_UNICODE'))|e('html_attr') }}"
+                                     ></app-recursive-menu-item>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                    {% endblock %}
                 </template>
 
                 <template #user-navigation>
@@ -68,6 +101,18 @@
             <v-main>
                 <app-alert></app-alert>
                 <app-flash></app-flash>
+
+{#                {% block breadcrumbs %}#}
+{#                    #}{# a page can pass its own "breadcrumbs" (v-breadcrumbs items) or override this block #}
+{#                    {% set breadcrumbs = breadcrumbs ?? getBreadcrumbs(getHeaderNavigationItems()) %}#}
+{#                    {% if breadcrumbs %}#}
+{#                        <v-breadcrumbs#}
+{#                            :items="{{ breadcrumbs|json_encode(constant('JSON_UNESCAPED_UNICODE'))|e('html_attr') }}"#}
+{#                            class="px-4"#}
+{#                        ></v-breadcrumbs>#}
+{#                    {% endif %}#}
+{#                {% endblock %}#}
+
                 <v-card-text>
                     {% block content %}
                     {% endblock %}

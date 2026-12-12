@@ -2017,12 +2017,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/LuckedMe/cms-client-bundle.git",
-                "reference": "e9ead63a9d1df697fba874abf176bbaacb0999e5"
+                "reference": "e02664ea0e4acab6a29352443751f418886244d9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LuckedMe/cms-client-bundle/zipball/e9ead63a9d1df697fba874abf176bbaacb0999e5",
-                "reference": "e9ead63a9d1df697fba874abf176bbaacb0999e5",
+                "url": "https://api.github.com/repos/LuckedMe/cms-client-bundle/zipball/e02664ea0e4acab6a29352443751f418886244d9",
+                "reference": "e02664ea0e4acab6a29352443751f418886244d9",
                 "shasum": ""
             },
             "require": {
@@ -2054,7 +2054,7 @@
                 "source": "https://github.com/LuckedMe/cms-client-bundle/tree/main",
                 "issues": "https://github.com/LuckedMe/cms-client-bundle/issues"
             },
-            "time": "2026-12-11T16:12:01+00:00"
+            "time": "2026-12-12T11:23:17+00:00"
         },
         {
             "name": "luzrain/telegram-bot-api",

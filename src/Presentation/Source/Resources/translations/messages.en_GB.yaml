@@ -1,6 +1,4 @@
 SOURCE:
-    HEADER_TITLE: 'Sources'
-
     GRAB_REPORT:
         NO_UPDATES: |-
             Grab finished: %source%

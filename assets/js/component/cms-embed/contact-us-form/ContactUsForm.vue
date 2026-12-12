@@ -68,9 +68,9 @@
 <script setup lang="ts">
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
     import {useContactUsFormStore} from './store';
-    import {loadTurnstile, Turnstile} from '../../../../module/Turnstile';
-    import handleApiResponse, {clearFormErrors, normalizeFormToRequest} from '../../../../module/HandleApiResponse';
-    import FormGlobalError from '../../../../component/general/FormGlobalError.vue';
+    import {loadTurnstile, Turnstile} from '../../../module/Turnstile';
+    import handleApiResponse, {clearFormErrors, normalizeFormToRequest} from '../../../module/HandleApiResponse';
+    import FormGlobalError from '../../../component/general/FormGlobalError.vue';
 
     const contactUsFormStore = useContactUsFormStore();
     const loading = computed(() => contactUsFormStore.loading);
@@ -111,16 +111,13 @@
     }));
 
     onMounted(async () => {
-        // resolve form wrapper
-        const wrapperEl = captcha.value?.closest<HTMLElement>('[data-turnstile-site-key]');
-
         // resolve siteKey
-        siteKey.value = wrapperEl?.dataset.turnstileSiteKey ?? null;
+        siteKey.value = document.documentElement.dataset.turnstileSiteKey || null;
 
         // prefill the form with the logged-in user's data
-        formData.value.name = wrapperEl?.dataset.userName || null;
-        formData.value.email = wrapperEl?.dataset.userEmail || null;
-        formData.value.telegramUsername = wrapperEl?.dataset.userTelegramUsername || null;
+        formData.value.name = document.querySelector('[data-user-name]')?.dataset.userName || null;
+        formData.value.email = document.querySelector('[data-user-name]')?.dataset.userEmail || null;
+        formData.value.telegramUsername = document.querySelector('[data-user-name]')?.dataset.userTelegramUsername || null;
 
         try {
             turnstile = await loadTurnstile();

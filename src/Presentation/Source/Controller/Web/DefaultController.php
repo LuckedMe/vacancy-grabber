@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Presentation\Source\Controller\Web;
 
+use LuckedMe\CmsClientBundle\Service\CmsService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class DefaultController extends AbstractController
 {
@@ -18,10 +19,14 @@ class DefaultController extends AbstractController
         methods: ['GET'],
     )]
     public function __invoke(
-        TranslatorInterface $translator,
+        Request $request,
+        CmsService $cmsService,
     ): Response {
+        [$site, $page] = $cmsService->getPage('sources');
+
         return $this->render('@source_templates/web/index.html.twig', [
-            'header_title' => $translator->trans('SOURCE.HEADER_TITLE'),
+            'site' => $site,
+            'page' => $page,
         ]);
     }
 }
