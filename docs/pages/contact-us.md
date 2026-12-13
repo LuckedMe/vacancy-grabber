@@ -45,8 +45,10 @@ The page at `/contact-us` with the contact form. Messages go to the admins and s
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Already a user?</v-card-title>
             <v-card-text>
-                Start the <a href="https://t.me/VacancyGrabberLuckedMeBot" target="_blank" rel="noopener">Vacancy Grabber bot</a> in Telegram with <code>/start</code> to get grab reports
-                and to use <code>/grab</code> for instant updates.
+                Press <strong>Connect Telegram</strong> on your <a href="/auth/profile">profile page</a> and switch
+                notifications on to get grab reports from the
+                <a href="https://t.me/VacancyGrabberLuckedMeBot" target="_blank" rel="noopener">Vacancy Grabber bot</a>.
+                Send it <code>/grab</code> for instant updates.
             </v-card-text>
         </v-card>
     </v-col>
@@ -56,5 +58,5 @@ The page at `/contact-us` with the contact form. Messages go to the admins and s
 ## Notes for editors
 
 - `<contact-us-form></contact-us-form>` must stay in the content: it is the form. It takes no attributes; the CAPTCHA key and the user data come from the page itself.
-- The form is protected by a Cloudflare Turnstile CAPTCHA and limited to 30 messages per hour per IP (`RATE_LIMIT_CONTACT_US_*`).
-- The bot username is not in the project files, so the link is left as a TODO.
+- The form is protected by a Cloudflare Turnstile CAPTCHA and limited per IP to 15 sent messages and 30 attempts per hour (`config/packages/rate_limiter.yaml`, `RATE_LIMIT_CONTACT_US_*`).
+- The bot link is not configured in the project (`TELEGRAM_BOT_USERNAME` is empty in `.env`): check that it opens the right bot.

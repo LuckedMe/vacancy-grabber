@@ -1,18 +1,33 @@
 # CMS pages
 
-Drafts of the public pages of Vacancy Grabber, to be entered in the external CMS (`lucked-me/cms-client-bundle`). The site reads them at runtime: `/` shows the page marked as the homepage, and `/<slug>` shows any other page (`CmsController`, route `web.cms`, template `src/Presentation/Resources/templates/web/cms/page/page.html.twig`).
+The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), and drafts to enter there by hand. `/` shows the page `homepage`, the application's screens show their page under their own content, and `/<slug>` shows any other page (`CmsController`, route `web.cms`, template `src/Presentation/Resources/templates/web/cms/page/page.html.twig`).
 
-| Page | Slug | URL | Purpose | Draft |
-|---|---|---|---|---|
-| Homepage | `home` (marked as homepage) | `/` | What the product does, how it works, sign up / demo | [homepage.md](homepage.md) |
-| Contact us | `contact-us` | `/contact-us` | The contact form | [contact-us.md](contact-us.md) |
-| About us | `about-us` | `/about-us` | Why the project exists and how it works | [about-us.md](about-us.md) |
+| Page | Slug | URL | Access | Purpose | Draft |
+|---|---|---|---|---|---|
+| Homepage | `homepage` (marked as homepage) | `/` | public | What the product does, how it works, sign up / demo | [homepage.md](homepage.md) |
+| About us | `about-us` | `/about-us` | public | Why the project exists and how it works | [about-us.md](about-us.md) |
+| Contact us | `contact-us` | `/contact-us` | public | The contact form | [contact-us.md](contact-us.md) |
+| Sign up | `auth-register` | `/auth/register` | public | Text under the sign-up form: approval by an admin | missing |
+| Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Text under the form: the link comes through Telegram | missing |
+| New password | `auth-reset-password` | `/auth/reset-password` | public (with a link) | Text under the form | missing |
+| Profile | `auth-profile` | `/auth/profile` | login | Help on Telegram linking and notifications | missing |
+| Dashboard | `dashboard` | `/dashboard` | login | Help for the charts | missing |
+| Vacancies | `vacancies` | `/vacancies` | login | Help for statuses, filters and notes | missing |
+| Sources | `sources` | `/sources` | login | How to add a search URL and grab it | missing |
+| Notes | `notes` | `/notes` | login | Help for notes | missing |
+| Companies | `companies` | `/companies` | login | Help for companies and their notes | missing |
+| Grab logs | `grab-logs` | `/grab-logs` | login | What a grab log shows | missing |
+| Articles | `article-*` | `/article-*` | public | Optional articles, type `article` | none needed |
+
+`/auth/login` has no CMS page. An application screen still works while its page is missing, only without the text; a `/<slug>` address without a page answers 404.
+
+This list and the drafts are maintained with the `/fix-cms-pages` skill.
 
 ## Authoring rules
 
 - **Content is a Vue template.** `page.content` is printed with `|raw` inside the Vue app (`#app`) and compiled in the browser. Vuetify tags (`v-row`, `v-col`, `v-card`, `v-btn`, `v-alert`, ...) work, and plain HTML works too.
 - **Never write `{{` or `}}`** in content: Vue evaluates it as an expression, and the page breaks or shows wrong text. Use `v-pre` on an element if it must show braces.
-- **Embeddable components** are registered in `assets/js/page/cms-page/entry.point.ts`:
+- **Embeddable components** are registered in `assets/js/helper/createApp.ts`:
 
   | Tag | What it does |
   |---|---|

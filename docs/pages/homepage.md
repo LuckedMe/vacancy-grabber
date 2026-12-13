@@ -6,7 +6,7 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
 
 | Field | Value |
 |---|---|
-| slug | `home` |
+| slug | `homepage` |
 | type | page |
 | isHomepage | `true` |
 | title | Vacancy Grabber |
@@ -115,10 +115,9 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
 <v-sheet class="text-center py-10 mt-12" rounded="lg" variant="outlined">
     <h2 class="text-h4 mb-4">Ready to start?</h2>
     <p class="mb-6">
-        Sign up for free. An administrator approves new accounts,
-        and you get a message as soon as yours is active.
+        Sign up for free. An administrator approves new accounts:
+        once yours is active, you can log in.
     </p>
-    <!-- TODO: check how users are told about approval (email or Telegram) and adjust the sentence above -->
     <v-btn color="primary" size="large" class="ma-2" href="/auth/register">Create an account</v-btn>
     <v-btn size="large" class="ma-2" variant="outlined" href="/contact-us">Questions? Contact us</v-btn>
 </v-sheet>
@@ -128,3 +127,4 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
 
 - The "Try the demo" button opens the login page; the demo credentials are shown under the buttons.
 - Keep the job boards list in step with the grabbers (`Djinni`, `DOU`).
+- The application sends no message when an account is approved, so do not promise one.

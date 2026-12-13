@@ -54,7 +54,7 @@ bash .claude/skills/ddd-structure/scripts/check.sh   # exit code 1 on violations
 - **Rate limits** are named limiters in `config/packages/rate_limiter.yaml`, with values from `RATE_LIMIT_*` env vars where operators may change them, and matching values in `.env.test`. Answer 429 with `TooManyRequestsHttpException` and the text from `TooManyRequestsMessage`.
 - **API docs**: add `#[OA\...]` attributes (NelmioApiDocBundle) for every response code an endpoint can return.
 - **Event subscribers** implement `EventSubscriberInterface` (the project's style) and live in `Presentation/<Module>/EventSubscriber`.
-- **CMS pages** (`/<slug>`, `CmsController`) render `src/Presentation/Resources/templates/web/cms/...` (Twig namespace `@general_templates`); Vue components embedded in CMS content are registered as async components in `assets/js/page/cms-page/entry.point.ts` and read their settings from `data-*` attributes, not props.
+- **CMS pages** (`/<slug>`, `CmsController`) render `src/Presentation/Resources/templates/web/cms/...` (Twig namespace `@general_templates`); Vue components embedded in CMS content are registered as async components in `assets/js/helper/createApp.ts` and read their settings from `data-*` attributes, not props.
 
 ## General Symfony rules that apply
 
@@ -128,6 +128,7 @@ Framework APIs change between versions. Look things up in the project:
 |---|---|
 | `/ddd-structure` | check the layer rules, result in `docs/ddd-structure-result.md` |
 | `/fix-migrations` | format Doctrine migrations |
+| `/fix-cms-pages` | list, check and add the CMS page drafts in `docs/pages/` |
 | `/fix-dockerfile` | check the production `Dockerfile` and prod compose |
 | `/fix-deploy` | maintain `bin/deploy.sh` and `docs/deploy.md` |
 | `docs/superpowers/specs/`, `docs/superpowers/plans/` | design notes and implementation plans of features |

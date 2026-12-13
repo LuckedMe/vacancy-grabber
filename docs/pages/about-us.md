@@ -59,8 +59,9 @@ The page at `/about-us`: why Vacancy Grabber exists, what it does and how it tre
         <v-card class="h-100" variant="tonal">
             <v-card-title>Your data is yours</v-card-title>
             <v-card-text>
-                Your sources, statuses and notes are visible only in your account.
-                We do not publish or sell them.
+                Other users cannot see your sources, statuses and notes.
+                The administrators of the service can, to run and support it.
+                <!-- TODO: add here what you promise about the data (publishing, sharing, deletion), as in your privacy policy -->
             </v-card-text>
         </v-card>
     </v-col>
@@ -86,5 +87,5 @@ The page at `/about-us`: why Vacancy Grabber exists, what it does and how it tre
 
 ## Notes for editors
 
-- "Your data is yours" and "We do not publish or sell them" are promises: keep them only if they match the privacy policy.
+- "Your data is yours" describes the access rules: administrators (`ROLE_ADMIN`, `ROLE_SUPERVISOR`) can see every account's data. Add promises such as "we do not sell it" only if the privacy policy says so.
 - The draft names no company, team or dates on purpose; add them where the TODO comment is.
