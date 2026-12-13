@@ -59,7 +59,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **CMS pages and menu**: page texts, SEO fields and the main menu come from an external CMS; the menu has hover submenus on desktop and a tree menu on mobile. See [CMS pages and navigation](#cms-pages-and-navigation).
 - **Contact us**: a form embedded in the CMS page `/contact-us` that sends the message to admins and supervisors in Telegram and saves it in the CMS.
 - **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.
-- **Scheduled grabbing** by cron and **async processing** by a Symfony Messenger worker.
+- **Scheduled jobs** by cron (grabbing through the day, a nightly demo account reset) and **async processing** by a Symfony Messenger worker.
 
 ## Tech stack
 
@@ -165,7 +165,7 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 |---|---|---|
 | `APP_ENV` | Symfony environment | `prod` |
 | `APP_SECRET` | Symfony secret (**secret**) | set your own |
-| `TIMEZONE` | application time zone | `UTC` |
+| `TIMEZONE` | time zone of the application and of the [cron jobs](#scheduled-jobs), a name such as `Europe/Kyiv` | `UTC`; `.env.prod.dist` has `Europe/Kyiv` |
 | `DEFAULT_URI` | public base URL, used in the links sent to Telegram | `https://vacancy-grabber.local/` |
 | `CORS_ALLOW_ORIGIN` | origins allowed to call the API | localhost only |
 | `DATABASE_URL` | MySQL connection (**secret**) | the dev database |
@@ -182,6 +182,9 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 | `TELEGRAM_WEBHOOK_URL`, `TELEGRAM_WEBHOOK_SECRET` | where Telegram sends updates, and the secret it sends along (**secret**) | see [docs/telegram-webhook.md](docs/telegram-webhook.md) |
 | `LUCKED_ME_CMS_CLIENT_*` | CMS client: homepage content, CMS pages, saved contact messages (token and password are **secrets**) | see `.env` |
 | `LUCKED_ME_CMS_CLIENT_CACHING`, `LUCKED_ME_CMS_CLIENT_CACHE_DEFAULT_LIFETIME` | cache CMS content, and for how many seconds, see [CMS content cache](#cms-content-cache) | `true`, `86400` (1 day); `.env.prod.dist` has `2592000` (30 days) |
+| `GA_TAG_MANAGER_ID` | Google Tag Manager container, loaded in production only; empty switches it off | the live site's container |
+| `APP_SHARE_DIR` | Symfony's directory for data shared between servers | `var/share` |
+| `APP_DOMAIN`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD` | production only: the host name Traefik routes to the app, and the database of `docker-compose.prod.yaml` (passwords are **secrets**) | not in `.env`, see `.env.prod.dist` |
 | `COMPOSE_PROJECT_NAME`, `COMPOSE_PHP_VERSION`, `COMPOSE_USER_ID`, `COMPOSE_GROUP_ID` | Docker Compose settings; after changing the PHP version or user/group id run `make docker-build`. Details: [docs/docker-env.md](docs/docker-env.md) | `vacancy-grabber`, `8.4`, `1000`, `1000` |
 
 Optionally copy `docker-compose.override.yaml.dist` to `docker-compose.override.yaml` (git-ignored) to publish the MySQL port `3306` on the host.
@@ -325,7 +328,7 @@ Generate with `bin/console doctrine:migrations:diff`, then format the file with 
 | Web | `make test-web` | server-rendered pages and redirects |
 | Acceptance | `make test-acceptance` | browser tests in the `selenium` container (watch at <http://localhost:7900>); filter with `make test-acceptance ARGS="SecurityPageCest"` |
 
-`make test` runs everything **except** acceptance (unit, api, web). `make test-coverage` and `make test-coverage-html` (report in `tests/_output/coverage`) build coverage reports.
+`make test` runs everything **except** acceptance (unit, api, web). `make test-coverage` and `make test-coverage-html` collect coverage of the unit and api suites only (both skip web and acceptance); the second also writes an HTML report to `tests/_output/coverage`.
 
 **Before the first run**
 
@@ -425,14 +428,18 @@ More: [docs/telegram-notifications.md](docs/telegram-notifications.md) (token, c
 
 ## Scheduled jobs
 
-In production cron starts two scripts on the server every hour, and each runs its command only at its time in the project's `TIMEZONE`:
+In production the server's cron starts two scripts every hour. Each one runs its command only at its hours in the project's `TIMEZONE` (read from `.env.prod.local`), whatever time zone the server has:
 
-| Script | Command | When |
-|---|---|---|
-| `bin/crontab/source-grab-all.sh` | `app:source:grab-all` | every hour from 08:00 to 20:00 |
-| `bin/crontab/create-demo-user.sh` | `app-dev:create-demo-user`, resets the [demo account](#demo-user) | every night at 04:30 |
+| Script | Crontab time | Command | Runs at |
+|---|---|---|---|
+| `bin/crontab/source-grab-all.sh` | `0 * * * *` | `app:source:grab-all` | every hour from 08:00 to 20:00 (13 runs a day) |
+| `bin/crontab/create-demo-user.sh` | `30 * * * *` | `app-dev:create-demo-user`, resets the [demo account](#demo-user) | every night at 04:30 |
 
-Each run writes a log to `var/log/crontab/`; logs older than 7 days are deleted. Installation, timezones and troubleshooting: [docs/crontab.md](docs/crontab.md).
+- Each run writes a log to `var/log/crontab/`; a script deletes its own logs older than 7 days.
+- To run a job outside its hours, on the server: `bin/crontab/source-grab-all.sh --force`.
+- `bin/crontab/crontab.txt` is a copy of the server user's whole crontab, including the backup jobs. A deploy does not install it.
+
+Installation, time zones and troubleshooting: [docs/crontab.md](docs/crontab.md).
 
 ## Deployment
 
@@ -449,6 +456,8 @@ make prod-up                        # build images and start the stack
 make prod-jwt-keys                  # one-time: JWT keypair (stored in the "jwt" volume)
 make prod-migrate                   # DB migrations and Messenger transports
 ```
+
+Then add the [scheduled jobs](#scheduled-jobs) to the crontab, see [docs/crontab.md](docs/crontab.md#install).
 
 **Update**:
 
@@ -479,6 +488,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | The top bar has no menu | the CMS site has no main navigation, or it was cached while the CMS was unreachable: then [clear the cache](#cms-content-cache) |
 | `/contact-us` shows the page text but no form | the CMS page content lacks `<contact-us-form></contact-us-form>` |
 | No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
+| A scheduled job does not run | check the crontab line (every hour), `TIMEZONE` in `.env.prod.local` and the log in `var/log/crontab/`, see [docs/crontab.md](docs/crontab.md#troubleshooting) |
 
 ## Documentation
 
@@ -488,7 +498,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/docker-env.md](docs/docker-env.md) | `COMPOSE_*` variables and how they are used |
 | [docs/telegram-notifications.md](docs/telegram-notifications.md) | bot token, chat IDs, async sending |
 | [docs/telegram-webhook.md](docs/telegram-webhook.md) | Telegram webhook and bot commands |
-| [docs/crontab.md](docs/crontab.md) | crontab on the server: scheduled grabbing and the nightly demo user reset |
+| [docs/crontab.md](docs/crontab.md) | crontab on the server: the cron scripts, install, logs and troubleshooting |
 | [docs/pages/](docs/pages/README.md) | drafts and authoring rules of the CMS pages |
 | [docs/deploy.md](docs/deploy.md) | production deploy |
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |
