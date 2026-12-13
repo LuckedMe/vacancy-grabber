@@ -1,0 +1,9 @@
+# backup
+0 3 * * * /home/dad/workspace/backups/backup-vacancy-grabber.sh >> /home/dad/workspace/backups/backup.log 2>&1
+10 3 * * * /home/dad/workspace/backups/backup-cms.sh >> /home/dad/workspace/backups/backup.log 2>&1
+
+# vacancy-grabber: grab all sources; the script runs the grab from 08:00 to 20:00 (13 runs a day)
+0 * * * * /home/dad/workspace/www/vacancy-grabber/bin/crontab/source-grab-all.sh
+
+# vacancy-grabber: recreate the demo user; the script runs it once a day, at 04:30
+30 * * * * /home/dad/workspace/www/vacancy-grabber/bin/crontab/create-demo-user.sh
