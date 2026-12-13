@@ -209,7 +209,7 @@ cd /home/dad/workspace/www/vacancy-grabber && git pull && make prod-up && make p
 | Only `.env.prod.local` | `make prod-up` (recreates the containers with the new env) |
 | `docker-compose.prod.yaml` / `Dockerfile` | `make prod-up` |
 | A page or the menu in the CMS | no deploy: clear the CMS cache (see "Release notes: CMS pages and menu") |
-| A new CLI command to run on a schedule | add it to the crontab, see `docs/crontab.md` |
+| A new CLI command to run on a schedule | add a script to `bin/crontab/` and a crontab line on the server, see `docs/crontab.md` |
 | `.docker/mysql/config/mysqld.cnf` | `make prod-up`, then `docker compose ... restart mysql` |
 
 ## Release notes: Telegram bot (notifications, webhook, menu)
@@ -312,6 +312,18 @@ steps:
    ```bash
    curl -X POST -H "X-API-KEY: <site token>" https://vacancy-grabber.lucked.me/lucked-me-cms-client/cache-clear
    ```
+
+## Release notes: cron scripts in `bin/crontab/`, nightly demo user
+
+The release that moves the cron scripts to `bin/crontab/` and adds `create-demo-user.sh` needs, besides the standard
+steps, an edit of the crontab on the server **right after the deploy** (a deploy never edits the crontab):
+
+1. Change the grab line to `0 * * * * .../bin/crontab/source-grab-all.sh`. The old file is gone, so until then no
+   scheduled grab runs, and nothing is logged.
+2. Add `30 * * * * .../bin/crontab/create-demo-user.sh`, and remove a `CRON_TZ=` line if there is one.
+3. Check `TIMEZONE` in `.env.prod.local`: the scripts take their run hours from it.
+
+The exact lines are in [crontab.md](crontab.md).
 
 ## Rollback
 

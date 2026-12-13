@@ -43,7 +43,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - [Testing](#testing)
 - [Architecture](#architecture)
 - [Telegram notifications](#telegram-notifications)
-- [Scheduled grabbing](#scheduled-grabbing)
+- [Scheduled jobs](#scheduled-jobs)
 - [Deployment](#deployment)
 - [Troubleshooting](#troubleshooting)
 - [Documentation](#documentation)
@@ -132,7 +132,7 @@ Open <https://vacancy-grabber.local>. `make help` lists all documented make targ
 
 ### Demo user
 
-Create an active regular user `demo@example.com` with password `demo`, with two demo sources (DOU and Djinni, remote Unity vacancies) that are grabbed right away, so the command needs internet access. Running it again deletes the demo user with all its sources, vacancies, notes and grab logs and creates them anew; the live server runs it once a day.
+Create an active regular user `demo@example.com` with password `demo`, with two demo sources (DOU and Djinni, remote Unity vacancies) that are grabbed right away, so the command needs internet access. Running it again deletes the demo user with all its sources, vacancies, notes and grab logs and creates them anew; the live server runs it every night through `bin/crontab/create-demo-user.sh` ([docs/crontab.md](docs/crontab.md)).
 
 ```bash
 docker compose exec php-fpm php bin/console app-dev:create-demo-user
@@ -391,7 +391,7 @@ Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy; the Applicati
 
 ```text
 assets/       Vue + TypeScript: component/, page/ (one Webpack entry per page), helper/, module/
-bin/          console, deploy and cron scripts
+bin/          console and deploy scripts; crontab/ has the cron job scripts
 config/       Symfony configuration
 docs/         guides, CMS page drafts, design notes
 migrations/   Doctrine migrations
@@ -423,9 +423,16 @@ The bot also sends [password reset links](#accounts) and tells admins about new 
 
 More: [docs/telegram-notifications.md](docs/telegram-notifications.md) (token, chat IDs, async sending) and [docs/telegram-webhook.md](docs/telegram-webhook.md) (webhook, bot commands).
 
-## Scheduled grabbing
+## Scheduled jobs
 
-In production cron runs `app:source:grab-all` every hour from 08:00 to 20:00 through `bin/source-grab-all.sh`. Installation and troubleshooting: [docs/crontab.md](docs/crontab.md).
+In production cron starts two scripts on the server every hour, and each runs its command only at its time in the project's `TIMEZONE`:
+
+| Script | Command | When |
+|---|---|---|
+| `bin/crontab/source-grab-all.sh` | `app:source:grab-all` | every hour from 08:00 to 20:00 |
+| `bin/crontab/create-demo-user.sh` | `app-dev:create-demo-user`, resets the [demo account](#demo-user) | every night at 04:30 |
+
+Each run writes a log to `var/log/crontab/`; logs older than 7 days are deleted. Installation, timezones and troubleshooting: [docs/crontab.md](docs/crontab.md).
 
 ## Deployment
 
@@ -481,7 +488,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/docker-env.md](docs/docker-env.md) | `COMPOSE_*` variables and how they are used |
 | [docs/telegram-notifications.md](docs/telegram-notifications.md) | bot token, chat IDs, async sending |
 | [docs/telegram-webhook.md](docs/telegram-webhook.md) | Telegram webhook and bot commands |
-| [docs/crontab.md](docs/crontab.md) | scheduled grabbing on the server |
+| [docs/crontab.md](docs/crontab.md) | crontab on the server: scheduled grabbing and the nightly demo user reset |
 | [docs/pages/](docs/pages/README.md) | drafts and authoring rules of the CMS pages |
 | [docs/deploy.md](docs/deploy.md) | production deploy |
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |
