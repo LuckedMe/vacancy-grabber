@@ -1,6 +1,6 @@
 # Vacancy Grabber
 
-Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up to date and helps you track your applications: status, resume sent date, deadline and notes. New and changed vacancies are reported to you in Telegram. Several people can use one installation: they sign up, and an admin approves them.
+Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up to date and helps you track your applications: status, resume sent date, deadline and notes on vacancies and companies. New and changed vacancies are reported to you in Telegram. Several people can use one installation: they sign up, and an admin approves them.
 
 **Backend**<br>
 [![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)](https://www.php.net)
@@ -52,7 +52,8 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 ## Features
 
 - **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni or DOU); the grabber imports new vacancies and updates the ones that changed on the site. Grabs started by users are [rate limited](#grab-limit).
-- **Vacancy tracking**: statuses, resume sent date, deadline, notes, companies, grab log per run.
+- **Vacancy tracking**: statuses, resume sent date, deadline, companies, grab log per run.
+- **Notes** on a vacancy, or on a company so that they show at each of its vacancies, see [Notes](#notes).
 - **Dashboards** with vacancy status and resume statistics.
 - **Web app** (Vue 3) on top of a REST API secured with JWT, usable on phone, tablet and desktop (on small screens the lists become stacked rows), plus a **Sonata admin** at `/admin`.
 - **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
@@ -201,6 +202,17 @@ Optionally copy `docker-compose.override.yaml.dist` to `docker-compose.override.
 | Adminer | <https://adminer.vacancy-grabber.local> |
 | Selenium viewer (acceptance tests) | <http://localhost:7900> |
 
+### Notes
+
+On <https://vacancy-grabber.local/vacancies> each vacancy has **Add Vacancy Note** and, when its company is known, **Add Company Note**. A company note belongs to the company, so it shows at every one of your vacancies there. **Notes** opens both lists to read, edit and delete them. On <https://vacancy-grabber.local/notes> the company filter finds a company's own notes and the notes on its vacancies. You see only your own notes.
+
+| API | Methods |
+|---|---|
+| `/api/vacancies/{id}/notes`, `/api/companies/{id}/notes` | `GET` list, `POST` create |
+| `/api/vacancies/{id}/notes/{noteId}`, `/api/companies/{id}/notes/{noteId}` | `GET`, `PUT`, `PATCH`, `DELETE` |
+
+`{id}` is the vacancy or company; a note is reachable only under the one it belongs to.
+
 ### Grab vacancies
 
 In the web app, open <https://vacancy-grabber.local/sources>, add a source (choose **Djinni** or **DOU** and paste the search URL) and grab it.
@@ -258,7 +270,7 @@ The texts of the site live in an external CMS, read through `lucked-me/cms-clien
 
 Of the `/<slug>` pages, `/about-us`, `/contact-us` and `/article-*` are public; the others need a login (`access_control` in `config/packages/security.yaml`).
 
-The burger button opens a drawer with the CMS **main navigation** as a tree, followed by the application's own links. The top bar shows the CMS page's `title`, and the heading above the content is its `subTitle` (a page without one has no heading; an article shows its `title` in both places). Menu items that lead to `/dashboard`, `/vacancies`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
+The burger button opens a drawer with the CMS **main navigation** as a tree, followed by the application's own links. The top bar shows the CMS page's `title`, and the heading above the content is its `subTitle` (a page without one has no heading; an article shows its `title` in both places). Menu items that lead to `/dashboard`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
 
 Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones.
 
@@ -551,8 +563,8 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |
 | [docs/ddd-structure-result.md](docs/ddd-structure-result.md) | result of the last DDD layer check |
 | [docs/frontend-view-result.md](docs/frontend-view-result.md) | result of the last frontend layout check |
-| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of the profile, sign-up, password reset and contact pages and the Telegram one-time link |
-| [docs/superpowers/plans/](docs/superpowers/plans/) | implementation plans of the profile, sign-up, password reset and contact pages |
+| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of the profile, sign-up, password reset and contact pages, the Telegram one-time link and the company notes API |
+| [docs/superpowers/plans/](docs/superpowers/plans/) | implementation plans of the profile, sign-up, password reset and contact pages and the company notes API |
 
 ## License
 
