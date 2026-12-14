@@ -65,6 +65,13 @@ class CmsNavigationExtension extends AbstractNavigationExtension
                 continue;
             }
 
+            // skip vacancies children
+            if (!$user && $href === '/vacancies') {
+                $children = [];
+            } else {
+                $children = $this->convertCmsNavigation($cmsItem->children);
+            }
+
             $items[] = new NavigationDTO(
                 key: $cmsItem->link?->slug ?? $href ?? 'cms-' . $index . '-' . $cmsItem->title,
                 route: null,
@@ -74,7 +81,7 @@ class CmsNavigationExtension extends AbstractNavigationExtension
                 active: $href !== null && $currentPath !== null && $href === $currentPath,
                 prependIcon: $prependIcons[$href] ?? null,
                 target: $cmsItem->link?->target->value ?? null,
-                items: $this->convertCmsNavigation($cmsItem->children),
+                items: $children,
             );
         }
 
