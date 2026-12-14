@@ -1,6 +1,6 @@
 # Sign up
 
-The text shown under the sign-up form at `/auth/register`: what to fill in, that an administrator approves the account and what to do after that. The form itself comes from the application.
+The page at `/auth/register`: what to fill in, that an administrator approves the account, what to do after that, and the sign-up form. The form comes from the application and is placed by the page content.
 
 ## CMS fields
 
@@ -93,7 +93,7 @@ The text shown under the sign-up form at `/auth/register`: what to fill in, that
 ## Notes for editors
 
 - The CMS slug is `auth-register`, with a hyphen. `/auth/register` is the address of the screen, not a slug.
-- The form, its fields and the Turnstile check come from the application: do not add a form to the content. The page title is shown as a heading below the form.
+- `<auth-register-form></auth-register-form>` is the form, with its fields and the Turnstile check: do not build a form of your own in the content. If the content lacks the tag, or the page does not exist, the application shows the form itself.
 - A visitor who is logged in never sees this page: the application sends them to their profile.
 - Sign-ups that passed the check are limited to 5 per hour from one IP address.
 - The application sends the new user no message on approval. Change step 2 if that changes.

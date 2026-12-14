@@ -56,7 +56,7 @@ The page at `/auth/forgot-password`: the form that asks for a password reset lin
         <v-card class="mt-4" variant="outlined">
             <v-card-title>No message?</v-card-title>
             <v-card-text>
-                Telegram is not connected to your account, or you asked too often.
+                Your account is not active yet or has no Telegram connected, or you asked too often.
                 <a href="/contact-us">Contact us</a> and an administrator will set a new password.
             </v-card-text>
         </v-card>
@@ -70,5 +70,5 @@ The page at `/auth/forgot-password`: the form that asks for a password reset lin
 - The CMS slug is `auth-forgot-password`, with hyphens. `/auth/forgot-password` is the address of the screen, not a slug.
 - `<auth-forgot-password-form></auth-forgot-password-form>` is the form. If the content lacks it, or the page does not exist, the application shows the form itself.
 - The form answers the same whether the account exists or not: do not promise a message for every email address.
-- At most 3 links per hour are sent to one account.
+- A link goes only to an active account that was connected with **Connect Telegram**. At most 3 links per hour are sent to one account, and 5 requests per hour are accepted from one IP address.
 - A visitor who is logged in never sees this page: the application sends them to the homepage.

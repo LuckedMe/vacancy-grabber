@@ -71,5 +71,5 @@ The page at `/auth/login` with the login form, the demo account and the way to s
 ## Notes for editors
 
 - The CMS slug is `auth-login`, with a hyphen. `/auth/login` is the address of the screen, not a slug.
-- `<auth-login-form></auth-login-form>` is the form, with the "Forgot password?" link. If the content lacks it, or the page does not exist, the application shows the form itself, so nobody is locked out.
+- `<auth-login-form></auth-login-form>` is the form. The "Forgot password?" link is part of the content, not of the form: keep it. If the content lacks the tag, or the page does not exist, the application shows the form with its links itself, so nobody is locked out.
 - A visitor who is logged in never sees this page: the application sends them to the homepage.

@@ -1,6 +1,6 @@
 # CMS pages
 
-The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), and drafts to enter there by hand. `/` shows the page `homepage`, the application's screens show their page under their own content, and `/<slug>` shows any other page (`CmsController`, route `web.cms`, template `src/Presentation/Resources/templates/web/cms/page/page.html.twig`).
+The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), and drafts to enter there by hand. `/` shows the page `homepage`, the list screens and the dashboard show their page under their own content, the `/auth/...` screens show their page with the form placed inside it, and `/<slug>` shows any other page (`CmsController`, route `web.cms`, template `src/Presentation/Resources/templates/web/cms/page/page.html.twig`).
 
 | Page | Slug | URL | Access | Purpose | Draft |
 |---|---|---|---|---|---|
@@ -8,7 +8,7 @@ The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), an
 | About us | `about-us` | `/about-us` | public | Why the project exists and how it works | [about-us.md](about-us.md) |
 | Contact us | `contact-us` | `/contact-us` | public | The contact form | [contact-us.md](contact-us.md) |
 | Log in | `auth-login` | `/auth/login` | public | Login form, demo account, way to sign up | [auth-login.md](auth-login.md) |
-| Sign up | `auth-register` | `/auth/register` | public | Text under the sign-up form: approval by an admin | [auth-register.md](auth-register.md) |
+| Sign up | `auth-register` | `/auth/register` | public | Sign-up form and its steps: approval by an admin | [auth-register.md](auth-register.md) |
 | Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Reset link form: the link comes through Telegram | [auth-forgot-password.md](auth-forgot-password.md) |
 | New password | `auth-reset-password` | `/auth/reset-password` | public (with a link) | New password form | [auth-reset-password.md](auth-reset-password.md) |
 | Profile | `auth-profile` | `/auth/profile` | login | Profile form, Telegram linking and notifications | [auth-profile.md](auth-profile.md) |
@@ -33,6 +33,13 @@ This list and the drafts are maintained with the `/fix-cms-pages` skill.
   | Tag | What it does |
   |---|---|
   | `<contact-us-form></contact-us-form>` | The contact form (Turnstile CAPTCHA, prefilled for logged-in users). Settings come from the page's `data-*` attributes, not from tag attributes. |
+  | `<auth-login-form></auth-login-form>` | The login form, only on `auth-login`. |
+  | `<auth-register-form></auth-register-form>` | The sign-up form (CAPTCHA), only on `auth-register`. |
+  | `<auth-forgot-password-form></auth-forgot-password-form>` | The reset link request (CAPTCHA), only on `auth-forgot-password`. |
+  | `<auth-reset-password-form></auth-reset-password-form>` | The new password form, only on `auth-reset-password`. |
+  | `<auth-profile-form></auth-profile-form>` | The profile form, only on `auth-profile`. |
+
+  The components take no attributes. An `auth-*` screen shows its form itself when the page is missing or lacks the tag; `contact-us` has no such fallback. In the CMS editor a tag is inserted as the embed block that the drafts contain.
 
 - **Links** use site paths (`/auth/register`, `/auth/login`, `/contact-us`), so they work on dev and production.
 - **HTML comments** (`<!-- TODO: ... -->`) mark the spots that need the owner's details. They are invisible on the site, but fill them in or remove them before publishing.
