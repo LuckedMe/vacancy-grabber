@@ -13,15 +13,11 @@
         <slot name="header-bar">
         </slot>
 
-        <v-tooltip text="Profile" location="bottom">
-            <template #activator="{ props }">
-                <v-app-bar-nav-icon
-                    v-bind="props"
-                    :icon="mdiAccount"
-                    @click="onClickRightLeftDrawer"
-                ></v-app-bar-nav-icon>
-            </template>
-        </v-tooltip>
+        <v-app-bar-nav-icon
+            :icon="mdiAccount"
+            @click="onClickRightLeftDrawer"
+        ></v-app-bar-nav-icon>
+
     </v-app-bar>
 
     <v-navigation-drawer
