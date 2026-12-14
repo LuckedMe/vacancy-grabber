@@ -1,246 +1,139 @@
 <template>
-    <v-card-text>
-        <div class="v-col-md-12 v-col-lg-9 v-col-xl-8 v-col-xxl-6">
-            <v-form
-                ref="form"
-                validate-on="submit"
-                :loading="loading"
-                @submit.prevent="onSubmit"
-            >
-                <v-row v-if="formErrors.message">
-                    <v-col cols="auto">
-                        <div class="text-red">
-                            {{ formErrors.message }}
-                        </div>
-                    </v-col>
-                </v-row>
-
-                <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="vacancyPageStore.filters.startDay"
-                            :rules="formRules.startDay"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Created At From"
-                            @update:model-value="onUpdate()"
-                        ></v-text-field>
-                    </v-col>
-
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="vacancyPageStore.filters.endDay"
-                            :rules="formRules.endDay"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Created At To"
-                            @update:model-value="onUpdate()"
-                        ></v-text-field>
-                    </v-col>
-
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-autocomplete
-                            v-model="vacancyPageStore.filters.viewed"
-                            :rules="formRules.viewed"
-                            :loading="loading"
-                            :disabled="loading"
-                            :items="itemsViewedFiltersOptions"
-                            clearable
-                            label="Is Viewed?"
-                            placeholder="All"
-                            autocomplete="off"
-                            @update:model-value="onUpdate()"
-                        ></v-autocomplete>
-                    </v-col>
-                </v-row>
-
-                <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-autocomplete
-                            v-model="vacancyPageStore.filters.status"
-                            :rules="formRules.status"
-                            :loading="loading"
-                            :disabled="loading"
-                            :items="itemsIsResumeStatusOptions"
-                            clearable
-                            label="Status"
-                            placeholder="All"
-                            @update:model-value="onUpdate()"
-                        ></v-autocomplete>
-                    </v-col>
-
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-autocomplete
-                            v-model="vacancyPageStore.filters.source"
-                            :rules="formRules.source"
-                            :loading="loading"
-                            :disabled="loading"
-                            :items="sourceSummaryItems"
-                            item-value="id"
-                            item-title="name"
-                            clearable
-                            label="Source"
-                            placeholder="All"
-                            autocomplete="off"
-                            @update:model-value="onUpdate()"
-                        ></v-autocomplete>
-                    </v-col>
-
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-autocomplete
-                            v-model="vacancyPageStore.filters.company"
-                            :rules="formRules.company"
-                            :loading="loading"
-                            :disabled="loading"
-                            :items="companySummaryItems"
-                            item-value="id"
-                            item-title="name"
-                            clearable
-                            label="Company"
-                            placeholder="All"
-                            autocomplete="off"
-                            @update:model-value="onUpdate()"
-                        ></v-autocomplete>
-                    </v-col>
-                </v-row>
-
-                <v-divider class="my-2"></v-divider>
-
-                <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-autocomplete
-                            v-model="vacancyPageStore.filters.isResumeSent"
-                            :rules="formRules.isResumeSent"
-                            :loading="loading"
-                            :disabled="loading"
-                            :items="itemsIsResumeSentOptions"
-                            clearable
-                            label="Is Resume Sent?"
-                            placeholder="All"
-                            autocomplete="off"
-                            @update:model-value="onUpdate()"
-                        ></v-autocomplete>
-                    </v-col>
-
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="vacancyPageStore.filters.resumeSentStartDay"
-                            :rules="formRules.resumeSentStartDay"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Resume Sent From"
-                            @update:model-value="onUpdate()"
-                        ></v-text-field>
-                    </v-col>
-
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="vacancyPageStore.filters.resumeSentEndDay"
-                            :rules="formRules.resumeSentEndDay"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Resume Sent To"
-                            @update:model-value="onUpdate()"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
-                <v-divider class="my-2"></v-divider>
-
-                <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-autocomplete
-                            v-model="vacancyPageStore.filters.isDeadLine"
-                            :rules="formRules.isDeadLine"
-                            :loading="loading"
-                            :disabled="loading"
-                            :items="itemsIsDeadLineOptions"
-                            clearable
-                            label="Is Dead Line?"
-                            placeholder="All"
-                            autocomplete="off"
-                            @update:model-value="onUpdate()"
-                        ></v-autocomplete>
-                    </v-col>
-
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="vacancyPageStore.filters.deadLineStartDay"
-                            :rules="formRules.deadLineStartDay"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Dead Line From"
-                            @update:model-value="onUpdate()"
-                        ></v-text-field>
-                    </v-col>
-
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="vacancyPageStore.filters.deadLineEndDay"
-                            :rules="formRules.deadLineEndDay"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Dead Line To"
-                            @update:model-value="onUpdate()"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
-                <v-divider class="my-2"></v-divider>
-
-                <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="vacancyPageStore.filters.query"
-                            :rules="formRules.query"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            label="Search"
-                            placeholder="Search"
-                        ></v-text-field>
-                    </v-col>
-
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-btn
-                            text="Search"
-                            :loading="loading"
-                            :disabled="loading"
-                            color="secondary"
-                            class="ml-5 text-right"
-                            type="submit"
-                        ></v-btn>
-                    </v-col>
-
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-btn
-                            text="Reset"
-                            :loading="loading"
-                            :disabled="loading"
-                            color="secondary"
-                            class="ml-5 text-right"
-                            variant="tonal"
-                            @click="onReset"
-                        ></v-btn>
-                    </v-col>
-                </v-row>
-            </v-form>
+    <v-form
+        ref="form"
+        class="vacancy-filters"
+        validate-on="submit"
+        :loading="loading"
+        @submit.prevent="onSubmit"
+    >
+        <div v-if="formErrors.message" class="text-red mb-2">
+            {{ formErrors.message }}
         </div>
-    </v-card-text>
+
+        <div class="d-flex flex-wrap align-center ga-3">
+            <v-text-field
+                v-model="vacancyPageStore.filters.query"
+                class="vacancy-filters-search"
+                :rules="formRules.query"
+                :loading="loading"
+                :disabled="loading"
+                clearable
+                label="Search"
+                hide-details="auto"
+                @click:clear="onSearchClear"
+                @keydown.enter.prevent="onSubmit"
+            >
+                <template #append-inner>
+                    <v-btn
+                        :icon="mdiMagnify"
+                        aria-label="Search"
+                        variant="text"
+                        density="comfortable"
+                        @click="onSubmit"
+                    ></v-btn>
+                </template>
+            </v-text-field>
+
+            <v-btn
+                :text="chips.length ? `Filters (${chips.length})` : 'Filters'"
+                :prepend-icon="mdiFilterVariant"
+                :aria-expanded="isOpen"
+                :variant="isOpen ? 'flat' : 'tonal'"
+                color="secondary"
+                @click="isOpen = !isOpen"
+            ></v-btn>
+
+            <v-btn
+                text="Create"
+                :loading="loading"
+                :disabled="loading"
+                color="primary"
+                @click="emit('create:button')"
+            ></v-btn>
+
+            <span class="text-medium-emphasis">Total rows: {{ vacancyPageStore.paginator.total }}</span>
+        </div>
+
+        <div v-if="chips.length || vacancyPageStore.filters.query" class="d-flex flex-wrap align-center ga-2 mt-3">
+            <v-chip
+                v-for="chip in chips"
+                :key="chip.key"
+                closable
+                :close-label="`Remove ${chip.label}`"
+                :disabled="loading"
+                @click:close="onRemove(chip.key)"
+            >
+                {{ chip.label }}: {{ chip.value }}
+            </v-chip>
+
+            <v-btn
+                text="Clear all"
+                variant="text"
+                color="secondary"
+                size="small"
+                :disabled="loading"
+                @click="onReset"
+            ></v-btn>
+        </div>
+
+        <!-- hidden, not removed: the fields stay registered in the form and show their errors -->
+        <v-sheet v-show="isOpen" class="vacancy-filters-panel mt-3 pa-3" border rounded>
+            <template v-for="group in groups" :key="group.title">
+                <v-btn
+                    v-if="xs"
+                    :text="group.title"
+                    :append-icon="openGroup === group.title ? mdiChevronUp : mdiChevronDown"
+                    :aria-expanded="openGroup === group.title"
+                    class="justify-space-between"
+                    variant="text"
+                    block
+                    @click="openGroup = openGroup === group.title ? null : group.title"
+                ></v-btn>
+                <div v-else class="text-subtitle-2 mb-2">
+                    {{ group.title }}
+                </div>
+
+                <v-row v-show="!xs || openGroup === group.title" density="compact" class="mb-2">
+                    <v-col v-for="field in group.fields" :key="field.key" cols="12" sm="6" md="3">
+                        <v-text-field
+                            v-if="field.items === undefined"
+                            v-model="vacancyPageStore.filters[field.key]"
+                            :rules="formRules[field.key]"
+                            :loading="loading"
+                            :disabled="loading"
+                            :label="field.label"
+                            clearable
+                            type="date"
+                            density="compact"
+                            hide-details="auto"
+                            @update:model-value="onUpdate()"
+                        ></v-text-field>
+                        <v-autocomplete
+                            v-else
+                            v-model="vacancyPageStore.filters[field.key]"
+                            :rules="formRules[field.key]"
+                            :loading="loading"
+                            :disabled="loading"
+                            :items="field.items"
+                            :label="field.label"
+                            clearable
+                            placeholder="All"
+                            autocomplete="off"
+                            density="compact"
+                            hide-details="auto"
+                            @update:model-value="onUpdate()"
+                        ></v-autocomplete>
+                    </v-col>
+                </v-row>
+            </template>
+        </v-sheet>
+    </v-form>
 </template>
 
 <script setup lang="ts">
-    import {computed, onMounted, ref, useTemplateRef, watch} from 'vue';
+    import {computed, nextTick, onMounted, ref, useTemplateRef, watch} from 'vue';
+    import {useDisplay} from 'vuetify';
+    import {mdiChevronDown, mdiChevronUp, mdiFilterVariant, mdiMagnify} from '@mdi/js';
     import {useVacancyPageStore} from '../store';
     import {useFlashStore} from '../../../component/general/app-flash/store';
     import {clearFormErrors, parseErrorValidation, processApiResponse} from '../../../module/HandleApiResponse';
@@ -337,6 +230,82 @@
         status: [() => formErrors.value.fields.status ?? true],
     }));
 
+    type SelectOption = {value: string, title: string};
+    type FilterKey = Exclude<keyof formErrorsInterface['fields'], 'query'>;
+    type Field = {key: FilterKey, label: string, chip: string, items?: SelectOption[]};
+
+    const toOptions = (items: (SourceSummary | CompanySummary)[]): SelectOption[] =>
+        items.map(item => ({value: item.id, title: item.name ?? item.id}));
+
+    // one list for the panel and for the chips; a field without options is a date
+    const groups = computed<{title: string, fields: Field[]}[]>(() => [
+        {
+            title: 'Vacancy',
+            fields: [
+                {key: 'status', label: 'Status', chip: 'Status', items: itemsIsResumeStatusOptions},
+                {key: 'source', label: 'Source', chip: 'Source', items: toOptions(sourceSummaryItems.value)},
+                {key: 'company', label: 'Company', chip: 'Company', items: toOptions(companySummaryItems.value)},
+                {key: 'viewed', label: 'Is Viewed?', chip: 'Is viewed', items: itemsViewedFiltersOptions},
+            ],
+        },
+        {
+            title: 'Created',
+            fields: [
+                {key: 'startDay', label: 'From', chip: 'Created from'},
+                {key: 'endDay', label: 'To', chip: 'Created to'},
+            ],
+        },
+        {
+            title: 'Resume',
+            fields: [
+                {key: 'isResumeSent', label: 'Is Resume Sent?', chip: 'Resume sent', items: itemsIsResumeSentOptions},
+                {key: 'resumeSentStartDay', label: 'Sent From', chip: 'Sent from'},
+                {key: 'resumeSentEndDay', label: 'Sent To', chip: 'Sent to'},
+            ],
+        },
+        {
+            title: 'Deadline',
+            fields: [
+                {key: 'isDeadLine', label: 'Is Dead Line?', chip: 'Dead line', items: itemsIsDeadLineOptions},
+                {key: 'deadLineStartDay', label: 'From', chip: 'Dead line from'},
+                {key: 'deadLineEndDay', label: 'To', chip: 'Dead line to'},
+            ],
+        },
+    ]);
+
+    // the active filters; the search text is not one of them, it is visible in its own field
+    const chips = computed(() => groups.value
+        .flatMap(group => group.fields)
+        .flatMap(field => {
+            const value = vacancyPageStore.filters[field.key];
+
+            if (value === null || value === undefined || value === '') {
+                return [];
+            }
+
+            const option = field.items?.find(item => item.value === String(value));
+
+            return [{key: field.key, label: field.chip, value: option?.title ?? String(value)}];
+        }));
+
+    const {xs} = useDisplay();
+    const isOpen = ref(false);
+    const openGroup = ref(null as string | null);
+
+    // an error on a field of the closed panel must not stay unseen
+    watch(
+        formErrors,
+        () => {
+            const group = groups.value.find(g => g.fields.some(field => formErrors.value.fields[field.key]));
+
+            if (group) {
+                isOpen.value = true;
+                openGroup.value = group.title;
+            }
+        },
+        {immediate: true, deep: true},
+    );
+
     watch(
         () => vacancyPageStore.errors,
         async () => {
@@ -345,6 +314,17 @@
         },
         {deep: true},
     );
+
+    const onRemove = (key: FilterKey) => {
+        vacancyPageStore.filters[key] = null;
+        onUpdate();
+    };
+
+    const onSearchClear = async () => {
+        // the field empties its value after this event
+        await nextTick();
+        await onSubmit();
+    };
 
     const onReset = () => {
         vacancyPageStore.filters.reset();
@@ -372,3 +352,10 @@
     };
 
 </script>
+
+<style lang="scss">
+    // the search takes what the buttons leave, and a whole line on a phone
+    .vacancy-filters-search {
+        flex: 1 1 260px;
+    }
+</style>
