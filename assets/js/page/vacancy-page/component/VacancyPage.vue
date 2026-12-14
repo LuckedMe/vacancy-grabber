@@ -124,7 +124,7 @@
 
                 <v-btn
                     :text="'Notes: ' + ((entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0))"
-                    :disabled="entry.notesCount == 0"
+                    :disabled="entry.notesCount == 0 && entry.companyNotesCount == 0"
                     :prepend-icon="mdiViewList"
                     variant="tonal"
                     color="primary"
@@ -196,9 +196,6 @@
         <template #item.created_at="{ item: entry }">
             {{ formatDateTime(entry.createdAt) }}
         </template>
-
-
-
 
         <template #expanded-row="{ columns, item: entry }">
             <tr class="mb-15">
