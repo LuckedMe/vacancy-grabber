@@ -11,6 +11,9 @@ import {
     mdiPlaylistEdit,
     mdiSourcePull,
     mdiBookmarkOutline,
+    mdiSend,
+    mdiOfficeBuildingOutline,
+    mdiNoteTextOutline,
 } from '@mdi/js';
 
 export const useHeaderStore = defineStore('header-store', () => {
@@ -27,6 +30,9 @@ export const useHeaderStore = defineStore('header-store', () => {
         'mdi-source-pull': mdiSourcePull,
         'mdi-play-list-edit': mdiPlaylistEdit,
         'mdi-bookmark-outline': mdiBookmarkOutline,
+        'mdi-send': mdiSend,
+        'mdi-office-building-outline': mdiOfficeBuildingOutline,
+        'mdi-note-text-outline': mdiNoteTextOutline,
     };
 
     const getIcon = (icon: string) => iconsMap[icon] || null;

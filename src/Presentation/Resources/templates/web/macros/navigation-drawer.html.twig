@@ -17,7 +17,13 @@
                         {% endif %}
                     >
                         <template v-slot:activator="{ props }">
-                            <v-list-item title="{{ item.title }}" v-bind="props"></v-list-item>
+                            <v-list-item
+                                v-bind="props"
+                                title="{{ item.title }}"
+                                {% if item.prependIcon %}
+                                    :prepend-icon="headerStore.getIcon('{{ item.prependIcon }}')"
+                                {% endif %}
+                            ></v-list-item>
                         </template>
                         {% for sub1 in item.items %}
                             <v-list-item
@@ -27,11 +33,11 @@
                                 {% if sub1.url %}
                                     href="{{ sub1.url }}"
                                 {% endif %}
-                                {% if item.prependIcon %}
-                                    :prepend-icon="headerStore.getIcon('{{ item.prependIcon }}')"
+                                {% if sub1.prependIcon %}
+                                    :prepend-icon="headerStore.getIcon('{{ sub1.prependIcon }}')"
                                 {% endif %}
-                                {% if item.target %}
-                                    target="{{ item.target }}"
+                                {% if sub1.target %}
+                                    target="{{ sub1.target }}"
                                 {% endif %}
                             ></v-list-item>
                         {% endfor %}

@@ -19,30 +19,33 @@ class HeaderNavigationExtension extends AbstractNavigationExtension
     ) {
         $this->loggedInUserMenu = [
             [
-                'key'   => 'company-group',
-                'route' => null,
-                'title' => 'NAVIGATION.GROUP.COMPANY',
-                'items' => [
-                    ['key' => 'web.company', 'route' => 'web.company', 'title' => 'NAVIGATION.ITEM.COMPANY'],
-                    ['key' => 'web.note', 'route' => 'web.note', 'title' => 'NAVIGATION.ITEM.NOTE'],
+                'key'         => 'company-group',
+                'route'       => null,
+                'title'       => 'NAVIGATION.GROUP.COMPANY',
+                'prependIcon' => 'mdi-office-building-outline',
+                'items'       => [
+                    ['key' => 'web.company', 'route' => 'web.company', 'title' => 'NAVIGATION.ITEM.COMPANY', 'prependIcon' => 'mdi-office-building-outline'],
+                    ['key' => 'web.note', 'route' => 'web.note', 'title' => 'NAVIGATION.ITEM.NOTE', 'prependIcon' => 'mdi-note-text-outline'],
                 ],
             ],
             [
-                'key'    => 'VacancyGrabberLuckedMeBot',
-                'route'  => null,
-                'url'    => 'https://telegram.me/' . $this->botUsername,
-                'title'  => 'Vacancy Grabber bot',
-                'target' => '_blank',
+                'key'         => 'VacancyGrabberLuckedMeBot',
+                'route'       => null,
+                'url'         => 'https://telegram.me/' . $this->botUsername,
+                'title'       => 'Vacancy Grabber bot',
+                'target'      => '_blank',
+                'prependIcon' => 'mdi-send',
             ],
         ];
 
         $this->undefinedUserMenu = [
             [
-                'key'    => 'VacancyGrabberLuckedMeBot',
-                'route'  => null,
-                'url'    => 'https://telegram.me/' . $this->botUsername,
-                'title'  => 'Vacancy Grabber bot',
-                'target' => '_blank',
+                'key'         => 'VacancyGrabberLuckedMeBot',
+                'route'       => null,
+                'url'         => 'https://telegram.me/' . $this->botUsername,
+                'title'       => 'Vacancy Grabber bot',
+                'target'      => '_blank',
+                'prependIcon' => 'mdi-send',
             ],
         ];
     }
