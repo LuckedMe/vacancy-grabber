@@ -91,7 +91,10 @@ export default class AppliedFilters {
             return;
         }
 
-        Object.entries(obj).forEach(([key/*, value*/]) => {
+        Object.entries(obj).forEach(([property/*, value*/]) => {
+            // the sort is stored in "_sort", the URL calls it "sort"
+            const key = property === '_sort' ? 'sort' : property;
+
             if (Object.prototype.hasOwnProperty.call(params, key)) {
                 if (key === 'page') {
                     obj[key] = Paginator.normalizePage(params[key]);

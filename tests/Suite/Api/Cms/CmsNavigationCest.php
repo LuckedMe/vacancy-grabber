@@ -31,7 +31,7 @@ class CmsNavigationCest
 
         // a page link; it is the current page, so it is active; known URLs get an icon
         $I->assertSame(
-            ['key' => 'contact-us', 'route' => null, 'url' => '/contact-us', 'title' => 'Contact us', 'active' => true, 'prependIcon' => 'mdi-email-plus-outline', 'items' => []],
+            ['key' => 'contact-us', 'route' => null, 'url' => '/contact-us', 'title' => 'Contact us', 'active' => true, 'prependIcon' => 'mdi-email-plus-outline', 'target' => null, 'items' => []],
             $items[0],
         );
 

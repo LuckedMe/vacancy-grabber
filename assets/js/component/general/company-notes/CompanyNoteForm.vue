@@ -45,16 +45,16 @@
 
 <script setup lang="ts">
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
-    import {useVacancyPageStore} from '../../store';
-    import handleApiResponse, {clearFormErrors, normalizeFormToRequest, processApiResponse} from '../../../../module/HandleApiResponse';
-    import FormGlobalError from '../../../../component/general/FormGlobalError.vue';
-    import {formatDateUrl} from '../../../../utils/DateUtils';
-    import {scrollToFormFieldError} from '../../../../utils/ScrollUtils';
+    import {useCompanyNotesStore} from './store';
+    import handleApiResponse, {clearFormErrors, normalizeFormToRequest, processApiResponse} from '../../../module/HandleApiResponse';
+    import FormGlobalError from '../../../component/general/FormGlobalError.vue';
+    import {formatDateUrl} from '../../../utils/DateUtils';
+    import {scrollToFormFieldError} from '../../../utils/ScrollUtils';
     import dayjs from 'dayjs';
-    import VacancyNote from '../../../../model/vacancy/VacancyNote';
-    import VacancyNoteFactory from '../../../../model-factory/vacancy/VacancyNoteFactory';
+    import VacancyNote from '../../../model/vacancy/VacancyNote';
+    import VacancyNoteFactory from '../../../model-factory/vacancy/VacancyNoteFactory';
 
-    const vacancyPageStore = useVacancyPageStore();
+    const companyNotesStore = useCompanyNotesStore();
     const emit = defineEmits(['form:done', 'form:unable-load']);
     const loading = ref(false);
 
@@ -89,7 +89,7 @@
             clearFormErrors(formErrors.value);
 
             // get details
-            await processApiResponse(vacancyPageStore.loadCompanyNoteDetails(props.id as string, props.noteId as string), formErrors.value, new VacancyNoteFactory())
+            await processApiResponse(companyNotesStore.loadCompanyNoteDetails(props.id as string, props.noteId as string), formErrors.value, new VacancyNoteFactory())
                 .then((data: VacancyNote) => {
                     formView.value = true;
                     formData.value.description = data.description;
@@ -116,8 +116,8 @@
         loading.value = true;
         const data = normalizeFormToRequest(formData.value);
         const result = props.id && props.noteId
-            ? await handleApiResponse(vacancyPageStore.updateCompanyNote(props.id as string, props.noteId as string, data), formErrors.value)
-            : await handleApiResponse(vacancyPageStore.createCompanyNote(props.id as string, data), formErrors.value);
+            ? await handleApiResponse(companyNotesStore.updateCompanyNote(props.id as string, props.noteId as string, data), formErrors.value)
+            : await handleApiResponse(companyNotesStore.createCompanyNote(props.id as string, data), formErrors.value);
 
         if (!result || formErrors.value.message) {
             await form.value?.validate();

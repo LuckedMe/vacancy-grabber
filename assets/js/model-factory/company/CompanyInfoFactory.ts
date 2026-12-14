@@ -10,6 +10,7 @@ export const CompanyInfoValidator = {
     text: Yup.string().required().nullable().transform((value, original) => (original === '' ? null : value)),
     url: Yup.string().required().url().nullable().transform((value, original) => (original === '' ? null : value)),
     date: Yup.date().required().nullable(),
+    count: Yup.number().required(),
 };
 
 export const CompanyInfoSchema = YupObject({
@@ -17,6 +18,7 @@ export const CompanyInfoSchema = YupObject({
     name: CompanyInfoValidator.text,
     url: CompanyInfoValidator.url,
     created_at: GrabLogInfoValidator.createdAt,
+    notes_count: CompanyInfoValidator.count,
 });
 
 export default class CompanyInfoFactory implements FactoryInterface<CompanyInfo> {
@@ -39,6 +41,7 @@ export default class CompanyInfoFactory implements FactoryInterface<CompanyInfo>
             data.name as string | null,
             data.url as string | null,
             data.created_at ? dayjs(data.created_at) : null,
+            data.notes_count,
         );
     }
 }

@@ -6,6 +6,7 @@ export default class CompanyInfo {
         public readonly name: string | null,
         public readonly url: string | null,
         public readonly createdAt: Dayjs | null,
+        public readonly notesCount: number,
     ) {
     }
 }

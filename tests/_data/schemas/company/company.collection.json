@@ -25,13 +25,17 @@
                         },
                         "created_at": {
                             "type": "string"
+                        },
+                        "notes_count": {
+                            "type": "integer"
                         }
                     },
                     "required": [
                         "id",
                         "name",
                         "url",
-                        "created_at"
+                        "created_at",
+                        "notes_count"
                     ],
                     "additionalProperties": false
                 }

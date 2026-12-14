@@ -83,39 +83,35 @@
 <script setup lang="ts">
     import {computed, onMounted, ref, watch} from 'vue';
     import {useDisplay} from 'vuetify';
-    import VacancyInfo from '../../../../model/vacancy/VacancyInfo';
-    import VacancyNote from '../../../../model/vacancy/VacancyNote';
-    import ErrorResponse from '../../../../model/transport-response/ErrorResponse';
-    import ErrorValidation from '../../../../model/transport-response/ErrorValidation';
-    import handleApiResponse, {clearFormErrors, processApiResponse} from '../../../../module/HandleApiResponse';
-    import {useVacancyPageStore} from '../../store';
-    import {useFlashStore} from '../../../../component/general/app-flash/store';
-    import {formatDateTime} from '../../../../utils/DateUtils';
+    import VacancyNote from '../../../model/vacancy/VacancyNote';
+    import ErrorResponse from '../../../model/transport-response/ErrorResponse';
+    import ErrorValidation from '../../../model/transport-response/ErrorValidation';
+    import handleApiResponse, {clearFormErrors, processApiResponse} from '../../../module/HandleApiResponse';
+    import {useCompanyNotesStore} from './store';
+    import {useFlashStore} from '../../../component/general/app-flash/store';
+    import {formatDateTime} from '../../../utils/DateUtils';
     import _cloneDeep from 'lodash/cloneDeep';
-    import Paginator from '../../../../model/transport-response/Paginator';
+    import Paginator from '../../../model/transport-response/Paginator';
     import _debounce from 'lodash/debounce';
-    import {itemsPerPageOptions} from '../../../../utils/itemsPerPageOptions';
+    import {itemsPerPageOptions} from '../../../utils/itemsPerPageOptions';
     import {mdiDelete, mdiPencil} from '@mdi/js';
-    import BaseCollectionTableOptions, {SortByInterface} from '../../../../types/BaseCollectionTableOptions';
-    import {scrollToDialogText} from '../../../../utils/ScrollUtils';
-    import NoteInfoFilters from '../../../../model/note/NoteInfoFilters';
-    import VacancyNoteCollectionFactory from '../../../../model-factory/vacancy/VacancyNoteCollectionFactory';
-    import VacancyNoteCollection from '../../../../model/vacancy/VacancyNoteCollection';
-    import AppHtml from '../../../../component/general/AppHtml.vue';
+    import BaseCollectionTableOptions, {SortByInterface} from '../../../types/BaseCollectionTableOptions';
+    import {scrollToDialogText} from '../../../utils/ScrollUtils';
+    import NoteInfoFilters from '../../../model/note/NoteInfoFilters';
+    import VacancyNoteCollectionFactory from '../../../model-factory/vacancy/VacancyNoteCollectionFactory';
+    import VacancyNoteCollection from '../../../model/vacancy/VacancyNoteCollection';
+    import AppHtml from '../../../component/general/AppHtml.vue';
 
     const props = defineProps({
-        item: {
-            type: VacancyInfo,
-            required: true,
-        },
+        companyId: {type: String, required: true},
     });
 
-    const vacancyPageStore = useVacancyPageStore();
+    const companyNotesStore = useCompanyNotesStore();
     const flashStore = useFlashStore();
     const emit = defineEmits(['deleted']);
 
     const isCollectionLoading = ref(false);
-    const loading = computed(() => isCollectionLoading.value || vacancyPageStore.loading);
+    const loading = computed(() => isCollectionLoading.value || companyNotesStore.loading);
     // a note in the table, with the flag of its inline editor
     type EditableVacancyNote = VacancyNote & {edit: boolean};
     const items = ref<EditableVacancyNote[]>([]);
@@ -135,7 +131,7 @@
     const loadNoteCollection = _debounce(async () => {
         clearFormErrors(errors.value);
         isCollectionLoading.value = true;
-        await processApiResponse(vacancyPageStore.loadCompanyNoteCollection(props.item?.companyId as string, filters.value.normalizeUrlParams()), errors.value, new VacancyNoteCollectionFactory())
+        await processApiResponse(companyNotesStore.loadCompanyNoteCollection(props.companyId, filters.value.normalizeUrlParams()), errors.value, new VacancyNoteCollectionFactory())
             .then((data: VacancyNoteCollection) => {
                 // update the originally loaded items
                 itemsLoaded.value = data.items;
@@ -180,7 +176,7 @@
     const handleConfirmDelete = async (item: VacancyNote) => {
         if (window.confirm('Do you really want to delete the note?')) {
             clearFormErrors(errors.value);
-            const result = await handleApiResponse(vacancyPageStore.deleteCompanyNote(props.item?.companyId as string, item.id), errors.value);
+            const result = await handleApiResponse(companyNotesStore.deleteCompanyNote(props.companyId, item.id), errors.value);
 
             if (!result || errors.value.message) {
                 flashStore.addError({text: errors.value.message ?? 'Unable to delete company note '});
@@ -196,7 +192,7 @@
     const onClickSaveNote = async (item, description: string | null) => {
         clearFormErrors(errors.value);
         const data = {properties: ['description'], description: description};
-        const result = await handleApiResponse(vacancyPageStore.patchCompanyNote(props.item?.companyId as string, item.id as string, data), errors.value);
+        const result = await handleApiResponse(companyNotesStore.patchCompanyNote(props.companyId, item.id as string, data), errors.value);
 
         if (!result || errors.value.message) {
             flashStore.addError({text: errors.value.message ?? 'Unable to update company note '});

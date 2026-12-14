@@ -12,28 +12,24 @@
         @keyup.enter.prevent
     >
         <template #text>
-            <vacancy-item-company-note-form
-                :id="item?.companyId as string"
+            <company-note-form
+                :id="companyId"
                 ref="form"
                 @form:done="onFormDone"
                 @form:unable-load="btnConfirmActive = false"
-            ></vacancy-item-company-note-form>
+            ></company-note-form>
         </template>
     </app-confirm-dialog>
 </template>
 
 <script setup lang="ts">
     import {ref, useTemplateRef} from 'vue';
-    import AppConfirmDialog from '../../../../component/general/app-dialog/AppConfirmDialog.vue';
-    import VacancyInfo from '../../../../model/vacancy/VacancyInfo';
-    import {useFlashStore} from '../../../../component/general/app-flash/store';
-    import VacancyItemCompanyNoteForm from '../form/VacancyItemCompanyNoteForm.vue';
+    import AppConfirmDialog from '../../../component/general/app-dialog/AppConfirmDialog.vue';
+    import {useFlashStore} from '../../../component/general/app-flash/store';
+    import CompanyNoteForm from './CompanyNoteForm.vue';
 
     defineProps({
-        item: {
-            type: VacancyInfo,
-            required: true,
-        },
+        companyId: {type: String, required: true},
     });
 
     const flashStore = useFlashStore();
@@ -48,7 +44,7 @@
     };
 
     const onFormDone = () => {
-        flashStore.addSuccess({text: 'Company note was successfully updated'});
+        flashStore.addSuccess({text: 'Company note was successfully added'});
         emit('confirmed');
     };
 

@@ -40,6 +40,12 @@ final readonly class CompanyInfoDTO
         #[OA\Property(type: 'string', format: 'date-time')]
         #[SerializedName('created_at')]
         public ?CarbonImmutable $createdAt,
+
+        #[Groups([
+            'company_collection',
+        ])]
+        #[SerializedName('notes_count')]
+        public int $notesCount,
     ) {
     }
 }

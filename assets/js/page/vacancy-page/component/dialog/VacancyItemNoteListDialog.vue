@@ -16,10 +16,10 @@
                 <h3 class="mb-2">
                     Company Notes: {{ item.companyNotesCount }}
                 </h3>
-                <vacancy-item-company-notes-list
-                    :item="item"
+                <company-notes-list
+                    :company-id="item.companyId as string"
                     @deleted="emit('deleted')"
-                ></vacancy-item-company-notes-list>
+                ></company-notes-list>
             </template>
 
             <template v-if="(item.notesCount ?? 0) > 0">
@@ -40,7 +40,7 @@
     import AppConfirmDialog from '../../../../component/general/app-dialog/AppConfirmDialog.vue';
     import VacancyInfo from '../../../../model/vacancy/VacancyInfo';
     import VacancyItemVacancyNotesList from '../vacancy-item-notes/VacancyItemVacancyNotesList.vue';
-    import VacancyItemCompanyNotesList from '../vacancy-item-notes/VacancyItemCompanyNotesList.vue';
+    import CompanyNotesList from '../../../../component/general/company-notes/CompanyNotesList.vue';
 
     defineProps({
         item: {

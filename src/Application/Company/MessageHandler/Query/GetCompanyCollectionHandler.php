@@ -16,11 +16,13 @@ use App\Application\Shared\DTO\CollectionMeta\CollectionPaginatorDTO;
 use App\Application\Shared\Message\Query\Traits\FiltersOrderByTrait;
 use App\Domain\Company\Entity\Company;
 use App\Domain\Company\Repository\CompanyRepository;
+use App\Domain\Note\Repository\NoteRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function array_key_exists;
 use function array_keys;
+use function array_map;
 
 final readonly class GetCompanyCollectionHandler implements QueryHandlerInterface
 {
@@ -31,6 +33,7 @@ final readonly class GetCompanyCollectionHandler implements QueryHandlerInterfac
         private TranslatorInterface $translator,
         private CompanyRepository $companyRepository,
         private CompanyInfoDTOFactory $companyInfoDTOFactory,
+        private NoteRepository $noteRepository,
     ) {
     }
 
@@ -47,8 +50,11 @@ final readonly class GetCompanyCollectionHandler implements QueryHandlerInterfac
         $page  = $this->companyRepository->getAllPaginated($query->criteria);
         $items = [];
 
+        $companyIds = array_map(static fn (Company $company) => $company->getId(), [...$page->getItems()]);
+        $notesCount = $companyIds ? $this->noteRepository->countByCompanyIds(userId: $query->criteria->userId, companyIds: $companyIds) : [];
+
         foreach ($page->getItems() as $item) {
-            $items[] = $this->companyInfoDTOFactory->fromEntity($item);
+            $items[] = $this->companyInfoDTOFactory->fromEntity($item, (int) ($notesCount[$item->getId()->toString()]['total'] ?? 0));
         }
 
         $availableSortBy  = array_keys($query::SORT_BY);

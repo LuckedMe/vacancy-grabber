@@ -11,12 +11,14 @@ final readonly class CompanyInfoDTOFactory
 {
     public function fromEntity(
         Company $entity,
+        int $notesCount = 0,
     ): CompanyInfoDTO {
         return new CompanyInfoDTO(
             id: $entity->getId(),
             name: $entity->getName(),
             url: $entity->getUrl()?->toString(),
             createdAt: $entity->getCreatedAt(),
+            notesCount: $notesCount,
         );
     }
 }

@@ -190,11 +190,11 @@
                         <h3 class="mb-2">
                             Company Notes: {{ entry.companyNotesCount }}
                         </h3>
-                        <vacancy-item-company-notes-list
+                        <company-notes-list
                             :key="entry.companyNotesCount"
-                            :item="entry"
+                            :company-id="entry.companyId as string"
                             @deleted="loadCollection"
-                        ></vacancy-item-company-notes-list>
+                        ></company-notes-list>
                     </template>
 
                     <template v-if="entry.notesCount">
@@ -277,13 +277,13 @@
         @canceled="handleDialogDeActivator('noteVacancyCreate', false)"
     ></vacancy-item-note-create-dialog>
 
-    <vacancy-item-company-note-create-dialog
+    <company-note-create-dialog
         v-if="dialogs.noteCompanyCreate.model"
         v-model:dialog="dialogs.noteCompanyCreate.model"
-        :item="item as VacancyInfo"
+        :company-id="item?.companyId as string"
         @confirmed="handleDialogDeActivator('noteCompanyCreate', true)"
         @canceled="handleDialogDeActivator('noteCompanyCreate', false)"
-    ></vacancy-item-company-note-create-dialog>
+    ></company-note-create-dialog>
 
     <vacancy-item-details-dialog
         v-if="dialogs.details.model"
@@ -331,10 +331,10 @@
     import VacancyItemDetailsDialog from './dialog/VacancyItemDetailsDialog.vue';
     import dayjs from 'dayjs';
     import {scrollToDataTable} from '../../../utils/ScrollUtils';
-    import VacancyItemCompanyNotesList from './vacancy-item-notes/VacancyItemCompanyNotesList.vue';
+    import CompanyNotesList from '../../../component/general/company-notes/CompanyNotesList.vue';
     import VacancyItemVacancyNotesList from './vacancy-item-notes/VacancyItemVacancyNotesList.vue';
     import AppHtml from '../../../component/general/AppHtml.vue';
-    import VacancyItemCompanyNoteCreateDialog from './dialog/VacancyItemCompanyNoteCreateDialog.vue';
+    import CompanyNoteCreateDialog from '../../../component/general/company-notes/CompanyNoteCreateDialog.vue';
 
     const vacancyPageStore = useVacancyPageStore();
     const loading = computed(() => vacancyPageStore.loading);
