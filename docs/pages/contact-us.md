@@ -30,7 +30,15 @@ The page at `/contact-us` with the contact form. Messages go to the admins and s
 
 <v-row>
     <v-col cols="12" md="8">
-        <contact-us-form></contact-us-form>
+
+        <div class="cms-embed contact-us-form" contenteditable="false" data-cms-embed-id="contact-us-form">
+            <div class="cms-embed-label">Contact Us Form</div>
+            <div class="cms-embed-visibility">
+                <div class="cms-embed-visibility-user">&nbsp;</div>
+            </div>
+            <div class="cms-embed-help">Contact Us Form Embed Content</div>
+        </div>
+        
     </v-col>
     <v-col cols="12" md="4">
         <v-card variant="tonal">
