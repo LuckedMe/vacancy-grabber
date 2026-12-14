@@ -310,7 +310,8 @@ Restart the command after changing a handler.
 
 ```bash
 bin/download-live-dump.sh              # fresh dump, then asks whether to import it
-bin/download-live-dump.sh --latest     # the newest nightly backup instead
+bin/download-live-dump.sh --new        # make a new backup file on the server first
+bin/download-live-dump.sh --latest     # the newest existing backup instead
 bin/download-live-dump.sh --help       # all options
 ```
 

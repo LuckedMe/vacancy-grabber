@@ -1,6 +1,6 @@
 # Live database on your machine
 
-`bin/download-live-dump.sh` downloads the production database from the VPS into this project and can load it into the local database. It changes nothing on the server.
+`bin/download-live-dump.sh` downloads the production database from the VPS into this project and can load it into the local database. Only `--new` leaves something on the server: one more backup file.
 
 | | |
 |---|---|
@@ -23,13 +23,15 @@ Run from the project root.
 bin/download-live-dump.sh              # fresh dump, then asks whether to import it
 bin/download-live-dump.sh --no-import  # fresh dump, download only
 bin/download-live-dump.sh --import     # fresh dump, import (asks to confirm)
-bin/download-live-dump.sh --latest     # the newest nightly backup instead of a fresh dump
+bin/download-live-dump.sh --new        # make a new backup file on the server, then download it
+bin/download-live-dump.sh --latest     # the newest existing backup, make nothing
 bin/download-live-dump.sh --file var/storage/dump-database/<name>.sql.gz   # import a downloaded dump
 ```
 
 | Option | Effect |
 |---|---|
-| `--latest` | copy the newest nightly backup; puts no load on the live database, but can be up to a day old |
+| `--new` | make a new backup file on the server with `BACKUP_SCRIPT`, then download it |
+| `--latest` | copy the newest existing backup; puts no load on the live database, but can be up to a day old |
 | `--file PATH` | import this file, download nothing |
 | `--import` | replace the local database with the dump |
 | `--no-import` | download only, do not ask |
@@ -43,6 +45,7 @@ Without a terminal (cron, pipe) the script only downloads, unless `--import` or 
 | `DEPLOY_HOST` | `dad@100.91.57.78` |
 | `DEPLOY_DIR` | `/home/dad/workspace/www/vacancy-grabber` |
 | `BACKUP_DIR` | `/home/dad/workspace/backups/dump` |
+| `BACKUP_SCRIPT` | `/home/dad/workspace/backups/backup-vacancy-grabber.sh` |
 | `LOCAL_DATABASE` | the database of the local `mysql` container |
 | `LOCAL_URL` | `https://vacancy-grabber.local/` |
 
@@ -52,11 +55,21 @@ To look at the data without touching your own database, load it under another na
 LOCAL_DATABASE=live_copy bin/download-live-dump.sh --import
 ```
 
+## Which dump to take
+
+| Command | New file on the server | How old is the data |
+|---|---|---|
+| no option | no, the dump is streamed to your machine | now |
+| `--new` | yes, `BACKUP_DIR/vacancy-grabber-<date>_<time>.sql.gz` | now |
+| `--latest` | no | up to a day |
+
+`--new` runs the script of the nightly backup, so it does what that does: it also deletes server backups older than 7 days, and the new file expires the same way. `--new` and `--latest` exclude each other.
+
 ## What happens
 
-1. A fresh dump is made with `mysqldump` in the production `mysql` container and streamed over SSH; no file is left on the server.
+1. A fresh dump is made with `mysqldump` in the production `mysql` container and streamed over SSH; no file is left on the server. With `--new` the server writes the backup file first and that file is copied.
 2. The file is checked: a sound gzip file that ends with mysqldump's "Dump completed" line. A broken download is removed.
-3. It is saved as `vacancy-grabber-live-<date>_<time>.sql.gz` (with `--latest`, under the backup's own name), readable by you only.
+3. It is saved as `vacancy-grabber-live-<date>_<time>.sql.gz` (with `--new` or `--latest`, under the backup's own name), readable by you only.
 
 An import then:
 

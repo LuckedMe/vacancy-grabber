@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 #
 # Download the live database from the VPS into var/storage/dump-database and, if wanted, load it into the local
-# database of this project. Nothing is changed on the server.
+# database of this project. Only --new leaves something on the server: one more backup file.
 # Live: https://vacancy-grabber.lucked.me   Local: https://vacancy-grabber.local
 #
 #   bin/download-live-dump.sh                     download a fresh dump, then ask whether to import it
 #   bin/download-live-dump.sh --import            download and import
-#   bin/download-live-dump.sh --latest            download the newest nightly backup instead of making a fresh dump
+#   bin/download-live-dump.sh --new               make a new backup file on the server, then download it
+#   bin/download-live-dump.sh --latest            download the newest existing backup, make nothing
 #   bin/download-live-dump.sh --file PATH         import an already downloaded dump, download nothing
 #
 # Options:
+#   --new           run BACKUP_SCRIPT on the server first and download the file it made. The file stays in
+#                   BACKUP_DIR; the script also removes backups older than 7 days, as it does every night
 #   --latest        copy the newest backup from BACKUP_DIR (no load on the live database)
 #   --file PATH     import this *.sql.gz file (implies --import)
 #   --import        replace the local database with the dump
@@ -21,6 +24,7 @@
 #   DEPLOY_HOST     ssh target                        (default: dad@100.91.57.78, Tailscale IP)
 #   DEPLOY_DIR      project folder on the server      (default: /home/dad/workspace/www/vacancy-grabber)
 #   BACKUP_DIR      backups on the server             (default: /home/dad/workspace/backups/dump)
+#   BACKUP_SCRIPT   backup script for --new           (default: /home/dad/workspace/backups/backup-vacancy-grabber.sh)
 #   LOCAL_DATABASE  local database to replace         (default: the one of the local mysql container).
 #                   With another name the dump is only loaded there: no migrations.
 #   LOCAL_URL       local site checked after an import (default: https://vacancy-grabber.local/)
@@ -38,6 +42,7 @@ umask 077                 # dumps are readable by their owner only
 DEPLOY_HOST="${DEPLOY_HOST:-dad@100.91.57.78}"
 DEPLOY_DIR="${DEPLOY_DIR:-/home/dad/workspace/www/vacancy-grabber}"
 BACKUP_DIR="${BACKUP_DIR:-/home/dad/workspace/backups/dump}"
+BACKUP_SCRIPT="${BACKUP_SCRIPT:-/home/dad/workspace/backups/backup-vacancy-grabber.sh}"
 LOCAL_DATABASE="${LOCAL_DATABASE:-}"
 LOCAL_URL="${LOCAL_URL:-https://vacancy-grabber.local/}"
 
@@ -65,10 +70,14 @@ check_dump() {
 }
 
 download() {
-    local latest="$1" name remote_file
+    local source="$1" name remote_file
 
     mkdir -p "${DUMP_DIR}"
-    if [[ ${latest} -eq 1 ]]; then
+    if [[ ${source} == new ]]; then
+        step "Make a new backup on ${DEPLOY_HOST}"
+        ssh "${DEPLOY_HOST}" "bash '${BACKUP_SCRIPT}'" </dev/null
+    fi
+    if [[ ${source} != stream ]]; then
         step "Find the newest backup on ${DEPLOY_HOST}"
         remote_file="$(ssh "${DEPLOY_HOST}" "ls -1t '${BACKUP_DIR}'/vacancy-grabber-*.sql.gz | head -n 1")"
         [[ -n ${remote_file} ]] || fail "no backup in ${BACKUP_DIR}"
@@ -81,7 +90,7 @@ download() {
     PART="${DUMP_FILE}.part"
 
     step "Download ${name}"
-    if [[ ${latest} -eq 1 ]]; then
+    if [[ ${source} != stream ]]; then
         ssh "${DEPLOY_HOST}" "cat '${remote_file}'" > "${PART}"
     else
         # the script goes over stdin; docker compose must not read the rest of it, hence </dev/null
@@ -150,11 +159,13 @@ import() {
 }
 
 main() {
-    local latest=0 do_import="" assume_yes=0 file=""
+    local source=stream do_import="" assume_yes=0 file=""
 
     while [[ $# -gt 0 ]]; do
         case "$1" in
-            --latest)    latest=1; shift ;;
+            --new|--latest)
+                         [[ ${source} == stream || ${source} == "${1#--}" ]] || fail "--new and --latest exclude each other"
+                         source="${1#--}"; shift ;;
             --file)      file="${2:?--file needs a path}"; do_import=1; shift 2 ;;
             --import)    do_import=1; shift ;;
             --no-import) do_import=0; shift ;;
@@ -164,6 +175,7 @@ main() {
         esac
     done
 
+    [[ -z ${file} || ${source} == stream ]] || fail "--file downloads nothing: drop --${source}"
     [[ -z ${file} || -f ${file} ]] || fail "no such file: ${file}"
     [[ -z ${file} ]] || file="$(realpath "${file}")"
     cd "${APP_DIR}"
@@ -172,7 +184,7 @@ main() {
     if [[ -n ${file} ]]; then
         DUMP_FILE="${file}"
     else
-        download "${latest}"
+        download "${source}"
     fi
 
     # without --import or --no-import: ask in a terminal, otherwise only download
