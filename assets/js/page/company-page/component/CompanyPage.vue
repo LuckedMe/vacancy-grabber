@@ -111,7 +111,7 @@
         {title: 'Name', key: 'name', sortable: companyPageStore.hasSortBy('name'), width: '200px'},
         {title: 'URL', key: 'url', sortable: companyPageStore.hasSortBy('url')},
 
-        {title: 'Created At', key: 'created_at', sortable: companyPageStore.hasSortBy('created_at'), width: '100px'},
+        {title: 'Created At', key: 'created_at', sortable: companyPageStore.hasSortBy('created_at'), width: '150px'},
         {title: 'Actions', key: 'actions', sortable: false, width: '150px'},
     ]);
 

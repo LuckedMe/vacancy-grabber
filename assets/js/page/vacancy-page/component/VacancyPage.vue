@@ -372,7 +372,7 @@
     const headers = computed(() => [
         {title: 'Vacancy Description', key: 'description', sortable: vacancyPageStore.hasSortBy('description')},
         {title: 'Resume Sent At', key: 'resume_sent_at', sortable: vacancyPageStore.hasSortBy('resume_sent_at'), width: '100px'},
-        {title: 'Created At', key: 'created_at', sortable: vacancyPageStore.hasSortBy('created_at'), width: '100px'},
+        {title: 'Created At', key: 'created_at', sortable: vacancyPageStore.hasSortBy('created_at'), width: '150px'},
     ]);
 
     const item = ref(null as VacancyInfo | null);

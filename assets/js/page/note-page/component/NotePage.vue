@@ -104,7 +104,7 @@
         {title: 'Company', key: 'company', sortable: false, width: '200px'},
         {title: 'Note', key: 'description', sortable: false},
 
-        {title: 'Created At', key: 'created_at', sortable: notePageStore.hasSortBy('created_at'), width: '100px'},
+        {title: 'Created At', key: 'created_at', sortable: notePageStore.hasSortBy('created_at'), width: '150px'},
         {title: 'Actions', key: 'actions', sortable: false, width: '150px'},
     ]);
 

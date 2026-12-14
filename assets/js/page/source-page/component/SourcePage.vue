@@ -190,7 +190,7 @@
         {title: 'Grab', key: 'action-grab', sortable: false, width: '100px'},
 
         {title: 'Last Grabbed At', key: 'last_grabbed_at', sortable: false, width: '100px'},
-        {title: 'Created At', key: 'created_at', sortable: sourcePageStore.hasSortBy('created_at'), width: '100px'},
+        {title: 'Created At', key: 'created_at', sortable: sourcePageStore.hasSortBy('created_at'), width: '150px'},
         {title: 'Actions', key: 'actions', sortable: false, width: '150px'},
     ]);
 
