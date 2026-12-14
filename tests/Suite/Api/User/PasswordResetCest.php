@@ -97,7 +97,7 @@ class PasswordResetCest
 
         $I->sendGet('/auth/reset-password');
         $I->seeResponseCodeIs(HttpCode::OK);
-        $I->seeResponseContains('<reset-password-page');
+        $I->seeResponseContains('<auth-reset-password-form');
     }
 
     private function haveUserWithToken(string $token, string $expires): void

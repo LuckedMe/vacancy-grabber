@@ -50,14 +50,12 @@
                 ></v-btn>
             </v-form>
         </v-card-text>
-
     </v-card>
 </template>
 
 <script setup lang="ts">
     import {computed, ref, useTemplateRef} from 'vue';
     import {useLoginPageStore} from './store';
-    import RouteGenerator from '../../../module/RouteGenerator';
     import {clearFormErrors} from '../../../module/HandleApiResponse';
     import FormGlobalError from '../../../component/general/FormGlobalError.vue';
     import {mdiEye, mdiEyeOff, mdiLoginVariant} from '@mdi/js';

@@ -20,5 +20,6 @@ final class LoginPageCest
         $I->seeResponseCodeIs(200);
         $I->seeResponseContains('Text of the login page');
         $I->assertSame(1, substr_count($I->grabResponse(), '<auth-login-form'));
+        $I->seeResponseContains('href="/auth/forgot-password"');
     }
 }
