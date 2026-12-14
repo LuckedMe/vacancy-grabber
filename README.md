@@ -56,7 +56,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **Dashboards** with vacancy status and resume statistics.
 - **Web app** (Vue 3) on top of a REST API secured with JWT, usable on phone, tablet and desktop (on small screens the lists become stacked rows), plus a **Sonata admin** at `/admin`.
 - **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
-- **CMS pages and menu**: page texts, SEO fields and the main menu come from an external CMS; the menu has hover submenus on desktop and a tree menu on mobile. See [CMS pages and navigation](#cms-pages-and-navigation).
+- **CMS pages and menu**: page texts, SEO fields and the main menu come from an external CMS; the menu is a tree in the burger drawer. See [CMS pages and navigation](#cms-pages-and-navigation).
 - **Forms placed by the CMS**: the login, sign-up, password and profile forms are components that the CMS page of the screen places among its own text, see [Embedded forms](#embedded-forms).
 - **Contact us**: a form embedded in the CMS page `/contact-us` that sends the message to admins and supervisors in Telegram and saves it in the CMS.
 - **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.

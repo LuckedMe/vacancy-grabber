@@ -17,14 +17,13 @@
             :icon="mdiAccount"
             @click="onClickRightLeftDrawer"
         ></v-app-bar-nav-icon>
-
     </v-app-bar>
 
     <v-navigation-drawer
         v-model="leftDrawer"
-        :location="$vuetify.display.mobile ? 'top' : 'left'"
+        location="left"
         temporary
-        :style="{ height: userId ? '220px' : '65px' }"
+        width="300"
     >
         <slot name="header-navigation">
         </slot>
@@ -42,12 +41,8 @@
 </template>
 
 <script setup lang="ts">
-    import {computed} from 'vue';
     import {mdiAccount} from '@mdi/js';
-    import {useGlobalStore} from '../../global/store';
 
-    const globalStore = useGlobalStore();
-    const userId = computed(() => globalStore.userId);
     const leftDrawer = defineModel('leftDrawer', {type: Boolean, default: false});
     const rightDrawer = defineModel('rightDrawer', {type: Boolean, default: false});
 

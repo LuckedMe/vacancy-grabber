@@ -55,7 +55,7 @@ The page at `/contact-us` with the contact form. Messages go to the admins and s
             <v-card-text>
                 Press <strong>Connect Telegram</strong> on your <a href="/auth/profile">profile page</a> and switch
                 notifications on to get grab reports from the
-                <a href="https://t.me/VacancyGrabberLuckedMeBot" target="_blank" rel="noopener">Vacancy Grabber bot</a>.
+                <a href="https://telegram.me/VacancyGrabberLuckedMeBot" target="_blank" rel="noopener">Vacancy Grabber bot</a>.
                 Send it <code>/grab</code> for instant updates.
             </v-card-text>
         </v-card>

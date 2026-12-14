@@ -44,14 +44,19 @@
 {% endblock %}
 
 
+{% block header_title %}
+    {% if page.title ?? null %}
+        {{ page.title | raw }}
+    {% endif %}
+{% endblock %}
+
+
 {% block content %}
 {% endblock %}
 
 
 {% block before_body_end %}
-    {% if page is defined and page is not null %}
+    {% if page.codeBlock ?? null %}
         {{ page.codeBlock | raw }}
-    {% else %}
-        {{ parent() }}
     {% endif %}
 {% endblock %}

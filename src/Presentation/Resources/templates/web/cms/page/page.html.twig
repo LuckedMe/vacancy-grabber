@@ -9,19 +9,19 @@
             data-user-name="{{ app.user?.user?.fullName }}"
             data-user-email="{{ app.user?.user?.email }}"
             data-user-telegram-username="{{ app.user?.user?.telegramUsername }}"
-            :title="{{ (page?.title ?? '')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
+            :title="{{ (page?.subTitle ?? '')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
             :related-articles-title="{{ (page?.relatedArticlesTitle ?? '')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
             :related-articles="{{ (page?.relatedArticles ?? '[]')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
         >
             {% if page?.content ?? null %}
                 <template #content>
-                    {{ page?.content | raw }}
+                    {{ page.content | raw }}
                 </template>
             {% endif %}
 
             {% if page?.sources ?? null %}
                 <template #sources>
-                    {{ page?.sources | raw }}
+                    {{ page.sources | raw }}
                 </template>
             {% endif %}
 

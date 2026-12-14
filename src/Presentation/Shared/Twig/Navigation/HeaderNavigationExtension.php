@@ -13,7 +13,7 @@ class HeaderNavigationExtension extends AbstractNavigationExtension
         [
             'key'   => 'VacancyGrabberLuckedMeBot',
             'route' => null,
-            'url'   => 'https://t.me/VacancyGrabberLuckedMeBot',
+            'url'   => 'https://telegram.me/VacancyGrabberLuckedMeBot',
             'title' => 'Vacancy Grabber bot',
         ],
         [
@@ -31,7 +31,7 @@ class HeaderNavigationExtension extends AbstractNavigationExtension
         [
             'key'   => 'VacancyGrabberLuckedMeBot',
             'route' => null,
-            'url'   => 'https://t.me/VacancyGrabberLuckedMeBot',
+            'url'   => 'https://telegram.me/VacancyGrabberLuckedMeBot',
             'title' => 'Vacancy Grabber bot',
         ],
     ];
