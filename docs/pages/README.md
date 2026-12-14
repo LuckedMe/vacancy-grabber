@@ -9,7 +9,7 @@ The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), an
 | Contact us | `contact-us` | `/contact-us` | public | The contact form | [contact-us.md](contact-us.md) |
 | Log in | `auth-login` | `/auth/login` | public | Login form, demo account, way to sign up | [auth-login.md](auth-login.md) |
 | Sign up | `auth-register` | `/auth/register` | public | Text under the sign-up form: approval by an admin | [auth-register.md](auth-register.md) |
-| Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Text under the form: the link comes through Telegram | missing |
+| Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Reset link form: the link comes through Telegram | [auth-forgot-password.md](auth-forgot-password.md) |
 | New password | `auth-reset-password` | `/auth/reset-password` | public (with a link) | Text under the form | missing |
 | Profile | `auth-profile` | `/auth/profile` | login | Help on Telegram linking and notifications | missing |
 | Dashboard | `dashboard` | `/dashboard` | login | Help for the charts | missing |

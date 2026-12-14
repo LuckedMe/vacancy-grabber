@@ -1,70 +1,49 @@
 <template>
-    <v-row justify="center">
-        <v-col cols="12" md="6">
-            <v-card variant="outlined" class="mx-auto" max-width="500px">
-                <v-card-title class="text-center mt-5">
-                    Forgot password
-                </v-card-title>
+    <v-card variant="outlined" class="mx-auto">
+        <v-card-text v-if="sent">
+            <v-alert type="success" variant="tonal">
+                If this account has Telegram connected, we sent a link there.
+                No message? Ask an administrator.
+            </v-alert>
+        </v-card-text>
 
-                <v-card-text v-if="sent">
-                    <v-alert type="success" variant="tonal">
-                        If this account has Telegram connected, we sent a link there.
-                        No message? Ask an administrator.
-                    </v-alert>
-                </v-card-text>
+        <v-card-text v-else>
+            <form-global-error v-if="formErrors.message" :errors="[formErrors.message as string]"></form-global-error>
 
-                <v-card-text v-else>
-                    <p class="mb-4">
-                        We will send a link to set a new password to your Telegram.
-                    </p>
+            <v-form
+                ref="form"
+                validate-on="submit"
+                :disabled="loading"
+                @submit.prevent="onSubmit"
+            >
+                <v-text-field
+                    v-model="formData.email"
+                    :rules="emailRules"
+                    label="Email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                ></v-text-field>
 
-                    <form-global-error v-if="formErrors.message" :errors="[formErrors.message as string]"></form-global-error>
+                <div ref="captcha" class="mb-2"></div>
+                <div v-if="formErrors.fields.captchaToken" class="text-error mb-2">
+                    {{ formErrors.fields.captchaToken }}
+                </div>
 
-                    <v-form
-                        ref="form"
-                        validate-on="submit"
-                        :disabled="loading"
-                        @submit.prevent="onSubmit"
-                    >
-                        <v-text-field
-                            v-model="formData.email"
-                            :rules="emailRules"
-                            label="Email"
-                            name="email"
-                            type="email"
-                            autocomplete="email"
-                        ></v-text-field>
-
-                        <div ref="captcha" class="mb-2"></div>
-                        <div v-if="formErrors.fields.captchaToken" class="text-error mb-2">
-                            {{ formErrors.fields.captchaToken }}
-                        </div>
-
-                        <v-btn type="submit" color="primary" variant="tonal" :loading="loading">
-                            Send reset link
-                        </v-btn>
-                    </v-form>
-                </v-card-text>
-
-                <v-card-text class="text-center">
-                    <a :href="RouteGenerator.login()">Back to log in</a>
-                </v-card-text>
-            </v-card>
-        </v-col>
-    </v-row>
+                <v-btn type="submit" color="primary" variant="tonal" :loading="loading">
+                    Send reset link
+                </v-btn>
+            </v-form>
+        </v-card-text>
+    </v-card>
 </template>
 
 <script setup lang="ts">
     import {onMounted, ref, useTemplateRef} from 'vue';
     import HttpClient from '../../../module/HttpClient';
     import handleApiResponse, {clearFormErrors, normalizeFormToRequest} from '../../../module/HandleApiResponse';
-    import RouteGenerator from '../../../module/RouteGenerator';
     import {loadTurnstile, Turnstile} from '../../../module/Turnstile';
     import FormGlobalError from '../../../component/general/FormGlobalError.vue';
-
-    const props = defineProps({
-        siteKey: {type: String, required: true},
-    });
 
     const form = useTemplateRef<{validate: () => Promise<{valid: boolean}>, resetValidation: () => void}>('form');
     const captcha = useTemplateRef<HTMLElement>('captcha');
@@ -91,7 +70,8 @@
         try {
             turnstile = await loadTurnstile();
             widgetId = turnstile.render(captcha.value as HTMLElement, {
-                sitekey: props.siteKey,
+                // the page puts the key on <html>: the CMS content that holds this form cannot pass it
+                sitekey: document.documentElement.dataset.turnstileSiteKey ?? '',
                 callback: (token: string) => formData.value.captchaToken = token,
                 'expired-callback': () => formData.value.captchaToken = null,
             });

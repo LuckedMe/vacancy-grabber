@@ -39,6 +39,10 @@ The page at `/auth/login` with the login form, the demo account and the way to s
         </div>
 
         <p class="text-body-1 mb-4">
+            <a href="/auth/forgot-password">Forgot password?</a>
+        </p>
+        
+        <p class="text-body-1 mb-4">
             No account yet?
             <a href="/auth/register">Register</a>. An administrator approves every new account.
         </p>

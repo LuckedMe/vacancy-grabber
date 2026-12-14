@@ -93,7 +93,7 @@ class PasswordResetCest
     {
         $I->sendGet('/auth/forgot-password');
         $I->seeResponseCodeIs(HttpCode::OK);
-        $I->seeResponseContains('<forgot-password-page');
+        $I->seeResponseContains('<auth-forgot-password-form');
 
         $I->sendGet('/auth/reset-password');
         $I->seeResponseCodeIs(HttpCode::OK);

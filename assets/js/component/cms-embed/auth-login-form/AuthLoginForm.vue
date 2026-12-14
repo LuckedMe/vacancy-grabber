@@ -51,9 +51,6 @@
             </v-form>
         </v-card-text>
 
-        <v-card-text>
-            <a :href="forgotPasswordUrl">Forgot password?</a>
-        </v-card-text>
     </v-card>
 </template>
 
@@ -66,7 +63,6 @@
     import {mdiEye, mdiEyeOff, mdiLoginVariant} from '@mdi/js';
 
     const loginPageStore = useLoginPageStore();
-    const forgotPasswordUrl = RouteGenerator.forgotPasswordUrl();
     const loading = ref(false);
 
     const form = useTemplateRef('form');
