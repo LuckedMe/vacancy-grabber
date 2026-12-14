@@ -54,7 +54,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni or DOU); the grabber imports new vacancies and updates the ones that changed on the site. Grabs started by users are [rate limited](#grab-limit).
 - **Vacancy tracking**: statuses, resume sent date, deadline, notes, companies, grab log per run.
 - **Dashboards** with vacancy status and resume statistics.
-- **Web app** (Vue 3) on top of a REST API secured with JWT, plus a **Sonata admin** at `/admin`.
+- **Web app** (Vue 3) on top of a REST API secured with JWT, usable on phone, tablet and desktop (on small screens the lists become stacked rows), plus a **Sonata admin** at `/admin`.
 - **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
 - **CMS pages and menu**: page texts, SEO fields and the main menu come from an external CMS; the menu has hover submenus on desktop and a tree menu on mobile. See [CMS pages and navigation](#cms-pages-and-navigation).
 - **Contact us**: a form embedded in the CMS page `/contact-us` that sends the message to admins and supervisors in Telegram and saves it in the CMS.
@@ -259,7 +259,7 @@ Of the `/<slug>` pages, `/about-us`, `/contact-us` and `/article-*` are public; 
 
 The top bar shows the CMS **main navigation**. Items that lead to `/dashboard`, `/vacancies`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
 
-Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site.
+Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones.
 
 ### Contact messages in the CMS
 
@@ -303,6 +303,30 @@ docker compose exec php-fpm php bin/console messenger:consume queue_high_priorit
 ```
 
 Restart the command after changing a handler.
+
+### Live data on your machine
+
+`bin/download-live-dump.sh` downloads the production database over ssh into `var/storage/dump-database` and, after a confirmation, loads it into the local database:
+
+```bash
+bin/download-live-dump.sh              # fresh dump, then asks whether to import it
+bin/download-live-dump.sh --latest     # the newest nightly backup instead
+bin/download-live-dump.sh --help       # all options
+```
+
+An import replaces the local database (saved first as `local-before-import-*.sql.gz` in the same folder), empties the message queue and runs the migrations. Accounts and passwords are then those of production. The dump holds real users' data: keep it on your machine and delete it when you are done. If your `.env.local` has a real Telegram bot token, a local grab can message real users.
+
+Details: [docs/download-live-dump.md](docs/download-live-dump.md).
+
+### Frontend layout check
+
+The project skill `/fix-frontend-view` checks the Vue screens at phone, tablet and desktop width, on the local or the live site. Its screenshot script also runs on its own (the stack must be up):
+
+```bash
+docker compose exec -T php-fpm php .claude/skills/fix-frontend-view/scripts/screenshots.php /auth/login /contact-us
+```
+
+Images go to `tests/_output/views/local/`. Pages behind the login need `VIEW_EMAIL` and `VIEW_PASSWORD`, see [the skill](.claude/skills/fix-frontend-view/SKILL.md). The last result: [docs/pages/frontend-view-result.md](docs/pages/frontend-view-result.md).
 
 ### Code style
 
@@ -394,7 +418,7 @@ Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy; the Applicati
 
 ```text
 assets/       Vue + TypeScript: component/, page/ (one Webpack entry per page), helper/, module/
-bin/          console and deploy scripts; crontab/ has the cron job scripts
+bin/          console, deploy and live dump scripts; crontab/ has the cron job scripts
 config/       Symfony configuration
 docs/         guides, CMS page drafts, design notes
 migrations/   Doctrine migrations
@@ -467,6 +491,8 @@ bin/deploy.sh --remote      # from your machine; `bin/deploy.sh` on the server, 
 
 It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the manual steps: [docs/deploy.md](docs/deploy.md). `bin/deploy.sh` and `docs/deploy.md` are maintained with the global Claude Code skill `/fix-deploy`.
 
+**Container logs** are rotated, in development too: at most 3 files of 1 MB per service (`x-logging` in both compose files), so `make docker-logs` and `make prod-logs` show only recent history. A change applies when the containers are recreated, and recreating them discards their logs.
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
@@ -487,6 +513,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | Contact form: "Too many messages from your address" (422) | 15 messages that passed the CAPTCHA were sent from one IP this hour (limiter `contact_us` in `config/packages/rate_limiter.yaml`) |
 | The top bar has no menu | the CMS site has no main navigation, or it was cached while the CMS was unreachable: then [clear the cache](#cms-content-cache) |
 | `/contact-us` shows the page text but no form | the CMS page content lacks `<contact-us-form></contact-us-form>` |
+| Images of CMS articles are broken | known limitation: the CMS sends paths such as `/images/article/...` that exist only on the CMS host; the related-article cards hide such an image, the article page shows it broken |
 | No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
 | A scheduled job does not run | check the crontab line (every hour), `TIMEZONE` in `.env.prod.local` and the log in `var/log/crontab/`, see [docs/crontab.md](docs/crontab.md#troubleshooting) |
 
@@ -501,6 +528,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/crontab.md](docs/crontab.md) | crontab on the server: the cron scripts, install, logs and troubleshooting |
 | [docs/pages/](docs/pages/README.md) | drafts and authoring rules of the CMS pages |
 | [docs/deploy.md](docs/deploy.md) | production deploy |
+| [docs/download-live-dump.md](docs/download-live-dump.md) | downloading the live database and loading it locally |
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |
 | [docs/ddd-structure-result.md](docs/ddd-structure-result.md) | result of the last DDD layer check |
