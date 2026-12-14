@@ -9,7 +9,7 @@ The page at `/auth/register`: what to fill in, that an administrator approves th
 | slug | `auth-register` |
 | type | page |
 | isHomepage | `false` |
-| title | How sign-up works |
+| title | Sign up |
 | metaTitle | Sign up · Vacancy Grabber |
 | metaDescription | Create a Vacancy Grabber account to collect Djinni and DOU vacancies and track your applications. |
 | metaKeywords | sign up, register, Vacancy Grabber, account |

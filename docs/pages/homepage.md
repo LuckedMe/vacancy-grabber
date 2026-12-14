@@ -23,7 +23,7 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
 ## content
 
 ```html
-<v-sheet class="text-center py-10" rounded="lg" color="info" variant="flat">
+<v-sheet class="text-center py-10 px-4" rounded="lg" color="info" variant="flat">
     <h1 class="text-h3 font-weight-bold mb-4">Stop refreshing job boards</h1>
     <p class="text-h6 mb-6 mx-auto" style="max-width: 720px;">
         Vacancy Grabber collects new vacancies from Djinni and DOU for you,
@@ -84,7 +84,7 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
     </v-col>
     <v-col cols="12" sm="6" md="4">
         <v-card class="h-100" variant="tonal">
-            <v-card-title>Notes on vacancies and companies</v-card-title>
+            <v-card-title class="text-wrap">Notes on vacancies and companies</v-card-title>
             <v-card-text>Keep interview notes on a vacancy, and notes on a company that you see on all its vacancies.</v-card-text>
         </v-card>
     </v-col>

@@ -48,6 +48,12 @@ export const scrollToDataTable = (): void => {
 
     const offset = 100;
     const elementPosition = el.getBoundingClientRect().top;
+    // only scroll back up to it: the table also reports its options when it mounts, and the page
+    // must then stay at the top
+    if (elementPosition >= offset) {
+        return;
+    }
+
     const offsetPosition = elementPosition + window.scrollY - offset;
     scrollToTop(offsetPosition);
 };
