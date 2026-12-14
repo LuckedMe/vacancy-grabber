@@ -19,10 +19,14 @@ All 13 dialogs that can be opened fit the screen, are centered and keep their bu
 
 Short confirmations (delete, viewed, status, resume sent, grab, activate) stay as popups on phones.
 
+## Note list dialog
+
+The "Notes" button is enabled again, so this dialog was checked too: on phones the table was wider than the dialog and "Delete" was cut off. Notes are now stacked blocks below 600px (`VacancyItemVacancyNotesList.vue`).
+
 ## Open
 
 From the previous check, not checked again: no top bar title on the login pages (no CMS page for them locally); burger menu links without icons and not aligned; drafts `docs/pages/homepage.md` and `auth-register.md` to paste into the CMS.
 
 ## Checks
 
-`vue-tsc` and ESLint pass. Not checked: `VacancyItemNoteDialog` (not used anywhere) and the note list dialog (its button is commented out), confirming or saving, validation messages, opened dropdowns and date pickers, real touch devices with the keyboard open.
+`vue-tsc` and ESLint pass. Not checked: `VacancyItemNoteDialog` (not used anywhere), confirming or saving, validation messages, opened dropdowns and date pickers, real touch devices with the keyboard open.

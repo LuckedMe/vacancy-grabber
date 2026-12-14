@@ -4,7 +4,7 @@
             <v-expansion-panels :loading="loading">
                 <v-expansion-panel :loading="loading">
                     <template #title>
-                        <h3>Filters</h3>
+                        <h3>Filters (total rows: {{ vacancyPageStore.paginator.total }})</h3>
                     </template>
                     <template #text>
                         <vacancy-page-filters
@@ -50,24 +50,36 @@
         item-value="id"
         @update:options="onTableOptionsUpdated"
     >
-        <template #item.company="{ item: entry }">
-            <div v-if="entry.companyName">
-                <strong>
-                    <a :href="'/vacancies?company=' + entry.companyId">{{ entry.companyName }}</a>
-                </strong>
-            </div>
-            <div v-if="entry.sourceName">
-                ({{ entry.sourceName }})
-            </div>
-        </template>
-
         <template #item.description="{ item: entry }">
-            <div v-if="entry.externalId">
-                externalId: <strong>{{ entry.externalId }}</strong>
-            </div>
+            <div :class="{'d-flex flex-wrap align-center ga-2': !stacked}">
+                <v-switch
+                    v-model="entry.viewed"
+                    :class="{'flex-grow-0': !stacked, 'mr-5': true}"
+                    :hide-details="!stacked"
+                    :loading="loading"
+                    :true-icon="mdiCheck"
+                    :false-icon="mdiClose"
+                    color="success"
+                    size="x-large"
+                    @update:model-value="handleDialogActivator('viewed', entry)"
+                ></v-switch>
 
-            <div v-if="entry.salary">
-                salary: <strong>{{ entry.salary }}</strong>
+                <span v-if="entry.companyName">
+                    <strong><a :href="'/vacancies?company=' + entry.companyId">{{ entry.companyName }}</a></strong>
+                </span>
+                <span v-else>No Company</span>
+
+                <span v-if="entry.sourceName">
+                    ({{ entry.sourceName }})
+                </span>
+
+                <span v-if="entry.externalId">
+                    externalId: <strong>{{ entry.externalId }}</strong>
+                </span>
+
+                <span v-if="entry.salary">
+                    salary: <strong>{{ entry.salary }}</strong>
+                </span>
             </div>
 
             <div v-if="entry.title">
@@ -78,71 +90,73 @@
             </div>
 
             <div>
-                <app-html :html="entry.description"></app-html>
+                <app-html :html="entry.description" :max-width="null"></app-html>
             </div>
 
-            <v-card-actions class="mb-5 flex-wrap">
+            <v-card-actions :class="['mb-5', {'flex-wrap': stacked}]" style="position: relative; left: -10px;">
                 <v-btn
+                    text="Add Details"
                     :prepend-icon="mdiNotePlus"
                     variant="tonal"
                     color="primary"
                     @click.prevent="handleDialogActivator('details', entry)"
                 >
-                    Add Details
                 </v-btn>
 
-                <!--                <v-btn-->
-                <!--                    :disabled="item.notesCount == 0"-->
-                <!--                    :prepend-icon="mdiViewList"-->
-                <!--                    variant="tonal"-->
-                <!--                    color="primary"-->
-                <!--                    @click.prevent="handleDialogActivator('noteList', item)"-->
-                <!--                >-->
-                <!--                    Notes: {{ item.notesCount }}-->
-                <!--                </v-btn>-->
-
                 <v-btn
+                    text="Add Note"
                     :prepend-icon="mdiNotePlus"
                     variant="tonal"
                     color="primary"
                     @click.prevent="handleDialogActivator('noteCreate', entry)"
                 >
-                    Add Note
                 </v-btn>
 
                 <v-btn
+                    :text="'Latest Notes: ' + ((entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0))"
                     :disabled="entry.notesCount == 0 && entry.companyNotesCount == 0"
                     :prepend-icon="isExpanded(entry) ? mdiChevronUp : mdiChevronDown"
                     variant="tonal"
                     color="primary"
                     @click.prevent="toggleExpanded(entry)"
                 >
-                    Latest Notes: {{ (entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0) }}
                 </v-btn>
+
+                <v-btn
+                    :text="'Notes: ' + ((entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0))"
+                    :disabled="entry.notesCount == 0"
+                    :prepend-icon="mdiViewList"
+                    variant="tonal"
+                    color="primary"
+                    @click.prevent="handleDialogActivator('noteList', entry)"
+                >
+                </v-btn>
+
+                <v-btn
+                    :text="`Status: ` + entry.status "
+                    :prepend-icon="mdiFormSelect"
+                    variant="tonal"
+                    color="primary"
+                    @click.prevent="handleDialogActivator('status', entry)"
+                >
+                </v-btn>
+
+                <v-btn
+                    text="Edit"
+                    color="primary"
+                    variant="tonal"
+                    :prepend-icon="mdiPencil"
+                    @click.prevent="handleDialogActivator('edit', entry)"
+                ></v-btn>
+
+                <v-btn
+                    text="Delete"
+                    color="error"
+                    variant="tonal"
+                    :prepend-icon="mdiDelete"
+                    @click.prevent="handleDialogActivator('delete', entry)"
+                ></v-btn>
             </v-card-actions>
-        </template>
-
-        <template #item.viewed="{ item: row, index }">
-            <v-switch
-                v-model="row.viewed"
-                :loading="loading"
-                :true-icon="mdiCheck"
-                :false-icon="mdiClose"
-                color="success"
-                size="x-large"
-                @update:model-value="handleDialogActivator('viewed', row)"
-            ></v-switch>
-        </template>
-
-        <template #item.status="{ item: entry, index }">
-            <v-btn
-                :prepend-icon="mdiFormSelect"
-                variant="tonal"
-                color="primary"
-                @click.prevent="handleDialogActivator('status', entry)"
-            >
-                {{ entry.status }}
-            </v-btn>
         </template>
 
         <template #item.resume_sent_at="{ item: entry }">
@@ -183,32 +197,9 @@
             {{ formatDateTime(entry.createdAt) }}
         </template>
 
-        <template #item.actions="{ item: entry, index }">
-            <v-card-actions>
-                <v-btn
-                    text="Edit"
-                    class="ml-1"
-                    color="primary"
-                    variant="tonal"
-                    :prepend-icon="mdiPencil"
-                    @click.prevent="handleDialogActivator('edit', entry)"
-                ></v-btn>
-
-                <v-btn
-                    text="Delete"
-                    class="ml-1"
-                    color="error"
-                    variant="tonal"
-                    :prepend-icon="mdiDelete"
-                    @click.prevent="handleDialogActivator('delete', entry)"
-                ></v-btn>
-            </v-card-actions>
-        </template>
-
         <template #expanded-row="{ columns, item: entry }">
             <tr class="mb-15">
-                <td v-if="!stacked" colspan="2"></td>
-                <td :colspan="stacked ? columns.length : 4" class="py-3">
+                <td :colspan="3" class="py-3">
                     <template v-if="entry.companyNotesCount">
                         <h3 class="mb-2">
                             Company Notes: {{ entry.companyNotesCount }}
@@ -223,7 +214,6 @@
                         <vacancy-item-vacancy-notes-list :item="entry"></vacancy-item-vacancy-notes-list>
                     </template>
                 </td>
-                <td v-if="!stacked" colspan="3"></td>
             </tr>
         </template>
     </v-data-table-server>
@@ -332,7 +322,7 @@
         mdiDelete,
         mdiFormSelect,
         mdiNotePlus,
-        mdiPencil,
+        mdiPencil, mdiViewList,
     } from '@mdi/js';
     import VacancyItemNoteCreateDialog from './dialog/VacancyItemNoteCreateDialog.vue';
     import VacancyItemNoteListDialog from './dialog/VacancyItemNoteListDialog.vue';
@@ -353,19 +343,23 @@
     const cellProps = ({column}: { column: { key: string | null } }) => ({class: ['align-top', `vacancy-cell-${column.key}`]});
 
     const headers = computed(() => [
-        {title: 'Company/Source', key: 'company', sortable: false, width: '100px'},
-        {title: 'Viewed', key: 'viewed', sortable: vacancyPageStore.hasSortBy('viewed'), width: '100px'},
-        {title: 'Description', key: 'description', sortable: vacancyPageStore.hasSortBy('description')},
-        {
-            title: 'Resume Sent At',
-            key: 'resume_sent_at',
-            sortable: vacancyPageStore.hasSortBy('resume_sent_at'),
-            width: '100px',
-        },
-        {title: 'Status', key: 'status', sortable: vacancyPageStore.hasSortBy('status'), width: '100px'},
-
+        {title: 'Vacancy Description', key: 'description', sortable: vacancyPageStore.hasSortBy('description')},
+        {title: 'Resume Sent At', key: 'resume_sent_at', sortable: vacancyPageStore.hasSortBy('resume_sent_at'), width: '100px'},
         {title: 'Created At', key: 'created_at', sortable: vacancyPageStore.hasSortBy('created_at'), width: '100px'},
-        {title: 'Actions', key: 'actions', sortable: false, width: '150px'},
+
+        // {title: 'Company/Source', key: 'company', sortable: false, width: '100px'},
+        // {title: 'Viewed', key: 'viewed', sortable: vacancyPageStore.hasSortBy('viewed'), width: '100px'},
+        // {title: 'Description', key: 'description', sortable: vacancyPageStore.hasSortBy('description')},
+        // {
+        //     title: 'Resume Sent At',
+        //     key: 'resume_sent_at',
+        //     sortable: vacancyPageStore.hasSortBy('resume_sent_at'),
+        //     width: '100px',
+        // },
+        // {title: 'Status', key: 'status', sortable: vacancyPageStore.hasSortBy('status'), width: '100px'},
+        //
+        // {title: 'Created At', key: 'created_at', sortable: vacancyPageStore.hasSortBy('created_at'), width: '100px'},
+        // {title: 'Actions', key: 'actions', sortable: false, width: '150px'},
     ]);
 
     const item = ref(null as VacancyInfo | null);

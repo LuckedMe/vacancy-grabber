@@ -4,7 +4,7 @@
             <v-expansion-panels :loading="loading">
                 <v-expansion-panel :loading="loading">
                     <template #title>
-                        <h3>Filters</h3>
+                        <h3>Filters (total rows: {{ sourcePageStore.paginator.total }})</h3>
                     </template>
                     <template #text>
                         <source-page-filters

@@ -10,7 +10,9 @@
         :headers="headers"
         :items="items"
         :items-per-page-options="itemsPerPageOptions"
-        class="hide-items-per-page-options"
+        :mobile="xs"
+        :cell-props="cellProps"
+        class="hide-items-per-page-options notes-table"
         @update:options="onTableOptionsUpdated"
     >
         <template #item.notedAt="{ item: entry }">
@@ -80,6 +82,7 @@
 
 <script setup lang="ts">
     import {computed, onMounted, ref, watch} from 'vue';
+    import {useDisplay} from 'vuetify';
     import VacancyInfo from '../../../../model/vacancy/VacancyInfo';
     import VacancyNote from '../../../../model/vacancy/VacancyNote';
     import ErrorResponse from '../../../../model/transport-response/ErrorResponse';
@@ -164,6 +167,10 @@
         scrollToDialogText();
     };
 
+    // three columns do not fit a phone: every note is shown as a stacked block there
+    const {xs} = useDisplay();
+    const cellProps = ({column}: { column: { key: string | null } }) => ({class: `note-cell-${column.key}`});
+
     const headers = computed(() => [
         {title: 'Noted At', key: 'notedAt', sortable: true, width: '150px'},
         {title: 'Note', key: 'description', sortable: false},
@@ -207,5 +214,19 @@
 <style lang="scss">
     .v-table.hide-items-per-page-options .v-data-table-footer__items-per-page {
         display: none !important;
+    }
+
+    // stacked layout: the text and the buttons take the whole width under their label
+    .notes-table .v-data-table__tr--mobile {
+        > .note-cell-description,
+        > .note-cell-actions {
+            grid-template-columns: minmax(0, 1fr);
+
+            .v-data-table__td-value {
+                justify-self: stretch;
+                text-align: start;
+                min-width: 0;
+            }
+        }
     }
 </style>

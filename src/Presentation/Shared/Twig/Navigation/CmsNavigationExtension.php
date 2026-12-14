@@ -61,7 +61,7 @@ class CmsNavigationExtension extends AbstractNavigationExtension
             $href = $cmsItem->link?->href;
 
             // skip
-            if (!$user && in_array($href, ['/dashboard', '/vacancies', '/sources', '/grab-logs'], true)) {
+            if (!$user && in_array($href, ['/dashboard', '/sources', '/grab-logs'], true)) {
                 continue;
             }
 
