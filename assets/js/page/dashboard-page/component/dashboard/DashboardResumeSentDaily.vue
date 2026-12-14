@@ -64,6 +64,8 @@
             markers: {
                 size: 0,
             },
+            // on phones the toolbar would cover the title
+            responsive: [{breakpoint: 600, options: {chart: {toolbar: {show: false}}}}],
             title: {
                 text: 'Resume Sent by Day',
                 align: 'left',

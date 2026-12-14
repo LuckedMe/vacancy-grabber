@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="8">
+        <v-col cols="12" sm="8">
             <v-expansion-panels :loading="loading">
                 <v-expansion-panel :loading="loading">
                     <template #title>
@@ -18,7 +18,7 @@
             </v-expansion-panels>
         </v-col>
 
-        <v-col cols="4" style="min-width: 150px;">
+        <v-col cols="12" sm="4" style="min-width: 150px;">
             <v-btn
                 text="Create"
                 :loading="loading"
@@ -43,6 +43,7 @@
         :headers="headers"
         :items="items"
         :items-per-page-options="itemsPerPageOptions"
+        :mobile="xs"
         @update:options="onTableOptionsUpdated"
     >
         <template #item.name="{ item: entry }">
@@ -153,6 +154,7 @@
 
 <script setup lang="ts">
     import {computed, ref, watch} from 'vue';
+    import {useDisplay} from 'vuetify';
     import {useSourcePageStore} from '../store';
     import {itemsPerPageOptions} from '../../../utils/itemsPerPageOptions';
     import SourcePageFilters from './SourcePageFilters.vue';
@@ -177,6 +179,9 @@
     const sourcePageStore = useSourcePageStore();
     const loading = computed(() => sourcePageStore.loading);
     const flashStore = useFlashStore();
+
+    // on phones every row is shown as a stacked block instead of scrolling sideways
+    const {xs} = useDisplay();
 
     const headers = computed(() => [
         {title: 'Name / URL', key: 'name', sortable: sourcePageStore.hasSortBy('name'), width: '200px'},

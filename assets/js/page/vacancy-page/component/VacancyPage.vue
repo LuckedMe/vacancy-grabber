@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="9">
+        <v-col cols="12" sm="9">
             <v-expansion-panels :loading="loading">
                 <v-expansion-panel :loading="loading">
                     <template #title>
@@ -18,7 +18,7 @@
             </v-expansion-panels>
         </v-col>
 
-        <v-col cols="3" style="min-width: 150px;">
+        <v-col cols="12" sm="3" style="min-width: 150px;">
             <v-btn
                 text="Create"
                 :loading="loading"
@@ -38,7 +38,9 @@
         v-model:items-length="vacancyPageStore.paginator.total as number"
         v-model:sort-by="tableSortBy"
         v-model:expanded="expanded"
-        :cell-props="{class: 'align-top'}"
+        :cell-props="cellProps"
+        :mobile="stacked"
+        class="vacancy-table"
         :loading="loading"
         :must-sort="true"
         :multi-sort="false"
@@ -79,7 +81,7 @@
                 <app-html :html="entry.description"></app-html>
             </div>
 
-            <v-card-actions class="mb-5">
+            <v-card-actions class="mb-5 flex-wrap">
                 <v-btn
                     :prepend-icon="mdiNotePlus"
                     variant="tonal"
@@ -205,9 +207,8 @@
 
         <template #expanded-row="{ columns, item: entry }">
             <tr class="mb-15">
-                <td></td>
-                <td></td>
-                <td colspan="4">
+                <td v-if="!stacked" colspan="2"></td>
+                <td :colspan="stacked ? columns.length : 4" class="py-3">
                     <template v-if="entry.companyNotesCount">
                         <h3 class="mb-2">
                             Company Notes: {{ entry.companyNotesCount }}
@@ -222,7 +223,7 @@
                         <vacancy-item-vacancy-notes-list :item="entry"></vacancy-item-vacancy-notes-list>
                     </template>
                 </td>
-                <td colspan="3"></td>
+                <td v-if="!stacked" colspan="3"></td>
             </tr>
         </template>
     </v-data-table-server>
@@ -303,6 +304,7 @@
 
 <script setup lang="ts">
     import {computed, ref, watch} from 'vue';
+    import {useDisplay} from 'vuetify';
     import {useVacancyPageStore} from '../store';
     import {itemsPerPageOptions} from '../../../utils/itemsPerPageOptions';
     import VacancyPageFilters from './VacancyPageFilters.vue';
@@ -344,6 +346,11 @@
     const vacancyPageStore = useVacancyPageStore();
     const loading = computed(() => vacancyPageStore.loading);
     const flashStore = useFlashStore();
+
+    // the full table needs about 1220px: below that every vacancy is shown as a stacked block
+    const {width} = useDisplay();
+    const stacked = computed(() => width.value < 1280);
+    const cellProps = ({column}: { column: { key: string | null } }) => ({class: ['align-top', `vacancy-cell-${column.key}`]});
 
     const headers = computed(() => [
         {title: 'Company/Source', key: 'company', sortable: false, width: '100px'},
@@ -469,5 +476,19 @@
     .v-data-table__tbody td {
         padding-top: 20px;
         vertical-align: top;
+    }
+
+    // stacked layout: the description and the buttons take the whole width under their label
+    .vacancy-table .v-data-table__tr--mobile {
+        > .vacancy-cell-description,
+        > .vacancy-cell-actions {
+            grid-template-columns: minmax(0, 1fr);
+
+            .v-data-table__td-value {
+                justify-self: start;
+                text-align: start;
+                min-width: 0;
+            }
+        }
     }
 </style>

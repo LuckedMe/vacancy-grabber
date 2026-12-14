@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="8">
+        <v-col cols="12" sm="8">
             <v-expansion-panels :loading="loading">
                 <v-expansion-panel :loading="loading">
                     <template #title>
@@ -42,6 +42,7 @@
         :headers="headers"
         :items="items"
         :items-per-page-options="itemsPerPageOptions"
+        :mobile="xs"
         @update:options="onTableOptionsUpdated"
     >
         <template #item.name="{ item }">
@@ -81,6 +82,7 @@
 
 <script setup lang="ts">
     import {computed, ref, watch} from 'vue';
+    import {useDisplay} from 'vuetify';
     import {useCompanyPageStore} from '../store';
     import {itemsPerPageOptions} from '../../../utils/itemsPerPageOptions';
     import CompanyPageFilters from './CompanyPageFilters.vue';
@@ -101,6 +103,9 @@
     const companyPageStore = useCompanyPageStore();
     const loading = computed(() => companyPageStore.loading);
     const flashStore = useFlashStore();
+
+    // on phones every row is shown as a stacked block instead of scrolling sideways
+    const {xs} = useDisplay();
 
     const headers = computed(() => [
         {title: 'Name', key: 'name', sortable: companyPageStore.hasSortBy('name'), width: '200px'},

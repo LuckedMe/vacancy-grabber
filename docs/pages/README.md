@@ -7,7 +7,7 @@ The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), an
 | Homepage | `homepage` (marked as homepage) | `/` | public | What the product does, how it works, sign up / demo | [homepage.md](homepage.md) |
 | About us | `about-us` | `/about-us` | public | Why the project exists and how it works | [about-us.md](about-us.md) |
 | Contact us | `contact-us` | `/contact-us` | public | The contact form | [contact-us.md](contact-us.md) |
-| Sign up | `auth-register` | `/auth/register` | public | Text under the sign-up form: approval by an admin | missing |
+| Sign up | `auth-register` | `/auth/register` | public | Text under the sign-up form: approval by an admin | [auth-register.md](auth-register.md) |
 | Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Text under the form: the link comes through Telegram | missing |
 | New password | `auth-reset-password` | `/auth/reset-password` | public (with a link) | Text under the form | missing |
 | Profile | `auth-profile` | `/auth/profile` | login | Help on Telegram linking and notifications | missing |
@@ -21,7 +21,7 @@ The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), an
 
 `/auth/login` has no CMS page. An application screen still works while its page is missing, only without the text; a `/<slug>` address without a page answers 404.
 
-This list and the drafts are maintained with the `/fix-cms-pages` skill.
+This list and the drafts are maintained with the `/fix-cms-pages` skill. [frontend-view-result.md](frontend-view-result.md) is not a page draft: it is the last report of `/fix-frontend-view`.
 
 ## Authoring rules
 

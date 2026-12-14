@@ -4,9 +4,9 @@
         v-bind="$attrs"
         class="pa-4 mx-auto"
         elevation="4"
-        max-width="80%"
+        :max-width="sheetWidth"
         rounded="lg"
-        width="80%"
+        :width="sheetWidth"
     >
         <slot v-if="$slots.title || title" name="title">
             <h1>{{ title }}</h1>
@@ -30,9 +30,9 @@
             v-bind="$attrs"
             class="pa-4 mx-auto mt-5"
             elevation="4"
-            max-width="80%"
+            :max-width="sheetWidth"
             rounded="lg"
-            width="80%"
+            :width="sheetWidth"
         >
             <slot v-if="$slots.sources || sources" name="sources">
                 <app-html :html="sources" no-nl2br :max-width="null" :max-height="null"></app-html>
@@ -42,9 +42,15 @@
 </template>
 
 <script setup lang="ts">
+    import {computed} from 'vue';
+    import {useDisplay} from 'vuetify';
     import AppHtml from '../general/AppHtml.vue';
 
     defineOptions({inheritAttrs: false});
+
+    // side margins only where there is room for them
+    const {xs} = useDisplay();
+    const sheetWidth = computed(() => xs.value ? '100%' : '80%');
 
     defineProps({
         title: {type: String, required: false, default: null},

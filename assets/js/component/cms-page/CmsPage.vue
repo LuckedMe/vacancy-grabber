@@ -4,9 +4,9 @@
         v-bind="$attrs"
         class="pa-4 mx-auto"
         elevation="4"
-        max-width="80%"
+        :max-width="sheetWidth"
         rounded="lg"
-        width="80%"
+        :width="sheetWidth"
     >
         <slot v-if="$slots.title || title" name="title">
             <h1>{{ title }}</h1>
@@ -22,9 +22,9 @@
             v-bind="$attrs"
             class="pa-4 mx-auto mt-5"
             elevation="4"
-            max-width="80%"
+            :max-width="sheetWidth"
             rounded="lg"
-            width="80%"
+            :width="sheetWidth"
         >
             <slot v-if="$slots.sources || sources" name="sources">
                 <app-html :html="sources" no-nl2br :max-width="null" :max-height="null"></app-html>
@@ -37,33 +37,74 @@
             v-bind="$attrs"
             class="pa-4 mx-auto mt-5"
             elevation="4"
-            max-width="80%"
+            :max-width="sheetWidth"
             rounded="lg"
-            width="80%"
+            :width="sheetWidth"
         >
             <slot v-if="$slots['related-articles-title'] || relatedArticlesTitle" name="related-articles-title">
                 <h2>{{ relatedArticlesTitle }}</h2>
             </slot>
 
             <slot v-if="$slots['related-articles'] || (relatedArticles && relatedArticles?.length > 0)" name="related-articles">
-                <!-- todo: add view relatedArticles -->
-                <pre>{{ relatedArticles }}</pre>
+                <v-row class="mt-2">
+                    <v-col v-for="article in relatedArticles" :key="article.id" cols="12" sm="6" lg="4">
+                        <v-card class="h-100 d-flex flex-column" variant="outlined">
+                            <img
+                                v-if="article.image && !brokenImages.includes(article.id)"
+                                :src="article.image"
+                                :alt="article.imageAlt ?? ''"
+                                loading="lazy"
+                                style="max-width: 100%; height: auto;"
+                                @error="brokenImages.push(article.id)"
+                            >
+                            <v-card-title class="text-wrap">
+                                {{ article.title }}
+                            </v-card-title>
+                            <v-card-text v-if="article.description">
+                                <app-html :html="article.description" no-nl2br :max-width="null" max-height="150px"></app-html>
+                            </v-card-text>
+                            <v-spacer></v-spacer>
+                            <v-card-actions>
+                                <v-btn :href="'/' + encodeURIComponent(article.slug)" color="primary" variant="tonal">
+                                    Read more
+                                </v-btn>
+                            </v-card-actions>
+                        </v-card>
+                    </v-col>
+                </v-row>
             </slot>
         </v-sheet>
     </template>
 </template>
 
 <script setup lang="ts">
-    import { PropType} from 'vue';
+    import {computed, PropType, ref} from 'vue';
+    import {useDisplay} from 'vuetify';
     import AppHtml from '../general/AppHtml.vue';
 
     defineOptions({inheritAttrs: false});
+
+    // side margins only where there is room for them
+    const {xs} = useDisplay();
+    const sheetWidth = computed(() => xs.value ? '100%' : '80%');
+
+    interface RelatedArticle {
+        id: string;
+        slug: string;
+        title: string;
+        description?: string | null;
+        image?: string | null;
+        imageAlt?: string | null;
+    }
 
     defineProps({
         title: {type: String, required: false, default: null},
         content: {type: String, required: false, default: null},
         sources: {type: String, required: false, default: null},
         relatedArticlesTitle: {type: String, required: false, default: null},
-        relatedArticles: {type: Array as PropType<object[]>, required: false, default: () => []},
+        relatedArticles: {type: Array as PropType<RelatedArticle[]>, required: false, default: () => []},
     });
+
+    // an image that cannot be loaded is left out instead of showing a broken picture
+    const brokenImages = ref([] as string[]);
 </script>

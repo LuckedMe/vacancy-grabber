@@ -1,0 +1,73 @@
+# Sign up
+
+The text shown under the sign-up form at `/auth/register`: what to fill in, that an administrator approves the account and what to do after that. The form itself comes from the application.
+
+## CMS fields
+
+| Field | Value |
+|---|---|
+| slug | `auth-register` |
+| type | page |
+| isHomepage | `false` |
+| title | How sign-up works |
+| metaTitle | Sign up · Vacancy Grabber |
+| metaDescription | Create a Vacancy Grabber account to collect Djinni and DOU vacancies and track your applications. |
+| metaKeywords | sign up, register, Vacancy Grabber, account |
+| ogTitle | Create your Vacancy Grabber account |
+| ogDescription | Collect Djinni and DOU vacancies and keep track of every application. |
+| ogImage | empty |
+| indexed | `true` |
+| sitemap | change frequency: yearly, priority: 0.5 |
+| sources | empty |
+
+## content
+
+```html
+<v-row class="mt-2">
+    <v-col cols="12" md="4">
+        <v-card class="h-100" variant="tonal">
+            <v-card-title>1. Fill in the form</v-card-title>
+            <v-card-text>
+                Your email and a password of at least 8 characters, entered twice.
+                First and last name are optional. Then pass the check that you are human.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols="12" md="4">
+        <v-card class="h-100" variant="tonal">
+            <v-card-title>2. Wait for approval</v-card-title>
+            <v-card-text>
+                An administrator approves every new account. No message is sent when that happens,
+                so try to <a href="/auth/login">log in</a> a bit later.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols="12" md="4">
+        <v-card class="h-100" variant="tonal">
+            <v-card-title>3. Connect Telegram</v-card-title>
+            <v-card-text>
+                After the first login open your <a href="/auth/profile">profile</a> and press
+                <strong>Connect Telegram</strong>. It lets you get grab reports and reset a forgotten password.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>
+
+<v-alert class="mt-4" type="info" variant="tonal" title="Just looking?">
+    <a href="/auth/login">Log in</a> with the demo account <strong>demo@example.com</strong> / <strong>demo</strong>.
+    It is reset every day.
+</v-alert>
+
+<p class="text-body-2 mt-4">
+    Questions about your account? <a href="/contact-us">Contact us</a>.
+</p>
+```
+
+## Notes for editors
+
+- The CMS slug is `auth-register`, with a hyphen. `/auth/register` is the address of the screen, not a slug.
+- The form, its fields and the Turnstile check come from the application: do not add a form to the content. The page title is shown as a heading below the form.
+- A visitor who is logged in never sees this page: the application sends them to their profile.
+- Sign-ups that passed the check are limited to 5 per hour from one IP address.
+- The application sends the new user no message on approval. Change step 2 if that changes.
+- Grab reports also need notifications switched on in the profile.
