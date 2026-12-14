@@ -31,7 +31,7 @@
     </v-row>
 
     <v-divider class="mt-5"></v-divider>
-
+    width: {{ width }}
     <v-data-table-server
         v-model:page="vacancyPageStore.filters.page as number"
         v-model:items-per-page="vacancyPageStore.filters.perPage as number"
@@ -349,7 +349,7 @@
 
     // the full table needs about 1220px: below that every vacancy is shown as a stacked block
     const {width} = useDisplay();
-    const stacked = computed(() => width.value < 1280);
+    const stacked = computed(() => width.value < 850);
     const cellProps = ({column}: { column: { key: string | null } }) => ({class: ['align-top', `vacancy-cell-${column.key}`]});
 
     const headers = computed(() => [
