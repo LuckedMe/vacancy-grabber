@@ -30,6 +30,9 @@
                                 {% if item.prependIcon %}
                                     :prepend-icon="headerStore.getIcon('{{ item.prependIcon }}')"
                                 {% endif %}
+                                {% if item.target %}
+                                    target="{{ item.target }}"
+                                {% endif %}
                             ></v-list-item>
                         {% endfor %}
                     </v-list-group>
@@ -43,6 +46,9 @@
                         {% endif %}
                         {% if item.prependIcon %}
                             :prepend-icon="headerStore.getIcon('{{ item.prependIcon }}')"
+                        {% endif %}
+                        {% if item.target %}
+                            target="{{ item.target }}"
                         {% endif %}
                     ></v-list-item>
                 {% endif %}

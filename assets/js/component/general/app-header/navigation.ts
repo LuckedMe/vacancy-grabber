@@ -6,6 +6,7 @@ export interface NavigationItem {
     title: string | null;
     active: boolean | null;
     prependIcon: string | null;
+    target: string | null;
     items: NavigationItem[] | null;
 }
 

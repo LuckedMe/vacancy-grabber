@@ -13,6 +13,7 @@ readonly class NavigationDTO
         public ?string $title,
         public ?bool $active = false,
         public ?string $prependIcon = null,
+        public ?string $target = null,
         /** @var NavigationDTO[] $items */
         public ?array $items = [],
     ) {

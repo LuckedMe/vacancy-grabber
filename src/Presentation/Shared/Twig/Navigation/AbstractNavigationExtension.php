@@ -59,6 +59,7 @@ abstract class AbstractNavigationExtension extends AbstractExtension
                 title: $this->translator->trans($item['title']),
                 active: $active,
                 prependIcon: $item['prependIcon'] ?? null,
+                target: $item['target'] ?? null,
                 items: $subItems,
             );
         }

@@ -258,7 +258,7 @@ The texts of the site live in an external CMS, read through `lucked-me/cms-clien
 
 Of the `/<slug>` pages, `/about-us`, `/contact-us` and `/article-*` are public; the others need a login (`access_control` in `config/packages/security.yaml`).
 
-The top bar shows the CMS **main navigation**. Items that lead to `/dashboard`, `/vacancies`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
+The burger button opens a drawer with the CMS **main navigation** as a tree, followed by the application's own links. The top bar shows the CMS page's `title`, and the heading above the content is its `subTitle` (a page without one has no heading; an article shows its `title` in both places). Menu items that lead to `/dashboard`, `/vacancies`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
 
 Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones.
 
@@ -528,7 +528,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | "Too many grabs. Try again in ..." | the [grab limit](#grab-limit) is reached: wait, or raise `RATE_LIMIT_GRAB_MAX_REQUESTS` |
 | Contact form: "Too many messages. Try again in ..." (429) | more than `RATE_LIMIT_CONTACT_US_MAX_REQUESTS` requests from one IP in the interval, valid or not: wait, or raise the limit |
 | Contact form: "Too many messages from your address" (422) | 15 messages that passed the CAPTCHA were sent from one IP this hour (limiter `contact_us` in `config/packages/rate_limiter.yaml`) |
-| The top bar has no menu | the CMS site has no main navigation, or it was cached while the CMS was unreachable: then [clear the cache](#cms-content-cache) |
+| The burger menu has no CMS pages | the CMS site has no main navigation, or it was cached while the CMS was unreachable: then [clear the cache](#cms-content-cache) |
 | An `/auth/...` screen shows a centred form without the page layout | its CMS page is missing or lacks the [form tag](#embedded-forms): add the embed block and [clear the cache](#cms-content-cache) |
 | `/contact-us` shows the page text but no form | the CMS page content lacks `<contact-us-form></contact-us-form>` |
 | Images of CMS articles are broken | known limitation: the CMS sends paths such as `/images/article/...` that exist only on the CMS host; the related-article cards hide such an image, the article page shows it broken |

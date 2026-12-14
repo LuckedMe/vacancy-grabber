@@ -4,6 +4,8 @@
             <v-list-item
                 v-bind="activatorProps"
                 :title="item.title ?? ''"
+                :href="item.url ?? undefined"
+                :target="item.target"
                 :active="isActive"
                 :prepend-icon="icon"
             ></v-list-item>
@@ -20,6 +22,7 @@
         v-else
         :title="item.title ?? ''"
         :href="item.url ?? undefined"
+        :target="item.target"
         :active="isActive"
         :prepend-icon="icon"
     ></v-list-item>

@@ -73,6 +73,7 @@ class CmsNavigationExtension extends AbstractNavigationExtension
                 // internal links only: an external URL never matches the current path
                 active: $href !== null && $currentPath !== null && $href === $currentPath,
                 prependIcon: $prependIcons[$href] ?? null,
+                target: $cmsItem->link?->target->value ?? null,
                 items: $this->convertCmsNavigation($cmsItem->children),
             );
         }
