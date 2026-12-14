@@ -57,6 +57,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **Web app** (Vue 3) on top of a REST API secured with JWT, usable on phone, tablet and desktop (on small screens the lists become stacked rows), plus a **Sonata admin** at `/admin`.
 - **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
 - **CMS pages and menu**: page texts, SEO fields and the main menu come from an external CMS; the menu has hover submenus on desktop and a tree menu on mobile. See [CMS pages and navigation](#cms-pages-and-navigation).
+- **Forms placed by the CMS**: the login, sign-up, password and profile forms are components that the CMS page of the screen places among its own text, see [Embedded forms](#embedded-forms).
 - **Contact us**: a form embedded in the CMS page `/contact-us` that sends the message to admins and supervisors in Telegram and saves it in the CMS.
 - **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.
 - **Scheduled jobs** by cron (grabbing through the day, a nightly demo account reset) and **async processing** by a Symfony Messenger worker.
@@ -261,6 +262,21 @@ The top bar shows the CMS **main navigation**. Items that lead to `/dashboard`, 
 
 Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones.
 
+### Embedded forms
+
+A CMS page places a form with its tag; the components live in `assets/js/component/cms-embed/` and are registered in `assets/js/helper/createApp.ts`.
+
+| Tag | Screen |
+|---|---|
+| `<auth-login-form>` | `/auth/login` |
+| `<auth-register-form>` | `/auth/register` |
+| `<auth-forgot-password-form>` | `/auth/forgot-password` |
+| `<auth-reset-password-form>` | `/auth/reset-password` |
+| `<auth-profile-form>` | `/auth/profile` |
+| `<contact-us-form>` | `/contact-us` |
+
+On the five `/auth/...` screens the application shows the form itself when the CMS page is missing or has no tag, so a CMS mistake cannot lock anyone out. `/contact-us` has no such fallback. The drafts `docs/pages/auth-*.md` and `contact-us.md` contain each form's embed block.
+
 ### Contact messages in the CMS
 
 After a contact message is delivered in Telegram, `PostContactCommand` goes to the `queue_standard_priority` transport and the `worker` posts the name, email, Telegram username and message to the CMS. A failed request is retried like a Telegram delivery, then moved to the `failed` transport.
@@ -360,7 +376,7 @@ Generate with `bin/console doctrine:migrations:diff`, then format the file with 
 - `make migrate` creates the schema in the test database (`<dbname>_test`).
 - `config/jwt/` needs a keypair (`make jwt-keys`). With a passphrase-protected key put `JWT_PASSPHRASE` into **both** `.env.local` and `.env.test.local`; otherwise login returns 500.
 - The test environment uses `MESSENGER_TRANSPORT_DSN=sync://`, so async messages are handled immediately.
-- Tests never call Cloudflare, Telegram or the CMS: they use the fakes in `tests/Support/Fake/`.
+- Unit and api tests never call Cloudflare, Telegram or the CMS: they use the fakes in `tests/Support/Fake/`. The web suite requests the running dev application, so it sees the dev settings and the dev CMS; test what depends on CMS content in the api suite.
 - Login, API, grab and contact form rate limits are set in `.env.test` (`RATE_LIMIT_*`).
 
 ### Run a single test method
@@ -418,7 +434,7 @@ Presentation  ->  Infrastructure  ->  Application  ->  Domain
 Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy; the Application layer also has Security (voters, CAPTCHA port) and Telegram. Code shared by modules, such as the CMS controllers and rate-limit listeners, is in `Shared`. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface`, `QueryHandlerInterface` or `EventHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.
 
 ```text
-assets/       Vue + TypeScript: component/, page/ (one Webpack entry per page), helper/, module/
+assets/       Vue + TypeScript: component/ (cms-embed/ has the forms placed by CMS pages), page/ (one Webpack entry per page), helper/, module/
 bin/          console, deploy and live dump scripts; crontab/ has the cron job scripts
 config/       Symfony configuration
 docs/         guides, CMS page drafts, design notes
@@ -513,6 +529,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | Contact form: "Too many messages. Try again in ..." (429) | more than `RATE_LIMIT_CONTACT_US_MAX_REQUESTS` requests from one IP in the interval, valid or not: wait, or raise the limit |
 | Contact form: "Too many messages from your address" (422) | 15 messages that passed the CAPTCHA were sent from one IP this hour (limiter `contact_us` in `config/packages/rate_limiter.yaml`) |
 | The top bar has no menu | the CMS site has no main navigation, or it was cached while the CMS was unreachable: then [clear the cache](#cms-content-cache) |
+| An `/auth/...` screen shows a centred form without the page layout | its CMS page is missing or lacks the [form tag](#embedded-forms): add the embed block and [clear the cache](#cms-content-cache) |
 | `/contact-us` shows the page text but no form | the CMS page content lacks `<contact-us-form></contact-us-form>` |
 | Images of CMS articles are broken | known limitation: the CMS sends paths such as `/images/article/...` that exist only on the CMS host; the related-article cards hide such an image, the article page shows it broken |
 | No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
