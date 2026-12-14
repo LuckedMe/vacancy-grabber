@@ -31,7 +31,7 @@
     </v-row>
 
     <v-divider class="mt-5"></v-divider>
-    width: {{ width }}
+
     <v-data-table-server
         v-model:page="vacancyPageStore.filters.page as number"
         v-model:items-per-page="vacancyPageStore.filters.perPage as number"
