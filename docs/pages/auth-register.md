@@ -50,7 +50,6 @@ The text shown under the sign-up form at `/auth/register`: what to fill in, that
     </v-col>
 </v-row>
 
-
 <v-row>
     <v-col cols="12" md="8">
         
@@ -66,26 +65,24 @@ The text shown under the sign-up form at `/auth/register`: what to fill in, that
     
     <v-col cols="12" md="4">
 
-        <v-card variant="tonal">
-            <v-card-title>Already have an account?</v-card-title>
-            <v-card-text>
-                <a href="/auth/login">Log in</a>.
-            </v-card-text>
+        <v-card variant="outlined">
+            <v-alert title="Just looking?" type="info" variant="tonal"><a href="/auth/login">Log in</a> with the demo
+                account <strong>demo@example.com</strong> / <strong>demo</strong>. It is reset every day.
+            </v-alert>
         </v-card>
-
-        <v-card class="mt-4" variant="outlined">
-            <v-card-title>Just looking?</v-card-title>
-            <v-card-text>
-                <a href="/auth/login">Log in</a> with the demo account
-                <strong>demo@example.com</strong> / <strong>demo</strong>. It is reset every day.
-            </v-card-text>
-        </v-card>
-
+        
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Questions?</v-card-title>
             <v-card-text>
                 Waiting for approval too long, or something does not work?
                 <a href="/contact-us">Contact us</a>.
+            </v-card-text>
+        </v-card>
+
+        <v-card class="mt-4" variant="outlined">
+            <v-card-title>Already have an account?</v-card-title>
+            <v-card-text>
+                <a href="/auth/login">Log in</a>.
             </v-card-text>
         </v-card>
 

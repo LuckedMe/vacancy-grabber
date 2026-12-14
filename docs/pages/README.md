@@ -7,6 +7,7 @@ The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), an
 | Homepage | `homepage` (marked as homepage) | `/` | public | What the product does, how it works, sign up / demo | [homepage.md](homepage.md) |
 | About us | `about-us` | `/about-us` | public | Why the project exists and how it works | [about-us.md](about-us.md) |
 | Contact us | `contact-us` | `/contact-us` | public | The contact form | [contact-us.md](contact-us.md) |
+| Log in | `auth-login` | `/auth/login` | public | Login form, demo account, way to sign up | [auth-login.md](auth-login.md) |
 | Sign up | `auth-register` | `/auth/register` | public | Text under the sign-up form: approval by an admin | [auth-register.md](auth-register.md) |
 | Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Text under the form: the link comes through Telegram | missing |
 | New password | `auth-reset-password` | `/auth/reset-password` | public (with a link) | Text under the form | missing |
@@ -19,7 +20,7 @@ The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), an
 | Grab logs | `grab-logs` | `/grab-logs` | login | What a grab log shows | missing |
 | Articles | `article-*` | `/article-*` | public | Optional articles, type `article` | none needed |
 
-`/auth/login` has no CMS page. An application screen still works while its page is missing, only without the text; a `/<slug>` address without a page answers 404.
+An application screen still works while its page is missing, only without the text; a `/<slug>` address without a page answers 404.
 
 This list and the drafts are maintained with the `/fix-cms-pages` skill.
 

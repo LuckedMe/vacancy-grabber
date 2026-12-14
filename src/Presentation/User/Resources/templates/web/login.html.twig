@@ -1,4 +1,6 @@
-{% extends 'web/layout.main.html.twig' %}
+{% extends '@general_templates/web/cms/page/page.html.twig' %}
+{# @var \LuckedMe\CmsClientBundle\DTO\Data\SiteDTO site #}
+{# @var \LuckedMe\CmsClientBundle\DTO\Data\Page\PageDetailsDTO page #}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -6,10 +8,22 @@
 {% endblock %}
 
 {% block javascripts %}
-    {{ parent() }}
+    {# {{ parent() }}#}
     {{ encore_entry_script_tags('js/page/login-page') }}
 {% endblock %}
 
 {% block content %}
-    <login-page></login-page>
+    {# the CMS page places the form; without it nobody could log in, so show it here then #}
+    {% if '<auth-login-form' not in (page.content ?? '') %}
+        <v-row justify="center">
+            <v-col cols="12" sm="8" md="6" lg="4">
+                <auth-login-form></auth-login-form>
+                <p class="text-center mt-4">
+                    No account yet? Please <a href="{{ path('web.auth.register') }}">register</a>.<br>
+                    <a href="/contact-us">Contact us</a>
+                </p>
+            </v-col>
+        </v-row>
+    {% endif %}
+    {{ parent() }}
 {% endblock %}

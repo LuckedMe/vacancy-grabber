@@ -252,7 +252,7 @@ The texts of the site live in an external CMS, read through `lucked-me/cms-clien
 |---|---|
 | `/` | `homepage` |
 | `/dashboard`, `/vacancies`, `/sources`, `/notes`, `/companies`, `/grab-logs` | the path without `/` |
-| `/auth/register`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/profile` | `auth-register`, `auth-forgot-password`, `auth-reset-password`, `auth-profile` |
+| `/auth/login`, `/auth/register`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/profile` | `auth-login`, `auth-register`, `auth-forgot-password`, `auth-reset-password`, `auth-profile` |
 | `/<slug>` | `<slug>` (`CmsController`) |
 
 Of the `/<slug>` pages, `/about-us`, `/contact-us` and `/article-*` are public; the others need a login (`access_control` in `config/packages/security.yaml`).

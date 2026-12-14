@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\User\Controller\Web;
 
 use App\Infrastructure\Security\SecurityUser;
+use LuckedMe\CmsClientBundle\Service\CmsService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -20,11 +21,17 @@ final class LoginController extends AbstractController
     )]
     public function __invoke(
         #[CurrentUser] ?SecurityUser $user,
+        CmsService $cmsService,
     ): Response {
         if ($user !== null) {
             return $this->redirectToRoute('web.homepage');
         }
 
-        return $this->render('@user_templates/web/login.html.twig');
+        [$site, $page] = $cmsService->getPage('auth-login');
+
+        return $this->render('@user_templates/web/login.html.twig', [
+            'site' => $site,
+            'page' => $page,
+        ]);
     }
 }

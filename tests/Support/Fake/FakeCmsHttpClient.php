@@ -32,6 +32,14 @@ final class FakeCmsHttpClient extends MockHttpClient
             'title'   => 'Contact us',
             'content' => '<contact-us-form></contact-us-form>',
         ],
+        // without the form on purpose: the login screen must work whatever the editors write
+        'auth-login' => [
+            'id'      => '2',
+            'slug'    => 'auth-login',
+            'type'    => 'page',
+            'title'   => 'Log in',
+            'content' => '<p>Text of the login page</p>',
+        ],
     ];
 
     /**
