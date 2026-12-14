@@ -197,6 +197,9 @@
             {{ formatDateTime(entry.createdAt) }}
         </template>
 
+
+
+
         <template #expanded-row="{ columns, item: entry }">
             <tr class="mb-15">
                 <td :colspan="3" class="py-3">
@@ -346,20 +349,6 @@
         {title: 'Vacancy Description', key: 'description', sortable: vacancyPageStore.hasSortBy('description')},
         {title: 'Resume Sent At', key: 'resume_sent_at', sortable: vacancyPageStore.hasSortBy('resume_sent_at'), width: '100px'},
         {title: 'Created At', key: 'created_at', sortable: vacancyPageStore.hasSortBy('created_at'), width: '100px'},
-
-        // {title: 'Company/Source', key: 'company', sortable: false, width: '100px'},
-        // {title: 'Viewed', key: 'viewed', sortable: vacancyPageStore.hasSortBy('viewed'), width: '100px'},
-        // {title: 'Description', key: 'description', sortable: vacancyPageStore.hasSortBy('description')},
-        // {
-        //     title: 'Resume Sent At',
-        //     key: 'resume_sent_at',
-        //     sortable: vacancyPageStore.hasSortBy('resume_sent_at'),
-        //     width: '100px',
-        // },
-        // {title: 'Status', key: 'status', sortable: vacancyPageStore.hasSortBy('status'), width: '100px'},
-        //
-        // {title: 'Created At', key: 'created_at', sortable: vacancyPageStore.hasSortBy('created_at'), width: '100px'},
-        // {title: 'Actions', key: 'actions', sortable: false, width: '150px'},
     ]);
 
     const item = ref(null as VacancyInfo | null);

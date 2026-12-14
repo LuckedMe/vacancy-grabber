@@ -12,6 +12,10 @@
         @keyup.enter.prevent
     >
         <template #text>
+            <h3 class="mb-2">Company Notes: {{ item.companyNotesCount }}</h3>
+            <vacancy-item-company-notes-list :item="item"></vacancy-item-company-notes-list>
+
+            <h3 class="mb-2">Vacancy Notes: {{ item.notesCount }}</h3>
             <vacancy-item-vacancy-notes-list :item="item"></vacancy-item-vacancy-notes-list>
         </template>
     </app-confirm-dialog>
@@ -22,6 +26,7 @@
     import AppConfirmDialog from '../../../../component/general/app-dialog/AppConfirmDialog.vue';
     import VacancyInfo from '../../../../model/vacancy/VacancyInfo';
     import VacancyItemVacancyNotesList from '../vacancy-item-notes/VacancyItemVacancyNotesList.vue';
+    import VacancyItemCompanyNotesList from "../vacancy-item-notes/VacancyItemCompanyNotesList.vue";
 
     defineProps({
         item: {
