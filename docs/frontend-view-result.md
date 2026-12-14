@@ -1,6 +1,6 @@
 # Frontend view check
 
-Result of `/fix-frontend-view`, 2026-12-14. A report, not a CMS page draft. Sizes: phone 390px, tablet 820px, desktop 1440px; signed in as the demo user.
+Result of `/fix-frontend-view`, 2026-12-14. Sizes: phone 390px, tablet 820px, desktop 1440px; signed in as the demo user.
 
 ## Fixed
 

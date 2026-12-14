@@ -327,7 +327,7 @@ The project skill `/fix-frontend-view` checks the Vue screens at phone, tablet a
 docker compose exec -T php-fpm php .claude/skills/fix-frontend-view/scripts/screenshots.php /auth/login /contact-us
 ```
 
-Images go to `tests/_output/views/local/`. Pages behind the login need `VIEW_EMAIL` and `VIEW_PASSWORD`, see [the skill](.claude/skills/fix-frontend-view/SKILL.md). The last result: [docs/pages/frontend-view-result.md](docs/pages/frontend-view-result.md).
+Images go to `tests/_output/views/local/`. Pages behind the login need `VIEW_EMAIL` and `VIEW_PASSWORD`, see [the skill](.claude/skills/fix-frontend-view/SKILL.md). The last result: [docs/frontend-view-result.md](docs/frontend-view-result.md).
 
 ### Code style
 
@@ -533,6 +533,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |
 | [docs/ddd-structure-result.md](docs/ddd-structure-result.md) | result of the last DDD layer check |
+| [docs/frontend-view-result.md](docs/frontend-view-result.md) | result of the last frontend layout check |
 | [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of the profile, sign-up, password reset and contact pages and the Telegram one-time link |
 | [docs/superpowers/plans/](docs/superpowers/plans/) | implementation plans of the profile, sign-up, password reset and contact pages |
 

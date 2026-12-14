@@ -21,7 +21,7 @@ The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), an
 
 `/auth/login` has no CMS page. An application screen still works while its page is missing, only without the text; a `/<slug>` address without a page answers 404.
 
-This list and the drafts are maintained with the `/fix-cms-pages` skill. [frontend-view-result.md](frontend-view-result.md) is not a page draft: it is the last report of `/fix-frontend-view`.
+This list and the drafts are maintained with the `/fix-cms-pages` skill.
 
 ## Authoring rules
 

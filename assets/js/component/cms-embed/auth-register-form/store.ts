@@ -1,7 +1,7 @@
 import {defineStore} from 'pinia';
 import {computed, ref} from 'vue';
-import HttpClient from '../../module/HttpClient';
-import SuccessResponse from '../../model/transport-response/SuccessResponse';
+import HttpClient from '../../../module/HttpClient';
+import SuccessResponse from '../../../model/transport-response/SuccessResponse';
 
 export const useRegisterPageStore = defineStore('register-page-store', () => {
     // State

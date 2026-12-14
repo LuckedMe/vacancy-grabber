@@ -68,4 +68,4 @@ make yarn-lint
 make yarn-type-check   # the webpack build does not check types
 ```
 
-Use `superpowers:verification-before-completion`, then report per page: what was wrong, what changed, what the new screenshots show, and what was not checked. Write the same into `docs/pages/frontend-view-result.md` (replace the previous result). It is a report, not a CMS page draft.
+Use `superpowers:verification-before-completion`, then report per page: what was wrong, what changed, what the new screenshots show, and what was not checked. Write the same into `docs/frontend-view-result.md` (replace the previous result).
