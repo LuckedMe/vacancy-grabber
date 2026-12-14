@@ -11,7 +11,7 @@ The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), an
 | Sign up | `auth-register` | `/auth/register` | public | Text under the sign-up form: approval by an admin | [auth-register.md](auth-register.md) |
 | Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Reset link form: the link comes through Telegram | [auth-forgot-password.md](auth-forgot-password.md) |
 | New password | `auth-reset-password` | `/auth/reset-password` | public (with a link) | New password form | [auth-reset-password.md](auth-reset-password.md) |
-| Profile | `auth-profile` | `/auth/profile` | login | Help on Telegram linking and notifications | missing |
+| Profile | `auth-profile` | `/auth/profile` | login | Profile form, Telegram linking and notifications | [auth-profile.md](auth-profile.md) |
 | Dashboard | `dashboard` | `/dashboard` | login | Help for the charts | missing |
 | Vacancies | `vacancies` | `/vacancies` | login | Help for statuses, filters and notes | missing |
 | Sources | `sources` | `/sources` | login | How to add a search URL and grab it | missing |

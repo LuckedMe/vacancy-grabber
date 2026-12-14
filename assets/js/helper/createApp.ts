@@ -116,6 +116,7 @@ export default function createApp(components: object = {}, mount = '#app') {
                     // define CMS Embed Components as async Components
                     AuthForgotPasswordForm: defineAsyncComponent(() => import('../component/cms-embed/auth-forgot-password-form/AuthForgotPasswordForm.vue')),
                     AuthLoginForm: defineAsyncComponent(() => import('../component/cms-embed/auth-login-form/AuthLoginForm.vue')),
+                    AuthProfileForm: defineAsyncComponent(() => import('../component/cms-embed/auth-profile-form/AuthProfileForm.vue')),
                     AuthRegisterForm: defineAsyncComponent(() => import('../component/cms-embed/auth-register-form/AuthRegisterForm.vue')),
                     AuthResetPasswordForm: defineAsyncComponent(() => import('../component/cms-embed/auth-reset-password-form/AuthResetPasswordForm.vue')),
                     ContactUsForm: defineAsyncComponent(() => import('../component/cms-embed/contact-us-form/ContactUsForm.vue')),

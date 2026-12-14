@@ -13,6 +13,13 @@
 {% endblock %}
 
 {% block content %}
-    <profile-page></profile-page>
+    {# the CMS page places the form; without it the profile could not be edited, so show it here then #}
+    {% if '<auth-profile-form' not in (page.content ?? '') %}
+        <v-row justify="center">
+            <v-col cols="12" md="8" lg="6">
+                <auth-profile-form></auth-profile-form>
+            </v-col>
+        </v-row>
+    {% endif %}
     {{ parent() }}
 {% endblock %}
