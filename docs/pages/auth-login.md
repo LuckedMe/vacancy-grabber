@@ -38,6 +38,11 @@ The page at `/auth/login` with the login form, the demo account and the way to s
             <div class="cms-embed-help">Auth Login Form Embed Content</div>
         </div>
 
+        <p class="text-body-1 mb-4">
+            No account yet?
+            <a href="/auth/register">Register</a>. An administrator approves every new account.
+        </p>
+        
     </v-col>
     <v-col cols="12" md="4">
 
@@ -54,14 +59,7 @@ The page at `/auth/login` with the login form, the demo account and the way to s
                 <a href="/contact-us">Contact us</a>.
             </v-card-text>
         </v-card>
-        
-        <v-card class="mt-4" variant="outlined">
-            <v-card-title>No account yet?</v-card-title>
-            <v-card-text>
-                <a href="/auth/register">Register</a>. An administrator approves every new account.
-            </v-card-text>
-        </v-card>
-        
+
     </v-col>
 </v-row>
 ```
