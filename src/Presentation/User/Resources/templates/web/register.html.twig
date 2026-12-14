@@ -13,11 +13,15 @@
 {% endblock %}
 
 {% block content %}
-    {# the CMS page places the form; without it nobody could log in, so show it here then #}
+    {# the CMS page places the form; without it nobody could sign up, so show it here then #}
     {% if '<auth-register-form' not in (page.content ?? '') %}
         <v-row justify="center">
             <v-col cols="12" sm="8" md="6" lg="4">
                 <auth-register-form></auth-register-form>
+                <p class="text-center mt-4">
+                    Already have an account? <a href="{{ path('web.auth.login') }}">Log in</a>.<br>
+                    <a href="/contact-us">Contact us</a>
+                </p>
             </v-col>
         </v-row>
     {% endif %}

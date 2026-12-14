@@ -99,7 +99,7 @@ class RegisterCest
     {
         $I->sendGet('/auth/register');
         $I->seeResponseCodeIs(HttpCode::OK);
-        $I->seeResponseContains('register-page');
+        $I->seeResponseContains('<auth-register-form');
     }
 
     private function register(ApiTester $I, array $override, int $expectedCode): void

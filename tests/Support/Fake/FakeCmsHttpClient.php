@@ -54,6 +54,13 @@ final class FakeCmsHttpClient extends MockHttpClient
             'title'   => 'New password',
             'content' => '<p>Text of the reset password page</p>',
         ],
+        'auth-register' => [
+            'id'      => '5',
+            'slug'    => 'auth-register',
+            'type'    => 'page',
+            'title'   => 'Sign up',
+            'content' => '<p>Text of the sign-up page</p>',
+        ],
     ];
 
     /**
