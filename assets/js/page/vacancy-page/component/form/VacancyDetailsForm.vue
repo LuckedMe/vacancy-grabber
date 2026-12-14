@@ -5,111 +5,110 @@
 
     <v-progress-linear v-if="loading" indeterminate></v-progress-linear>
 
-    <v-card-text v-if="formView">
-        <div class="v-col-md-12 v-col-lg-9 v-col-xl-8 v-col-xxl-6">
-            <v-form
-                ref="form"
-                validate-on="submit"
-                :disabled="loading"
-                @submit.prevent="onSubmit"
-            >
-                <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
-                        Viewed:
-                        <v-switch
-                            v-model="formData.viewed"
-                            :rules="formRules.viewed"
-                            :loading="loading"
-                            clearable
-                            :true-icon="mdiCheck"
-                            :false-icon="mdiClose"
-                            color="success"
-                            size="x-large"
-                        ></v-switch>
-                    </v-col>
+    <v-card-text v-if="formView" class="px-0 px-sm-4">
+        <v-form
+            ref="form"
+            validate-on="submit"
+            :disabled="loading"
+            @submit.prevent="onSubmit"
+        >
+            <v-row>
+                <v-col cols="12" sm="6">
+                    Viewed:
+                    <v-switch
+                        v-model="formData.viewed"
+                        :rules="formRules.viewed"
+                        :loading="loading"
+                        clearable
+                        :true-icon="mdiCheck"
+                        :false-icon="mdiClose"
+                        color="success"
+                        size="x-large"
+                    ></v-switch>
+                </v-col>
 
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="formData.deadLineAt"
-                            :rules="formRules.deadLineAt"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Dead Line At"
-                            @update:modelValue="onDeadLineAtUpdated"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+                <v-col cols="12" sm="6">
+                    <v-text-field
+                        v-model="formData.deadLineAt"
+                        :rules="formRules.deadLineAt"
+                        :loading="loading"
+                        :disabled="loading"
+                        clearable
+                        type="date"
+                        label="Dead Line At"
+                        @update:modelValue="onDeadLineAtUpdated"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
 
-                <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-select
-                            v-model="formData.status"
-                            :rules="formRules.status"
-                            :loading="loading"
-                            :items="itemsIsResumeStatusOptions"
-                            clearable
-                            label="Status"
-                            @update:modelValue="onStatusUpdated"
-                        ></v-select>
-                    </v-col>
+            <v-row>
+                <v-col cols="12" sm="6">
+                    <v-select
+                        v-model="formData.status"
+                        :rules="formRules.status"
+                        :loading="loading"
+                        :items="itemsIsResumeStatusOptions"
+                        clearable
+                        label="Status"
+                        @update:modelValue="onStatusUpdated"
+                    ></v-select>
+                </v-col>
 
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="formData.resumeSentAt"
-                            :rules="formRules.resumeSentAt"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Resume Sent At"
-                            @update:modelValue="onResumeSentAtUpdated"
-                        ></v-text-field>
-                        <!-- <a @click.prevent="onResumeSentAtToday" href="javascript:void(0)">Today</a>-->
-                    </v-col>
-                </v-row>
+                <v-col cols="12" sm="6">
+                    <v-text-field
+                        v-model="formData.resumeSentAt"
+                        :rules="formRules.resumeSentAt"
+                        :loading="loading"
+                        :disabled="loading"
+                        clearable
+                        type="date"
+                        label="Resume Sent At"
+                        @update:modelValue="onResumeSentAtUpdated"
+                    ></v-text-field>
+                    <!-- <a @click.prevent="onResumeSentAtToday" href="javascript:void(0)">Today</a>-->
+                </v-col>
+            </v-row>
 
-                <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="formData.notedAt"
-                            :rules="formRules.notedAt"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Noted At"
-                            @update:modelValue="onNotedAtUpdated"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+            <v-row>
+                <v-col cols="12" sm="6">
+                    <v-text-field
+                        v-model="formData.notedAt"
+                        :rules="formRules.notedAt"
+                        :loading="loading"
+                        :disabled="loading"
+                        clearable
+                        type="date"
+                        label="Noted At"
+                        @update:modelValue="onNotedAtUpdated"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
 
-                <v-row>
-                    <v-col cols="auto" style="min-width: 300px;">
-                        <template v-for="(item, index) in noteTemplates" :key="item.key">
-                            <a
-                                href="javascript:void(0)"
-                                @click.prevent="onNoteAddTemplate(item.key, item.title)"
-                            >
-                                {{ item.title }}
-                            </a>
-                            <span v-if="index !== noteTemplates.length - 1 && (index+1) % 2 !== 0"> | </span>
-                            <br v-if="(index+1) % 2 === 0">
-                        </template>
-                        <v-textarea
-                            v-model="formData.note"
-                            :rules="formRules.note"
-                            :loading="loading"
-                            clearable
-                            label="Note"
-                            type="text"
-                            @update:modelValue="onNoteUpdated"
-                        ></v-textarea>
-                    </v-col>
-                </v-row>
-            </v-form>
-        </div>
+            <v-row>
+                <v-col cols="12">
+                    <div class="d-flex flex-column align-start mb-2">
+                        <a
+                            v-for="item in noteTemplates"
+                            :key="item.key"
+                            class="py-1"
+                            href="javascript:void(0)"
+                            @click.prevent="onNoteAddTemplate(item.key, item.title)"
+                        >
+                            {{ item.title }}
+                        </a>
+                    </div>
+                    <v-textarea
+                        v-model="formData.note"
+                        :rules="formRules.note"
+                        :loading="loading"
+                        clearable
+                        label="Note"
+                        type="text"
+                        @update:modelValue="onNoteUpdated"
+                    ></v-textarea>
+                </v-col>
+            </v-row>
+        </v-form>
     </v-card-text>
 </template>
 
@@ -169,10 +168,10 @@
     }));
 
     const noteTemplates = computed(() => [
-        {key: 'DOU', title: 'Отправил заявку на DOU'},
-        {key: 'Djinni', title: 'Отправил заявку на Djinni'},
+        {key: 'DOU', title: 'Submitted an application on the DOU website'},
+        {key: 'Djinni', title: 'Submitted an application on the Djinni website'},
         {key: 'no-feedback', title: 'No Feedback'},
-        {key: 'inactive-vacancy', title: 'Вакансия не активна'},
+        {key: 'inactive-vacancy', title: 'This vacancy is no longer active'},
     ]);
 
     onMounted(async () => {

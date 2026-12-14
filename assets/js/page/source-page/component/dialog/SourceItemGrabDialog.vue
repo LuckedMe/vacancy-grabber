@@ -11,7 +11,7 @@
         @keyup.enter="onConfirmed"
     >
         <template #text>
-            {{ 'Are you sure you want to grab the "'+ item.name +'" source?`' }}
+            {{ 'Are you sure you want to grab the "'+ item.name +'" source?' }}
         </template>
     </app-confirm-dialog>
 </template>

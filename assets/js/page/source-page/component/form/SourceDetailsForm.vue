@@ -5,69 +5,65 @@
 
     <v-progress-linear v-if="loading" indeterminate></v-progress-linear>
 
-    <v-card-text v-if="formView">
-        <div class="v-col-md-12 v-col-lg-9 v-col-xl-8 v-col-xxl-6">
-            <v-form
-                ref="form"
-                validate-on="submit"
-                :disabled="loading"
-                @submit.prevent="onSubmit"
-            >
-                <v-row>
-                    <v-col>
-                        <v-text-field
-                            v-model="formData.name"
-                            :rules="formRules.name"
-                            :loading="loading"
-                            :autofocus="true"
-                            clearable
-                            label="Source Name"
-                            type="text"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+    <v-card-text v-if="formView" class="px-0 px-sm-4">
+        <v-form
+            ref="form"
+            validate-on="submit"
+            :disabled="loading"
+            @submit.prevent="onSubmit"
+        >
+            <v-row>
+                <v-col cols="12" sm="6">
+                    <v-text-field
+                        v-model="formData.name"
+                        :rules="formRules.name"
+                        :loading="loading"
+                        :autofocus="true"
+                        clearable
+                        label="Source Name"
+                        type="text"
+                    ></v-text-field>
+                </v-col>
 
-                <v-row>
-                    <v-col>
-                        <v-select
-                            v-model="formData.grabber"
-                            :rules="formRules.grabber"
-                            :loading="loading"
-                            :items="itemsGrabberOptions"
-                            clearable
-                            label="Handler"
-                            placeholder="Grabber Handler"
-                        ></v-select>
-                    </v-col>
-                </v-row>
+                <v-col cols="12" sm="6">
+                    <v-select
+                        v-model="formData.grabber"
+                        :rules="formRules.grabber"
+                        :loading="loading"
+                        :items="itemsGrabberOptions"
+                        clearable
+                        label="Handler"
+                        placeholder="Grabber Handler"
+                    ></v-select>
+                </v-col>
+            </v-row>
 
-                <v-row>
-                    <v-col>
-                        <v-text-field
-                            v-model="formData.url"
-                            :rules="formRules.url"
-                            :loading="loading"
-                            clearable
-                            label="URL"
-                            type="text"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+            <v-row>
+                <v-col>
+                    <v-text-field
+                        v-model="formData.url"
+                        :rules="formRules.url"
+                        :loading="loading"
+                        clearable
+                        label="URL"
+                        type="text"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
 
-                <v-row>
-                    <v-col>
-                        <v-select
-                            v-model="formData.active"
-                            :rules="formRules.active"
-                            :loading="loading"
-                            :items="itemsActiveFormOptions"
-                            clearable
-                            label="Active"
-                        ></v-select>
-                    </v-col>
-                </v-row>
-            </v-form>
-        </div>
+            <v-row>
+                <v-col cols="12" sm="6">
+                    <v-select
+                        v-model="formData.active"
+                        :rules="formRules.active"
+                        :loading="loading"
+                        :items="itemsActiveFormOptions"
+                        clearable
+                        label="Active"
+                    ></v-select>
+                </v-col>
+            </v-row>
+        </v-form>
     </v-card-text>
 </template>
 

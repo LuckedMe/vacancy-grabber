@@ -5,167 +5,153 @@
 
     <v-progress-linear v-if="loading" indeterminate></v-progress-linear>
 
-    <v-card-text v-if="formView">
-        <div class="v-col-md-12 v-col-lg-9 v-col-xl-8 v-col-xxl-6">
-            <v-form
-                ref="form"
-                validate-on="submit"
-                :disabled="loading"
-                @submit.prevent="onSubmit"
-            >
-                <v-row>
-                    <v-col>
-                        <v-text-field
-                            v-model="formData.title"
-                            :rules="formRules.title"
-                            :loading="loading"
-                            :autofocus="true"
-                            clearable
-                            label="Title"
-                            type="text"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+    <v-card-text v-if="formView" class="px-0 px-sm-4">
+        <v-form
+            ref="form"
+            validate-on="submit"
+            :disabled="loading"
+            @submit.prevent="onSubmit"
+        >
+            <v-row>
+                <v-col>
+                    <v-text-field
+                        v-model="formData.title"
+                        :rules="formRules.title"
+                        :loading="loading"
+                        :autofocus="true"
+                        clearable
+                        label="Title"
+                        type="text"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
 
-                <v-row>
-                    <v-col>
-                        <v-text-field
-                            v-model="formData.externalId"
-                            :rules="formRules.externalId"
-                            :loading="loading"
-                            clearable
-                            label="External Id"
-                            type="text"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+            <v-row>
+                <v-col>
+                    <v-text-field
+                        v-model="formData.externalId"
+                        :rules="formRules.externalId"
+                        :loading="loading"
+                        clearable
+                        label="External Id"
+                        type="text"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
 
-                <v-row>
-                    <v-col>
-                        <v-textarea
-                            v-model="formData.description"
-                            :rules="formRules.description"
-                            :loading="loading"
-                            clearable
-                            label="Description"
-                            type="text"
-                        ></v-textarea>
-                    </v-col>
-                </v-row>
+            <v-row>
+                <v-col>
+                    <v-textarea
+                        v-model="formData.description"
+                        :rules="formRules.description"
+                        :loading="loading"
+                        clearable
+                        label="Description"
+                        type="text"
+                    ></v-textarea>
+                </v-col>
+            </v-row>
 
-                <v-row>
-                    <v-col>
-                        <v-text-field
-                            v-model="formData.url"
-                            :rules="formRules.url"
-                            :loading="loading"
-                            clearable
-                            label="URL"
-                            type="text"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+            <v-row>
+                <v-col>
+                    <v-text-field
+                        v-model="formData.url"
+                        :rules="formRules.url"
+                        :loading="loading"
+                        clearable
+                        label="URL"
+                        type="text"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
 
-                <v-row>
-                    <v-col>
-                        <v-text-field
-                            v-model="formData.salary"
-                            :rules="formRules.salary"
-                            :loading="loading"
-                            clearable
-                            label="Salary"
-                            type="text"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+            <v-row>
+                <v-col cols="12" sm="6">
+                    <v-text-field
+                        v-model="formData.salary"
+                        :rules="formRules.salary"
+                        :loading="loading"
+                        clearable
+                        label="Salary"
+                        type="text"
+                    ></v-text-field>
+                </v-col>
 
-                <v-row>
-                    <v-col>
-                        <v-autocomplete
-                            v-model="formData.sourceId"
-                            :rules="formRules.sourceId"
-                            :loading="loading"
-                            :items="sourceSummaryItems"
-                            item-value="id"
-                            item-title="name"
-                            clearable
-                            label="Source"
-                            autocomplete="off"
-                        ></v-autocomplete>
-                    </v-col>
-                </v-row>
+                <v-col cols="12" sm="6">
+                    <v-autocomplete
+                        v-model="formData.sourceId"
+                        :rules="formRules.sourceId"
+                        :loading="loading"
+                        :items="sourceSummaryItems"
+                        item-value="id"
+                        item-title="name"
+                        clearable
+                        label="Source"
+                        autocomplete="off"
+                    ></v-autocomplete>
+                </v-col>
 
-                <v-row>
-                    <v-col>
-                        <v-autocomplete
-                            v-model="formData.companyId"
-                            :rules="formRules.companyId"
-                            :loading="loading"
-                            :items="companySummaryItems"
-                            item-value="id"
-                            item-title="name"
-                            clearable
-                            label="Company"
-                            autocomplete="off"
-                        ></v-autocomplete>
-                    </v-col>
-                </v-row>
+                <v-col cols="12" sm="6">
+                    <v-autocomplete
+                        v-model="formData.companyId"
+                        :rules="formRules.companyId"
+                        :loading="loading"
+                        :items="companySummaryItems"
+                        item-value="id"
+                        item-title="name"
+                        clearable
+                        label="Company"
+                        autocomplete="off"
+                    ></v-autocomplete>
+                </v-col>
 
-                <v-row>
-                    <v-col>
-                        <v-select
-                            v-model="formData.status"
-                            :rules="formRules.status"
-                            :loading="loading"
-                            :items="itemsIsResumeStatusOptions"
-                            clearable
-                            label="Status"
-                        ></v-select>
-                    </v-col>
-                </v-row>
+                <v-col cols="12" sm="6">
+                    <v-select
+                        v-model="formData.status"
+                        :rules="formRules.status"
+                        :loading="loading"
+                        :items="itemsIsResumeStatusOptions"
+                        clearable
+                        label="Status"
+                    ></v-select>
+                </v-col>
 
-                <v-row>
-                    <v-col>
-                        <v-select
-                            v-model="formData.viewed"
-                            :rules="formRules.viewed"
-                            :loading="loading"
-                            :items="itemsViewedFormOptions"
-                            clearable
-                            label="Viewed"
-                        ></v-select>
-                    </v-col>
-                </v-row>
+                <v-col cols="12" sm="6">
+                    <v-select
+                        v-model="formData.viewed"
+                        :rules="formRules.viewed"
+                        :loading="loading"
+                        :items="itemsViewedFormOptions"
+                        clearable
+                        label="Viewed"
+                    ></v-select>
+                </v-col>
 
-                <v-row>
-                    <v-col>
-                        <v-text-field
-                            v-model="formData.resumeSentAt"
-                            :rules="formRules.resumeSentAt"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Resume Sent At"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+                <v-col cols="12" sm="6">
+                    <v-text-field
+                        v-model="formData.resumeSentAt"
+                        :rules="formRules.resumeSentAt"
+                        :loading="loading"
+                        :disabled="loading"
+                        clearable
+                        type="date"
+                        label="Resume Sent At"
+                    ></v-text-field>
+                </v-col>
 
-                <v-row>
-                    <v-col>
-                        <v-text-field
-                            v-model="formData.deadLineAt"
-                            :rules="formRules.deadLineAt"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            type="date"
-                            label="Dead Line At"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
-            </v-form>
-        </div>
+                <v-col cols="12" sm="6">
+                    <v-text-field
+                        v-model="formData.deadLineAt"
+                        :rules="formRules.deadLineAt"
+                        :loading="loading"
+                        :disabled="loading"
+                        clearable
+                        type="date"
+                        label="Dead Line At"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
+        </v-form>
     </v-card-text>
 </template>
 

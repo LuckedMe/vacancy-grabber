@@ -5,30 +5,28 @@
 
     <v-progress-linear v-if="loading" indeterminate></v-progress-linear>
 
-    <v-card-text v-if="formView">
-        <div class="v-col-md-12 v-col-lg-9 v-col-xl-8 v-col-xxl-6">
-            <v-form
-                ref="form"
-                validate-on="submit"
-                :disabled="loading"
-                @submit.prevent="onSubmit"
-            >
-                <v-row>
-                    <v-col>
-                        <v-autocomplete
-                            v-model="formData.status"
-                            :rules="formRules.status"
-                            :loading="loading"
-                            :disabled="loading"
-                            :items="itemsIsResumeStatusOptions"
-                            clearable
-                            label="Status"
-                            placeholder="All"
-                        ></v-autocomplete>
-                    </v-col>
-                </v-row>
-            </v-form>
-        </div>
+    <v-card-text v-if="formView" class="px-0 px-sm-4">
+        <v-form
+            ref="form"
+            validate-on="submit"
+            :disabled="loading"
+            @submit.prevent="onSubmit"
+        >
+            <v-row>
+                <v-col>
+                    <v-autocomplete
+                        v-model="formData.status"
+                        :rules="formRules.status"
+                        :loading="loading"
+                        :disabled="loading"
+                        :items="itemsIsResumeStatusOptions"
+                        clearable
+                        label="Status"
+                        placeholder="All"
+                    ></v-autocomplete>
+                </v-col>
+            </v-row>
+        </v-form>
     </v-card-text>
 </template>
 

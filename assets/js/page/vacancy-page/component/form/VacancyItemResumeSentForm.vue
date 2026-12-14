@@ -5,29 +5,27 @@
 
     <v-progress-linear v-if="loading" indeterminate></v-progress-linear>
 
-    <v-card-text v-if="formView">
-        <div class="v-col-md-12 v-col-lg-9 v-col-xl-8 v-col-xxl-6">
-            <v-form
-                ref="form"
-                validate-on="submit"
-                :disabled="loading"
-                @submit.prevent="onSubmit"
-            >
-                <v-row>
-                    <v-col>
-                        <v-text-field
-                            v-model="formData.resumeSentAt"
-                            :rules="formRules.resumeSentAt"
-                            :loading="loading"
-                            :autofocus="true"
-                            clearable
-                            label="Resume Sent At"
-                            type="date"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
-            </v-form>
-        </div>
+    <v-card-text v-if="formView" class="px-0 px-sm-4">
+        <v-form
+            ref="form"
+            validate-on="submit"
+            :disabled="loading"
+            @submit.prevent="onSubmit"
+        >
+            <v-row>
+                <v-col>
+                    <v-text-field
+                        v-model="formData.resumeSentAt"
+                        :rules="formRules.resumeSentAt"
+                        :loading="loading"
+                        :autofocus="true"
+                        clearable
+                        label="Resume Sent At"
+                        type="date"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
+        </v-form>
     </v-card-text>
 </template>
 

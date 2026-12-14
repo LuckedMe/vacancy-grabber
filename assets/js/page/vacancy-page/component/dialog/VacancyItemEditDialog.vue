@@ -2,6 +2,7 @@
     <app-confirm-dialog
         v-if="dialog"
         v-model:dialog="dialog"
+        form
         leave-open
         title="Update the vacancy"
         :btn-confirm-active="btnConfirmActive"

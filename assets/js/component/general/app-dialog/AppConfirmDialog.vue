@@ -1,7 +1,8 @@
 <template>
     <v-dialog
         v-model="dialog"
-        :width="props.width"
+        :width="fullscreen ? '100%' : props.width"
+        :fullscreen="fullscreen"
         :scrollable="props.scrollable"
         :opacity="props.opacity"
         :persistent="persistent"
@@ -16,9 +17,11 @@
             :min-height="props.minHeight"
         >
             <template #title>
-                <slot v-if="$slots.title || title" name="title">
-                    {{ title }}
-                </slot>
+                <div class="text-wrap">
+                    <slot v-if="$slots.title || title" name="title">
+                        {{ title }}
+                    </slot>
+                </div>
             </template>
 
             <template #subtitle>
@@ -69,6 +72,7 @@
 
 <script setup>
     import {computed} from 'vue';
+    import {useDisplay} from 'vuetify';
     import {mdiAlertCircleOutline, mdiCancel, mdiCheckCircleOutline, mdiDelete} from '@mdi/js';
 
     const props = defineProps({
@@ -79,9 +83,12 @@
         loading: {type: Boolean, default: false},
         actions: {type: Boolean, default: true},
 
-        width: {type: [String, Number, null], default: '65%'},
-        minWidth: {type: [String, Number, null], default: 350},
-        maxWidth: {type: [String, Number, null], default: '65%'},
+        // a dialog with a form takes the whole screen on phones
+        form: {type: Boolean, default: false},
+
+        width: {type: [String, Number, null], default: 640},
+        minWidth: {type: [String, Number, null], default: 0},
+        maxWidth: {type: [String, Number, null], default: '100%'},
         maxHeight: {type: [String, Number, null], default: null},
         minHeight: {type: [String, Number, null], default: null},
 
@@ -108,6 +115,10 @@
         btnDeleteColor: {type: [String], default: 'error'},
         btnDeleteLabel: {type: [String], default: 'Delete'},
     });
+
+    // phones, upright or turned sideways
+    const {xs, height} = useDisplay();
+    const fullscreen = computed(() => props.form && (xs.value || height.value < 500));
 
     const title = computed(() => props.title ? props.title : (props.delete ? props.titleDelete : props.titleConfirm));
     const subtitle = computed(() => props.subtitle ? props.subtitle : null);
