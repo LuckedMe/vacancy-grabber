@@ -22,6 +22,7 @@ final readonly class NoteCriteria
         public ?CarbonImmutable $notedAtEndDay = null,
         public ?Uuid $vacancyId = null,
         public ?Uuid $companyId = null,
+        public bool $withoutVacancy = false,
     ) {
     }
 }

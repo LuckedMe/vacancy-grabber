@@ -37,6 +37,9 @@ interface NoteRepository extends FindOneById, FindOneByIdAndUserId
 
     public function findOneByUserIdAndNoteIdAndVacancyId(Uuid $userId, Uuid $noteId, Uuid $vacancyId): ?Note;
 
+    /** A note about the company itself: a vacancy's note does not match, even with the company set. */
+    public function findOneByUserIdAndNoteIdAndCompanyId(Uuid $userId, Uuid $noteId, Uuid $companyId): ?Note;
+
     /**
      * @param Uuid[] $companyIds
      *

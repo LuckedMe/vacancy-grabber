@@ -4,7 +4,7 @@
         v-model:dialog="dialog"
         form
         leave-open
-        title="Add Notes"
+        title="Add Vacancy Note"
         :btn-confirm-active="btnConfirmActive"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
@@ -48,7 +48,7 @@
     };
 
     const onFormDone = () => {
-        flashStore.addSuccess({text: 'Vacancy was successfully updated'});
+        flashStore.addSuccess({text: 'Vacancy note was successfully added'});
         emit('confirmed');
     };
 

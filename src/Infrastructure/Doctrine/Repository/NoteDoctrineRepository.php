@@ -22,6 +22,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Uid\Uuid;
 
 use function array_map;
+use function array_values;
 
 /**
  * @method Note[]    findAllByUserId(Uuid $userId)
@@ -54,9 +55,20 @@ class NoteDoctrineRepository extends ServiceEntityRepository implements NoteRepo
             ->getOneOrNullResult();
     }
 
+    public function findOneByUserIdAndNoteIdAndCompanyId(Uuid $userId, Uuid $noteId, Uuid $companyId): ?Note
+    {
+        return $this->createBaseQuery(new NoteCriteria(userId: $userId, companyId: $companyId, withoutVacancy: true))
+            ->andWhere('q.id = :noteId')
+            ->setParameter('noteId', $noteId->toBinary())
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     public function countByCompanyIds(?Uuid $userId, array $companyIds): array
     {
-        $qb = $this->createBaseQuery(new NoteCriteria(userId: $userId));
+        // a note that also has a vacancy is counted as that vacancy's note
+        $qb = $this->createBaseQuery(new NoteCriteria(userId: $userId, withoutVacancy: true));
         $qb
             ->select('IDENTITY(q.company) as id', 'COUNT(q.id) as total')
             ->join('q.company', 'c')
@@ -99,17 +111,18 @@ class NoteDoctrineRepository extends ServiceEntityRepository implements NoteRepo
     public function findAllCompanyIdsByUserId(Uuid $userId): array
     {
         $qb = $this->createBaseQuery(new NoteCriteria(userId: $userId))
-            ->select('c.id AS companyId')
-            ->join('q.vacancy', 'v')
-            ->join('v.company', 'c');
+            ->select('IDENTITY(q.company) AS companyId', 'IDENTITY(v.company) AS vacancyCompanyId')
+            ->leftJoin('q.vacancy', 'v');
 
         $result = [];
 
         foreach ($qb->getQuery()->getScalarResult() as $item) {
-            $result[] = Uuid::fromBinary($item['companyId']);
+            if ($companyId = $item['companyId'] ?? $item['vacancyCompanyId']) {
+                $result[$companyId] = Uuid::fromBinary($companyId);
+            }
         }
 
-        return $result;
+        return array_values($result);
     }
 
     private function createBaseQuery(NoteCriteria $criteria): QueryBuilder
@@ -185,9 +198,15 @@ class NoteDoctrineRepository extends ServiceEntityRepository implements NoteRepo
         }
 
         if ($criteria->companyId !== null) {
+            // a company's notes are the notes about it and the notes on its vacancies
             $qb
-                ->andWhere('q.company = :companyId')
+                ->leftJoin('q.vacancy', 'companyFilterVacancy')
+                ->andWhere('q.company = :companyId OR (q.company IS NULL AND companyFilterVacancy.company = :companyId)')
                 ->setParameter('companyId', $criteria->companyId->toBinary());
+        }
+
+        if ($criteria->withoutVacancy) {
+            $qb->andWhere('q.vacancy IS NULL');
         }
 
         return $qb;

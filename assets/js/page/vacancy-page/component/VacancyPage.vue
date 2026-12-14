@@ -104,11 +104,21 @@
                 </v-btn>
 
                 <v-btn
-                    text="Add Note"
+                    text="Add Vacancy Note "
                     :prepend-icon="mdiNotePlus"
                     variant="tonal"
                     color="primary"
-                    @click.prevent="handleDialogActivator('noteCreate', entry)"
+                    @click.prevent="handleDialogActivator('noteVacancyCreate', entry)"
+                >
+                </v-btn>
+
+                <v-btn
+                    v-if="entry.companyId"
+                    text="Add Company Note"
+                    :prepend-icon="mdiNotePlus"
+                    variant="tonal"
+                    color="primary"
+                    @click.prevent="handleDialogActivator('noteCompanyCreate', entry)"
                 >
                 </v-btn>
 
@@ -204,14 +214,22 @@
                         <h3 class="mb-2">
                             Company Notes: {{ entry.companyNotesCount }}
                         </h3>
-                        <vacancy-item-company-notes-list :item="entry"></vacancy-item-company-notes-list>
+                        <vacancy-item-company-notes-list
+                            :key="entry.companyNotesCount"
+                            :item="entry"
+                            @deleted="loadCollection"
+                        ></vacancy-item-company-notes-list>
                     </template>
 
                     <template v-if="entry.notesCount">
                         <h3 class="mb-2">
                             Vacancy Notes: {{ entry.notesCount }}
                         </h3>
-                        <vacancy-item-vacancy-notes-list :item="entry"></vacancy-item-vacancy-notes-list>
+                        <vacancy-item-vacancy-notes-list
+                            :key="entry.notesCount"
+                            :item="entry"
+                            @deleted="loadCollection"
+                        ></vacancy-item-vacancy-notes-list>
                     </template>
                 </td>
             </tr>
@@ -276,12 +294,20 @@
     ></vacancy-item-note-list-dialog>
 
     <vacancy-item-note-create-dialog
-        v-if="dialogs.noteCreate.model"
-        v-model:dialog="dialogs.noteCreate.model"
+        v-if="dialogs.noteVacancyCreate.model"
+        v-model:dialog="dialogs.noteVacancyCreate.model"
         :item="item as VacancyInfo"
-        @confirmed="handleDialogDeActivator('noteCreate', true)"
-        @canceled="handleDialogDeActivator('noteCreate', false)"
+        @confirmed="handleDialogDeActivator('noteVacancyCreate', true)"
+        @canceled="handleDialogDeActivator('noteVacancyCreate', false)"
     ></vacancy-item-note-create-dialog>
+
+    <vacancy-item-company-note-create-dialog
+        v-if="dialogs.noteCompanyCreate.model"
+        v-model:dialog="dialogs.noteCompanyCreate.model"
+        :item="item as VacancyInfo"
+        @confirmed="handleDialogDeActivator('noteCompanyCreate', true)"
+        @canceled="handleDialogDeActivator('noteCompanyCreate', false)"
+    ></vacancy-item-company-note-create-dialog>
 
     <vacancy-item-details-dialog
         v-if="dialogs.details.model"
@@ -332,6 +358,7 @@
     import VacancyItemCompanyNotesList from './vacancy-item-notes/VacancyItemCompanyNotesList.vue';
     import VacancyItemVacancyNotesList from './vacancy-item-notes/VacancyItemVacancyNotesList.vue';
     import AppHtml from '../../../component/general/AppHtml.vue';
+    import VacancyItemCompanyNoteCreateDialog from './dialog/VacancyItemCompanyNoteCreateDialog.vue';
 
     const vacancyPageStore = useVacancyPageStore();
     const loading = computed(() => vacancyPageStore.loading);
@@ -382,7 +409,14 @@
 
     watch(
         () => vacancyPageStore.items,
-        () => items.value = cloneItems(),
+        () => {
+            items.value = cloneItems();
+
+            // the notes dialog shows the counts of its vacancy: give it the reloaded one
+            if (dialogs.value.noteList.model) {
+                item.value = items.value.find(row => row.id === item.value?.id) ?? item.value;
+            }
+        },
         {deep: true},
     );
 
@@ -419,7 +453,8 @@
         delete: {model: false},
         create: {model: false},
         noteList: {model: false},
-        noteCreate: {model: false},
+        noteVacancyCreate: {model: false},
+        noteCompanyCreate: {model: false},
         details: {model: false},
     });
 
