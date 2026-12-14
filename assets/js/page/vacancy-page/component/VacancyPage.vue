@@ -393,8 +393,8 @@
                 vacancyPageStore.availableSortBy = data.filters?.availableSortBy || [];
                 vacancyPageStore.availableFilters = {...vacancyPageStore.availableFilters, ...data.filters?.availableFilters ?? {}};
                 // update sort
-                vacancyPageStore.filters.sort = data.filters?.sort ?? null;
-                tableSortBy.value = vacancyPageStore.filters.sortBy;
+                // vacancyPageStore.filters.sort = data.filters?.sort ?? null;
+                // tableSortBy.value = vacancyPageStore.filters.sortBy;
             }, (response: ErrorResponse) => {
                 flashStore.addError({text: response.message});
             });

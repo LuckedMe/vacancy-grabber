@@ -133,8 +133,8 @@
                 grabLogPageStore.availableSortBy = data.filters?.availableSortBy || [];
                 grabLogPageStore.availableFilters = {...grabLogPageStore.availableFilters, ...data.filters?.availableFilters ?? {}};
                 // update sort
-                grabLogPageStore.filters.sort = data.filters?.sort ?? null;
-                tableSortBy.value = grabLogPageStore.filters.sortBy;
+                // grabLogPageStore.filters.sort = data.filters?.sort ?? null;
+                // tableSortBy.value = grabLogPageStore.filters.sortBy;
             }, (response: ErrorResponse) => {
                 flashStore.addError({text: response.message});
             });

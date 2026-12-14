@@ -121,8 +121,8 @@
                 notePageStore.availableSortBy = data.filters?.availableSortBy || [];
                 notePageStore.availableFilters = {...notePageStore.availableFilters, ...data.filters?.availableFilters ?? {}};
                 // update sort
-                notePageStore.filters.sort = data.filters?.sort ?? null;
-                tableSortBy.value = notePageStore.filters.sortBy;
+                // notePageStore.filters.sort = data.filters?.sort ?? null;
+                // tableSortBy.value = notePageStore.filters.sortBy;
             }, (response: ErrorResponse) => {
                 flashStore.addError({text: response.message});
             });
