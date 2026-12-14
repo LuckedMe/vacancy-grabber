@@ -1,22 +1,9 @@
 <template>
-    <v-row>
-        <v-col cols="12" sm="8">
-            <v-expansion-panels :loading="loading">
-                <v-expansion-panel :loading="loading">
-                    <template #title>
-                        <h3>Filters (total rows: {{ notePageStore.paginator.total }})</h3>
-                    </template>
-                    <template #text>
-                        <note-page-filters
-                            @filters:reset="onFiltersReset"
-                            @filters:update="onFiltersUpdate"
-                            @filters:submit="onFiltersSubmit"
-                        ></note-page-filters>
-                    </template>
-                </v-expansion-panel>
-            </v-expansion-panels>
-        </v-col>
-    </v-row>
+    <note-page-filters
+        @filters:reset="onFiltersReset"
+        @filters:update="onFiltersUpdate"
+        @filters:submit="onFiltersSubmit"
+    ></note-page-filters>
 
     <v-divider class="mt-5"></v-divider>
 

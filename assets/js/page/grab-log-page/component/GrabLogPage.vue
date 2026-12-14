@@ -1,32 +1,18 @@
 <template>
-    <v-row>
-        <v-col cols="12" sm="8">
-            <v-expansion-panels :loading="loading">
-                <v-expansion-panel :loading="loading">
-                    <template #title>
-                        <h3>Filters (total rows: {{ grabLogPageStore.paginator.total }})</h3>
-                    </template>
-                    <template #text>
-                        <grab-log-page-filters
-                            @filters:reset="onFiltersReset"
-                            @filters:update="onFiltersUpdate"
-                            @filters:submit="onFiltersSubmit"
-                        ></grab-log-page-filters>
-                    </template>
-                </v-expansion-panel>
-            </v-expansion-panels>
-        </v-col>
-
-        <v-col cols="12" sm="4" style="min-width: 220px;">
+    <grab-log-page-filters
+        @filters:reset="onFiltersReset"
+        @filters:update="onFiltersUpdate"
+        @filters:submit="onFiltersSubmit"
+    >
+        <template #actions>
             <v-btn
                 text="All None Viewed Vacancies"
-                class="ml-1"
                 color="primary"
                 variant="tonal"
                 :href="RouteGenerator.generate('web.vacancy', filterUrlParams({viewed: 0}))"
             ></v-btn>
-        </v-col>
-    </v-row>
+        </template>
+    </grab-log-page-filters>
 
     <v-divider class="mt-5"></v-divider>
 

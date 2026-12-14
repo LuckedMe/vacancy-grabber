@@ -1,34 +1,10 @@
 <template>
-    <v-row>
-        <v-col cols="12" sm="8">
-            <v-expansion-panels :loading="loading">
-                <v-expansion-panel :loading="loading">
-                    <template #title>
-                        <h3>Filters (total rows: {{ sourcePageStore.paginator.total }})</h3>
-                    </template>
-                    <template #text>
-                        <source-page-filters
-                            @filters:reset="onFiltersReset"
-                            @filters:update="onFiltersUpdate"
-                            @filters:submit="onFiltersSubmit"
-                            @create:button="handleDialogActivator('create', null)"
-                        ></source-page-filters>
-                    </template>
-                </v-expansion-panel>
-            </v-expansion-panels>
-        </v-col>
-
-        <v-col cols="12" sm="4" style="min-width: 150px;">
-            <v-btn
-                text="Create"
-                :loading="loading"
-                :disabled="loading"
-                color="primary"
-                class="ml-5 text-right"
-                @click="handleDialogActivator('create', null)"
-            ></v-btn>
-        </v-col>
-    </v-row>
+    <source-page-filters
+        @filters:reset="onFiltersReset"
+        @filters:update="onFiltersUpdate"
+        @filters:submit="onFiltersSubmit"
+        @create:button="handleDialogActivator('create', null)"
+    ></source-page-filters>
 
     <v-divider class="mt-5"></v-divider>
 

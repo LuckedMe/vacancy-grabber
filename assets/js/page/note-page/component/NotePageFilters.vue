@@ -1,166 +1,62 @@
 <template>
-    <v-card-text>
-        <div class="v-col-md-12 v-col-lg-9 v-col-xl-8 v-col-xxl-6">
-            <v-form
-                ref="form"
-                validate-on="submit"
-                :loading="loading"
-                @submit.prevent="onSubmit"
-            >
-                <v-row v-if="formErrors.message">
-                    <v-col cols="auto">
-                        <div class="text-red">
-                            {{ formErrors.message }}
-                        </div>
-                    </v-col>
-                </v-row>
-
-                <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-autocomplete
-                            v-model="notePageStore.filters.company"
-                            :rules="formRules.company"
-                            :loading="loading"
-                            :disabled="loading"
-                            :items="companySummaryItems"
-                            item-value="id"
-                            item-title="name"
-                            clearable
-                            label="Company"
-                            placeholder="All"
-                            autocomplete="off"
-                            @update:model-value="onUpdate()"
-                        ></v-autocomplete>
-                    </v-col>
-                </v-row>
-
-                <v-row>
-                    <v-col cols="auto" style="min-width: 200px;">
-                        <v-text-field
-                            v-model="notePageStore.filters.query"
-                            :rules="formRules.query"
-                            :loading="loading"
-                            :disabled="loading"
-                            clearable
-                            label="Search"
-                            placeholder="Search"
-                        ></v-text-field>
-                    </v-col>
-
-                    <v-col cols="auto">
-                        <v-btn
-                            text="Search"
-                            :loading="loading"
-                            :disabled="loading"
-                            color="secondary"
-                            class="ml-5 text-right"
-                            type="submit"
-                        ></v-btn>
-                    </v-col>
-
-                    <v-col cols="auto">
-                        <v-btn
-                            text="Reset"
-                            :loading="loading"
-                            :disabled="loading"
-                            color="secondary"
-                            class="ml-5 text-right"
-                            variant="tonal"
-                            @click="onReset"
-                        ></v-btn>
-                    </v-col>
-                </v-row>
-            </v-form>
-        </div>
-    </v-card-text>
+    <list-filters
+        :filters="notePageStore.filters"
+        :errors="notePageStore.errors"
+        :loading="notePageStore.loading"
+        :total="notePageStore.paginator.total"
+        :groups="groups"
+        @submit="emit('filters:submit')"
+        @update="emit('filters:update')"
+        @reset="emit('filters:reset')"
+    >
+        <template #actions>
+            <slot name="actions"></slot>
+        </template>
+    </list-filters>
 </template>
 
 <script setup lang="ts">
-    import {computed, onMounted, ref, useTemplateRef, watch} from 'vue';
-    import {useNotePageStore} from '../store';
-    import {useFlashStore} from '../../../component/general/app-flash/store';
-    import {clearFormErrors, parseErrorValidation, processApiResponse} from '../../../module/HandleApiResponse';
+    import {computed, onMounted, ref} from 'vue';
+    import {processApiResponse} from '../../../module/HandleApiResponse';
+    import ErrorValidation from '../../../model/transport-response/ErrorValidation';
     import CompanySummary from '../../../model/company/CompanySummary';
     import CompanySummaryCollectionFactory from '../../../model-factory/company/CompanySummaryCollectionFactory';
     import CompanySummaryCollection from '../../../model/company/CompanySummaryCollection';
     import {useCompanyPageStore} from '../../company-page/store';
+    import {toFilterOptions} from '../../../component/general/list-filters/types';
+    import ListFilters from '../../../component/general/list-filters/ListFilters.vue';
+    import {useNotePageStore} from '../store';
 
-    const flashStore = useFlashStore();
     const notePageStore = useNotePageStore();
-    const companyPageStore = useCompanyPageStore();
     const emit = defineEmits(['filters:submit', 'filters:update', 'filters:reset']);
-    const loading = computed(() => notePageStore.loading);
 
+    const companyPageStore = useCompanyPageStore();
     const companySummaryItems = ref([] as CompanySummary[]);
 
-    onMounted(async () => {
-        parseErrorValidation(notePageStore.errors, formErrors.value);
-        await form.value?.validate();
-
-        // load company
-        await processApiResponse(companyPageStore.loadSummary({with_note_only: true}), formErrors.value, new CompanySummaryCollectionFactory())
+    const loadCompanies = async (params: object): Promise<CompanySummary[]> => {
+        let items = [] as CompanySummary[];
+        await processApiResponse(companyPageStore.loadSummary(params), new ErrorValidation(), new CompanySummaryCollectionFactory())
             .then((data: CompanySummaryCollection) => {
-                companySummaryItems.value = data.items;
+                items = data.items;
             });
-    });
 
-    const form = useTemplateRef('form');
-
-    interface formErrorsInterface {
-        message: string | null,
-        fields: {
-            query: string | null,
-            company: string | null,
-        },
-    }
-
-    const formErrors = computed<formErrorsInterface>(() => {
-        const {message, fields} = notePageStore.errors;
-        return {
-            message: message ?? null,
-            fields: Object.fromEntries(
-                Object.entries(fields).map(([key, value]) => [key, value ?? null]),
-            ),
-        } as formErrorsInterface;
-    });
-
-    const formRules = computed(() => ({
-        query: [() => formErrors.value.fields.query ?? true],
-        company: [() => formErrors.value.fields.company ?? true],
-    }));
-
-    watch(
-        () => notePageStore.errors,
-        async () => {
-            parseErrorValidation(notePageStore.errors, formErrors.value);
-            await form.value?.validate();
-        },
-        {deep: true},
-    );
-
-    const onReset = () => {
-        notePageStore.filters.reset();
-        emit('filters:reset');
+        return items;
     };
 
-    const onUpdate = async () => {
-        form.value?.resetValidation();
-        // const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
+    onMounted(async () => {
+        const withNotes = await loadCompanies({with_note_only: true});
+        const selected = notePageStore.filters.company;
 
-        emit('filters:update');
-    };
-
-    const onSubmit = async () => {
-        clearFormErrors(formErrors.value);
-        form.value?.resetValidation();
-        const {valid: formIsValid} = await form.value?.validate() ?? {valid: false};
-
-        if (!formIsValid) {
-            flashStore.addError({text: formErrors.value.message});
-            return;
+        // a link from the Companies page may name a company without notes: its chip still needs the name
+        if (selected && !withNotes.some(company => company.id === selected)) {
+            withNotes.push(...(await loadCompanies({})).filter(company => company.id === selected));
         }
 
-        emit('filters:submit');
-    };
+        companySummaryItems.value = withNotes;
+    });
 
+    const groups = computed(() => [{
+        title: 'Note',
+        fields: [{key: 'company', label: 'Company', items: toFilterOptions(companySummaryItems.value)}],
+    }]);
 </script>
