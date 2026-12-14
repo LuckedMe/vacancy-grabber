@@ -10,12 +10,25 @@
         @keydown.esc="onCanceled"
     >
         <v-card
+            class="app-dialog-card"
             :prepend-icon="mdiAlertCircleOutline"
             :max-width="props.maxWidth"
             :min-width="props.minWidth"
             :max-height="props.maxHeight"
             :min-height="props.minHeight"
         >
+            <!-- does the same as "Cancel" -->
+            <template #append>
+                <v-btn
+                    :icon="mdiClose"
+                    :disabled="loading"
+                    variant="text"
+                    density="comfortable"
+                    aria-label="Close"
+                    @click="onCanceled()"
+                ></v-btn>
+            </template>
+
             <template #title>
                 <div class="text-wrap">
                     <slot v-if="$slots.title || title" name="title">
@@ -73,7 +86,7 @@
 <script setup>
     import {computed} from 'vue';
     import {useDisplay} from 'vuetify';
-    import {mdiAlertCircleOutline, mdiCancel, mdiCheckCircleOutline, mdiDelete} from '@mdi/js';
+    import {mdiAlertCircleOutline, mdiCancel, mdiCheckCircleOutline, mdiClose, mdiDelete} from '@mdi/js';
 
     const props = defineProps({
         persistent: {type: Boolean, default: true},
@@ -145,3 +158,10 @@
         (!props.leaveOpen) && (dialog.value = false);
     };
 </script>
+
+<style lang="scss">
+    // the close button stays in the corner when the title takes several lines
+    .app-dialog-card .v-card-item__append {
+        align-self: flex-start;
+    }
+</style>
