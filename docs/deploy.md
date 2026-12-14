@@ -28,6 +28,8 @@ stack.
 - Page texts and the main menu are **not** part of a deploy: they come from the external CMS and are cached by the
   application. See "Release notes: CMS pages and menu".
 - Data survives a deploy: the database is in the `mysql-data` volume, JWT keys in the `jwt` volume.
+- Container logs are rotated: at most 3 files of 1 MB per service (`x-logging` in `docker-compose.prod.yaml`), so
+  `make prod-logs` shows only recent history. Recreating a container discards its logs.
 
 ## Deploy script (recommended)
 

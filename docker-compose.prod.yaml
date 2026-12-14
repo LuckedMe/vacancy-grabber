@@ -17,15 +17,24 @@ x-app: &app
         mysql:
             condition: service_healthy
 
+# log rotation: at most 3 files of 1 MB per container (overrides the Docker daemon's default)
+x-logging: &logging
+    driver: json-file
+    options:
+        max-size: "1m"
+        max-file: "3"
+
 services:
     php-fpm:
         <<: *app
+        logging: *logging
         build:
             context: .
             target: app
 
     worker:
         <<: *app
+        logging: *logging
         command:
             - php
             - bin/console
@@ -43,6 +52,7 @@ services:
                 condition: service_healthy
 
     nginx:
+        logging: *logging
         image: vacancy-grabber-prod-nginx:latest
         build:
             context: .
@@ -73,6 +83,7 @@ services:
             - php-fpm
 
     mysql:
+        logging: *logging
         image: mysql:8.0
         restart: unless-stopped
         command:
