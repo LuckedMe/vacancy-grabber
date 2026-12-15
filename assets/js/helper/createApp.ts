@@ -59,7 +59,7 @@ export default function createApp(components: object = {}, mount = '#app') {
             RouteGenerator.loadRoutes(),
             loadLocale(locale ?? DEFAULT_LOCALE),
             loadDayjsLocale(lang),
-            loadApexLocale(lang)
+            loadApexLocale(lang),
         ]).then(() => {
             RouteGenerator.setLocale(lang);
             HttpClient.setLocale(locale ?? lang);
