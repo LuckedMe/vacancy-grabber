@@ -2,7 +2,6 @@ import RouteGenerator from '../../../vendor/friendsofsymfony/jsrouting-bundle/Re
 import {EventBus, events as EVENTS} from './EventBus';
 import RouteParams from '../types/RouteParams';
 
-const defaultLocale = document.querySelector('html')?.getAttribute('data-default-locale') as string;
 
 EventBus.on(EVENTS.LOCALE_CHANGE, function (locale) {
     RouteGenerator.setLocale(locale as string);
@@ -36,9 +35,7 @@ export default {
     },
 
     homepage(): string {
-        return RouteGenerator.getLocale() === defaultLocale
-            ? RouteGenerator.generate('homepage', {})
-            : RouteGenerator.generate('web.homepage', {});
+        return RouteGenerator.generate('web.homepage', {});
     },
 
     login(): string {

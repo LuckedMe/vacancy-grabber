@@ -7,6 +7,10 @@ namespace App\Tests\Suite\Api\Cms;
 use App\Tests\Support\ApiTester;
 use Codeception\Util\HttpCode;
 
+use function html_entity_decode;
+use function json_decode;
+use function preg_match;
+
 /**
  * CMS pages at the address of their language, with the fake CMS (the web suite uses the real one, which throttles).
  * The address decides: the browser's language does not change it.
@@ -116,5 +120,17 @@ class LocalizedPagesCest
 
         $I->sendGet('/contact-us');
         $I->assertStringContainsString('locale=en_GB', $I->grabSetCookies('locale')[0]);
+    }
+
+    public function thePageCarriesTheLanguagePrefixesForTheLanguageMenu(ApiTester $I): void
+    {
+        $I->sendGet('/uk-ua/auth/login');
+
+        preg_match('~<html[^>]*\bdata-locale-prefixes="([^"]*)"~', $I->grabResponse(), $match);
+
+        $I->assertSame(
+            ['en_GB' => '', 'uk_UA' => '/uk-ua', 'ru_UA' => '/ru-ua'],
+            json_decode(html_entity_decode($match[1] ?? 'null'), true),
+        );
     }
 }
