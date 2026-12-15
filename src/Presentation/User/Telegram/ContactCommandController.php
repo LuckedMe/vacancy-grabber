@@ -13,8 +13,7 @@ use Luzrain\TelegramBotApi\Type;
 use Luzrain\TelegramBotBundle\Attribute\OnCommand;
 use Luzrain\TelegramBotBundle\Attribute\OnEvent;
 use Luzrain\TelegramBotBundle\TelegramCommand;
-
-use function sprintf;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * "/contact" asks the user to share their phone number with the "Share my phone" button
@@ -22,38 +21,41 @@ use function sprintf;
  */
 final class ContactCommandController extends TelegramCommand
 {
-    public const string ICO_SHARE        = '📱';
-    public const string BUTTON_SHARE     = self::ICO_SHARE . ' Share my phone';
-    public const string BUTTON_SHARE_NEW = self::ICO_SHARE . ' Update my phone';
+    use TranslatesBotTexts;
+
+    // translation keys of the button labels
+    public const string BUTTON_SHARE     = 'BUTTON.SHARE_PHONE';
+    public const string BUTTON_SHARE_NEW = 'BUTTON.UPDATE_PHONE';
 
     public function __construct(
         private readonly UserRepository $userRepository,
         private readonly StartCommandController $startCommand,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
-    #[OnCommand(command: '/contact', description: 'Share your phone number', publish: true)]
+    #[OnCommand(command: '/contact', description: 'COMMAND.CONTACT', publish: true)]
     public function request(Type\Message $message): Method
     {
         if ($message->chat->type !== 'private') {
-            return $this->reply('Please write to me in a private chat.');
+            return $this->reply($this->text('CONTACT.PRIVATE_CHAT_ONLY'));
         }
 
         $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
 
         if ($user === null) {
-            return $this->reply('This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.');
+            return $this->reply($this->text('COMMON.NOT_LINKED'));
         }
 
         $phone = $user->getTelegramPhone();
 
         return $this->reply(
             $phone === null
-                ? 'Press the button below to share your phone number.'
-                : sprintf('Your phone number is %s. To change it, press the button below and share the new one.', $phone),
+                ? $this->text('CONTACT.ASK')
+                : $this->text('CONTACT.ASK_AGAIN', ['%phone%' => $phone]),
             replyMarkup: new Type\ReplyKeyboardMarkup(
                 keyboard: [[new Type\KeyboardButton(
-                    text: $phone === null ? self::BUTTON_SHARE : self::BUTTON_SHARE_NEW,
+                    text: $this->text($phone === null ? self::BUTTON_SHARE : self::BUTTON_SHARE_NEW),
                     requestContact: true,
                 )]],
                 resizeKeyboard: true,
@@ -73,13 +75,13 @@ final class ContactCommandController extends TelegramCommand
 
         // only the user's own contact is accepted, not a forwarded one
         if ($contact->userId === null || $contact->userId !== $message->from?->id) {
-            return $this->reply('Please share your own phone number with the button.', replyMarkup: new Type\ReplyKeyboardRemove());
+            return $this->reply($this->text('CONTACT.NOT_OWN_NUMBER'), replyMarkup: new Type\ReplyKeyboardRemove());
         }
 
         $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
 
         if ($user === null) {
-            return $this->reply('This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.', replyMarkup: new Type\ReplyKeyboardRemove());
+            return $this->reply($this->text('COMMON.NOT_LINKED'), replyMarkup: new Type\ReplyKeyboardRemove());
         }
 
         $previous = $user->getTelegramPhone();
@@ -92,17 +94,17 @@ final class ContactCommandController extends TelegramCommand
         $this->userRepository->save($user);
 
         $text = match (true) {
-            $previous === null                      => sprintf('Thanks! Your phone number %s is saved.', $contact->phoneNumber),
-            $previous === $user->getTelegramPhone() => sprintf('Your phone number %s is already saved, nothing changed.', $contact->phoneNumber),
-            default                                 => sprintf('Done! Your phone number is updated: %s (was %s).', $contact->phoneNumber, $previous),
+            $previous === null                      => $this->text('CONTACT.SAVED', ['%phone%' => $contact->phoneNumber]),
+            $previous === $user->getTelegramPhone() => $this->text('CONTACT.UNCHANGED', ['%phone%' => $contact->phoneNumber]),
+            default                                 => $this->text('CONTACT.UPDATED', ['%phone%' => $contact->phoneNumber, '%previous%' => $previous]),
         };
 
         if ($nameFilled) {
-            $text .= sprintf("\nYour name is filled in from Telegram: %s.", $user->getFullName());
+            $text .= "\n" . $this->text('CONTACT.NAME_FILLED', ['%name%' => (string) $user->getFullName()]);
         }
 
         return $this->reply(
-            $text . "\n\nChoose an action using the buttons below the input field:",
+            $text . "\n\n" . $this->text('COMMON.MENU'),
             // the "Share my phone" keyboard is replaced by the /start menu
             replyMarkup: $this->startCommand->buildKeyboard($user),
         );

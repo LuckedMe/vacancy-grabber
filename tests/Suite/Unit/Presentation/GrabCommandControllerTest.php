@@ -21,7 +21,11 @@ use Symfony\Component\HttpClient\Psr18Client;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use Symfony\Component\Translation\Loader\YamlFileLoader;
+use Symfony\Component\Translation\Translator;
 use Symfony\Component\Uid\Uuid;
+
+use function dirname;
 
 final class GrabCommandControllerTest extends Unit
 {
@@ -95,10 +99,20 @@ final class GrabCommandControllerTest extends Unit
             new BotApi($http, $http, $http, 'token'),
             'https://example.com/',
             new RateLimiterFactory(['id' => 'grab', 'policy' => 'fixed_window', 'limit' => 2, 'interval' => '15 minutes'], new InMemoryStorage()),
+            $this->translator(),
         );
         $controller->chatId = 1;
 
         return $controller;
+    }
+
+    private function translator(): Translator
+    {
+        $translator = new Translator('en_GB');
+        $translator->addLoader('yaml', new YamlFileLoader());
+        $translator->addResource('yaml', dirname(__DIR__, 4) . '/translations/telegram.en_GB.yaml', 'en_GB', 'telegram');
+
+        return $translator;
     }
 
     private function grab(GrabCommandController $controller): string

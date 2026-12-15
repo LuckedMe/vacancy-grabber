@@ -22,11 +22,11 @@ use Luzrain\TelegramBotBundle\Attribute\OnEvent;
 use Luzrain\TelegramBotBundle\TelegramCommand;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 
 use function array_filter;
 use function rtrim;
-use function sprintf;
 
 /**
  * "/grab" (the "Get Updates" button): grabs vacancies from the active sources of the user linked to the chat.
@@ -34,6 +34,8 @@ use function sprintf;
  */
 final class GrabCommandController extends TelegramCommand
 {
+    use TranslatesBotTexts;
+
     public function __construct(
         private readonly UserRepository $userRepository,
         private readonly SourceRepository $sourceRepository,
@@ -43,10 +45,11 @@ final class GrabCommandController extends TelegramCommand
         private readonly string $defaultUri,
         #[Autowire(service: 'limiter.grab')]
         private readonly RateLimiterFactoryInterface $grabLimiter,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
-    #[OnCommand(command: '/grab', description: 'Get Updates', publish: true)]
+    #[OnCommand(command: '/grab', description: 'COMMAND.GRAB', publish: true)]
     public function __invoke(Type\Message $message): Method
     {
         return $this->grab($message);
@@ -55,7 +58,7 @@ final class GrabCommandController extends TelegramCommand
     #[OnEvent(Event\Message::class)]
     public function pressed(Type\Message $message): Method|EventCallbackReturn
     {
-        if ($message->text !== StartCommandController::BUTTON_GRAB) {
+        if ($message->text !== $this->text(StartCommandController::BUTTON_GRAB)) {
             return $this->continue();
         }
 
@@ -70,7 +73,7 @@ final class GrabCommandController extends TelegramCommand
         $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
 
         if ($user === null) {
-            return $this->reply('This chat is not linked to an account yet. Send /start first.');
+            return $this->reply($this->text('GRAB.NOT_LINKED'));
         }
 
         $sources = array_filter(
@@ -81,10 +84,7 @@ final class GrabCommandController extends TelegramCommand
         if ($sources === []) {
             $link = rtrim($this->defaultUri, '/') . '/sources';
 
-            return $this->reply(sprintf(
-                "You have no active sources to grab. \nAdd your own sources here: \n%s",
-                $link,
-            ));
+            return $this->reply($this->text('GRAB.NO_ACTIVE_SOURCES', ['%link%' => $link]));
         }
 
         $limit = $this->grabLimiter->create((string) $user->getId())->consume();
@@ -110,13 +110,8 @@ final class GrabCommandController extends TelegramCommand
 
         return $this->reply(
             $failed > 0
-                ? sprintf(
-                    '%s Grabbing started for %d source(s), %d could not be queued. We will report when the grab process is finished.',
-                    StartCommandController::ICO_GRAB,
-                    $queued,
-                    $failed,
-                )
-                : StartCommandController::ICO_GRAB . ' We will report when the grab process is finished.',
+                ? $this->text('GRAB.PARTLY_STARTED', ['%queued%' => $queued, '%failed%' => $failed])
+                : $this->text('GRAB.STARTED'),
         );
     }
 

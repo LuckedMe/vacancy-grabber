@@ -1,0 +1,56 @@
+# Texts of the Telegram bot (src/Presentation/User/Telegram), translation domain "telegram".
+# A button is recognised by its label: after a change, users press "Start" to get the new keyboard.
+
+# descriptions of the bot menu; apply a change with `bin/console telegram:button:update`
+COMMAND:
+    START: 'Start communications with the Vacancy Grabber bot'
+    GRAB: 'Get Updates'
+    CONTACT: 'Share your phone number'
+
+# labels of the keyboard under the input field
+BUTTON:
+    START: '▶️ Start'
+    STATUS: '⚙️ Status'
+    CANCEL: '🚫 Cancel'
+    ENABLE_NOTIFICATIONS: '🔴 Enable notifications'
+    DISABLE_NOTIFICATIONS: '🟢 Disable notifications'
+    GET_UPDATES: '🔍 Get Updates'
+    SHARE_PHONE: '📱 Share my phone'
+    UPDATE_PHONE: '📱 Update my phone'
+
+# used by several commands
+COMMON:
+    MENU: 'Choose an action using the buttons below the input field:'
+    NOT_LINKED: 'This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.'
+
+START:
+    CONNECTED: 'Your account is connected.'
+    LINK_EXPIRED: 'This link has expired or was already used. Press "Connect Telegram" on your profile page again.'
+    HOW_TO_CONNECT: 'To connect your account, press "Connect Telegram" on your profile page.'
+    MENU_CLOSED: 'Menu closed. Press "Start" to open it again.'
+
+STATUS:
+    SUMMARY: "Account: %account%\nNotifications about new vacancies: %notifications%\nPhone: %phone%"
+    ENABLED: '🟢 enabled'
+    DISABLED: '🔴 disabled'
+    PHONE_NOT_SHARED: 'not shared (send /contact)'
+
+NOTIFICATIONS:
+    ENABLED: '🟢 Notifications Enabled.'
+    DISABLED: '🔴 Notifications Disabled.'
+
+GRAB:
+    NOT_LINKED: 'This chat is not linked to an account yet. Send /start first.'
+    NO_ACTIVE_SOURCES: "You have no active sources to grab. \nAdd your own sources here: \n%link%"
+    STARTED: '🔍 We will report when the grab process is finished.'
+    PARTLY_STARTED: '🔍 Grabbing started for %queued% source(s), %failed% could not be queued. We will report when the grab process is finished.'
+
+CONTACT:
+    PRIVATE_CHAT_ONLY: 'Please write to me in a private chat.'
+    ASK: 'Press the button below to share your phone number.'
+    ASK_AGAIN: 'Your phone number is %phone%. To change it, press the button below and share the new one.'
+    NOT_OWN_NUMBER: 'Please share your own phone number with the button.'
+    SAVED: 'Thanks! Your phone number %phone% is saved.'
+    UNCHANGED: 'Your phone number %phone% is already saved, nothing changed.'
+    UPDATED: 'Done! Your phone number is updated: %phone% (was %previous%).'
+    NAME_FILLED: 'Your name is filled in from Telegram: %name%.'

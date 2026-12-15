@@ -1,0 +1,248 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Suite\Unit\Presentation;
+
+use App\Application\Shared\Bus\MessageBus;
+use App\Domain\Shared\ValueObject\Url;
+use App\Domain\Source\Entity\Source;
+use App\Domain\Source\Repository\SourceRepository;
+use App\Domain\User\Entity\User;
+use App\Domain\User\Repository\UserRepository;
+use App\Presentation\User\Telegram\CommandDescriptionTranslator;
+use App\Presentation\User\Telegram\ContactCommandController;
+use App\Presentation\User\Telegram\GrabCommandController;
+use App\Presentation\User\Telegram\StartCommandController;
+use Codeception\Test\Unit;
+use Luzrain\TelegramBotApi\BotApi;
+use Luzrain\TelegramBotApi\Method;
+use Luzrain\TelegramBotApi\Type;
+use Luzrain\TelegramBotBundle\Attribute\OnCommand;
+use ReflectionClass;
+use ReflectionProperty;
+use RuntimeException;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Psr18Client;
+use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use Symfony\Component\Translation\Loader\YamlFileLoader;
+use Symfony\Component\Translation\Translator;
+use Symfony\Component\Uid\Uuid;
+
+use function array_map;
+use function dirname;
+
+/**
+ * Every text the bot sends, word for word: the wording lives in translations/telegram.en_GB.yaml.
+ */
+final class TelegramBotTextsTest extends Unit
+{
+    private const string MENU     = 'Choose an action using the buttons below the input field:';
+    private const string UNLINKED = 'This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.';
+
+    public function testStart(): void
+    {
+        $start = $this->start(null);
+
+        $this->assertReply("To connect your account, press \"Connect Telegram\" on your profile page.\n\n" . self::MENU, $start($this->message('/start')));
+        $this->assertReply('This link has expired or was already used. Press "Connect Telegram" on your profile page again.', $start($this->message('/start'), 'code'));
+        $this->assertReply("Your account is connected.\n\n" . self::MENU, $this->start($this->user(), linked: true)($this->message('/start'), 'code'));
+        $this->assertReply(self::MENU, $this->start($this->user())($this->message('/start')));
+    }
+
+    public function testKeyboard(): void
+    {
+        $user = $this->user();
+
+        $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['🚫 Cancel']], $this->buttons($this->start(null)->buildKeyboard(null)));
+        $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['🔴 Enable notifications', '📱 Share my phone'], ['🚫 Cancel']], $this->buttons($this->start($user)->buildKeyboard($user)));
+
+        $user->changeTelegramNotificationsEnabled(true);
+        $user->changeTelegramPhone('380501112233');
+
+        $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['🟢 Disable notifications', '📱 Update my phone'], ['🚫 Cancel']], $this->buttons($this->start($user)->buildKeyboard($user)));
+    }
+
+    public function testPressedButtons(): void
+    {
+        $unlinked = $this->start(null);
+
+        $this->assertReply(self::UNLINKED, $unlinked->pressed($this->message('⚙️ Status')));
+        $this->assertReply(self::UNLINKED, $unlinked->pressed($this->message('🔴 Enable notifications')));
+        $this->assertReply("To connect your account, press \"Connect Telegram\" on your profile page.\n\n" . self::MENU, $unlinked->pressed($this->message('▶️ Start')));
+
+        $cancel = $unlinked->pressed($this->message('🚫 Cancel'));
+        $this->assertReply('Menu closed. Press "Start" to open it again.', $cancel);
+        $this->assertSame([['▶️ Start']], $this->buttons(new ReflectionProperty($cancel, 'replyMarkup')->getValue($cancel)));
+
+        $user  = $this->user();
+        $start = $this->start($user);
+
+        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (send /contact)", $start->pressed($this->message('⚙️ Status')));
+        $this->assertReply('🟢 Notifications Enabled.', $start->pressed($this->message('🔴 Enable notifications')));
+
+        $user->changeTelegramPhone('380501112233');
+        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🟢 enabled\nPhone: 380501112233", $start->pressed($this->message('⚙️ Status')));
+        $this->assertReply('🔴 Notifications Disabled.', $start->pressed($this->message('🟢 Disable notifications')));
+    }
+
+    public function testContact(): void
+    {
+        $this->assertReply('Please write to me in a private chat.', $this->contact(null)->request($this->message('/contact', 'group')));
+        $this->assertReply(self::UNLINKED, $this->contact(null)->request($this->message('/contact')));
+        $this->assertReply(self::UNLINKED, $this->contact(null)->receive($this->shared('380501112233')));
+        $this->assertReply('Please share your own phone number with the button.', $this->contact(null)->receive($this->shared('380501112233', ownerId: 999)));
+
+        $user    = $this->user();
+        $contact = $this->contact($user);
+
+        $request = $contact->request($this->message('/contact'));
+        $this->assertReply('Press the button below to share your phone number.', $request);
+        $this->assertSame([['📱 Share my phone']], $this->buttons(new ReflectionProperty($request, 'replyMarkup')->getValue($request)));
+
+        $this->assertReply("Thanks! Your phone number 380501112233 is saved.\nYour name is filled in from Telegram: Ann Lee.\n\n" . self::MENU, $contact->receive($this->shared('380501112233')));
+        $this->assertReply("Your phone number 380501112233 is already saved, nothing changed.\n\n" . self::MENU, $contact->receive($this->shared('380501112233')));
+        $this->assertReply("Done! Your phone number is updated: 380509998877 (was 380501112233).\n\n" . self::MENU, $contact->receive($this->shared('380509998877')));
+
+        $request = $contact->request($this->message('/contact'));
+        $this->assertReply('Your phone number is 380509998877. To change it, press the button below and share the new one.', $request);
+        $this->assertSame([['📱 Update my phone']], $this->buttons(new ReflectionProperty($request, 'replyMarkup')->getValue($request)));
+    }
+
+    public function testGrab(): void
+    {
+        $source = Source::create(null, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'));
+        new ReflectionProperty($source, 'id')->setValue($source, Uuid::v7());
+
+        $this->assertReply('This chat is not linked to an account yet. Send /start first.', $this->grab(null, [])($this->message('/grab')));
+        $this->assertReply("You have no active sources to grab. \nAdd your own sources here: \nhttps://example.com/sources", $this->grab($this->user(), [])($this->message('/grab')));
+        $this->assertReply('🔍 We will report when the grab process is finished.', $this->grab($this->user(), [$source])->pressed($this->message('🔍 Get Updates')));
+        $this->assertReply('🔍 Grabbing started for 0 source(s), 1 could not be queued. We will report when the grab process is finished.', $this->grab($this->user(), [$source], fails: true)($this->message('/grab')));
+    }
+
+    public function testEveryCommandDescriptionIsTranslated(): void
+    {
+        $translate    = new CommandDescriptionTranslator($this->translator());
+        $descriptions = [];
+
+        foreach ([StartCommandController::class, GrabCommandController::class, ContactCommandController::class] as $controller) {
+            foreach (new ReflectionClass($controller)->getMethods() as $method) {
+                foreach ($method->getAttributes(OnCommand::class) as $attribute) {
+                    $command                         = $attribute->newInstance();
+                    $descriptions[$command->command] = $translate($command->description);
+                }
+            }
+        }
+
+        $this->assertSame([
+            '/start'   => 'Start communications with the Vacancy Grabber bot',
+            '/grab'    => 'Get Updates',
+            '/contact' => 'Share your phone number',
+        ], $descriptions);
+    }
+
+    private function start(?User $user, bool $linked = false): StartCommandController
+    {
+        $messageBus = $this->createStub(MessageBus::class);
+        $messageBus->method('handleCommand')->willReturn($linked);
+
+        $controller         = new StartCommandController($this->users($user), $this->botApi(), $messageBus, $this->translator());
+        $controller->chatId = 1;
+
+        return $controller;
+    }
+
+    private function contact(?User $user): ContactCommandController
+    {
+        $controller         = new ContactCommandController($this->users($user), $this->start($user), $this->translator());
+        $controller->chatId = 1;
+
+        return $controller;
+    }
+
+    /**
+     * @param list<Source> $sources
+     */
+    private function grab(?User $user, array $sources, bool $fails = false): GrabCommandController
+    {
+        $sourceRepository = $this->createStub(SourceRepository::class);
+        $sourceRepository->method('findAllSortByName')->willReturn($sources);
+
+        $messageBus = $this->createStub(MessageBus::class);
+        $messageBus->method('handleCommand')->willReturnCallback(static fn (): null => $fails ? throw new RuntimeException() : null);
+
+        $controller = new GrabCommandController(
+            $this->users($user),
+            $sourceRepository,
+            $messageBus,
+            $this->botApi(),
+            'https://example.com/',
+            new RateLimiterFactory(['id' => 'grab', 'policy' => 'fixed_window', 'limit' => 2, 'interval' => '15 minutes'], new InMemoryStorage()),
+            $this->translator(),
+        );
+        $controller->chatId = 1;
+
+        return $controller;
+    }
+
+    private function user(): User
+    {
+        $user = new User();
+        new ReflectionProperty($user, 'id')->setValue($user, Uuid::v7());
+
+        return $user;
+    }
+
+    private function users(?User $user): UserRepository
+    {
+        $users = $this->createStub(UserRepository::class);
+        $users->method('findOneByTelegramChatId')->willReturn($user);
+
+        return $users;
+    }
+
+    private function botApi(): BotApi
+    {
+        $http = new Psr18Client(new MockHttpClient(static fn (): MockResponse => new MockResponse('{"ok":true,"result":true}')));
+
+        return new BotApi($http, $http, $http, 'token');
+    }
+
+    private function translator(): Translator
+    {
+        $translator = new Translator('en_GB');
+        $translator->addLoader('yaml', new YamlFileLoader());
+        $translator->addResource('yaml', dirname(__DIR__, 4) . '/translations/telegram.en_GB.yaml', 'en_GB', 'telegram');
+
+        return $translator;
+    }
+
+    private function message(string $text, string $chatType = 'private'): Type\Message
+    {
+        return Type\Message::fromArray(['message_id' => 1, 'date' => 0, 'chat' => ['id' => 1, 'type' => $chatType], 'from' => ['id' => 1, 'is_bot' => false, 'first_name' => 'Ann'], 'text' => $text]);
+    }
+
+    private function shared(string $phone, int $ownerId = 1): Type\Message
+    {
+        return Type\Message::fromArray(['message_id' => 1, 'date' => 0, 'chat' => ['id' => 1, 'type' => 'private'], 'from' => ['id' => 1, 'is_bot' => false, 'first_name' => 'Ann'], 'contact' => ['phone_number' => $phone, 'first_name' => 'Ann', 'last_name' => 'Lee', 'user_id' => $ownerId]]);
+    }
+
+    private function assertReply(string $expected, mixed $reply): void
+    {
+        $this->assertInstanceOf(Method\SendMessage::class, $reply);
+        $this->assertSame($expected, new ReflectionProperty($reply, 'text')->getValue($reply));
+    }
+
+    /**
+     * @return list<list<string>> the button labels row by row
+     */
+    private function buttons(Type\ReplyKeyboardMarkup $markup): array
+    {
+        return array_map(
+            static fn (array $row): array => array_map(static fn (Type\KeyboardButton $button): string => $button->text, $row),
+            new ReflectionProperty($markup, 'keyboard')->getValue($markup),
+        );
+    }
+}

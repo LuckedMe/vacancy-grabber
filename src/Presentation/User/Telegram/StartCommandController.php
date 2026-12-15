@@ -18,9 +18,9 @@ use Luzrain\TelegramBotApi\Type;
 use Luzrain\TelegramBotBundle\Attribute\OnCommand;
 use Luzrain\TelegramBotBundle\Attribute\OnEvent;
 use Luzrain\TelegramBotBundle\TelegramCommand;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
-use function in_array;
-use function sprintf;
+use function array_find;
 
 /**
  * "/start <code>" (the "Connect Telegram" link of the profile page) links the chat to the account that issued the code,
@@ -28,19 +28,15 @@ use function sprintf;
  */
 final class StartCommandController extends TelegramCommand
 {
-    public const string ICO_START    = '▶️';
-    public const string ICO_STATUS   = '⚙️';
-    public const string ICO_CANCEL   = '🚫';
-    public const string ICO_ENABLED  = '🟢';
-    public const string ICO_DISABLED = '🔴';
-    public const string ICO_GRAB     = '🔍';
+    use TranslatesBotTexts;
 
-    private const string BUTTON_START                 = self::ICO_START . ' Start';
-    private const string BUTTON_STATUS                = self::ICO_STATUS . ' Status';
-    private const string BUTTON_CANCEL                = self::ICO_CANCEL . ' Cancel';
-    private const string BUTTON_ENABLE_NOTIFICATIONS  = self::ICO_DISABLED . ' Enable notifications';
-    private const string BUTTON_DISABLE_NOTIFICATIONS = self::ICO_ENABLED . ' Disable notifications';
-    public const string BUTTON_GRAB                   = self::ICO_GRAB . ' Get Updates';
+    // translation keys of the button labels
+    private const string BUTTON_START                 = 'BUTTON.START';
+    private const string BUTTON_STATUS                = 'BUTTON.STATUS';
+    private const string BUTTON_CANCEL                = 'BUTTON.CANCEL';
+    private const string BUTTON_ENABLE_NOTIFICATIONS  = 'BUTTON.ENABLE_NOTIFICATIONS';
+    private const string BUTTON_DISABLE_NOTIFICATIONS = 'BUTTON.DISABLE_NOTIFICATIONS';
+    public const string BUTTON_GRAB                   = 'BUTTON.GET_UPDATES';
 
     private const array BUTTONS = [
         self::BUTTON_START,
@@ -54,26 +50,27 @@ final class StartCommandController extends TelegramCommand
         private readonly UserRepository $userRepository,
         private readonly BotApi $botApi,
         private readonly MessageBus $messageBus,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
-    #[OnCommand(command: '/start', description: 'Start communications with the Vacancy Grabber bot', publish: true)]
+    #[OnCommand(command: '/start', description: 'COMMAND.START', publish: true)]
     public function __invoke(Type\Message $message, string $code = ''): Method
     {
         $chatId = (string) $message->chat->id;
-        $text   = 'Choose an action using the buttons below the input field:';
+        $text   = $this->text('COMMON.MENU');
 
         // a group must not receive the notifications of one person
         if ($code !== '' && $message->chat->type === 'private') {
             $text = $this->messageBus->handleCommand(new LinkTelegramChatCommand($code, $chatId))
-                ? "Your account is connected.\n\n" . $text
-                : 'This link has expired or was already used. Press "Connect Telegram" on your profile page again.';
+                ? $this->text('START.CONNECTED') . "\n\n" . $text
+                : $this->text('START.LINK_EXPIRED');
         }
 
         $user = $this->userRepository->findOneByTelegramChatId($chatId);
 
         if ($code === '' && $user === null) {
-            $text = "To connect your account, press \"Connect Telegram\" on your profile page.\n\n" . $text;
+            $text = $this->text('START.HOW_TO_CONNECT') . "\n\n" . $text;
         }
 
         return $this->reply($text, replyMarkup: $this->buildKeyboard($user));
@@ -85,12 +82,12 @@ final class StartCommandController extends TelegramCommand
      */
     public function buildKeyboard(?User $user): Type\ReplyKeyboardMarkup
     {
-        $buttonStart   = new Type\KeyboardButton(text: self::BUTTON_START);
-        $buttonStatus  = new Type\KeyboardButton(text: self::BUTTON_STATUS);
-        $buttonCancel  = new Type\KeyboardButton(text: self::BUTTON_CANCEL);
-        $buttonEnable  = new Type\KeyboardButton(text: self::BUTTON_ENABLE_NOTIFICATIONS);
-        $buttonDisable = new Type\KeyboardButton(text: self::BUTTON_DISABLE_NOTIFICATIONS);
-        $buttonGrab    = new Type\KeyboardButton(text: self::BUTTON_GRAB);
+        $buttonStart   = new Type\KeyboardButton(text: $this->text(self::BUTTON_START));
+        $buttonStatus  = new Type\KeyboardButton(text: $this->text(self::BUTTON_STATUS));
+        $buttonCancel  = new Type\KeyboardButton(text: $this->text(self::BUTTON_CANCEL));
+        $buttonEnable  = new Type\KeyboardButton(text: $this->text(self::BUTTON_ENABLE_NOTIFICATIONS));
+        $buttonDisable = new Type\KeyboardButton(text: $this->text(self::BUTTON_DISABLE_NOTIFICATIONS));
+        $buttonGrab    = new Type\KeyboardButton(text: $this->text(self::BUTTON_GRAB));
 
         $keyboard   = [];
         $keyboard[] = [$buttonGrab, $buttonStatus];
@@ -98,9 +95,9 @@ final class StartCommandController extends TelegramCommand
         if ($user !== null) {
             // a request_contact button: one tap shares the phone number (or a new one), see ContactCommandController
             $buttonContactShare = new Type\KeyboardButton(
-                text: $user->getTelegramPhone() === null
+                text: $this->text($user->getTelegramPhone() === null
                           ? ContactCommandController::BUTTON_SHARE
-                          : ContactCommandController::BUTTON_SHARE_NEW,
+                          : ContactCommandController::BUTTON_SHARE_NEW),
                 requestContact: true,
             );
 
@@ -132,7 +129,10 @@ final class StartCommandController extends TelegramCommand
     #[OnEvent(Event\Message::class)]
     public function pressed(Type\Message $message): Method|EventCallbackReturn
     {
-        if ($message->text === null || !in_array($message->text, self::BUTTONS, true)) {
+        // the key of the pressed button, recognised by its label
+        $button = array_find(self::BUTTONS, fn (string $key): bool => $this->text($key) === $message->text);
+
+        if ($button === null) {
             return $this->continue();
         }
 
@@ -142,14 +142,14 @@ final class StartCommandController extends TelegramCommand
         $chatId = (string) $message->chat->id;
         $user   = $this->userRepository->findOneByTelegramChatId($chatId);
 
-        if ($message->text === self::BUTTON_ENABLE_NOTIFICATIONS
-            || $message->text === self::BUTTON_DISABLE_NOTIFICATIONS
+        if ($button === self::BUTTON_ENABLE_NOTIFICATIONS
+            || $button === self::BUTTON_DISABLE_NOTIFICATIONS
         ) {
             if ($user === null) {
-                return $this->reply('This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.');
+                return $this->reply($this->text('COMMON.NOT_LINKED'));
             }
 
-            $enabled = $message->text === self::BUTTON_ENABLE_NOTIFICATIONS;
+            $enabled = $button === self::BUTTON_ENABLE_NOTIFICATIONS;
 
             $user->changeTelegramNotificationsEnabled($enabled);
             $this->userRepository->save($user);
@@ -157,40 +157,37 @@ final class StartCommandController extends TelegramCommand
 
             // the keyboard is sent again so that it shows the opposite button
             return $this->reply(
-                $enabled
-                    ? self::ICO_ENABLED . ' Notifications Enabled.'
-                    : self::ICO_DISABLED . ' Notifications Disabled.',
+                $this->text($enabled ? 'NOTIFICATIONS.ENABLED' : 'NOTIFICATIONS.DISABLED'),
                 replyMarkup: $this->buildKeyboard($user),
             );
         }
 
         // the same as the /start command
-        if ($message->text === self::BUTTON_START) {
+        if ($button === self::BUTTON_START) {
             return $this->__invoke($message);
         }
 
-        if ($message->text === self::BUTTON_STATUS) {
+        if ($button === self::BUTTON_STATUS) {
             if ($user === null) {
-                return $this->reply('This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.');
+                return $this->reply($this->text('COMMON.NOT_LINKED'));
             }
 
             return $this->reply(
-                sprintf(
-                    "Account: %s\nNotifications about new vacancies: %s\nPhone: %s",
-                    $user,
-                    $user->isTelegramNotificationsEnabled() ? self::ICO_ENABLED . ' enabled' : self::ICO_DISABLED . ' disabled',
-                    $user->getTelegramPhone() ?? 'not shared (send /contact)',
-                ),
+                $this->text('STATUS.SUMMARY', [
+                    '%account%'       => (string) $user,
+                    '%notifications%' => $this->text($user->isTelegramNotificationsEnabled() ? 'STATUS.ENABLED' : 'STATUS.DISABLED'),
+                    '%phone%'         => $user->getTelegramPhone() ?? $this->text('STATUS.PHONE_NOT_SHARED'),
+                ]),
                 replyMarkup: $this->buildKeyboard($user),
             );
         }
 
-        if ($message->text === self::BUTTON_CANCEL) {
+        if ($button === self::BUTTON_CANCEL) {
             // the menu shrinks to the "Start" button, which opens it again
             return $this->reply(
-                'Menu closed. Press "Start" to open it again.',
+                $this->text('START.MENU_CLOSED'),
                 replyMarkup: new Type\ReplyKeyboardMarkup(
-                    keyboard: [[new Type\KeyboardButton(text: self::BUTTON_START)]],
+                    keyboard: [[new Type\KeyboardButton(text: $this->text(self::BUTTON_START))]],
                     resizeKeyboard: true,
                 ),
             );
