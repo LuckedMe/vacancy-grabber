@@ -17,6 +17,7 @@ class LocalizedPagesCest
     {
         $I->haveHttpHeader('Accept', 'text/html');
         $I->haveHttpHeader('Content-Type', 'text/html');
+        $I->stopFollowingRedirects();
     }
 
     public function theDefaultLanguageHasNoPrefix(ApiTester $I): void
@@ -42,7 +43,7 @@ class LocalizedPagesCest
     public function theAddressWinsOverTheBrowserAndTheCookie(ApiTester $I): void
     {
         $I->haveHttpHeader('Accept-Language', 'uk_UA');
-        $I->haveHttpHeader('Cookie', 'locale=ru_UA');
+        $I->haveCookie('locale', 'ru_UA');
         $I->sendGet('/contact-us');
 
         $I->seeResponseContains('<title>Contact us</title>');
@@ -62,5 +63,58 @@ class LocalizedPagesCest
             $I->seeResponseCodeIs(HttpCode::OK);
             $I->seeResponseContains("lang=\"{$locale}\"");
         }
+    }
+
+    public function theRootSendsAVisitorWhoChoseALanguageToItsHome(ApiTester $I): void
+    {
+        $I->haveCookie('locale', 'uk_UA');
+        $I->sendGet('/');
+        $I->seeResponseCodeIs(HttpCode::FOUND);
+        $I->seeHttpHeader('Location', '/uk-ua');
+    }
+
+    public function theCookieIsAChoiceThatBeatsTheBrowser(ApiTester $I): void
+    {
+        $I->haveCookie('locale', 'en_GB');
+        $I->haveHttpHeader('Accept-Language', 'ru');
+        $I->sendGet('/');
+
+        $I->seeResponseCodeIs(HttpCode::OK);
+    }
+
+    public function withoutAChoiceTheBrowserDecidesTheRoot(ApiTester $I): void
+    {
+        $I->haveHttpHeader('Accept-Language', 'ru');
+        $I->sendGet('/');
+        $I->seeResponseCodeIs(HttpCode::FOUND);
+        $I->seeHttpHeader('Location', '/ru-ua');
+
+        $I->forgetCookies();
+        $I->haveHttpHeader('Accept-Language', 'de');
+        $I->sendGet('/');
+        $I->seeResponseCodeIs(HttpCode::OK);
+    }
+
+    public function theRootOfALanguageDoesNotRedirectAgain(ApiTester $I): void
+    {
+        $I->haveCookie('locale', 'uk_UA');
+        $I->sendGet('/ru-ua');
+
+        $I->seeResponseCodeIs(HttpCode::OK);
+        $I->seeResponseContains('lang="ru_UA"');
+    }
+
+    public function aPageRemembersItsLanguageInTheCookie(ApiTester $I): void
+    {
+        $I->sendGet('/uk-ua/contact-us');
+        $I->assertCount(1, $I->grabSetCookies('locale'));
+        $I->assertStringContainsString('locale=uk_UA', $I->grabSetCookies('locale')[0]);
+
+        // the browser keeps it now: nothing to set again
+        $I->sendGet('/uk-ua/contact-us');
+        $I->assertSame([], $I->grabSetCookies('locale'));
+
+        $I->sendGet('/contact-us');
+        $I->assertStringContainsString('locale=en_GB', $I->grabSetCookies('locale')[0]);
     }
 }
