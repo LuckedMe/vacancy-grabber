@@ -79,6 +79,8 @@ COPY --chown=app:app --from=assets /app/public/assets ./public/assets
 
 USER app:app
 
+# The warmup compiles the web routes from LOCALES of .env (config/routes_web.php); .env.prod.local is not here yet.
+# `make prod-up` (bin/deploy.sh) runs app:routes:check-locales against the running stack.
 RUN mkdir -p var/cache var/log config/jwt \
     && php bin/console assets:install public --no-interaction \
     && php bin/console cache:clear --no-warmup --no-interaction \

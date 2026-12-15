@@ -18,29 +18,12 @@ logout_route:
     resource: ../src/Presentation/User/Controller/Web/LogoutController.php
     type: attribute
 
-# The web pages: an address per language, the default one without a prefix. `/uk-ua/<name>` is the route
-# `web.<name>.uk_UA`. The prefixes follow LocalePathPrefix (env LOCALES); a test keeps them equal.
-web_controllers:
-    resource: ../src/Presentation/
-    type: attribute
-    trailing_slash_on_root: false
-    exclude:
-        - '../src/Presentation/*/Controller/Api/'
-        - '../src/Presentation/*/Controller/Admin/'
-        - '../src/Presentation/User/Controller/Web/LogoutController.php'
-        - '../src/Presentation/Shared/Controller/Web/CmsController.php'
-    prefix: &locale_prefixes
-        en_GB: ''
-        uk_UA: '/uk-ua'
-        ru_UA: '/ru-ua'
-
 # The controllers of bundles (the CMS cache-clear hook): `routing.controllers` listed them with the application's own.
 bundle_controllers:
     resource: '@LuckedMeCmsClientBundle/src/Controller/'
     type: attribute
 
-# must be always last
-cms_routes:
-    resource: ../src/Presentation/Shared/Controller/Web/CmsController.php
-    type: attribute
-    prefix: *locale_prefixes
+# The web pages, one address per language (prefix `/uk-ua` ...) and the CMS catch-all, which has to stay last. The
+# languages are the env LOCALES: they can not be written in YAML (the prefix map has them as keys), so this is PHP.
+web_routes:
+    resource: routes_web.php

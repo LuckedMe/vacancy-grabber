@@ -61,7 +61,7 @@ What it does, in order:
 6. **Migrations**: `make prod-migrate` (`doctrine:migrations:migrate` and `messenger:setup-transports`).
 7. **Telegram webhook**: `telegram:webhook:update` and `telegram:button:update` when `TELEGRAM_API_TOKEN` and
    `TELEGRAM_WEBHOOK_URL` are set; a failure there is only a warning.
-8. **Check**: `docker compose ps`, an HTTP request to the site (a warning when it is not 200/301/302) and
+8. **Check**: `app:routes:check-locales` (the web routes of the image answer every language of `LOCALES` of the server; the deploy fails when not, see "Languages" in the README), `docker compose ps`, an HTTP request to the site (a warning when it is not 200/301/302) and
    `docker image prune -f`.
 
 | Option | |
@@ -166,6 +166,7 @@ docker compose -f docker-compose.prod.yaml --env-file .env.prod.local exec -T ph
 
 ```bash
 make prod-ps                                   # php-fpm, worker, nginx Up; mysql healthy
+docker compose -f docker-compose.prod.yaml exec -T php-fpm php bin/console app:routes:check-locales   # [OK]; after a change of LOCALES
 make prod-logs                                 # Ctrl+C to leave; look for errors after the restart
 curl -sI https://vacancy-grabber.lucked.me/ | head -1      # HTTP/2 200 (or 302 to the login page)
 ```

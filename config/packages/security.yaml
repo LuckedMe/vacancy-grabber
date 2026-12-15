@@ -120,7 +120,7 @@ security:
     # Note: Only the *first* matching rule is applied, and an address that no rule matches is public. So only what is
     # restricted is listed, with the public exceptions to it before it: the web pages are public by default (an app
     # screen asks for the signed-in user in its controller), the CMS pages, the auth pages, the assets, the Telegram webhook.
-    # (/[a-z]{2}-[a-z]{2})? is the optional language prefix of a web address (/uk-ua, /ru-ua), see config/routes.yaml; a prefix that is no language has no route and answers 404, a test keeps every prefix of LOCALES of this shape
+    # (/[a-z]{2}-[a-z]{2})? is the optional language prefix of a web address (/uk-ua, /ru-ua), see config/routes_web.php; a prefix that is no language has no route and answers 404, a test keeps every prefix of LOCALES of this shape
     access_control:
         - { path: '^/admin/login', roles: PUBLIC_ACCESS }
         - { path: '^/admin', roles: ROLE_ADMIN }

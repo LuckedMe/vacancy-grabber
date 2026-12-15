@@ -14,8 +14,8 @@ use function substr;
 
 /**
  * The part of a web address that names the language: none for the default language, `/uk-ua` for `uk_UA`.
- * The one rule for code that may not use the router (messages, the language switch); `config/routes.yaml` has the
- * same prefixes, and a test keeps both equal.
+ * The one rule of the address of a language: `config/routes_web.php` builds the route prefixes with it (through
+ * LocalizedRoutePrefixes), and code that may not use the router (messages, the language switch) uses it directly.
  */
 final readonly class LocalePathPrefix
 {

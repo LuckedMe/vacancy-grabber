@@ -6,11 +6,13 @@ namespace App\Tests\Suite\Unit\Presentation;
 
 use App\Application\Shared\Locale\LocalePathPrefix;
 use App\Application\Shared\Locale\SupportedLocales;
+use App\Presentation\Shared\Routing\LocalizedRoutePrefixes;
 use Codeception\Test\Unit;
-use Symfony\Component\Yaml\Yaml;
 
 use function dirname;
+use function explode;
 use function file_get_contents;
+use function implode;
 use function json_decode;
 use function preg_match;
 use function trim;
@@ -18,21 +20,33 @@ use function trim;
 use const JSON_THROW_ON_ERROR;
 
 /**
- * The prefixes in `config/routes.yaml` and `config/packages/security.yaml` are written out by hand: they must name
- * every language of LOCALES the way LocalePathPrefix does, or a language has pages that are not found or not public.
+ * The web routes take their languages from the env LOCALES (config/routes_web.php), the `access_control` rules of
+ * `config/packages/security.yaml` take any prefix of the shape of ours: every language of LOCALES has to be of it, or a
+ * language has pages that are not found or not public.
  */
 final class RoutesCoverLocalesTest extends Unit
 {
     /** The optional language prefix in the `access_control` rules. */
     private const string ACCESS_PREFIX = '^(/[a-z]{2}-[a-z]{2})?';
 
-    public function testTheRoutesFileHasThePrefixOfEveryLanguage(): void
+    public function testNoLanguageIsWrittenOutInTheRoutesFiles(): void
     {
-        $routes = Yaml::parseFile($this->root() . '/config/routes.yaml');
+        // the languages are the env LOCALES only (config/routes_web.php), not a list in the YAML or the PHP
+        $routes = $this->code('/config/routes.yaml');
+        $php    = $this->code('/config/routes_web.php');
 
-        // the order of the languages does not matter
-        $this->assertEqualsCanonicalizing($this->prefixes()->all(), $routes['web_controllers']['prefix'], 'config/routes.yaml web_controllers prefix');
-        $this->assertEqualsCanonicalizing($this->prefixes()->all(), $routes['cms_routes']['prefix'], 'config/routes.yaml cms_routes prefix');
+        foreach ([$routes, $php] as $code) {
+            $this->assertDoesNotMatchRegularExpression('~uk[-_](ua|UA)|ru[-_](ua|UA)|en[-_](gb|GB)~', $code);
+        }
+
+        $this->assertStringNotContainsString('prefix:', $routes);
+        $this->assertStringContainsString('routes_web.php', $routes);
+        $this->assertStringContainsString('LocalizedRoutePrefixes::fromEnvironment()', $php);
+    }
+
+    public function testTheRoutesFileUsesTheRuleOfLocalePathPrefix(): void
+    {
+        $this->assertSame($this->prefixes()->all(), LocalizedRoutePrefixes::fromValues($this->envValue('LOCALES'), $this->envValue('DEFAULT_LOCALE')));
     }
 
     public function testTheAccessRulesTakeAnyPrefixOfTheShapeOfOurs(): void
@@ -53,13 +67,33 @@ final class RoutesCoverLocalesTest extends Unit
 
     private function prefixes(): LocalePathPrefix
     {
-        preg_match('~^LOCALES=(.+)$~m', (string) file_get_contents($this->root() . '/.env'), $locales);
-        preg_match('~^DEFAULT_LOCALE=(.+)$~m', (string) file_get_contents($this->root() . '/.env'), $default);
-
         return new LocalePathPrefix(new SupportedLocales(
-            (array) json_decode(trim($locales[1], '\'"'), true, 512, JSON_THROW_ON_ERROR),
-            trim($default[1], '\'"'),
+            (array) json_decode($this->envValue('LOCALES'), true, 512, JSON_THROW_ON_ERROR),
+            $this->envValue('DEFAULT_LOCALE'),
         ));
+    }
+
+    private function envValue(string $name): string
+    {
+        preg_match('~^' . $name . '=(.+)$~m', (string) file_get_contents($this->root() . '/.env'), $match);
+
+        return trim($match[1], '\'"');
+    }
+
+    /** A file of the project without its comments. */
+    private function code(string $file): string
+    {
+        $lines = [];
+
+        foreach (explode("\n", (string) file_get_contents($this->root() . $file)) as $line) {
+            $line = (string) preg_replace('~\s+(//|#)\s.*$~', '', $line);
+
+            if (!preg_match('~^\s*(#|//|/\*|\*)~', $line)) {
+                $lines[] = $line;
+            }
+        }
+
+        return implode("\n", $lines);
     }
 
     private function root(): string

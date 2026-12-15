@@ -222,6 +222,8 @@ main() {
 
     # --- 8. check ---------------------------------------------------------------------------------------------
     step "Check"
+    # the web routes are compiled into the image from the LOCALES of .env; the stack runs with .env.prod.local: they must agree
+    run "${PHP[@]}" app:routes:check-locales --no-interaction
     run "${COMPOSE[@]}" ps
     if [[ ${DRY_RUN} -eq 0 ]]; then
         sleep 5
