@@ -178,6 +178,7 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 | `MESSENGER_TRANSPORT_DSN` | queue transport; `sync://` handles messages immediately | `doctrine://default?auto_setup=0` |
 | `JWT_SECRET_KEY`, `JWT_PUBLIC_KEY` | paths of the JWT keypair | `config/jwt/*.pem` |
 | `JWT_PASSPHRASE` | passphrase of the private key (**secret**) | set your own |
+| `API_DOC_PASSWORD` | HTTP basic password of the user `apidoc_user` for `/api/doc` (**secret**) | `!ChangeMe!`, set your own in `.env.local` |
 | `JWT_TOKEN_TTL` | access token lifetime, seconds | `604800` (7 days) |
 | `RATE_LIMIT_*` | admin login, API login and API request limits | see `.env` |
 | `RATE_LIMIT_GRAB_MAX_REQUESTS`, `RATE_LIMIT_GRAB_INTERVAL` | grabs one user may start in the interval, from the web app and Telegram together | `2`, `15 minutes` |
@@ -201,7 +202,7 @@ Optionally copy `docker-compose.override.yaml.dist` to `docker-compose.override.
 |---|---|
 | Application | <https://vacancy-grabber.local> |
 | Admin | <https://vacancy-grabber.local/admin> |
-| API documentation | <https://vacancy-grabber.local/api/doc> (HTTP basic auth, user defined in `config/packages/security.yaml`) |
+| API documentation | <https://vacancy-grabber.local/api/doc> (HTTP basic auth: user `apidoc_user`, password `API_DOC_PASSWORD`) |
 | phpMyAdmin | <https://webmysql.vacancy-grabber.local> |
 | Adminer | <https://adminer.vacancy-grabber.local> |
 | Selenium viewer (acceptance tests) | <http://localhost:7900> |

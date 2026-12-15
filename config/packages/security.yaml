@@ -35,7 +35,7 @@ security:
         api_doc_users:
             memory:
                 users:
-                    apidoc_user: { password: 'qd021ibf6l', roles: [ ROLE_API_DOC ] }
+                    apidoc_user: { password: '%env(API_DOC_PASSWORD)%', roles: [ ROLE_API_DOC ] }
 
         regular_user_provider:
             id: app.vacancy_grabber.user_provider
