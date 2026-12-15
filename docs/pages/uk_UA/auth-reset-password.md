@@ -39,7 +39,7 @@
         </div>
 
         <p class="text-body-1 mb-4">
-            <a href="/auth/login">Увійти</a> · <a href="/auth/forgot-password">Запросити нове посилання</a>
+            <a href="/uk-ua/auth/login">Увійти</a> · <a href="/uk-ua/auth/forgot-password">Запросити нове посилання</a>
         </p>
 
     </v-col>
@@ -55,7 +55,7 @@
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Є запитання?</v-card-title>
             <v-card-text>
-                Щось не працює? <a href="/contact-us">Напишіть нам</a>.
+                Щось не працює? <a href="/uk-ua/contact-us">Напишіть нам</a>.
             </v-card-text>
         </v-card>
 

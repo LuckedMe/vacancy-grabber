@@ -39,7 +39,7 @@
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Как написать заметку</v-card-title>
             <v-card-text>
-                Заметки добавляют на странице <a href="/vacancies">«Вакансии»</a> — о вакансии или её компании, и на странице <a href="/companies">«Компании»</a> — о компании.
+                Заметки добавляют на странице <a href="/ru-ua/vacancies">«Вакансии»</a> — о вакансии или её компании, и на странице <a href="/ru-ua/companies">«Компании»</a> — о компании.
             </v-card-text>
         </v-card>
     </v-col>
@@ -47,7 +47,7 @@
         <v-card variant="outlined">
             <v-card-title>Есть вопросы?</v-card-title>
             <v-card-text>
-                Что-то не работает? <a href="/contact-us">Напишите нам</a>.
+                Что-то не работает? <a href="/ru-ua/contact-us">Напишите нам</a>.
             </v-card-text>
         </v-card>
     </v-col>

@@ -78,9 +78,9 @@
 
 <v-sheet class="text-center py-8" rounded="lg" variant="outlined">
     <h2 class="text-h5 mb-4">Убедитесь сами</h2>
-    <v-btn color="primary" class="ma-2" href="/auth/register">Зарегистрироваться</v-btn>
-    <v-btn color="primary" class="ma-2" variant="outlined" href="/auth/login">Попробовать демо</v-btn>
-    <v-btn class="ma-2" variant="outlined" href="/contact-us">Напишите нам</v-btn>
+    <v-btn color="primary" class="ma-2" href="/ru-ua/auth/register">Зарегистрироваться</v-btn>
+    <v-btn color="primary" class="ma-2" variant="outlined" href="/ru-ua/auth/login">Попробовать демо</v-btn>
+    <v-btn class="ma-2" variant="outlined" href="/ru-ua/contact-us">Напишите нам</v-btn>
     <p class="text-body-2 mt-4">Демо-аккаунт: <strong>demo@example.com</strong> / <strong>demo</strong>.</p>
 </v-sheet>
 ```

@@ -39,7 +39,7 @@
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Откуда берутся компании</v-card-title>
             <v-card-text>
-                Граббер создаёт компании вместе с их вакансиями. <a href="/grab-logs">Журналы сбора</a> считают, сколько создал каждый запуск.
+                Граббер создаёт компании вместе с их вакансиями. <a href="/ru-ua/grab-logs">Журналы сбора</a> считают, сколько создал каждый запуск.
             </v-card-text>
         </v-card>
     </v-col>
@@ -47,7 +47,7 @@
         <v-card variant="outlined">
             <v-card-title>Есть вопросы?</v-card-title>
             <v-card-text>
-                Что-то не работает? <a href="/contact-us">Напишите нам</a>.
+                Что-то не работает? <a href="/ru-ua/contact-us">Напишите нам</a>.
             </v-card-text>
         </v-card>
     </v-col>

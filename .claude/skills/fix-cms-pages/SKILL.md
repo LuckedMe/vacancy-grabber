@@ -70,7 +70,7 @@ Every claim in a draft ("you get a message", "once an hour", a button's target) 
 
 ## action-4: translate
 
-Languages are `LOCALES` of `.env` without `DEFAULT_LOCALE`. A page needs translating when the script shows `missing` or `stale` for a language, or when you just changed its `en_GB` draft. Translate with the rules of step 3 of the `fix-translations` skill (what stays, what is translated, glossary, meta limits); do not repeat them here. Words the application shows on screen (button and menu names) are copied from `translations/web.<locale>.yaml`, so the page and the screen agree. `en_GB` is the source: never change it to suit a translation.
+Languages are `LOCALES` of `.env` without `DEFAULT_LOCALE`. A page needs translating when the script shows `missing` or `stale` for a language, or when you just changed its `en_GB` draft. Translate with the rules of step 3 of the `fix-translations` skill (what stays, what is translated, glossary, meta limits, and the language prefix of the links: `/uk-ua/auth/login` in a `uk_UA` draft); do not repeat them here. Words the application shows on screen (button and menu names) are copied from `translations/web.<locale>.yaml`, so the page and the screen agree. `en_GB` is the source: never change it to suit a translation.
 
 ## Index format
 

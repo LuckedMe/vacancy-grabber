@@ -29,8 +29,8 @@
         Vacancy Grabber збирає нові вакансії з Djinni і DOU за вас,
         веде облік того, куди ви надіслали резюме, і повідомляє в Telegram, коли з’являється щось нове.
     </p>
-    <v-btn color="primary" size="large" class="ma-2" style="border: 1px solid white;" href="/auth/register">Зареєструватися</v-btn>
-    <v-btn color="white" size="large" class="ma-2" variant="outlined" href="/auth/login">Спробувати демо</v-btn>
+    <v-btn color="primary" size="large" class="ma-2" style="border: 1px solid white;" href="/uk-ua/auth/register">Зареєструватися</v-btn>
+    <v-btn color="white" size="large" class="ma-2" variant="outlined" href="/uk-ua/auth/login">Спробувати демо</v-btn>
     <p class="text-body-2 mt-4">
         Демо-акаунт: <strong>demo@example.com</strong> / <strong>demo</strong>.
         Він скидається щодня, тож сміливо натискайте на все.
@@ -109,7 +109,7 @@
 </v-row>
 
 <v-alert class="mt-12" type="info" variant="tonal" title="Підтримувані сайти з вакансіями">
-    Djinni і DOU. Потрібен ще якийсь? <a href="/contact-us">Напишіть нам</a>.
+    Djinni і DOU. Потрібен ще якийсь? <a href="/uk-ua/contact-us">Напишіть нам</a>.
 </v-alert>
 
 <v-sheet class="text-center py-10 mt-12" rounded="lg" variant="outlined">
@@ -118,8 +118,8 @@
         Зареєструйтеся безкоштовно. Нові акаунти схвалює адміністратор:
         щойно ваш стане активним, ви зможете увійти.
     </p>
-    <v-btn color="primary" size="large" class="ma-2" href="/auth/register">Створити акаунт</v-btn>
-    <v-btn size="large" class="ma-2" variant="outlined" href="/contact-us">Є запитання? Напишіть нам</v-btn>
+    <v-btn color="primary" size="large" class="ma-2" href="/uk-ua/auth/register">Створити акаунт</v-btn>
+    <v-btn size="large" class="ma-2" variant="outlined" href="/uk-ua/contact-us">Є запитання? Напишіть нам</v-btn>
 </v-sheet>
 ```
 

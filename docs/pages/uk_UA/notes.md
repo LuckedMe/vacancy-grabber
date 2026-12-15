@@ -39,7 +39,7 @@
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Як написати нотатку</v-card-title>
             <v-card-text>
-                Нотатки додають на сторінці <a href="/vacancies">«Вакансії»</a> — про вакансію чи її компанію, і на сторінці <a href="/companies">«Компанії»</a> — про компанію.
+                Нотатки додають на сторінці <a href="/uk-ua/vacancies">«Вакансії»</a> — про вакансію чи її компанію, і на сторінці <a href="/uk-ua/companies">«Компанії»</a> — про компанію.
             </v-card-text>
         </v-card>
     </v-col>
@@ -47,7 +47,7 @@
         <v-card variant="outlined">
             <v-card-title>Є запитання?</v-card-title>
             <v-card-text>
-                Щось не працює? <a href="/contact-us">Напишіть нам</a>.
+                Щось не працює? <a href="/uk-ua/contact-us">Напишіть нам</a>.
             </v-card-text>
         </v-card>
     </v-col>

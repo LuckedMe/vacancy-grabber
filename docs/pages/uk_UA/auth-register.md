@@ -36,14 +36,14 @@
         <v-card class="h-100" variant="tonal">
             <v-card-title>2. Зачекайте на схвалення</v-card-title>
             <v-card-text> Кожен новий акаунт схвалює адміністратор. Повідомлення про це не надсилається, тому спробуйте
-                <a href="/auth/login">увійти</a> трохи згодом.
+                <a href="/uk-ua/auth/login">увійти</a> трохи згодом.
             </v-card-text>
         </v-card>
     </v-col>
     <v-col cols="12" md="4">
         <v-card class="h-100" variant="tonal">
             <v-card-title>3. Підключіть Telegram</v-card-title>
-            <v-card-text> Після першого входу відкрийте свій <a href="/auth/profile">профіль</a> і натисніть <strong>Підключити
+            <v-card-text> Після першого входу відкрийте свій <a href="/uk-ua/auth/profile">профіль</a> і натисніть <strong>Підключити
                 Telegram</strong>. Так ви зможете отримувати звіти про збір і скинути забутий пароль.
             </v-card-text>
         </v-card>
@@ -66,7 +66,7 @@
     <v-col cols="12" md="4">
 
         <v-card variant="outlined">
-            <v-alert title="Лише дивитесь?" type="info" variant="tonal"><a href="/auth/login">Увійдіть</a> з демо-акаунтом
+            <v-alert title="Лише дивитесь?" type="info" variant="tonal"><a href="/uk-ua/auth/login">Увійдіть</a> з демо-акаунтом
                 <strong>demo@example.com</strong> / <strong>demo</strong>. Він скидається щодня.
             </v-alert>
         </v-card>
@@ -75,14 +75,14 @@
             <v-card-title>Є запитання?</v-card-title>
             <v-card-text>
                 Надто довго чекаєте на схвалення або щось не працює?
-                <a href="/contact-us">Напишіть нам</a>.
+                <a href="/uk-ua/contact-us">Напишіть нам</a>.
             </v-card-text>
         </v-card>
 
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Вже маєте акаунт?</v-card-title>
             <v-card-text>
-                <a href="/auth/login">Увійти</a>.
+                <a href="/uk-ua/auth/login">Увійти</a>.
             </v-card-text>
         </v-card>
 

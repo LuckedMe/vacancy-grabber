@@ -43,7 +43,7 @@ This list and the drafts are maintained with the `/fix-cms-pages` skill.
 
   The components take no attributes. An `auth-*` screen shows its form itself when the page is missing or lacks the tag; `contact-us` has no such fallback. In the CMS editor a tag is inserted as the embed block that the drafts contain.
 
-- **Links** use site paths (`/auth/register`, `/auth/login`, `/contact-us`), so they work on dev and production.
+- **Links** use site paths (`/auth/register`, `/auth/login`, `/contact-us`), so they work on dev and production. In a translated draft the path carries the prefix of the language (`/uk-ua/auth/register`, `/ru-ua/contact-us`; the home of a language is `/uk-ua`), because the address names the language and a CMS text cannot adapt a link to the visitor. `/auth/logout`, `/api/...` and `/admin/...` have no prefix.
 - **HTML comments** (`<!-- TODO: ... -->`) mark the spots that need the owner's details. They are invisible on the site, but fill them in or remove them before publishing.
 - **Fields to fill in** for every page: `title`, `content`, `metaTitle` (up to 60 characters), `metaDescription` (up to 160 characters), `ogTitle`, `ogDescription`, `indexed`. `sources`, `relatedArticlesTitle` and `codeBlock` stay empty unless a page needs them.
 - **Facts in the copy** come from the project: Djinni and DOU are the supported job boards; sign-up needs admin approval; the demo account `demo@example.com` / `demo` is recreated every day. Update the drafts when these change.

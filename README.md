@@ -313,12 +313,28 @@ curl -X POST -H "X-API-KEY: <site token>" https://vacancy-grabber.local/lucked-m
 
 The site, the server messages and the Telegram messages come in `en_GB` (the default), `uk_UA` and `ru_UA`. The set is `LOCALES` and the fallback is `DEFAULT_LOCALE` (see [Configuration](#configuration)).
 
-**Which language applies**, first match wins: the `_locale` of the route; the saved language of the signed-in user (`users.locale`, `en_GB` for a new account that did not ask for another); the cookie `locale`; the first supported language of the browser's `Accept-Language`; `DEFAULT_LOCALE`. An unsupported or malformed value never fails: it falls through to the next one. The admin keeps its own switch (session `_locale`) for `/admin` and `/api/admin`; the admin interface itself stays English.
+**The address names the language.** The default language has no prefix; another one has its own, the locale in lowercase with `-` for `_`. A web page is always shown in the language of its address: the cookie, the browser and the saved profile do not change that, and an address with an unknown prefix is simply not found.
+
+| Page | `en_GB` | `uk_UA` | `ru_UA` |
+|---|---|---|---|
+| Home | `/` | `/uk-ua` | `/ru-ua` |
+| CMS page | `/about-us`, `/contact-us` | `/uk-ua/about-us` | `/ru-ua/about-us` |
+| Sign in, sign up | `/auth/login`, `/auth/register` | `/uk-ua/auth/login` | `/ru-ua/auth/register` |
+| App screens | `/dashboard`, `/vacancies` | `/uk-ua/dashboard` | `/ru-ua/vacancies` |
+
+These addresses stay the same in every language, because they have no page to translate: `/api/...`, `/admin/...`, `/auth/logout`, `/telegram/webhook`, `/lucked-me-cms-client/...`. `uk-ua` and `ru-ua` can therefore not be slugs of CMS pages.
+
+Three things adapt to the visitor, and only these:
+- `/` sends a visitor who chose another language to the home of it with a 302 (the saved language of a signed-in user, else the cookie `locale`, else the first supported language of `Accept-Language`); the default language stays on `/`.
+- Every page view writes the language of its address to the cookie `locale`, so `/`, the API and the next visit follow the language viewed last.
+- An API call of the web app names the language of its page in the header `X-Locale`, which wins for `/api` (not `/api/admin`). Other API clients are answered in the language of the signed-in user, else the cookie, else `Accept-Language`, else `DEFAULT_LOCALE`.
+
+An unsupported or malformed value never fails: it falls through to the next one. The admin keeps its own switch (session `_locale`) for `/admin` and `/api/admin`; the admin interface itself stays English. Every localized page links its other languages with `hreflang` (`en-GB`, `uk-UA`, `ru-UA`, `x-default` is the default language) and carries its own `canonical` address.
 
 **Where to change it**
-- A guest uses the language menu in the top bar (it sets the cookie `locale`); a signed-in user's choice is saved to the profile (`PUT /api/profile/locale`) and also lives in the language field on `/auth/profile`. `GET /api/auth/me` returns `locale`.
+- The language menu in the top bar opens the same page at the address of the chosen language (query and hash kept) and sets the cookie `locale`; for a signed-in user the choice is also saved to the profile (`PUT /api/profile/locale`) and lives in the language field on `/auth/profile`. After signing in a user lands on the dashboard in the language of the profile. `GET /api/auth/me` returns `locale`.
 - An admin or supervisor sees and edits each user's language in `/admin/user-supervisor/list`, `/admin/user-admin/list` and `/admin/user-regular/list`.
-- Telegram: the reports, the password reset link and the bot's replies use the **recipient's** saved language; a chat that is not linked to an account gets `DEFAULT_LOCALE`. A keyboard button is recognised in every language, so an old keyboard keeps working after a change. The command menu of the bot (`/grab`, ...) is set without a language and stays in the default one.
+- Telegram: the reports, the password reset link and the bot's replies use the **recipient's** saved language, and the links in them (`/uk-ua/vacancies`, the password reset link) carry its prefix; a chat that is not linked to an account gets `DEFAULT_LOCALE`. A keyboard button is recognised in every language, so an old keyboard keeps working after a change. The command menu of the bot (`/grab`, ...) is set without a language and stays in the default one.
 
 **Where the texts live**, one file per translation domain and language in `translations/`:
 
@@ -336,7 +352,9 @@ The page texts, menu and banners come from the external CMS: the bundle sends th
 1. Add it to `LOCALES` in `.env`, `.env.test`, `.env.prod.dist` and the server's `.env.prod.local`. The name in the language menu comes from the browser (`Intl.DisplayNames`); the admin shows it from `LOCALE.<locale>` in `src/Presentation/User/Resources/translations/admin-messages.en_GB.yaml`, add it there.
 2. Copy the five `*.en_GB.yaml` files to `*.<locale>.yaml` and translate the values, not the keys. Plural texts need the forms of the language: three for Ukrainian and Russian (`1 день | 2 дні | 5 днів`); the rule is in `assets/js/module/VueI18n.ts` for the Vue app, Symfony picks it for the rest.
 3. Add the Vuetify, dayjs and ApexCharts locale in `assets/js/helper/createApp.ts` and `VueI18n.ts`.
-4. Run `./vendor/bin/codecept run unit Presentation`: `TranslationFilesTest` fails on a missing file or key, a changed placeholder or a wrong number of plural forms, and `WebTranslationKeysTest` on a key that the Vue app uses but `web.en_GB.yaml` lacks. Write keys as literal `t('GROUP.KEY')` calls, so the test can see them.
+4. Give it an address prefix: the map `en_GB`, `uk_UA`, `ru_UA` under `prefix` in `config/routes.yaml` (written once for `web_controllers` and reused by `cms_routes`) and the `(/uk-ua|/ru-ua)?` in the `access_control` rules of `config/packages/security.yaml`. Both are written out by hand, because the router and the firewall read them before any service exists; `RoutesCoverLocalesTest` fails when they differ from `LOCALES`.
+5. Translate the CMS drafts too (`/fix-translations`), and enter them in the CMS: the site-relative links of a draft carry the prefix of its language (`/uk-ua/auth/register`), and `check.py` checks that.
+6. Run `./vendor/bin/codecept run unit Presentation`: `TranslationFilesTest` fails on a missing file or key, a changed placeholder or a wrong number of plural forms, and `WebTranslationKeysTest` on a key that the Vue app uses but `web.en_GB.yaml` lacks. Write keys as literal `t('GROUP.KEY')` calls, so the test can see them.
 
 ## Development
 

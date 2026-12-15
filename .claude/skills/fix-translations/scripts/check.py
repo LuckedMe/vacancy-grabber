@@ -131,11 +131,29 @@ src_pages = {p.name: p for p in (pages / default).glob('*.md')}
 lines = []
 
 
-def facts(text):
+# Addresses that have no language in them: the same in every draft. Every other site-relative link of a draft
+# carries the prefix of the language of the draft (`/vacancies` is `/uk-ua/vacancies`, `/` is `/uk-ua`), because the
+# address names the language and a CMS text cannot adapt a link to the visitor.
+NO_PREFIX = ('/auth/logout', '/api', '/admin', '/telegram', '/lucked-me-cms-client')
+
+
+def prefix_of(locale):
+    return '' if locale == default else '/' + locale.lower().replace('_', '-')
+
+
+def localize(link, locale):
+    if link.split('?')[0].split('#')[0].startswith(NO_PREFIX):
+        return link
+    return prefix_of(locale) + ('' if link == '/' and locale != default else link)
+
+
+def facts(text, locale=None):
+    links = re.findall(r'(?:href="|\]\()(/[^")\s]*)', text)
+
     return {
         'fences': text.count('```'),
         'embeds': sorted(re.findall(r'data-cms-embed-id="([^"]+)"', text)),
-        'links': sorted(re.findall(r'(?:href="|\]\()(/[^")\s]*)', text)),
+        'links': sorted(localize(link, locale) for link in links) if locale else sorted(links),
         'vtags': sorted(set(re.findall(r'<(v-[a-z-]+)', text))),
     }
 
@@ -147,9 +165,9 @@ for locale in targets:
     lines += [f'{locale}: docs/pages/{locale}/{n} has no {default} source' for n in sorted(set(have) - set(src_pages))]
     for name in sorted(set(src_pages) & set(have)):
         a, b = src_pages[name].read_text(), have[name].read_text()
-        for what, left in facts(a).items():
+        for what, left in facts(a, locale).items():
             if left != facts(b)[what]:
-                lines.append(f'{locale}/{name}: {what} differ from {default}')
+                lines.append(f'{locale}/{name}: {what} differ from {default}' + (f' (the links of a {locale} draft start with {prefix_of(locale) or "/"})' if what == 'links' else ''))
         if '{{' in b:
             lines.append(f'{locale}/{name}: contains "{{{{" (breaks the Vue template)')
         for field, limit in (('metaTitle', 60), ('metaDescription', 160)):

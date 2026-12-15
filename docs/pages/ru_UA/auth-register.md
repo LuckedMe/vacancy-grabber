@@ -36,14 +36,14 @@
         <v-card class="h-100" variant="tonal">
             <v-card-title>2. Дождитесь одобрения</v-card-title>
             <v-card-text> Каждый новый аккаунт одобряет администратор. Сообщение об этом не отправляется, поэтому попробуйте
-                <a href="/auth/login">войти</a> немного позже.
+                <a href="/ru-ua/auth/login">войти</a> немного позже.
             </v-card-text>
         </v-card>
     </v-col>
     <v-col cols="12" md="4">
         <v-card class="h-100" variant="tonal">
             <v-card-title>3. Подключите Telegram</v-card-title>
-            <v-card-text> После первого входа откройте свой <a href="/auth/profile">профиль</a> и нажмите <strong>Подключить
+            <v-card-text> После первого входа откройте свой <a href="/ru-ua/auth/profile">профиль</a> и нажмите <strong>Подключить
                 Telegram</strong>. Так вы сможете получать отчёты о сборе и сбросить забытый пароль.
             </v-card-text>
         </v-card>
@@ -66,7 +66,7 @@
     <v-col cols="12" md="4">
 
         <v-card variant="outlined">
-            <v-alert title="Только смотрите?" type="info" variant="tonal"><a href="/auth/login">Войдите</a> с демо-аккаунтом
+            <v-alert title="Только смотрите?" type="info" variant="tonal"><a href="/ru-ua/auth/login">Войдите</a> с демо-аккаунтом
                 <strong>demo@example.com</strong> / <strong>demo</strong>. Он сбрасывается каждый день.
             </v-alert>
         </v-card>
@@ -75,14 +75,14 @@
             <v-card-title>Есть вопросы?</v-card-title>
             <v-card-text>
                 Слишком долго ждёте одобрения или что-то не работает?
-                <a href="/contact-us">Напишите нам</a>.
+                <a href="/ru-ua/contact-us">Напишите нам</a>.
             </v-card-text>
         </v-card>
 
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Уже есть аккаунт?</v-card-title>
             <v-card-text>
-                <a href="/auth/login">Войти</a>.
+                <a href="/ru-ua/auth/login">Войти</a>.
             </v-card-text>
         </v-card>
 
