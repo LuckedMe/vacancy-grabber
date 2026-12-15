@@ -8,7 +8,9 @@ use function array_find_key;
 use function in_array;
 use function str_replace;
 use function str_starts_with;
+use function strlen;
 use function strtolower;
+use function substr;
 
 /**
  * The part of a web address that names the language: none for the default language, `/uk-ua` for `uk_UA`.
@@ -54,5 +56,13 @@ final readonly class LocalePathPrefix
         );
 
         return $locale ?? $this->locales->default();
+    }
+
+    /** The address in the default language: `/uk-ua/vacancies` is `/vacancies`, `/uk-ua` is `/`; any other address stays. */
+    public function withoutPrefix(string $path): string
+    {
+        $prefix = $this->forLocale($this->localeOf($path));
+
+        return $prefix === '' ? $path : (substr($path, strlen($prefix)) ?: '/');
     }
 }

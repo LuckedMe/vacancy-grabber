@@ -46,4 +46,17 @@ final class LocalePathPrefixTest extends Unit
     {
         return new LocalePathPrefix(new SupportedLocales(['en_GB', 'uk_UA', 'ru_UA'], 'en_GB'));
     }
+
+    public function testWithoutPrefixGivesTheAddressOfTheDefaultLanguage(): void
+    {
+        $prefixes = new LocalePathPrefix(new SupportedLocales(['en_GB', 'uk_UA', 'ru_UA'], 'en_GB'));
+
+        $this->assertSame('/vacancies', $prefixes->withoutPrefix('/uk-ua/vacancies'));
+        $this->assertSame('/auth/login', $prefixes->withoutPrefix('/ru-ua/auth/login'));
+        $this->assertSame('/', $prefixes->withoutPrefix('/uk-ua'));
+        $this->assertSame('/vacancies', $prefixes->withoutPrefix('/vacancies'));
+        $this->assertSame('/', $prefixes->withoutPrefix('/'));
+        $this->assertSame('/uk-uax', $prefixes->withoutPrefix('/uk-uax'));
+        $this->assertSame('/uk-UA/about-us', $prefixes->withoutPrefix('/uk-UA/about-us'));
+    }
 }
