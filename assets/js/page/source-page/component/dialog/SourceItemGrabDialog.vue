@@ -4,19 +4,20 @@
         v-model:dialog="dialog"
         :loading="loading"
         leave-open
-        :title="`Grab &quot;${item?.name}&quot; source`"
+        :title="t('SOURCE.GRAB_TITLE', {name: item?.name})"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
         @keyup.enter="onConfirmed"
     >
         <template #text>
-            {{ 'Are you sure you want to grab the "'+ item.name +'" source?' }}
+            {{ t('SOURCE.GRAB_TEXT', {name: item.name}) }}
         </template>
     </app-confirm-dialog>
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed} from 'vue';
     import {useSourcePageStore} from '../../store';
     import AppConfirmDialog from '../../../../component/general/app-dialog/AppConfirmDialog.vue';
@@ -35,6 +36,7 @@
         },
     });
 
+    const {t} = useI18n();
     const flashStore = useFlashStore();
     const sourcePageStore = useSourcePageStore();
     const loading = computed(() => sourcePageStore.loading);
@@ -46,7 +48,7 @@
         const result = await handleApiResponse(sourcePageStore.grab(props.item?.id as string), errors);
 
         if (!result || errors.message) {
-            flashStore.addError({text: errors.message ?? 'Unable to grab source'});
+            flashStore.addError({text: errors.message ?? t('SOURCE.GRAB_FAILED')});
             emit('canceled');
             return;
         }
@@ -55,9 +57,11 @@
 
         if (counterVacancyCreated > 0 || counterVacancyUpdated > 0) {
             flashStore.addSuccess({
-                text: 'The Source "' + props.item?.name + '" was successfully grabbed.'
-                    + '<br>Created: "' + counterVacancyCreated + '" vacancies.'
-                    + '<br>Updated: "' + counterVacancyUpdated + '" vacancies.',
+                text: [
+                    t('SOURCE.GRABBED', {name: props.item?.name}),
+                    t('SOURCE.GRABBED_CREATED', counterVacancyCreated),
+                    t('SOURCE.GRABBED_UPDATED', counterVacancyUpdated),
+                ].join('<br>'),
             });
             emit('confirmed');
 
@@ -66,7 +70,7 @@
             return;
         }
 
-        flashStore.addWarning({text: 'The Source "'+ props.item?.name +'" was successfully grabbed, but no vacancies changed'});
+        flashStore.addWarning({text: t('SOURCE.GRABBED_NO_CHANGES', {name: props.item?.name})});
         emit('confirmed');
     };
 

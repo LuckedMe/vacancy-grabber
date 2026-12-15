@@ -52,7 +52,7 @@
             <v-card-actions class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <v-btn
                     :disabled="!entry.active"
-                    text="Grab"
+                    :text="t('SOURCE.GRAB')"
                     :prepend-icon="mdiDownload"
                     color="secondary"
                     variant="tonal"
@@ -60,7 +60,7 @@
                 ></v-btn>
 
                 <v-btn
-                    text="Edit"
+                    :text="t('COMMON.EDIT')"
                     :prepend-icon="mdiPencil"
                     color="primary"
                     variant="tonal"
@@ -68,7 +68,7 @@
                 ></v-btn>
 
                 <v-btn
-                    text="Delete"
+                    :text="t('COMMON.DELETE')"
                     :prepend-icon="mdiDelete"
                     color="error"
                     variant="tonal"
@@ -78,7 +78,7 @@
         </template>
 
         <template #item.last_grabbed_at="{ item: entry }">
-            {{ formatDateTime(entry.lastGrabbedAt) ?? 'Never' }}
+            {{ formatDateTime(entry.lastGrabbedAt) ?? t('SOURCE.NEVER') }}
         </template>
 
         <template #item.created_at="{ item: entry }">
@@ -128,6 +128,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, ref, watch} from 'vue';
     import {useDisplay} from 'vuetify';
     import {useSourcePageStore} from '../store';
@@ -153,6 +154,7 @@
 
     const sourcePageStore = useSourcePageStore();
     const loading = computed(() => sourcePageStore.loading);
+    const {t} = useI18n();
     const flashStore = useFlashStore();
 
     // as on the companies page: below 850px every source is shown as a stacked block
@@ -161,9 +163,9 @@
     const cellProps = ({column}: { column: { key: string | null } }) => ({class: `source-cell-${column.key}`});
 
     const headers = computed(() => [
-        {title: 'Source Description', key: 'name', sortable: sourcePageStore.hasSortBy('name')},
-        {title: 'Last Grabbed At', key: 'last_grabbed_at', sortable: false, width: '150px'},
-        {title: 'Created At', key: 'created_at', sortable: sourcePageStore.hasSortBy('created_at'), width: '150px'},
+        {title: t('SOURCE.COLUMN_DESCRIPTION'), key: 'name', sortable: sourcePageStore.hasSortBy('name')},
+        {title: t('SOURCE.LAST_GRABBED_AT'), key: 'last_grabbed_at', sortable: false, width: '150px'},
+        {title: t('COMMON.CREATED_AT'), key: 'created_at', sortable: sourcePageStore.hasSortBy('created_at'), width: '150px'},
     ]);
 
     const item = ref(null as SourceInfo | null);

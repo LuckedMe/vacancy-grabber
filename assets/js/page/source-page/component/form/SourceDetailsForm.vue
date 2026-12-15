@@ -20,7 +20,7 @@
                         :loading="loading"
                         :autofocus="true"
                         clearable
-                        label="Source Name"
+                        :label="t('SOURCE.NAME')"
                         type="text"
                     ></v-text-field>
                 </v-col>
@@ -32,8 +32,8 @@
                         :loading="loading"
                         :items="itemsGrabberOptions"
                         clearable
-                        label="Handler"
-                        placeholder="Grabber Handler"
+                        :label="t('SOURCE.HANDLER')"
+                        :placeholder="t('SOURCE.HANDLER_PLACEHOLDER')"
                     ></v-select>
                 </v-col>
             </v-row>
@@ -45,7 +45,7 @@
                         :rules="formRules.url"
                         :loading="loading"
                         clearable
-                        label="URL"
+                        :label="t('VACANCY.URL')"
                         type="text"
                     ></v-text-field>
                 </v-col>
@@ -57,9 +57,9 @@
                         v-model="formData.active"
                         :rules="formRules.active"
                         :loading="loading"
-                        :items="itemsActiveFormOptions"
+                        :items="activeOptions"
                         clearable
-                        label="Active"
+                        :label="t('SOURCE.ACTIVE')"
                     ></v-select>
                 </v-col>
             </v-row>
@@ -68,6 +68,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
     import {useSourcePageStore} from '../../store';
     import {itemsActiveFormOptions} from '../../../../utils/itemsActiveOptions';
@@ -77,9 +78,11 @@
     import SourceDetails from '../../../../model/source/SourceDetails';
     import {itemsGrabberOptions} from '../../types/itemsGrabberOptions';
 
+    const {t} = useI18n();
     const sourcePageStore = useSourcePageStore();
     const emit = defineEmits(['form:done', 'form:unable-load']);
     const loading = ref(false);
+    const activeOptions = itemsActiveFormOptions();
 
     const props = defineProps({
         id: {type: String, required: false, default: null},

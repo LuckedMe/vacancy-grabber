@@ -11,7 +11,7 @@
     >
         <template #actions>
             <v-btn
-                text="Create"
+                :text="t('COMMON.CREATE')"
                 :loading="sourcePageStore.loading"
                 :disabled="sourcePageStore.loading"
                 color="primary"
@@ -22,19 +22,21 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {itemsActiveFiltersOptions} from '../../../utils/itemsActiveOptions';
     import ListFilters from '../../../component/general/list-filters/ListFilters.vue';
     import {useSourcePageStore} from '../store';
 
+    const {t} = useI18n();
     const sourcePageStore = useSourcePageStore();
     const emit = defineEmits(['filters:submit', 'filters:update', 'filters:reset', 'create:button']);
 
     const groups = [{
-        title: 'Source',
+        title: t('FILTER.GROUP.SOURCE'),
         fields: [
-            {key: 'active', label: 'Is Active?', chip: 'Is active', items: itemsActiveFiltersOptions},
-            {key: 'startDay', label: 'From'},
-            {key: 'endDay', label: 'To'},
+            {key: 'active', label: t('FILTER.IS_ACTIVE'), chip: t('FILTER.IS_ACTIVE_CHIP'), items: itemsActiveFiltersOptions()},
+            {key: 'startDay', label: t('FILTER.FROM')},
+            {key: 'endDay', label: t('FILTER.TO')},
         ],
     }];
 </script>

@@ -4,7 +4,7 @@
         v-model:dialog="dialog"
         form
         leave-open
-        :title="`Update &quot;${item?.name}&quot; source`"
+        :title="t('SOURCE.UPDATE_TITLE', {name: item?.name})"
         :btn-confirm-active="btnConfirmActive"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
@@ -23,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {ref, useTemplateRef} from 'vue';
     import AppConfirmDialog from '../../../../component/general/app-dialog/AppConfirmDialog.vue';
     import SourceInfo from '../../../../model/source/SourceInfo';
@@ -36,6 +37,7 @@
         },
     });
 
+    const {t} = useI18n();
     const flashStore = useFlashStore();
     const emit = defineEmits(['confirmed', 'canceled']);
     const dialog = defineModel('dialog', { type: Boolean, default: false });
@@ -48,7 +50,7 @@
     };
 
     const onFormDone = () => {
-        flashStore.addSuccess({text:'Source was successfully created'});
+        flashStore.addSuccess({text: t('SOURCE.CREATED')});
         emit('confirmed');
     };
 

@@ -3,8 +3,8 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        :title="`Delete &quot;${item?.name}&quot; source?`"
-        :text="`Are you sure you want to delete the &quot;${item?.name}&quot; source?`"
+        :title="t('SOURCE.DELETE_TITLE', {name: item?.name})"
+        :text="t('SOURCE.DELETE_TEXT', {name: item?.name})"
         delete
         @confirmed="onConfirmed"
         @canceled="onCanceled"
@@ -14,6 +14,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {useSourcePageStore} from '../../store';
     import AppConfirmDialog from '../../../../component/general/app-dialog/AppConfirmDialog.vue';
     import SourceInfo from '../../../../model/source/SourceInfo';
@@ -28,6 +29,7 @@
         },
     });
 
+    const {t} = useI18n();
     const flashStore = useFlashStore();
     const sourcePageStore = useSourcePageStore();
     const emit = defineEmits(['confirmed', 'canceled']);
@@ -38,12 +40,12 @@
         const result = await handleApiResponse(sourcePageStore.deleteItem(props.item?.id as string), errors);
 
         if (!result || errors.message) {
-            flashStore.addError({text: errors.message ?? 'Unable to delete source'});
+            flashStore.addError({text: errors.message ?? t('SOURCE.DELETE_FAILED')});
             emit('canceled');
             return;
         }
 
-        flashStore.addSuccess({text:'Source was successfully deleted'});
+        flashStore.addSuccess({text: t('SOURCE.DELETED')});
         emit('confirmed');
     };
 

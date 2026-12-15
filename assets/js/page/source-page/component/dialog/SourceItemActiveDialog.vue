@@ -3,7 +3,7 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        :title="(item?.active ? 'Deactivate' : 'Activate') + ': ' + item?.name"
+        :title="(item?.active ? t('SOURCE.DEACTIVATE') : t('SOURCE.ACTIVATE')) + ': ' + item?.name"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
@@ -12,6 +12,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {useSourcePageStore} from '../../store';
     import AppConfirmDialog from '../../../../component/general/app-dialog/AppConfirmDialog.vue';
     import SourceInfo from '../../../../model/source/SourceInfo';
@@ -26,6 +27,7 @@
         },
     });
 
+    const {t} = useI18n();
     const flashStore = useFlashStore();
     const sourcePageStore = useSourcePageStore();
     const emit = defineEmits(['confirmed', 'canceled']);
@@ -38,12 +40,12 @@
         const result = await handleApiResponse(sourcePageStore.patch(props.item?.id as string, data), errors);
 
         if (!result || errors.message) {
-            flashStore.addError({text: errors.message ?? 'Unable to update the source'});
+            flashStore.addError({text: errors.message ?? t('SOURCE.UPDATE_FAILED')});
             emit('canceled');
             return;
         }
 
-        const message = active ? 'Source was successfully activated' : 'Source was successfully deactivated';
+        const message = active ? t('SOURCE.ACTIVATED') : t('SOURCE.DEACTIVATED');
         flashStore.addSuccess({text: message});
         emit('confirmed');
     };
