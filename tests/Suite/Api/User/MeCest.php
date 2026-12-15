@@ -18,12 +18,12 @@ class MeCest
     public function returnsOwnEmailAndRoles(ApiTester $I): void
     {
         UserFactory::createUser(['email' => 'other@example.com']);
-        UserFactory::createUser(['email' => 'me@example.com']);
+        UserFactory::createUser(['email' => 'me@example.com', 'locale' => 'uk_UA']);
 
         $I->loginAsUser('me@example.com');
         $I->assertJsonRequest(url: '/api/auth/me', method: 'GET', expectedCode: HttpCode::OK);
 
-        $I->seeResponseContainsJson(['email' => 'me@example.com', 'roles' => ['ROLE_USER']]);
+        $I->seeResponseContainsJson(['email' => 'me@example.com', 'roles' => ['ROLE_USER'], 'locale' => 'uk_UA']);
         $I->dontSeeResponseContains('other@example.com');
         $I->dontSeeResponseContains('password');
     }

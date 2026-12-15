@@ -20,6 +20,7 @@ final readonly class UpdateProfileCommand
         public bool $telegramNotificationsEnabled,
         #[SensitiveParameter]
         public ?string $currentPassword = null,
+        public ?string $locale = null,
     ) {
     }
 }

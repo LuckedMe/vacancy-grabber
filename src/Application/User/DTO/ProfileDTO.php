@@ -38,6 +38,9 @@ final readonly class ProfileDTO
         #[Groups(['profile'])]
         #[SerializedName('telegram_chat_linked')]
         public bool $telegramChatLinked,
+
+        #[Groups(['profile'])]
+        public string $locale,
     ) {
     }
 }

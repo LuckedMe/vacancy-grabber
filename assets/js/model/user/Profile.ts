@@ -7,6 +7,7 @@ export default class Profile {
         public readonly telegramNotificationsEnabled: boolean,
         public readonly telegramPhone: string | null,
         public readonly telegramChatLinked: boolean,
+        public readonly locale: string,
     ) {
     }
 }

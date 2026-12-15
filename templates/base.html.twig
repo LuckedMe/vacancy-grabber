@@ -3,6 +3,7 @@
     lang="{{ app.request.locale ?? null }}"
     data-default-locale="{{ app.request.locale ?? null }}"
     data-user-id="{{ app.user?.id ?? null }}"
+    data-locales="{{ supported_locales|json_encode }}"
     data-turnstile-site-key="{{ turnstile_site_key ?? null }}"
 >
 <head>

@@ -119,6 +119,7 @@ final class EntityFieldMap
                 'googleAuthenticatorEnabled'   => static fn (User $u, mixed $value) => $u->changeGoogleAuthenticatorEnabled((bool) $value),
                 'googleAuthenticatorToken'     => static fn (User $u, ?string $value) => $value ? $u->pairGoogleAuthenticator($value) : $u->resetGoogleAuthenticator(),
                 'roles'                        => static fn (User $u, mixed $value) => $u->changeRoles((array) $value),
+                'locale'                       => static fn (User $u, mixed $value) => $value ? $u->changeLocale($value) : null,
             ],
         ];
     }

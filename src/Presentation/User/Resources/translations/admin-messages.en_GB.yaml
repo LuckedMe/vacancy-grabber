@@ -42,6 +42,7 @@ USER_ENTITY:
         PASSWORD: 'Password'
         PASSWORD_REPEAT: 'Password repeat'
         ROLES: 'Role'
+        LOCALE: 'Language'
         GOOGLE_AUTHENTICATOR_ENABLED: 'Enable Two-Step Authentication'
         GOOGLE_AUTHENTICATOR_ENABLED_LIST_LABEL: 'Two-Step Auth'
         GOOGLE_AUTHENTICATOR_TOKEN: 'Two-Step Authentication Token'
@@ -56,9 +57,14 @@ USER_ENTITY:
         TELEGRAM_PHONE: 'Shared by the user through a Telegram bot'
         TELEGRAM_NOTIFICATIONS_ENABLED: 'Set "No" to stop sending vacancy reports to the Telegram chat of this user.'
         ROLES: ''
+        LOCALE: 'Language of the site and the Telegram messages for this user.'
         GOOGLE_AUTHENTICATOR_ENABLED: 'Set "Yes" to enable Two-Step Authentication. Set "No" to disable Two-Step Authentication.'
         GOOGLE_AUTHENTICATOR_TOKEN_IS_SET: 'Leave blank to reset the token and it will be saved after the next successful login into the admin area.'
         GOOGLE_AUTHENTICATOR_TOKEN_NOT_SET: 'Leave blank and the token will be saved after the next successful login into the admin area.'
+    LOCALE:
+        en_GB: 'English'
+        uk_UA: 'Українська'
+        ru_UA: 'Русский'
     ERROR:
         EMAIL_TAKEN: 'E-mail "%EMAIL%" already registered'
         PASSWORD_MISMATCH: 'Password not confirmed'

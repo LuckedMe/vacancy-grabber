@@ -45,6 +45,11 @@ final readonly class UpdateProfileRequest implements ControllerRequestInterface
         #[Assert\Length(max: 4096)]
         #[SerializedName('current_password')]
         public ?string $currentPassword = null,
+
+        // optional: a client that does not send it keeps the stored one
+        #[TrimModifier]
+        #[Assert\Length(max: 10)]
+        public ?string $locale = null,
     ) {
     }
 }

@@ -51,6 +51,40 @@ class ProfileCest
         $I->assertJsonRequest(url: '/api/profile', method: 'PUT', expectedCode: HttpCode::UNAUTHORIZED, data: $this->body());
     }
 
+    public function updateLocaleSuccess(ApiTester $I): void
+    {
+        $this->loginWithUsers($I);
+        $this->update($I, ['locale' => 'ru_UA'], HttpCode::OK);
+
+        $I->seeResponseContainsJson(['locale' => 'ru_UA']);
+        $I->assertSame('ru_UA', $this->stored($I, 'locale'));
+
+        // a client that does not send the locale keeps it
+        $this->update($I, [], HttpCode::OK);
+        $I->assertSame('ru_UA', $this->stored($I, 'locale'));
+    }
+
+    public function updateUnsupportedLocaleFailed(ApiTester $I): void
+    {
+        $this->loginWithUsers($I);
+        $this->update($I, ['locale' => 'de_DE'], HttpCode::UNPROCESSABLE_ENTITY);
+
+        $I->seeResponseJsonMatchesJsonPath('$.errors.fields.locale');
+        $I->assertSame('en_GB', $this->stored($I, 'locale'));
+    }
+
+    public function changeOnlyTheLocale(ApiTester $I): void
+    {
+        $this->loginWithUsers($I);
+
+        $I->assertJsonRequest(url: '/api/profile/locale', method: 'PUT', expectedCode: HttpCode::OK, data: ['locale' => 'uk_UA']);
+        $I->assertSame('uk_UA', $this->stored($I, 'locale'));
+        $I->assertSame('555', $this->stored($I, 'telegramChatId'));
+
+        $I->assertJsonRequest(url: '/api/profile/locale', method: 'PUT', expectedCode: HttpCode::UNPROCESSABLE_ENTITY, data: ['locale' => 'de_DE']);
+        $I->assertSame('uk_UA', $this->stored($I, 'locale'));
+    }
+
     public function updateNameSuccess(ApiTester $I): void
     {
         $this->loginWithUsers($I);

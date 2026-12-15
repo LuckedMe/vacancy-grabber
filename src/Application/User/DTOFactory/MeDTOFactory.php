@@ -14,6 +14,7 @@ final readonly class MeDTOFactory
         return new MeDTO(
             email: (string) $user->getEmail(),
             roles: $user->getRoles(),
+            locale: $user->getLocale(),
         );
     }
 }

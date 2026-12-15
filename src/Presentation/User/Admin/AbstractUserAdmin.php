@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\User\Admin;
 
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\SupportedLocales;
 use App\Application\User\Message\Command\LinkTelegramUserCommand;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Entity\UserRole;
@@ -21,6 +22,7 @@ use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Form\Type\ChoiceFieldMaskType;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
 use Sonata\DoctrineORMAdminBundle\Filter\CallbackFilter;
+use Sonata\DoctrineORMAdminBundle\Filter\ChoiceFilter;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
@@ -71,13 +73,17 @@ abstract class AbstractUserAdmin extends AbstractAdmin
 
     private PasswordHasher $passwordHasher;
 
+    private SupportedLocales $supportedLocales;
+
     #[Required]
     public function initDependencies(
         UserRepository $userRepository,
         PasswordHasher $passwordHasher,
+        SupportedLocales $supportedLocales,
     ): void {
-        $this->userRepository = $userRepository;
-        $this->passwordHasher = $passwordHasher;
+        $this->supportedLocales = $supportedLocales;
+        $this->userRepository   = $userRepository;
+        $this->passwordHasher   = $passwordHasher;
     }
 
     protected function configureDefaultSortValues(array &$sortValues): void
@@ -172,12 +178,39 @@ abstract class AbstractUserAdmin extends AbstractAdmin
         );
     }
 
+    /**
+     * @return array<string, string> translation key of the name => locale
+     */
+    private function getLocaleChoices(): array
+    {
+        $choices = [];
+
+        foreach ($this->supportedLocales->all() as $locale) {
+            $choices['USER_ENTITY.LOCALE.' . $locale] = $locale;
+        }
+
+        return $choices;
+    }
+
+    private function configureFilterFieldLocale(DatagridMapper $filter): void
+    {
+        $filter->add('locale', ChoiceFilter::class, [
+            'label'         => 'USER_ENTITY.LABEL.LOCALE',
+            'field_type'    => ChoiceType::class,
+            'field_options' => [
+                'choices'            => $this->getLocaleChoices(),
+                'translation_domain' => $this->getTranslationDomain(),
+            ],
+        ]);
+    }
+
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
         $this->configureFilterFieldText($filter, 'email', 'USER_ENTITY.LABEL.EMAIL');
         $this->configureFilterFieldText($filter, 'firstName', 'USER_ENTITY.LABEL.FIRST_NAME');
         $this->configureFilterFieldText($filter, 'lastName', 'USER_ENTITY.LABEL.LAST_NAME');
         $this->configureFilterFieldRoles($filter);
+        $this->configureFilterFieldLocale($filter);
         // $this->configureFilterFieldAutocompleteSites($filter);
 
         if (static::USE_GOOGLE_AUTHENTICATOR) {
@@ -212,6 +245,10 @@ abstract class AbstractUserAdmin extends AbstractAdmin
         );
 
         $this->configureListFieldRoles($list);
+
+        $this->configureListFieldText($list, 'locale', 'USER_ENTITY.LABEL.LOCALE', [
+            'accessor' => fn (User $user): string => $this->trans('USER_ENTITY.LOCALE.' . $user->getLocale()),
+        ]);
 
         //        $this->configureListFieldManyToMany(
         //            $list,
@@ -303,6 +340,17 @@ abstract class AbstractUserAdmin extends AbstractAdmin
             'lastName',
             'USER_ENTITY.LABEL.LAST_NAME',
             'USER_ENTITY.HELP.LAST_NAME'
+        );
+
+        $form->add(
+            'locale',
+            ChoiceType::class,
+            [
+                'label'              => 'USER_ENTITY.LABEL.LOCALE',
+                'help'               => 'USER_ENTITY.HELP.LOCALE',
+                'choices'            => $this->getLocaleChoices(),
+                'translation_domain' => $this->getTranslationDomain(),
+            ]
         );
 
         $user = $this->getSubject();

@@ -42,6 +42,12 @@
                         type="email"
                         autocomplete="email"
                     ></v-text-field>
+                    <v-select
+                        v-model="formData.locale"
+                        :items="localeItems"
+                        :error-messages="formErrors.fields.locale ?? []"
+                        label="Language"
+                    ></v-select>
                     <v-text-field
                         v-if="emailChanged"
                         v-model="formData.currentPassword"
@@ -118,6 +124,7 @@
     import {scrollToFormFieldError} from '../../../utils/ScrollUtils';
     import Profile from '../../../model/user/Profile';
     import ProfileFactory from '../../../model-factory/user/ProfileFactory';
+    import {localeName, rememberLocale, supportedLocales} from '../../../utils/LocaleUtils';
 
     const profilePageStore = useProfilePageStore();
     const form = useTemplateRef<{validate: () => Promise<{valid: boolean}>, resetValidation: () => void}>('form');
@@ -132,6 +139,7 @@
         telegramUsername: null as string | null,
         telegramNotificationsEnabled: false,
         currentPassword: null as string | null,
+        locale: '' as string,
     });
     const formErrors = ref({
         message: null as string | null,
@@ -142,6 +150,7 @@
             telegramUsername: null as string | null,
             telegramNotificationsEnabled: null as string | null,
             currentPassword: null as string | null,
+            locale: null as string | null,
         },
     });
 
@@ -155,6 +164,8 @@
         telegramNotificationsEnabled: serverError('telegramNotificationsEnabled'),
         currentPassword: serverError('currentPassword'),
     }));
+
+    const localeItems = supportedLocales().map(value => ({value, title: localeName(value)}));
 
     const emailChanged = computed(() => (formData.value.email ?? '').trim() !== profile.value?.email);
 
@@ -173,6 +184,7 @@
                     telegramUsername: data.telegramUsername,
                     telegramNotificationsEnabled: data.telegramNotificationsEnabled,
                     currentPassword: null,
+                    locale: data.locale,
                 };
             }, () => {
                 // the error is already shown by formErrors
@@ -197,6 +209,7 @@
         form.value?.resetValidation();
 
         const logoutAfterSave = emailChanged.value;
+        const localeChanged = formData.value.locale !== profile.value?.locale;
         const data = normalizeFormToRequest({
             ...formData.value,
             currentPassword: logoutAfterSave ? formData.value.currentPassword : null,
@@ -209,9 +222,19 @@
             return;
         }
 
+        if (localeChanged) {
+            rememberLocale(formData.value.locale);
+        }
+
         // the email is the login, so the current session and token are no longer valid
         if (logoutAfterSave) {
             window.location.href = RouteGenerator.generate('web.auth.logout', {}, true);
+            return;
+        }
+
+        // the server renders the page in the new language
+        if (localeChanged) {
+            window.location.reload();
             return;
         }
 

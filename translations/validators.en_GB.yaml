@@ -29,6 +29,7 @@ USER:
     NOT_FOUND: 'User not found'
 
 PROFILE:
+    LOCALE_UNSUPPORTED: 'This language is not available.'
     CURRENT_PASSWORD_INVALID: 'Enter your current password to change the email'
     EMAIL_TAKEN: 'This email is already used by another account'
     TOO_MANY_PASSWORD_ATTEMPTS: 'Too many wrong passwords, try again in 15 minutes'

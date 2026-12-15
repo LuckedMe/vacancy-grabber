@@ -55,6 +55,7 @@ final class UpdateProfileController extends AbstractController
             telegramUsername: $request->telegramUsername,
             telegramNotificationsEnabled: (bool) $request->telegramNotificationsEnabled,
             currentPassword: $request->currentPassword,
+            locale: $request->locale,
         ));
 
         return $this->json(data: $dto, context: ['groups' => ['profile']]);

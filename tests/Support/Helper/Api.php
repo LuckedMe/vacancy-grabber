@@ -32,6 +32,30 @@ class Api extends Module
         $rest->client->getCookieJar()->set(new Cookie($name, $value));
     }
 
+    /**
+     * Saves the Sonata edit form on the current page, changing the given fields.
+     *
+     * @param array<string, string> $changes field name => value
+     */
+    public function submitAdminForm(array $changes): void
+    {
+        /** @var REST $rest */
+        $rest = $this->getModule('REST');
+        $form = $rest->client->getCrawler()->filter('button[name="btn_update_and_list"]')->form();
+
+        foreach (array_keys($form->getValues()) as $name) {
+            foreach ($changes as $field => $value) {
+                if (str_ends_with($name, "[{$field}]")) {
+                    $form[$name] = $value;
+                    unset($changes[$field]);
+                }
+            }
+        }
+
+        $this->assertSame([], $changes, 'fields that are not in the form');
+        $rest->client->submit($form);
+    }
+
     //    /**
     //     * @param array<mixed> $settings
     //     */

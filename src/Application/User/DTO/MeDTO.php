@@ -18,6 +18,9 @@ final readonly class MeDTO
         #[Groups(['me_details'])]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'))]
         public array $roles,
+
+        #[Groups(['me_details'])]
+        public string $locale,
     ) {
     }
 }

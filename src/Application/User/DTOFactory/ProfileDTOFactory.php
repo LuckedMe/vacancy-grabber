@@ -19,6 +19,7 @@ final readonly class ProfileDTOFactory
             telegramNotificationsEnabled: $user->isTelegramNotificationsEnabled(),
             telegramPhone: $user->getTelegramPhone(),
             telegramChatLinked: $user->getTelegramChatId() !== null,
+            locale: $user->getLocale(),
         );
     }
 }

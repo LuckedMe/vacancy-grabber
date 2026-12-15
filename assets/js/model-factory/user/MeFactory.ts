@@ -6,6 +6,7 @@ import FactoryInterface from '../../types/FactoryInterface';
 export const MeSchema = YupObject({
     email: Yup.string().required(),
     roles: YupArray().of(Yup.string().required()).required(),
+    locale: Yup.string().required(),
 });
 
 export default class MeFactory implements FactoryInterface<Me> {
@@ -26,6 +27,7 @@ export default class MeFactory implements FactoryInterface<Me> {
         return new Me(
             data.email,
             data.roles,
+            data.locale,
         );
     }
 }

@@ -11,6 +11,7 @@ export const ProfileSchema = YupObject({
     telegram_notifications_enabled: Yup.boolean().required(),
     telegram_phone: Yup.string().nullable(),
     telegram_chat_linked: Yup.boolean().required(),
+    locale: Yup.string().required(),
 });
 
 export default class ProfileFactory implements FactoryInterface<Profile> {
@@ -36,6 +37,7 @@ export default class ProfileFactory implements FactoryInterface<Profile> {
             data.telegram_notifications_enabled,
             data.telegram_phone ?? null,
             data.telegram_chat_linked,
+            data.locale,
         );
     }
 }

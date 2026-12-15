@@ -6,6 +6,7 @@ namespace App\Application\User\MessageHandler\Command;
 
 use App\Application\Exception\Validation\ValidationFailedException;
 use App\Application\Shared\Bus\CommandHandlerInterface;
+use App\Application\Shared\Locale\SupportedLocales;
 use App\Application\User\DTO\ProfileDTO;
 use App\Application\User\DTOFactory\ProfileDTOFactory;
 use App\Application\User\Message\Command\UpdateProfileCommand;
@@ -18,6 +19,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+use function in_array;
+
 final readonly class UpdateProfileHandler implements CommandHandlerInterface
 {
     public function __construct(
@@ -28,6 +31,7 @@ final readonly class UpdateProfileHandler implements CommandHandlerInterface
         private RefreshTokenRevoker $refreshTokenRevoker,
         #[Autowire(service: 'limiter.profile_password_check')]
         private RateLimiterFactoryInterface $passwordCheckLimiter,
+        private SupportedLocales $supportedLocales,
     ) {
     }
 
@@ -45,6 +49,10 @@ final readonly class UpdateProfileHandler implements CommandHandlerInterface
             $this->assertEmailCanBeChanged($user, $command);
         }
 
+        if ($command->locale !== null && !in_array($command->locale, $this->supportedLocales->all(), true)) {
+            $this->fail('locale', 'PROFILE.LOCALE_UNSUPPORTED');
+        }
+
         $previousUsername = $user->resolveTelegramUsername();
         $newUsername      = $this->resolveUsername($command->telegramUsername);
         $usernameChanged  = $newUsername !== $previousUsername;
@@ -57,6 +65,7 @@ final readonly class UpdateProfileHandler implements CommandHandlerInterface
         $user->changeEmail($command->email);
         $user->enterOwnTelegramUsername($command->telegramUsername);
         $user->changeTelegramNotificationsEnabled($command->telegramNotificationsEnabled);
+        $user->changeLocale($command->locale ?? $user->getLocale());
 
         // the linked chat belongs to the previous Telegram account
         if ($usernameChanged) {
