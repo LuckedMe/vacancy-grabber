@@ -1,32 +1,24 @@
 # Frontend view check
 
-Result of `/fix-frontend-view`, 2026-12-14: every dialog on `/vacancies` and `/sources`. Local site, demo user. Sizes: 360x640, 390x844, 844x390 (phone sideways), 820x1180, 1440x900.
+Result of `/fix-frontend-view`, 2026-12-15: `/dashboard`. Local site, demo user, at 390x844, 820x1180 and 1440x900. The demo user has sent no resume, so the charts with data were judged with made-up API answers in the browser (nothing written to the database): no sent resume, two days of history and 400 days, at 390 and 1440px, time zone `Europe/Kyiv`.
 
-All 13 dialogs that can be opened fit the screen, are centered and keep their buttons visible at every size.
+No page overflow at any size.
 
 ## Fixed
 
 | Where | Size | Problem | Fix |
 |---|---|---|---|
-| all dialogs | phone | cut off at the right edge, "Confirm" out of reach | sizing defaults in `AppConfirmDialog.vue` |
-| all dialogs | tablet, desktop | narrow and left of the center | 640px wide, centered |
-| dialogs with a long title | phone | title cut off with "..." | title wraps |
-| create and edit vacancy, create and edit source, add note, add details | phone, phone sideways | little room for the form | full screen (`form` prop of `AppConfirmDialog`) |
-| all dialog forms | all | form narrower than the dialog | width-limiting wrapper removed |
-| vacancy, source and details forms | from 600px | long single column or uneven wrapping | short fields side by side |
-| "Add Details" | all | note template links ran together, 20px high | one link per line, taller links |
-| "Grab source" | all | stray backtick after the question | removed |
+| resume charts, nothing sent | all | empty grid, a lone "0" | "No resumes sent yet." |
+| resume charts | all | axis did not start at 0, ticks such as 2.5 | from 0, whole numbers |
+| "by day", short history | all | hours of a single day on the axis | at least two weeks wide |
+| "by day", long history | phone | a label per day covered the chart | labels off below 600px, values on tap |
+| "Vacancy Status" | all | "In-Progress" without its count when 0 | "In-Progress: 0" |
+| all charts | all | blank space above and below | outer margin removed |
 
-Short confirmations (delete, viewed, status, resume sent, grab, activate) stay as popups on phones.
+## Not fixed
 
-## Note list dialog
+- "by day" over a long history is a row of spikes, and on a phone it has no zoom buttons. Showing only the last weeks would change what the chart does: decide first.
+- A browser west of the server's time zone shows each day of the resume charts one day early.
+- Every card title is repeated by its chart title ("Monthly Resume Sent" / "Resume Sent by Month").
 
-The "Notes" button is enabled again, so this dialog was checked too: on phones the table was wider than the dialog and "Delete" was cut off. Notes are now stacked blocks below 600px (`VacancyItemVacancyNotesList.vue`).
-
-## Open
-
-From the previous check, not checked again: no top bar title on the login pages (no CMS page for them locally); burger menu links without icons and not aligned; drafts `docs/pages/homepage.md` and `auth-register.md` to paste into the CMS.
-
-## Checks
-
-`vue-tsc` and ESLint pass. Not checked: `VacancyItemNoteDialog` (not used anywhere), confirming or saving, validation messages, opened dropdowns and date pickers, real touch devices with the keyboard open.
+Not checked: tooltips, zoom and the chart menu; the tablet width with made-up data.

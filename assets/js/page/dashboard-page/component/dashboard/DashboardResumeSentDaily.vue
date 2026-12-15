@@ -36,6 +36,27 @@
         }
     };
 
+    // set only while the history is shorter than two weeks
+    const shortHistoryStart = computed((): number | undefined => {
+        const first = formatDateUrl(props.items[0]?.date);
+        const last = formatDateUrl(props.items[props.items.length - 1]?.date);
+
+        if (!first || !last) {
+            return undefined;
+        }
+
+        const min = Date.parse(last) - 13 * 24 * 60 * 60 * 1000;
+
+        return Date.parse(first) > min ? min : undefined;
+    });
+
+    // with a few sent resumes one tick each, otherwise the chart picks round numbers itself
+    const smallMaximum = computed((): number | undefined => {
+        const max = Math.max(...props.items.map(item => item.resumeSent ?? 0), 1);
+
+        return max <= 5 ? max : undefined;
+    });
+
     const chartOptions = computed((): ApexOptions => {
         return {
             chart: {
@@ -64,8 +85,8 @@
             markers: {
                 size: 0,
             },
-            // on phones the toolbar would cover the title
-            responsive: [{breakpoint: 600, options: {chart: {toolbar: {show: false}}}}],
+            // on phones the toolbar would cover the title, and a label per day would cover the chart
+            responsive: [{breakpoint: 600, options: {chart: {toolbar: {show: false}}, dataLabels: {enabled: false}}}],
             title: {
                 text: 'Resume Sent by Day',
                 align: 'left',
@@ -81,17 +102,15 @@
                 },
             },
             yaxis: {
-                // labels: {
-                //     formatter: function (val) {
-                //         console.log('formatter:0:  ', val);
-                //         return val;
-                //         ///return '$' + (val / 1000000).toFixed(0)
-                //     },
-                // },
-                // title: {text: 'Count Sent Resume'},
+                // counts: from zero, in whole numbers
+                min: 0,
+                tickAmount: smallMaximum.value,
+                decimalsInFloat: 0,
             },
             xaxis: {
                 type: 'datetime',
+                // at least two weeks wide: with fewer days the ticks would be hours
+                min: shortHistoryStart.value,
                 // No custom formatter: it makes the ticks evenly spaced instead of falling on whole days.
                 labels: {
                     datetimeFormatter: {
@@ -155,6 +174,6 @@
 <style>
     #chart-dashboard-resume-sent-daily {
         max-width: 100%;
-        margin: 35px auto;
+        margin: 0 auto;
     }
 </style>

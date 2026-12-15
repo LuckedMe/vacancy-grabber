@@ -15,7 +15,10 @@
             <v-card variant="outlined" class="mx-auto" min-height="200px">
                 <v-card-title>Monthly Resume Sent</v-card-title>
                 <v-card-item>
-                    <dashboard-resume-sent-monthly :height="200" :items="monthlyItems"></dashboard-resume-sent-monthly>
+                    <p v-if="nothingSent" class="py-4">
+                        No resumes sent yet.
+                    </p>
+                    <dashboard-resume-sent-monthly v-else :height="200" :items="monthlyItems"></dashboard-resume-sent-monthly>
                 </v-card-item>
             </v-card>
         </v-col>
@@ -26,7 +29,10 @@
             <v-card variant="outlined" class="mx-auto" min-height="200px">
                 <v-card-title>Daily Resume Sent</v-card-title>
                 <v-card-item>
-                    <dashboard-resume-sent-daily :height="200" :items="monthlyItems"></dashboard-resume-sent-daily>
+                    <p v-if="nothingSent" class="py-4">
+                        No resumes sent yet.
+                    </p>
+                    <dashboard-resume-sent-daily v-else :height="200" :items="monthlyItems"></dashboard-resume-sent-daily>
                 </v-card-item>
             </v-card>
         </v-col>
@@ -46,7 +52,7 @@
 
 <script setup lang="ts">
     import DashboardVacancyStatus from './dashboard/DashboardVacancyStatus.vue';
-    import {onMounted, ref} from 'vue';
+    import {computed, onMounted, ref} from 'vue';
     import {processApiResponse} from '../../../module/HandleApiResponse';
     import ResumeSentDashboardInfoCollectionFactory
         from '../../../model-factory/dashboard/ResumeSentDashboardInfoCollectionFactory';
@@ -66,6 +72,9 @@
     const vacancyStatusDashboard = ref<VacancyStatusDashboard>(new VacancyStatusDashboard(0, 0, 0));
 
     const monthlyItems = ref<ResumeSentDashboardInfo[]>([] as ResumeSentDashboardInfo[]);
+    // an empty grid says nothing: once the data is here and holds no sent resume, a text is shown instead
+    const isResumeSentLoaded = ref(false);
+    const nothingSent = computed(() => isResumeSentLoaded.value && !monthlyItems.value.some(item => (item.resumeSent ?? 0) > 0));
 
     onMounted(async () => {
         // loadDashboardVacancyStatus
@@ -78,6 +87,7 @@
         await processApiResponse(dashboardPageStore.loadDashboardResumeSentCollection(), errors.value, new ResumeSentDashboardInfoCollectionFactory())
             .then((data: ResumeSentDashboardInfoCollection) => {
                 monthlyItems.value = data.items;
+                isResumeSentLoaded.value = true;
             });
     });
 </script>

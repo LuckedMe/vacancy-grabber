@@ -56,7 +56,8 @@
                         const w = opts?.w as { config?: { series?: { data?: [], name?: string, group?: string }[] } }; // ApexCharts
 
                         if (index !== undefined && index >= 0
-                            && (w?.config?.series?.[0]?.data?.[index] ?? null)
+                            // a count of 0 is shown too
+                            && (w?.config?.series?.[0]?.data?.[index] ?? null) !== null
                         ) {
                             const total = w?.config?.series?.[0]?.data?.[index] ?? 0;
 
@@ -86,6 +87,6 @@
     #chart-dashboard-vacancy-status {
         padding: 0;
         max-width: 100%;
-        margin: 35px auto;
+        margin: 0 auto;
     }
 </style>

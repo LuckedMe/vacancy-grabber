@@ -38,6 +38,13 @@
         }
     };
 
+    // with a few sent resumes one tick each, otherwise the chart picks round numbers itself
+    const smallMaximum = computed((): number | undefined => {
+        const max = Math.max(...series.value[0].data.map(point => point.y), 1);
+
+        return max <= 5 ? max : undefined;
+    });
+
     const chartOptions = computed((): ApexOptions => {
         return {
             chart: {
@@ -78,14 +85,10 @@
                 },
             },
             yaxis: {
-                // labels: {
-                //     formatter: function (val) {
-                //         console.log('formatter:0:  ', val);
-                //         return val;
-                //         ///return '$' + (val / 1000000).toFixed(0)
-                //     },
-                // },
-                // title: {text: 'Count Sent Resume'},
+                // counts: from zero, in whole numbers
+                min: 0,
+                tickAmount: smallMaximum.value,
+                decimalsInFloat: 0,
             },
             xaxis: {
                 // One tick per data point: a datetime axis spaces ticks evenly and can repeat a month.
@@ -145,6 +148,6 @@
 <style>
     #chart-dashboard-resume-sent-monthly {
         max-width: 100%;
-        margin: 35px auto;
+        margin: 0 auto;
     }
 </style>
