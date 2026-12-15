@@ -1,3 +1,4 @@
+import {translate} from './VueI18n';
 import {ClientValidationErrorInterface, ServerValidationErrorInterface} from '../types/ValidationErrorTypes';
 import _forEach from 'lodash/forEach';
 import _camelCase from 'lodash/camelCase';
@@ -100,7 +101,7 @@ export const processApiResponse = async <T>(
     }
 
     if (!response?.data || !factory.supports(response.data)) {
-        parseErrorValidation({message: 'Data received from the server does not match the viewed factory'}, errors);
+        parseErrorValidation({message: translate('ERROR.UNEXPECTED_RESPONSE')}, errors);
         throw new Error(errors.message as string);
     }
 

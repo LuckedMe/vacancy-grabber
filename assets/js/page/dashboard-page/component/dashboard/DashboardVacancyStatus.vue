@@ -10,11 +10,13 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import VueApexCharts from 'vue3-apexcharts';
     import type {ApexOptions} from 'apexcharts';
     import {computed, PropType} from 'vue';
     import VacancyStatusDashboard from '../../../../model/dashboard/VacancyStatusDashboard';
 
+    const {t} = useI18n();
     const props = defineProps({
         height: {type: [Number], default: 350},
         vacancyStatusDashboard: {
@@ -46,8 +48,8 @@
             // title: {align: 'left', text: 'title' },
             xaxis: {
                 categories: [
-                    'Pending',
-                    'In-Progress',
+                    t('DASHBOARD.PENDING'),
+                    t('DASHBOARD.IN_PROGRESS'),
                 ],
                 labels: {
                     formatter: (label: string, param, opts?: { i?: number, w?: object }) => {
@@ -73,7 +75,7 @@
 
     const series = computed(() => [
         {
-            name: 'Vacancies',
+            name: t('DASHBOARD.VACANCIES'),
             data: [
                 props.vacancyStatusDashboard?.totalPending,
                 props.vacancyStatusDashboard?.totalInProgress,

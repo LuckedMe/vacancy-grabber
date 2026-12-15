@@ -7,20 +7,34 @@
         width="100%"
     >
         <p style="text-align:center">
-            Please <a :href="loginUrl">log in</a> to view updates.
+            <i18n-t keypath="HOMEPAGE.LOG_IN" tag="span">
+                <template #link>
+                    <a :href="loginUrl">{{ t('HOMEPAGE.LOG_IN_LINK') }}</a>
+                </template>
+            </i18n-t>
         </p>
         <p style="text-align:center">
-            No account yet? Please <a :href="registerUrl">register</a>.
+            <i18n-t keypath="HOMEPAGE.REGISTER" tag="span">
+                <template #link>
+                    <a :href="registerUrl">{{ t('HOMEPAGE.REGISTER_LINK') }}</a>
+                </template>
+            </i18n-t>
         </p>
         <p style="text-align:center">
-            Have a question? <a :href="contactUsUrl">Contact us</a>.
+            <i18n-t keypath="HOMEPAGE.QUESTION" tag="span">
+                <template #link>
+                    <a :href="contactUsUrl">{{ t('HOMEPAGE.QUESTION_LINK') }}</a>
+                </template>
+            </i18n-t>
         </p>
     </v-sheet>
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import RouteGenerator from '../../module/RouteGenerator';
 
+    const {t} = useI18n();
     const loginUrl = RouteGenerator.login();
     const registerUrl = RouteGenerator.register();
     const contactUsUrl = RouteGenerator.contactUs();

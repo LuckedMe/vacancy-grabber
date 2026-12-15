@@ -2,7 +2,7 @@
     <v-card variant="outlined" class="mx-auto">
         <v-card-text v-if="sent">
             <v-alert type="success" variant="tonal">
-                Thanks! Your message has been sent.
+                {{ t('CONTACT.SENT') }}
             </v-alert>
         </v-card-text>
 
@@ -18,14 +18,14 @@
                 <v-text-field
                     v-model="formData.name"
                     :rules="formRules.name"
-                    label="Name"
+                    :label="t('CONTACT.NAME')"
                     name="name"
                     autocomplete="name"
                 ></v-text-field>
                 <v-text-field
                     v-model="formData.email"
                     :rules="formRules.email"
-                    label="Email"
+                    :label="t('COMMON.EMAIL')"
                     name="email"
                     type="email"
                     autocomplete="email"
@@ -33,14 +33,14 @@
                 <v-text-field
                     v-model="formData.telegramUsername"
                     :rules="formRules.telegramUsername"
-                    label="Telegram username (optional)"
+                    :label="t('CONTACT.TELEGRAM_USERNAME')"
                     name="telegram_username"
                     placeholder="@name"
                 ></v-text-field>
                 <v-textarea
                     v-model="formData.message"
                     :rules="formRules.message"
-                    label="Message"
+                    :label="t('CONTACT.MESSAGE')"
                     name="message"
                     rows="5"
                     maxlength="2000"
@@ -58,7 +58,7 @@
                     variant="tonal"
                     :loading="loading"
                 >
-                    Send
+                    {{ t('CONTACT.SEND') }}
                 </v-btn>
             </v-form>
         </v-card-text>
@@ -66,12 +66,14 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
     import {useContactUsFormStore} from './store';
     import {loadTurnstile, Turnstile} from '../../../module/Turnstile';
     import handleApiResponse, {clearFormErrors, normalizeFormToRequest} from '../../../module/HandleApiResponse';
     import FormGlobalError from '../../../component/general/FormGlobalError.vue';
 
+    const {t} = useI18n();
     const contactUsFormStore = useContactUsFormStore();
     const loading = computed(() => contactUsFormStore.loading);
     const form = useTemplateRef<{validate: () => Promise<{valid: boolean}>, resetValidation: () => void}>('form');
@@ -129,7 +131,7 @@
             });
         } catch (e) {
             console.error(e);
-            formErrors.value.message = 'The check that you are human could not be loaded, please reload the page';
+            formErrors.value.message = t('COMMON.CAPTCHA_LOAD_FAILED');
         }
     });
 

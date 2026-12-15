@@ -14,6 +14,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import VueApexCharts from 'vue3-apexcharts';
     import type {ApexOptions} from 'apexcharts';
     import {computed, PropType} from 'vue';
@@ -21,6 +22,7 @@
     import _forEach from 'lodash/forEach';
     import {formatDateUrl} from '../../../../utils/DateUtils';
 
+    const {t} = useI18n();
     const props = defineProps({
         height: {type: [Number], default: 350},
         title: {type: String, required: true},
@@ -149,17 +151,17 @@
     const series = computed(() => {
 
         const vacancies = {
-            name: 'Vacancies Created',
+            name: t('DASHBOARD.VACANCIES_CREATED'),
             data: [] as [string | null, number | null][],
         };
 
         const resumeSent = {
-            name: 'Resume Sent',
+            name: t('DASHBOARD.RESUME_SENT'),
             data: [] as [string | null, number | null][],
         };
 
         const deadLine = {
-            name: 'Dead Line',
+            name: t('DASHBOARD.DEADLINE'),
             data: [] as [string | null, number | null][],
         };
 

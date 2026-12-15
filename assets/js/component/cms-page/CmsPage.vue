@@ -66,7 +66,7 @@
                             <v-spacer></v-spacer>
                             <v-card-actions>
                                 <v-btn :href="'/' + encodeURIComponent(article.slug)" color="primary" variant="tonal">
-                                    Read more
+                                    {{ t('COMMON.READ_MORE') }}
                                 </v-btn>
                             </v-card-actions>
                         </v-card>
@@ -78,6 +78,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, PropType, ref} from 'vue';
     import {useDisplay} from 'vuetify';
     import AppHtml from '../general/AppHtml.vue';
@@ -85,6 +86,7 @@
     defineOptions({inheritAttrs: false});
 
     // side margins only where there is room for them
+    const {t} = useI18n();
     const {xs} = useDisplay();
     const sheetWidth = computed(() => xs.value ? '100%' : '80%');
 

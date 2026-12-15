@@ -1,3 +1,4 @@
+import {translate} from './VueI18n';
 import Axios, {AxiosRequestConfig} from 'axios';
 import {EventBus, events} from './EventBus';
 import RouteGenerator from './RouteGenerator';
@@ -61,7 +62,7 @@ HttpClient.interceptors.response.use(response => {
     console.error('HttpClient.interceptors.response: Bad request', data);
     throw new ErrorResponse(
         data.code || HTTP_BAD_REQUEST,
-        data.message ?? 'Bad request',
+        data.message ?? translate('ERROR.BAD_REQUEST'),
         data.errors,
     );
 });

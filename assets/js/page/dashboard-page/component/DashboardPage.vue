@@ -2,7 +2,7 @@
     <v-row justify="center">
         <v-col cols="12" md="12">
             <v-card variant="outlined" class="mx-auto" min-height="200px">
-                <v-card-title>Vacancy Status</v-card-title>
+                <v-card-title>{{ t('DASHBOARD.VACANCY_STATUS') }}</v-card-title>
                 <v-card-item>
                     <dashboard-vacancy-status :height="200" :vacancy-status-dashboard="vacancyStatusDashboard"></dashboard-vacancy-status>
                 </v-card-item>
@@ -13,12 +13,12 @@
     <v-row justify="center">
         <v-col cols="12" md="12">
             <v-card variant="outlined" class="mx-auto" min-height="200px">
-                <v-card-title>Last 30 Days Resume Sent</v-card-title>
+                <v-card-title>{{ t('DASHBOARD.LAST_30_DAYS') }}</v-card-title>
                 <v-card-item>
                     <p v-if="nothingSentRecently" class="py-4">
-                        No resumes sent in the last 30 days.
+                        {{ t('DASHBOARD.NOTHING_LAST_30_DAYS') }}
                     </p>
-                    <dashboard-resume-sent-daily v-else title="Resume Sent, Last 30 Days" :days="30" :height="200" :items="monthlyItems"></dashboard-resume-sent-daily>
+                    <dashboard-resume-sent-daily v-else :title="t('DASHBOARD.CHART_LAST_30_DAYS')" :days="30" :height="200" :items="monthlyItems"></dashboard-resume-sent-daily>
                 </v-card-item>
             </v-card>
         </v-col>
@@ -27,10 +27,10 @@
     <v-row justify="center">
         <v-col cols="12" md="12">
             <v-card variant="outlined" class="mx-auto" min-height="200px">
-                <v-card-title>Monthly Resume Sent</v-card-title>
+                <v-card-title>{{ t('DASHBOARD.MONTHLY') }}</v-card-title>
                 <v-card-item>
                     <p v-if="nothingSent" class="py-4">
-                        No resumes sent yet.
+                        {{ t('DASHBOARD.NOTHING_SENT') }}
                     </p>
                     <dashboard-resume-sent-monthly v-else :height="200" :items="monthlyItems"></dashboard-resume-sent-monthly>
                 </v-card-item>
@@ -41,12 +41,12 @@
     <v-row justify="center">
         <v-col cols="12" md="12">
             <v-card variant="outlined" class="mx-auto" min-height="200px">
-                <v-card-title>All-Time Daily Resume Sent</v-card-title>
+                <v-card-title>{{ t('DASHBOARD.ALL_TIME_DAILY') }}</v-card-title>
                 <v-card-item>
                     <p v-if="nothingSent" class="py-4">
-                        No resumes sent yet.
+                        {{ t('DASHBOARD.NOTHING_SENT') }}
                     </p>
-                    <dashboard-resume-sent-daily v-else title="All-Time Resume Sent by Day" :height="200" :items="monthlyItems"></dashboard-resume-sent-daily>
+                    <dashboard-resume-sent-daily v-else :title="t('DASHBOARD.CHART_ALL_TIME')" :height="200" :items="monthlyItems"></dashboard-resume-sent-daily>
                 </v-card-item>
             </v-card>
         </v-col>
@@ -65,6 +65,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import DashboardVacancyStatus from './dashboard/DashboardVacancyStatus.vue';
     import {computed, onMounted, ref} from 'vue';
     import {processApiResponse} from '../../../module/HandleApiResponse';
@@ -80,6 +81,7 @@
     import DashboardResumeSentMonthly from './dashboard/DashboardResumeSentMonthly.vue';
     import DashboardResumeSentDaily from './dashboard/DashboardResumeSentDaily.vue';
 
+    const {t} = useI18n();
     const dashboardPageStore = useDashboardPageStore();
     const errors = ref<ErrorValidation>(new ErrorValidation());
 

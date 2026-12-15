@@ -24,6 +24,7 @@ COMMON:
     OK: 'Ok'
     CREATED_AT: 'Created At'
     CREATE: 'Create'
+    READ_MORE: 'Read more'
 
 AUTH:
     LOGIN:
@@ -246,3 +247,39 @@ COMPANY:
     COLUMN_DESCRIPTION: 'Company Description'
     NOTES_TITLE: 'Company Notes'
     NO_NOTES: 'No company notes.'
+
+DASHBOARD:
+    VACANCY_STATUS: 'Vacancy Status'
+    LAST_30_DAYS: 'Last 30 Days Resume Sent'
+    NOTHING_LAST_30_DAYS: 'No resumes sent in the last 30 days.'
+    CHART_LAST_30_DAYS: 'Resume Sent, Last 30 Days'
+    MONTHLY: 'Monthly Resume Sent'
+    NOTHING_SENT: 'No resumes sent yet.'
+    ALL_TIME_DAILY: 'All-Time Daily Resume Sent'
+    CHART_ALL_TIME: 'All-Time Resume Sent by Day'
+    CHART_BY_MONTH: 'Resume Sent by Month'
+    PENDING: 'Pending'
+    IN_PROGRESS: 'In-Progress'
+    VACANCIES: 'Vacancies'
+    VACANCIES_CREATED: 'Vacancies Created'
+    RESUME_SENT: 'Resume Sent'
+    DEADLINE: 'Dead Line'
+
+CONTACT:
+    SENT: 'Thanks! Your message has been sent.'
+    NAME: 'Name'
+    TELEGRAM_USERNAME: 'Telegram username (optional)'
+    MESSAGE: 'Message'
+    SEND: 'Send'
+
+HOMEPAGE:
+    LOG_IN: 'Please {link} to view updates.'
+    LOG_IN_LINK: 'log in'
+    REGISTER: 'No account yet? Please {link}.'
+    REGISTER_LINK: 'register'
+    QUESTION: 'Have a question? {link}.'
+    QUESTION_LINK: 'Contact us'
+
+ERROR:
+    BAD_REQUEST: 'Bad request'
+    UNEXPECTED_RESPONSE: 'Data received from the server does not match the viewed factory'

@@ -14,6 +14,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import VueApexCharts from 'vue3-apexcharts';
     import type {ApexOptions} from 'apexcharts';
     import {computed, PropType} from 'vue';
@@ -23,6 +24,7 @@
     import _sumBy from 'lodash/sumBy';
     import {formatDate} from '../../../../utils/DateUtils';
 
+    const {t} = useI18n();
     const props = defineProps({
         height: {type: [Number], default: 350},
         items: {
@@ -71,7 +73,7 @@
             // on phones the toolbar would cover the title
             responsive: [{breakpoint: 600, options: {chart: {toolbar: {show: false}}}}],
             title: {
-                text: 'Resume Sent by Month',
+                text: t('DASHBOARD.CHART_BY_MONTH'),
                 align: 'left',
             },
             fill: {
@@ -115,17 +117,17 @@
     const series = computed(() => {
 
         const vacancies = {
-            name: 'Vacancies Created',
+            name: t('DASHBOARD.VACANCIES_CREATED'),
             data: [] as {x: string, y: number}[],
         };
 
         const resumeSent = {
-            name: 'Resume Sent',
+            name: t('DASHBOARD.RESUME_SENT'),
             data: [] as {x: string, y: number}[],
         };
 
         const deadLine = {
-            name: 'Dead Line',
+            name: t('DASHBOARD.DEADLINE'),
             data: [] as {x: string, y: number}[],
         };
 
