@@ -1,6 +1,6 @@
 # Profile
 
-The page at `/auth/profile`: the user's name, email and Telegram settings. The form comes from the application and is placed by the page content.
+The page at `/auth/profile`: the user's name, email, language and Telegram settings. The form comes from the application and is placed by the page content.
 
 ## CMS fields
 
@@ -11,10 +11,10 @@ The page at `/auth/profile`: the user's name, email and Telegram settings. The f
 | isHomepage | `false` |
 | title | Profile |
 | metaTitle | Profile · Vacancy Grabber |
-| metaDescription | Your name, email and Telegram settings. |
+| metaDescription | Your name, email, language and Telegram settings. |
 | metaKeywords | profile, account, Telegram, Vacancy Grabber |
 | ogTitle | Your Vacancy Grabber profile |
-| ogDescription | Your name, email and Telegram settings. |
+| ogDescription | Your name, email, language and Telegram settings. |
 | ogImage | empty |
 | indexed | `false` |
 | sitemap | not listed |
@@ -24,7 +24,7 @@ The page at `/auth/profile`: the user's name, email and Telegram settings. The f
 
 ```html
 <p class="text-body-1 mb-4">
-    Keep your details up to date and connect Telegram to hear about new vacancies.
+    Keep your details up to date, choose the language of the site and of your Telegram messages, and connect Telegram to hear about new vacancies.
 </p>
 
 <v-row>

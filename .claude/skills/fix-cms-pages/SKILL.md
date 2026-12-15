@@ -7,7 +7,7 @@ description: Use when the CMS page drafts in docs/pages have to be listed, check
 
 Keep `docs/pages` in step with what the application does. The files are drafts that a person copies into the external CMS by hand: nothing here changes the live site.
 
-Result of every run: an up-to-date index in `docs/pages/README.md` and, per drafted page, one `docs/pages/<slug>.md` (the homepage is `homepage.md`).
+Result of every run: an up-to-date index in `docs/pages/README.md` and, per drafted page, one `docs/pages/<locale>/<slug>.md` per language folder, `en_GB` is the source (the homepage is `homepage.md`).
 
 ## Pick the action
 
@@ -42,9 +42,9 @@ Every claim in a draft ("you get a message", "once an hour", a button's target) 
 ## action-2: add a page
 
 1. **Ask for the page slug** if the request does not give it, and wait. Do not pick one.
-2. Stop and say so if `docs/pages/<slug>.md` exists (that is action-1), or the slug is a route of the app that asks for no CMS page.
+2. Stop and say so if `docs/pages/en_GB/<slug>.md` exists (that is action-1), or the slug is a route of the app that asks for no CMS page.
 3. If the purpose of the page is not clear from the slug and the code, use `superpowers:brainstorming` to ask.
-4. Write `docs/pages/<slug>.md` in the draft format and add its index row.
+4. Write `docs/pages/en_GB/<slug>.md` in the draft format and add its index row.
 
 ## Index format
 
@@ -55,7 +55,7 @@ Every claim in a draft ("you get a message", "once an hour", a button's target) 
 
 ## Draft format
 
-Follow [docs/pages/about-us.md](../../../docs/pages/about-us.md): `# Title`, one paragraph saying what the page is for, `## CMS fields` (slug, type, isHomepage, title, metaTitle up to 60 characters, metaDescription up to 160, metaKeywords, ogTitle, ogDescription, ogImage, indexed, sitemap, sources), `## content` with one `html` block, `## Notes for editors`.
+Follow [docs/pages/en_GB/about-us.md](../../../docs/pages/en_GB/about-us.md): `# Title`, one paragraph saying what the page is for, `## CMS fields` (slug, type, isHomepage, title, metaTitle up to 60 characters, metaDescription up to 160, metaKeywords, ogTitle, ogDescription, ogImage, indexed, sitemap, sources), `## content` with one `html` block, `## Notes for editors`.
 
 - Login-only pages: `indexed` is `false`.
 - App pages (`vacancies`, `auth-profile`, ...): a short help text, because it sits under the application's own screen.

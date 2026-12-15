@@ -280,7 +280,7 @@ Of the `/<slug>` pages, `/about-us`, `/contact-us` and `/article-*` are public; 
 
 The burger button opens a drawer with the CMS **main navigation** as a tree, followed by the application's own links. The top bar shows the CMS page's `title`, and the heading above the content is its `subTitle` (a page without one has no heading; an article shows its `title` in both places). Menu items that lead to `/dashboard`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
 
-Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones.
+Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages (one folder per language, `en_GB` first) and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones.
 
 ### Embedded forms
 
@@ -295,7 +295,7 @@ A CMS page places a form with its tag; the components live in `assets/js/compone
 | `<auth-profile-form>` | `/auth/profile` |
 | `<contact-us-form>` | `/contact-us` |
 
-On the five `/auth/...` screens the application shows the form itself when the CMS page is missing or has no tag, so a CMS mistake cannot lock anyone out. `/contact-us` has no such fallback. The drafts `docs/pages/auth-*.md` and `contact-us.md` contain each form's embed block.
+On the five `/auth/...` screens the application shows the form itself when the CMS page is missing or has no tag, so a CMS mistake cannot lock anyone out. `/contact-us` has no such fallback. The drafts `docs/pages/en_GB/auth-*.md` and `contact-us.md` contain each form's embed block.
 
 ### Contact messages in the CMS
 
