@@ -8,6 +8,7 @@ use Codeception\Exception\ModuleException;
 use Codeception\Module;
 use Codeception\Module\REST;
 use Codeception\TestInterface;
+use Symfony\Component\BrowserKit\Cookie;
 
 class Api extends Module
 {
@@ -21,6 +22,14 @@ class Api extends Module
         $rest->haveHttpHeader('Content-Type', 'application/json');
         $rest->haveHttpHeader('Accept', 'application/json');
         $rest->haveHttpHeader('Accept-Language', 'en_GB');
+    }
+
+    /** Sends a cookie with the following requests, as a browser would. */
+    public function haveCookie(string $name, string $value): void
+    {
+        /** @var REST $rest */
+        $rest = $this->getModule('REST');
+        $rest->client->getCookieJar()->set(new Cookie($name, $value));
     }
 
     //    /**

@@ -41,6 +41,9 @@ class User extends AbstractEntity
 
     private bool $active = true;
 
+    /** The language the user reads the site and the Telegram messages in. */
+    private string $locale = 'en_GB';
+
     private bool $googleAuthenticatorEnabled = false;
 
     private ?string $googleAuthenticatorToken = null;
@@ -127,6 +130,16 @@ class User extends AbstractEntity
     public function getFullName(): ?string
     {
         return trim(implode(' ', [$this->firstName, $this->lastName])) ?: null;
+    }
+
+    public function getLocale(): string
+    {
+        return $this->locale;
+    }
+
+    public function changeLocale(string $locale): void
+    {
+        $this->locale = $locale;
     }
 
     public function rename(?string $firstName, ?string $lastName): void

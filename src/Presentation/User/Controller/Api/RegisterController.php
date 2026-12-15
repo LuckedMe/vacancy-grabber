@@ -42,6 +42,7 @@ final class RegisterController extends AbstractController
             lastName: $request->lastName,
             captchaToken: (string) $request->captchaToken,
             ip: $httpRequest->getClientIp(),
+            locale: $httpRequest->getLocale(),
         ));
 
         return $this->json(data: [], status: Response::HTTP_CREATED);

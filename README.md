@@ -168,6 +168,8 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 | `APP_ENV` | Symfony environment | `prod` |
 | `APP_SECRET` | Symfony secret (**secret**) | set your own |
 | `TIMEZONE` | time zone of the application and of the [cron jobs](#scheduled-jobs), a name such as `Europe/Kyiv` | `UTC`; `.env.prod.dist` has `Europe/Kyiv` |
+| `DEFAULT_LOCALE` | language used when the user's one can not be determined | `en_GB` |
+| `LOCALES` | the languages of the site and the Telegram messages, a JSON array | `["en_GB","uk_UA","ru_UA"]` |
 | `DEFAULT_URI` | public base URL, used in the links sent to Telegram | `https://vacancy-grabber.local/` |
 | `CORS_ALLOW_ORIGIN` | origins allowed to call the API | localhost only |
 | `DATABASE_URL` | MySQL connection (**secret**) | the dev database |

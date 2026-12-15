@@ -4,62 +4,92 @@ declare(strict_types=1);
 
 namespace App\Presentation\Shared\EventSubscriber;
 
-use App\Presentation\Shared\Service\Request\ApiRequestDetector;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use App\Application\Shared\Locale\SupportedLocales;
+use App\Infrastructure\Security\SecurityUser;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Translation\LocaleSwitcher;
 
-use function array_find;
 use function is_string;
 use function preg_match;
 
+/**
+ * Chooses the language of a request: the route's `_locale`, the signed-in user's saved one, the `locale` cookie
+ * of the language menu, the browser's Accept-Language, DEFAULT_LOCALE.
+ *
+ * The admin interface is not translated: it keeps the default, or the locale of its content switcher.
+ */
 readonly class LocaleSubscriber implements EventSubscriberInterface
 {
-    // a language with optional script and region: "en", "uk_UA", "zh_Hans_CN"
-    private const string LOCALE_PATTERN = '/^[a-z]{2,3}(_[a-z0-9]+)*$/i';
+    public const string COOKIE = 'locale';
 
     public function __construct(
-        #[Autowire(param: 'default_locale')]
-        private string $defaultLocale,
+        private SupportedLocales $supportedLocales,
         private LocaleSwitcher $localeSwitcher,
-        private ApiRequestDetector $apiRequestDetector,
+        private Security $security,
     ) {
     }
 
     public function onKernelRequest(RequestEvent $event): void
     {
         $request = $event->getRequest();
-        $locale  = $request->attributes->get('_locale');
+        $route   = $request->attributes->get('_locale');
+        $route   = is_string($route) ? $route : null;
 
-        // locale chosen with the admin global locale switcher, see sonata_translation.locale_switcher
-        // checked before Accept-Language: admin XHR requests count as API requests but must keep the admin's locale
-        if (!is_string($locale) && $request->hasPreviousSession()) {
-            $locale = $request->getSession()->get('_locale');
+        if ($this->isAdmin($request)) {
+            // locale chosen with the admin global locale switcher, see sonata_translation.locale_switcher
+            $session = $request->hasPreviousSession() ? $request->getSession()->get('_locale') : null;
+            $this->apply($request, $this->supportedLocales->resolve($route, is_string($session) ? $session : null));
+
+            return;
         }
 
-        if (!is_string($locale) && $this->apiRequestDetector->isApiRequest($request)) {
-            // the header is the client's free text, e.g. "*": the translator throws on anything but a locale name
-            $locale = array_find(
-                $request->getLanguages(),
-                static fn (string $language): bool => preg_match(self::LOCALE_PATTERN, $language) === 1,
-            );
+        $this->apply($request, $this->supportedLocales->resolve(
+            $route,
+            $request->cookies->getString(self::COOKIE),
+            ...$request->getLanguages(),
+        ));
+    }
+
+    /** After the firewall: the saved language of the signed-in user beats the browser's. */
+    public function onUserKnown(RequestEvent $event): void
+    {
+        $request = $event->getRequest();
+
+        if (!$event->isMainRequest() || $this->isAdmin($request) || is_string($request->attributes->get('_locale'))) {
+            return;
         }
 
-        if (!is_string($locale) || $locale === '') {
-            $locale = $this->defaultLocale;
-        }
+        $user = $this->security->getUser();
 
-        $this->localeSwitcher->setLocale($locale);
-        $request->setLocale($locale);
+        if ($user instanceof SecurityUser) {
+            $this->apply($request, $this->supportedLocales->resolve($user->getUser()->getLocale()));
+        }
     }
 
     public static function getSubscribedEvents(): array
     {
         return [
-            // must be registered before (i.e. with a higher priority than) the default Locale listener
-            KernelEvents::REQUEST => [['onKernelRequest', 20]],
+            KernelEvents::REQUEST => [
+                // must be registered before (i.e. with a higher priority than) the default Locale listener
+                ['onKernelRequest', 20],
+                // below the firewall (8)
+                ['onUserKnown', 7],
+            ],
         ];
+    }
+
+    private function apply(Request $request, string $locale): void
+    {
+        $this->localeSwitcher->setLocale($locale);
+        $request->setLocale($locale);
+    }
+
+    private function isAdmin(Request $request): bool
+    {
+        return preg_match('~^/(api/)?admin(/|$)~', $request->getPathInfo()) === 1;
     }
 }

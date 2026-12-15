@@ -18,6 +18,7 @@ final readonly class RegisterUserCommand
         public ?string $lastName,
         public string $captchaToken,
         public ?string $ip,
+        public ?string $locale = null,
     ) {
     }
 }

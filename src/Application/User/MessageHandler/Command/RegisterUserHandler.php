@@ -8,6 +8,7 @@ use App\Application\Exception\Validation\ValidationFailedException;
 use App\Application\Security\CaptchaVerifier;
 use App\Application\Shared\Bus\CommandHandlerInterface;
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\SupportedLocales;
 use App\Application\User\Message\Command\NotifyAdminsOfSignUpCommand;
 use App\Application\User\Message\Command\RegisterUserCommand;
 use App\Domain\User\Entity\User;
@@ -25,6 +26,7 @@ final readonly class RegisterUserHandler implements CommandHandlerInterface
         private UserRepository $userRepository,
         private PasswordHasher $passwordHasher,
         private MessageBus $messageBus,
+        private SupportedLocales $supportedLocales,
         #[Autowire(service: 'limiter.register')]
         private RateLimiterFactoryInterface $registerLimiter,
     ) {
@@ -47,6 +49,7 @@ final readonly class RegisterUserHandler implements CommandHandlerInterface
 
         $user = User::signUp($command->email, $command->firstName, $command->lastName);
         $user->changePassword($command->password, $this->passwordHasher);
+        $user->changeLocale($this->supportedLocales->resolve($command->locale));
         $this->userRepository->save($user);
 
         $this->messageBus->handleCommand(new NotifyAdminsOfSignUpCommand($command->email), dispatchAfterCurrentBus: true);

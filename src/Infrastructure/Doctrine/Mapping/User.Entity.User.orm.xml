@@ -38,6 +38,12 @@
             </options>
         </field>
 
+        <field name="locale" column="locale" type="string" length="10" nullable="false">
+            <options>
+                <option name="default">en_GB</option>
+            </options>
+        </field>
+
         <field name="googleAuthenticatorEnabled" column="is_google_authenticator_enabled" type="boolean"
                nullable="false">
             <options>
