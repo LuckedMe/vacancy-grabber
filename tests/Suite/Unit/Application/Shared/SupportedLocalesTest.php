@@ -34,6 +34,19 @@ final class SupportedLocalesTest extends Unit
         $this->assertSame('en_GB', $this->locales()->resolve());
     }
 
+    public function testSupportsTellsALanguageFromANonLanguage(): void
+    {
+        $locales = new SupportedLocales(['en_GB', 'uk_UA', 'ru_UA'], 'en_GB');
+
+        foreach (['uk_UA', 'uk-UA', 'uk-ua', 'ru', 'en_GB'] as $yes) {
+            $this->assertTrue($locales->supports($yes), $yes);
+        }
+
+        foreach ([null, '', '*', 'de_DE', '!', 'x'] as $no) {
+            $this->assertFalse($locales->supports($no), (string) $no);
+        }
+    }
+
     public function testANewUserHasTheDefaultLocale(): void
     {
         $this->assertSame('en_GB', User::register('me@example.com')->getLocale());

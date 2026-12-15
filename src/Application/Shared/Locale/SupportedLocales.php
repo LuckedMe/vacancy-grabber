@@ -56,6 +56,12 @@ final readonly class SupportedLocales
         return $this->defaultLocale;
     }
 
+    /** Whether the text names one of the languages (`uk_UA`, `uk-ua` and `uk` do; `de_DE` and `*` do not). */
+    public function supports(?string $candidate): bool
+    {
+        return $candidate !== null && $this->match(str_replace('-', '_', $candidate)) !== null;
+    }
+
     private function match(string $candidate): ?string
     {
         $language = static fn (string $locale): string => strtolower((string) strtok($locale, '_'));
