@@ -9,6 +9,7 @@ use App\Application\User\MessageHandler\Command\PostContactHandler;
 use Codeception\Test\Unit;
 use LuckedMe\CmsClientBundle\DTOFactory\Data\TokenDTOFactory;
 use LuckedMe\CmsClientBundle\Exception\CommunicationException;
+use LuckedMe\CmsClientBundle\Locale\ConfiguredLocaleProvider;
 use LuckedMe\CmsClientBundle\Service\AuthService;
 use LuckedMe\CmsClientBundle\Service\ContactsService;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -50,7 +51,7 @@ final class PostContactHandlerTest extends Unit
             'password',
             new TokenDTOFactory(),
         );
-        $handler = new PostContactHandler(new ContactsService($auth, new MockHttpClient($response, 'https://cms.test/')));
+        $handler = new PostContactHandler(new ContactsService($auth, new MockHttpClient($response, 'https://cms.test/'), new ConfiguredLocaleProvider('en_GB')));
 
         $handler(new PostContactCommand('Ann Lee', 'ann@example.com', 'Hello', 'ann_lee'));
     }

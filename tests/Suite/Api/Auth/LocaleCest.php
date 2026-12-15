@@ -11,6 +11,8 @@ use Codeception\Attribute\DataProvider;
 use Codeception\Example;
 use Codeception\Util\HttpCode;
 
+use function random_int;
+
 /**
  * Which language a request is answered in, seen through Symfony's own validator messages.
  */
@@ -19,6 +21,12 @@ class LocaleCest
     private const string ENGLISH   = 'This value is not a valid email address.';
     private const string UKRAINIAN = 'Значення адреси электронної пошти недопустиме.';
     private const string RUSSIAN   = 'Значение адреса электронной почты недопустимо.';
+
+    public function _before(ApiTester $I): void
+    {
+        // sign-ups and logins are limited per IP and the count outlives a test
+        $I->haveServerParameter('REMOTE_ADDR', '198.' . random_int(0, 255) . '.' . random_int(0, 255) . '.' . random_int(1, 254));
+    }
 
     #[DataProvider('guests')]
     public function guestIsAnsweredInTheBrowsersLanguage(ApiTester $I, Example $example): void

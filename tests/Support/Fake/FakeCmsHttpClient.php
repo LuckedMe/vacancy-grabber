@@ -7,15 +7,19 @@ namespace App\Tests\Support\Fake;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
+use function array_walk_recursive;
 use function json_encode;
 use function parse_url;
 use function preg_match;
 use function str_ends_with;
+use function strlen;
+use function substr;
 
 use const PHP_URL_PATH;
 
 /**
- * Answers the login, site and page requests of the CMS client.
+ * Answers the login, site and page requests of the CMS client. Titles asked for in another language than
+ * English end in its locale, as if the editors had translated them.
  */
 final class FakeCmsHttpClient extends MockHttpClient
 {
@@ -84,20 +88,39 @@ final class FakeCmsHttpClient extends MockHttpClient
     public function __construct()
     {
         parent::__construct(
-            static function (string $method, string $url): MockResponse {
+            static function (string $method, string $url, array $options): MockResponse {
+                $locale = substr((string) ($options['normalized_headers']['accept-language'][0] ?? ''), strlen('Accept-Language: '));
                 // the real base URIs from the config are kept, so only the end of the path is matched
                 $path = (string) parse_url($url, PHP_URL_PATH);
 
                 return match (true) {
                     str_ends_with($path, '/login')                    => self::json(['token' => 't', 'refresh_token' => 'r', 'refresh_token_expiration' => 2000000000]),
                     $method === 'POST'                                => self::json([], 201),
-                    (bool) preg_match('#/pages/([^/]+)$#', $path, $m) => isset(self::PAGES[$m[1]]) ? self::json(self::PAGES[$m[1]]) : self::notFound(),
-                    str_ends_with($path, '/')                         => self::json(['domain' => 'vacancy-grabber.test', 'title' => 'Vacancy Grabber', 'homepage' => 'home', 'main_navigation' => self::MAIN_NAVIGATION]),
+                    (bool) preg_match('#/pages/([^/]+)$#', $path, $m) => isset(self::PAGES[$m[1]]) ? self::json(self::translate(self::PAGES[$m[1]], $locale)) : self::notFound(),
+                    str_ends_with($path, '/')                         => self::json(['domain' => 'vacancy-grabber.test', 'title' => 'Vacancy Grabber', 'homepage' => 'home', 'main_navigation' => self::translate(self::MAIN_NAVIGATION, $locale)]),
                     default                                           => self::notFound(),
                 };
             },
             self::BASE_URI,
         );
+    }
+
+    /**
+     * @param array<mixed> $data
+     *
+     * @return array<mixed>
+     */
+    private static function translate(array $data, string $locale): array
+    {
+        if ($locale !== '' && $locale !== 'en_GB') {
+            array_walk_recursive($data, static function (mixed &$value, int|string $key) use ($locale): void {
+                if ($key === 'title') {
+                    $value .= "-{$locale}";
+                }
+            });
+        }
+
+        return $data;
     }
 
     private static function json(array $data, int $code = 200): MockResponse
