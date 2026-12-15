@@ -20,7 +20,7 @@
                         :loading="loading"
                         :autofocus="true"
                         clearable
-                        label="Title"
+                        :label="t('VACANCY.TITLE')"
                         type="text"
                     ></v-text-field>
                 </v-col>
@@ -33,7 +33,7 @@
                         :rules="formRules.externalId"
                         :loading="loading"
                         clearable
-                        label="External Id"
+                        :label="t('VACANCY.EXTERNAL_ID')"
                         type="text"
                     ></v-text-field>
                 </v-col>
@@ -46,7 +46,7 @@
                         :rules="formRules.description"
                         :loading="loading"
                         clearable
-                        label="Description"
+                        :label="t('VACANCY.DESCRIPTION')"
                         type="text"
                     ></v-textarea>
                 </v-col>
@@ -59,7 +59,7 @@
                         :rules="formRules.url"
                         :loading="loading"
                         clearable
-                        label="URL"
+                        :label="t('VACANCY.URL')"
                         type="text"
                     ></v-text-field>
                 </v-col>
@@ -72,7 +72,7 @@
                         :rules="formRules.salary"
                         :loading="loading"
                         clearable
-                        label="Salary"
+                        :label="t('VACANCY.SALARY')"
                         type="text"
                     ></v-text-field>
                 </v-col>
@@ -86,7 +86,7 @@
                         item-value="id"
                         item-title="name"
                         clearable
-                        label="Source"
+                        :label="t('VACANCY.SOURCE')"
                         autocomplete="off"
                     ></v-autocomplete>
                 </v-col>
@@ -100,7 +100,7 @@
                         item-value="id"
                         item-title="name"
                         clearable
-                        label="Company"
+                        :label="t('VACANCY.COMPANY')"
                         autocomplete="off"
                     ></v-autocomplete>
                 </v-col>
@@ -110,9 +110,9 @@
                         v-model="formData.status"
                         :rules="formRules.status"
                         :loading="loading"
-                        :items="itemsIsResumeStatusOptions"
+                        :items="statusOptions"
                         clearable
-                        label="Status"
+                        :label="t('VACANCY.STATUS_LABEL')"
                     ></v-select>
                 </v-col>
 
@@ -121,9 +121,9 @@
                         v-model="formData.viewed"
                         :rules="formRules.viewed"
                         :loading="loading"
-                        :items="itemsViewedFormOptions"
+                        :items="viewedOptions"
                         clearable
-                        label="Viewed"
+                        :label="t('VACANCY.VIEWED_LABEL')"
                     ></v-select>
                 </v-col>
 
@@ -135,7 +135,7 @@
                         :disabled="loading"
                         clearable
                         type="date"
-                        label="Resume Sent At"
+                        :label="t('VACANCY.RESUME_SENT_AT')"
                     ></v-text-field>
                 </v-col>
 
@@ -147,7 +147,7 @@
                         :disabled="loading"
                         clearable
                         type="date"
-                        label="Dead Line At"
+                        :label="t('VACANCY.DEADLINE_AT')"
                     ></v-text-field>
                 </v-col>
             </v-row>
@@ -156,6 +156,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
     import {useVacancyPageStore} from '../../store';
     import handleApiResponse, {
@@ -179,11 +180,14 @@
     import CompanySummaryCollection from '../../../../model/company/CompanySummaryCollection';
     import {scrollToFormFieldError} from '../../../../utils/ScrollUtils';
 
+    const {t} = useI18n();
     const vacancyPageStore = useVacancyPageStore();
     const sourcePageStore = useSourcePageStore();
     const companyPageStore = useCompanyPageStore();
     const emit = defineEmits(['form:done', 'form:unable-load']);
     const loading = ref(false);
+    const statusOptions = itemsIsResumeStatusOptions();
+    const viewedOptions = itemsViewedFormOptions();
 
     const props = defineProps({
         id: {type: String, required: false, default: null},

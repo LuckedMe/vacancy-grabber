@@ -21,7 +21,7 @@
                         :disabled="loading"
                         clearable
                         type="date"
-                        label="Noted At"
+                        :label="t('COMMON.NOTED_AT')"
                     ></v-text-field>
                 </v-col>
             </v-row>
@@ -34,7 +34,7 @@
                         :loading="loading"
                         :autofocus="true"
                         clearable
-                        label="Note"
+                        :label="t('COMMON.NOTE')"
                         type="text"
                     ></v-textarea>
                 </v-col>
@@ -44,6 +44,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
     import {useVacancyPageStore} from '../../store';
     import handleApiResponse, {clearFormErrors, normalizeFormToRequest, processApiResponse} from '../../../../module/HandleApiResponse';
@@ -54,6 +55,7 @@
     import VacancyNote from '../../../../model/vacancy/VacancyNote';
     import VacancyNoteFactory from '../../../../model-factory/vacancy/VacancyNoteFactory';
 
+    const {t} = useI18n();
     const vacancyPageStore = useVacancyPageStore();
     const emit = defineEmits(['form:done', 'form:unable-load']);
     const loading = ref(false);

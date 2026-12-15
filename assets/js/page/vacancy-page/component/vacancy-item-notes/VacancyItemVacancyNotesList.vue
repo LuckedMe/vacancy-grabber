@@ -31,14 +31,14 @@
                         :loading="loading"
                         :clearable="false"
                         :autofocus="true"
-                        label="Note"
+                        :label="t('COMMON.NOTE')"
                         type="text"
                     ></v-textarea>
 
                     <v-card-actions>
                         <v-btn
                             color="error"
-                            text="Cancel"
+                            :text="t('COMMON.CANCEL')"
                             @click="cancel; entry.edit=false;"
                         ></v-btn>
                         <v-spacer></v-spacer>
@@ -46,7 +46,7 @@
                         <v-btn
                             color="primary"
                             :disabled="isPristine"
-                            text="Ok"
+                            :text="t('COMMON.OK')"
                             @click="onClickSaveNote(entry, proxyModel.value)"
                         ></v-btn>
                     </v-card-actions>
@@ -61,7 +61,7 @@
         <template #item.actions="{ item: entry, index }">
             <v-card-actions>
                 <v-btn
-                    text="Edit"
+                    :text="t('COMMON.EDIT')"
                     color="primary"
                     :disabled="entry.edit"
                     :prepend-icon="mdiPencil"
@@ -70,7 +70,7 @@
 
                 <v-btn
                     class="ml-3"
-                    text="Delete"
+                    :text="t('COMMON.DELETE')"
                     color="error"
                     :prepend-icon="mdiDelete"
                     @click.prevent="handleConfirmDelete(entry)"
@@ -81,6 +81,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref, watch} from 'vue';
     import {useDisplay} from 'vuetify';
     import VacancyInfo from '../../../../model/vacancy/VacancyInfo';
@@ -105,6 +106,7 @@
     import {useNotePageStore} from '../../../note-page/store';
     import AppHtml from '../../../../component/general/AppHtml.vue';
 
+    const {t} = useI18n();
     const props = defineProps({
         item: {
             type: VacancyInfo,
@@ -172,23 +174,23 @@
     const cellProps = ({column}: { column: { key: string | null } }) => ({class: `note-cell-${column.key}`});
 
     const headers = computed(() => [
-        {title: 'Noted At', key: 'notedAt', sortable: true, width: '150px'},
-        {title: 'Note', key: 'description', sortable: false},
+        {title: t('COMMON.NOTED_AT'), key: 'notedAt', sortable: true, width: '150px'},
+        {title: t('COMMON.NOTE'), key: 'description', sortable: false},
 
-        {title: 'Actions', key: 'actions', sortable: false, width: '150px'},
+        {title: t('COMMON.ACTIONS'), key: 'actions', sortable: false, width: '150px'},
     ]);
 
     const handleConfirmDelete = async (item: VacancyNote) => {
-        if (window.confirm('Do you really want to delete the note?')) {
+        if (window.confirm(t('NOTE.DELETE_CONFIRM'))) {
             clearFormErrors(errors.value);
             const result = await handleApiResponse(vacancyPageStore.deleteNote(props.item?.id as string, item.id), errors.value);
 
             if (!result || errors.value.message) {
-                flashStore.addError({text: errors.value.message ?? 'Unable to delete vacancy note '});
+                flashStore.addError({text: errors.value.message ?? t('VACANCY_NOTE.DELETE_FAILED')});
                 return;
             }
 
-            flashStore.addSuccess({text: 'Vacancy note was successfully deleted'});
+            flashStore.addSuccess({text: t('VACANCY_NOTE.DELETED')});
             await loadNoteCollection();
             emit('deleted');
         }
@@ -200,11 +202,11 @@
         const result = await handleApiResponse(vacancyPageStore.patchNote(props.item?.id as string, item.id as string, data), errors.value);
 
         if (!result || errors.value.message) {
-            flashStore.addError({text: errors.value.message ?? 'Unable to update vacancy note '});
+            flashStore.addError({text: errors.value.message ?? t('VACANCY_NOTE.UPDATE_FAILED')});
             return;
         }
 
-        flashStore.addSuccess({text: 'Vacancy note was successfully updated'});
+        flashStore.addSuccess({text: t('VACANCY_NOTE.UPDATED')});
         item.edit = false;
         await loadNoteCollection();
     };

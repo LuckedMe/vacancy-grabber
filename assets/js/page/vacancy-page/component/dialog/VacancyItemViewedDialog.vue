@@ -3,19 +3,20 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        :title="(item?.viewed ? 'Mark as Viewed' : 'Mark as Not-Viewed') + ': ' + item?.title"
+        :title="(item?.viewed ? t('VACANCY.MARK_VIEWED_TITLE') : t('VACANCY.MARK_NOT_VIEWED_TITLE')) + ': ' + item?.title"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
         @keyup.enter="onConfirmed"
     >
         <template #text>
-            Are you sure you want to mark the vacancy as {{ item?.viewed ? '"none viewed"' : '"viewed"' }}?
+            {{ item?.viewed ? t('VACANCY.MARK_NOT_VIEWED_ASK') : t('VACANCY.MARK_VIEWED_ASK') }}
         </template>
     </app-confirm-dialog>
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {useVacancyPageStore} from '../../store';
     import AppConfirmDialog from '../../../../component/general/app-dialog/AppConfirmDialog.vue';
     import VacancyInfo from '../../../../model/vacancy/VacancyInfo';
@@ -31,6 +32,7 @@
     });
 
     const flashStore = useFlashStore();
+    const {t} = useI18n();
     const vacancyPageStore = useVacancyPageStore();
     const emit = defineEmits(['confirmed', 'canceled']);
     const dialog = defineModel('dialog', { type: Boolean, default: false });
@@ -42,12 +44,12 @@
         const result = await handleApiResponse(vacancyPageStore.patch(props.item?.id as string, data), errors);
 
         if (!result || errors.message) {
-            flashStore.addError({text: errors.message ?? 'Unable to update the vacancy'});
+            flashStore.addError({text: errors.message ?? t('VACANCY.UPDATE_FAILED')});
             emit('canceled');
             return;
         }
 
-        const message = viewed ? 'Vacancy was successfully marked as "viewed"' : 'Vacancy was successfully marked as "none viewed"';
+        const message = viewed ? t('VACANCY.MARKED_VIEWED') : t('VACANCY.MARKED_NOT_VIEWED');
         flashStore.addSuccess({text: message});
         emit('confirmed');
     };

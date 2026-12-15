@@ -43,18 +43,18 @@
                 <span v-if="entry.companyName">
                     <strong><a :href="'/vacancies?company=' + entry.companyId">{{ entry.companyName }}</a></strong>
                 </span>
-                <span v-else>No Company</span>
+                <span v-else>{{ t('VACANCY.NO_COMPANY') }}</span>
 
                 <span v-if="entry.sourceName">
                     ({{ entry.sourceName }})
                 </span>
 
                 <span v-if="entry.externalId">
-                    externalId: <strong>{{ entry.externalId }}</strong>
+                    {{ t('VACANCY.EXTERNAL_ID_LABEL') }} <strong>{{ entry.externalId }}</strong>
                 </span>
 
                 <span v-if="entry.salary">
-                    salary: <strong>{{ entry.salary }}</strong>
+                    {{ t('VACANCY.SALARY_LABEL') }} <strong>{{ entry.salary }}</strong>
                 </span>
             </div>
 
@@ -71,7 +71,7 @@
 
             <v-card-actions :class="['mb-5', {'flex-wrap': stacked}]" style="position: relative; left: -10px;">
                 <v-btn
-                    text="Add Details"
+                    :text="t('VACANCY.ADD_DETAILS')"
                     :prepend-icon="mdiNotePlus"
                     variant="tonal"
                     color="primary"
@@ -80,7 +80,7 @@
                 </v-btn>
 
                 <v-btn
-                    text="Add Vacancy Note "
+                    :text="t('VACANCY.ADD_VACANCY_NOTE')"
                     :prepend-icon="mdiNotePlus"
                     variant="tonal"
                     color="primary"
@@ -90,7 +90,7 @@
 
                 <v-btn
                     v-if="entry.companyId"
-                    text="Add Company Note"
+                    :text="t('VACANCY.ADD_COMPANY_NOTE')"
                     :prepend-icon="mdiNotePlus"
                     variant="tonal"
                     color="primary"
@@ -99,7 +99,7 @@
                 </v-btn>
 
                 <v-btn
-                    :text="'Latest Notes: ' + ((entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0))"
+                    :text="t('VACANCY.LATEST_NOTES', {count: (entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0)})"
                     :disabled="entry.notesCount == 0 && entry.companyNotesCount == 0"
                     :prepend-icon="isExpanded(entry) ? mdiChevronUp : mdiChevronDown"
                     variant="tonal"
@@ -109,7 +109,7 @@
                 </v-btn>
 
                 <v-btn
-                    :text="'Notes: ' + ((entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0))"
+                    :text="t('VACANCY.NOTES', {count: (entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0)})"
                     :disabled="entry.notesCount == 0 && entry.companyNotesCount == 0"
                     :prepend-icon="mdiViewList"
                     variant="tonal"
@@ -119,7 +119,7 @@
                 </v-btn>
 
                 <v-btn
-                    :text="`Status: ` + entry.status "
+                    :text="t('VACANCY.STATUS_BUTTON', {status: statusText(entry.status)})"
                     :prepend-icon="mdiFormSelect"
                     variant="tonal"
                     color="primary"
@@ -128,7 +128,7 @@
                 </v-btn>
 
                 <v-btn
-                    text="Edit"
+                    :text="t('COMMON.EDIT')"
                     color="primary"
                     variant="tonal"
                     :prepend-icon="mdiPencil"
@@ -136,7 +136,7 @@
                 ></v-btn>
 
                 <v-btn
-                    text="Delete"
+                    :text="t('COMMON.DELETE')"
                     color="error"
                     variant="tonal"
                     :prepend-icon="mdiDelete"
@@ -163,19 +163,19 @@
                 prepend-icon="$success"
                 @click="handleDialogActivator('resumeSent', entry)"
             >
-                SentAt: {{ formatDateTime(entry.resumeSentAt) }}
+                {{ t('VACANCY.SENT_AT', {date: formatDateTime(entry.resumeSentAt)}) }}
             </v-btn>
 
             <div v-if="entry.resumeSentAt">
-                <strong v-if="daysSince(entry.resumeSentAt) === 0">Sent: Today</strong>
-                <strong v-else-if="daysSince(entry.resumeSentAt) === 1">Sent: Yesterday</strong>
-                <strong v-else>Sent: {{ daysSince(entry.resumeSentAt) }} days ago</strong>
+                <strong v-if="daysSince(entry.resumeSentAt) === 0">{{ t('VACANCY.SENT_TODAY') }}</strong>
+                <strong v-else-if="daysSince(entry.resumeSentAt) === 1">{{ t('VACANCY.SENT_YESTERDAY') }}</strong>
+                <strong v-else>{{ t('VACANCY.SENT_DAYS_AGO', daysSince(entry.resumeSentAt)) }}</strong>
             </div>
 
             <div v-if="entry.deadLineAt">
-                <strong v-if="daysUntil(entry.deadLineAt) === 0">Dead Line: Today</strong>
-                <strong v-else-if="daysUntil(entry.deadLineAt) === 1">Dead Line: Tomorrow</strong>
-                <strong v-else>Dead Line: {{ daysUntil(entry.deadLineAt) }} days</strong>
+                <strong v-if="daysUntil(entry.deadLineAt) === 0">{{ t('VACANCY.DEADLINE_TODAY') }}</strong>
+                <strong v-else-if="daysUntil(entry.deadLineAt) === 1">{{ t('VACANCY.DEADLINE_TOMORROW') }}</strong>
+                <strong v-else>{{ t('VACANCY.DEADLINE_DAYS', daysUntil(entry.deadLineAt)) }}</strong>
             </div>
         </template>
 
@@ -188,7 +188,7 @@
                 <td :colspan="3" class="py-3">
                     <template v-if="entry.companyNotesCount">
                         <h3 class="mb-2">
-                            Company Notes: {{ entry.companyNotesCount }}
+                            {{ t('VACANCY.COMPANY_NOTES_COUNT', {count: entry.companyNotesCount}) }}
                         </h3>
                         <company-notes-list
                             :key="entry.companyNotesCount"
@@ -199,7 +199,7 @@
 
                     <template v-if="entry.notesCount">
                         <h3 class="mb-2">
-                            Vacancy Notes: {{ entry.notesCount }}
+                            {{ t('VACANCY.VACANCY_NOTES_COUNT', {count: entry.notesCount}) }}
                         </h3>
                         <vacancy-item-vacancy-notes-list
                             :key="entry.notesCount"
@@ -295,6 +295,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, ref, watch} from 'vue';
     import {useDisplay} from 'vuetify';
     import {useVacancyPageStore} from '../store';
@@ -339,9 +340,16 @@
     const vacancyPageStore = useVacancyPageStore();
     const loading = computed(() => vacancyPageStore.loading);
 
+    const statusText = (status: string | null): string => ({
+        'pending': t('VACANCY.STATUS_VALUE.PENDING'),
+        'in-progress': t('VACANCY.STATUS_VALUE.IN_PROGRESS'),
+        'done': t('VACANCY.STATUS_VALUE.DONE'),
+    } as Record<string, string>)[status ?? ''] ?? status ?? '';
+
     // whole calendar days between a date and today
     const daysSince = (date: dayjs.ConfigType): number => dayjs().startOf('day').diff(dayjs(date).startOf('day'), 'day');
     const daysUntil = (date: dayjs.ConfigType): number => -daysSince(date);
+    const {t} = useI18n();
     const flashStore = useFlashStore();
 
     // the full table needs about 1220px: below that every vacancy is shown as a stacked block
@@ -350,9 +358,9 @@
     const cellProps = ({column}: { column: { key: string | null } }) => ({class: ['align-top', `vacancy-cell-${column.key}`]});
 
     const headers = computed(() => [
-        {title: 'Vacancy Description', key: 'description', sortable: vacancyPageStore.hasSortBy('description')},
-        {title: 'Resume Sent At', key: 'resume_sent_at', sortable: vacancyPageStore.hasSortBy('resume_sent_at'), width: '100px'},
-        {title: 'Created At', key: 'created_at', sortable: vacancyPageStore.hasSortBy('created_at'), width: '150px'},
+        {title: t('VACANCY.COLUMN_DESCRIPTION'), key: 'description', sortable: vacancyPageStore.hasSortBy('description')},
+        {title: t('VACANCY.RESUME_SENT_AT'), key: 'resume_sent_at', sortable: vacancyPageStore.hasSortBy('resume_sent_at'), width: '100px'},
+        {title: t('COMMON.CREATED_AT'), key: 'created_at', sortable: vacancyPageStore.hasSortBy('created_at'), width: '150px'},
     ]);
 
     const item = ref(null as VacancyInfo | null);

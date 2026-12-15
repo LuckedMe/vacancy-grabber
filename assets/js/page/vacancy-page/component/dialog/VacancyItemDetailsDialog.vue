@@ -4,7 +4,7 @@
         v-model:dialog="dialog"
         form
         leave-open
-        title="Add Details"
+        :title="t('VACANCY.DETAILS_TITLE')"
         :btn-confirm-active="btnConfirmActive"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {ref, useTemplateRef} from 'vue';
     import AppConfirmDialog from '../../../../component/general/app-dialog/AppConfirmDialog.vue';
     import VacancyInfo from '../../../../model/vacancy/VacancyInfo';
@@ -35,6 +36,7 @@
         },
     });
 
+    const {t} = useI18n();
     const flashStore = useFlashStore();
     const emit = defineEmits(['confirmed', 'canceled']);
     const dialog = defineModel('dialog', { type: Boolean, default: false });
@@ -47,7 +49,7 @@
     };
 
     const onFormDone = () => {
-        flashStore.addSuccess({text:'Vacancy was successfully updated'});
+        flashStore.addSuccess({text: t('VACANCY.UPDATED')});
         emit('confirmed');
     };
 

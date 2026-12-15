@@ -14,7 +14,7 @@
         >
             <v-row>
                 <v-col cols="12" sm="6">
-                    Viewed:
+                    {{ t('VACANCY.VIEWED_COLON') }}
                     <v-switch
                         v-model="formData.viewed"
                         :rules="formRules.viewed"
@@ -35,7 +35,7 @@
                         :disabled="loading"
                         clearable
                         type="date"
-                        label="Dead Line At"
+                        :label="t('VACANCY.DEADLINE_AT')"
                         @update:modelValue="onDeadLineAtUpdated"
                     ></v-text-field>
                 </v-col>
@@ -47,9 +47,9 @@
                         v-model="formData.status"
                         :rules="formRules.status"
                         :loading="loading"
-                        :items="itemsIsResumeStatusOptions"
+                        :items="statusOptions"
                         clearable
-                        label="Status"
+                        :label="t('VACANCY.STATUS_LABEL')"
                         @update:modelValue="onStatusUpdated"
                     ></v-select>
                 </v-col>
@@ -62,7 +62,7 @@
                         :disabled="loading"
                         clearable
                         type="date"
-                        label="Resume Sent At"
+                        :label="t('VACANCY.RESUME_SENT_AT')"
                         @update:modelValue="onResumeSentAtUpdated"
                     ></v-text-field>
                     <!-- <a @click.prevent="onResumeSentAtToday" href="javascript:void(0)">Today</a>-->
@@ -78,7 +78,7 @@
                         :disabled="loading"
                         clearable
                         type="date"
-                        label="Noted At"
+                        :label="t('COMMON.NOTED_AT')"
                         @update:modelValue="onNotedAtUpdated"
                     ></v-text-field>
                 </v-col>
@@ -102,7 +102,7 @@
                         :rules="formRules.note"
                         :loading="loading"
                         clearable
-                        label="Note"
+                        :label="t('COMMON.NOTE')"
                         type="text"
                         @update:modelValue="onNoteUpdated"
                     ></v-textarea>
@@ -113,6 +113,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
     import {useVacancyPageStore} from '../../store';
     import handleApiResponse, {
@@ -129,9 +130,11 @@
     import {mdiCheck, mdiClose} from '@mdi/js';
     import dayjs from 'dayjs';
 
+    const {t} = useI18n();
     const vacancyPageStore = useVacancyPageStore();
     const emit = defineEmits(['form:done', 'form:unable-load']);
     const loading = ref(false);
+    const statusOptions = itemsIsResumeStatusOptions();
 
     const props = defineProps({
         id: {type: String, required: true},
@@ -168,10 +171,10 @@
     }));
 
     const noteTemplates = computed(() => [
-        {key: 'DOU', title: 'Submitted an application on the DOU website'},
-        {key: 'Djinni', title: 'Submitted an application on the Djinni website'},
-        {key: 'no-feedback', title: 'No Feedback'},
-        {key: 'inactive-vacancy', title: 'This vacancy is no longer active'},
+        {key: 'DOU', title: t('VACANCY.NOTE_TEMPLATE.DOU')},
+        {key: 'Djinni', title: t('VACANCY.NOTE_TEMPLATE.DJINNI')},
+        {key: 'no-feedback', title: t('VACANCY.NOTE_TEMPLATE.NO_FEEDBACK')},
+        {key: 'inactive-vacancy', title: t('VACANCY.NOTE_TEMPLATE.INACTIVE')},
     ]);
 
     onMounted(async () => {

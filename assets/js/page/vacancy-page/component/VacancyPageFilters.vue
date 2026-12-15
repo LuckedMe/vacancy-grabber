@@ -11,7 +11,7 @@
     >
         <template #actions>
             <v-btn
-                text="Create"
+                :text="t('COMMON.CREATE')"
                 :loading="vacancyPageStore.loading"
                 :disabled="vacancyPageStore.loading"
                 color="primary"
@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref} from 'vue';
     import {processApiResponse} from '../../../module/HandleApiResponse';
     import ErrorValidation from '../../../model/transport-response/ErrorValidation';
@@ -41,6 +42,7 @@
     import ListFilters from '../../../component/general/list-filters/ListFilters.vue';
     import {useVacancyPageStore} from '../store';
 
+    const {t} = useI18n();
     const vacancyPageStore = useVacancyPageStore();
     const emit = defineEmits(['filters:submit', 'filters:update', 'filters:reset', 'create:button']);
 
@@ -64,35 +66,35 @@
     // one list for the panel and for the chips; a field without options is a date
     const groups = computed(() => [
         {
-            title: 'Vacancy',
+            title: t('FILTER.GROUP.VACANCY'),
             fields: [
-                {key: 'status', label: 'Status', chip: 'Status', items: itemsIsResumeStatusOptions},
-                {key: 'source', label: 'Source', chip: 'Source', items: toFilterOptions(sourceSummaryItems.value)},
-                {key: 'company', label: 'Company', chip: 'Company', items: toFilterOptions(companySummaryItems.value)},
-                {key: 'viewed', label: 'Is Viewed?', chip: 'Is viewed', items: itemsViewedFiltersOptions},
+                {key: 'status', label: t('VACANCY.STATUS_LABEL'), chip: t('VACANCY.STATUS_LABEL'), items: itemsIsResumeStatusOptions()},
+                {key: 'source', label: t('VACANCY.SOURCE'), chip: t('VACANCY.SOURCE'), items: toFilterOptions(sourceSummaryItems.value)},
+                {key: 'company', label: t('VACANCY.COMPANY'), chip: t('VACANCY.COMPANY'), items: toFilterOptions(companySummaryItems.value)},
+                {key: 'viewed', label: t('FILTER.IS_VIEWED'), chip: t('FILTER.IS_VIEWED_CHIP'), items: itemsViewedFiltersOptions()},
             ],
         },
         {
-            title: 'Created',
+            title: t('FILTER.GROUP.CREATED'),
             fields: [
-                {key: 'startDay', label: 'From', chip: 'Created from'},
-                {key: 'endDay', label: 'To', chip: 'Created to'},
+                {key: 'startDay', label: t('FILTER.FROM'), chip: t('FILTER.CREATED_FROM')},
+                {key: 'endDay', label: t('FILTER.TO'), chip: t('FILTER.CREATED_TO')},
             ],
         },
         {
-            title: 'Resume',
+            title: t('FILTER.GROUP.RESUME'),
             fields: [
-                {key: 'isResumeSent', label: 'Is Resume Sent?', chip: 'Resume sent', items: itemsIsResumeSentOptions},
-                {key: 'resumeSentStartDay', label: 'Sent From', chip: 'Sent from'},
-                {key: 'resumeSentEndDay', label: 'Sent To', chip: 'Sent to'},
+                {key: 'isResumeSent', label: t('FILTER.IS_RESUME_SENT'), chip: t('FILTER.IS_RESUME_SENT_CHIP'), items: itemsIsResumeSentOptions()},
+                {key: 'resumeSentStartDay', label: t('FILTER.SENT_FROM'), chip: t('FILTER.SENT_FROM_CHIP')},
+                {key: 'resumeSentEndDay', label: t('FILTER.SENT_TO'), chip: t('FILTER.SENT_TO_CHIP')},
             ],
         },
         {
-            title: 'Deadline',
+            title: t('FILTER.GROUP.DEADLINE'),
             fields: [
-                {key: 'isDeadLine', label: 'Is Dead Line?', chip: 'Dead line', items: itemsIsDeadLineOptions},
-                {key: 'deadLineStartDay', label: 'From', chip: 'Dead line from'},
-                {key: 'deadLineEndDay', label: 'To', chip: 'Dead line to'},
+                {key: 'isDeadLine', label: t('FILTER.IS_DEADLINE'), chip: t('FILTER.IS_DEADLINE_CHIP'), items: itemsIsDeadLineOptions()},
+                {key: 'deadLineStartDay', label: t('FILTER.FROM'), chip: t('FILTER.DEADLINE_FROM')},
+                {key: 'deadLineEndDay', label: t('FILTER.TO'), chip: t('FILTER.DEADLINE_TO')},
             ],
         },
     ]);

@@ -20,7 +20,7 @@
                         :loading="loading"
                         :autofocus="true"
                         clearable
-                        label="Resume Sent At"
+                        :label="t('VACANCY.RESUME_SENT_AT')"
                         type="date"
                     ></v-text-field>
                 </v-col>
@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
     import {useVacancyPageStore} from '../../store';
     import handleApiResponse, {clearFormErrors, processApiResponse} from '../../../../module/HandleApiResponse';
@@ -39,6 +40,7 @@
     import {formatDateUrl} from '../../../../utils/DateUtils';
     import dayjs from 'dayjs';
 
+    const {t} = useI18n();
     const vacancyPageStore = useVacancyPageStore();
     const emit = defineEmits(['form:done', 'form:unable-load']);
     const loading = ref(false);

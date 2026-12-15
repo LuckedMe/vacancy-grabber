@@ -19,10 +19,10 @@
                         :rules="formRules.status"
                         :loading="loading"
                         :disabled="loading"
-                        :items="itemsIsResumeStatusOptions"
+                        :items="statusOptions"
                         clearable
-                        label="Status"
-                        placeholder="All"
+                        :label="t('VACANCY.STATUS_LABEL')"
+                        :placeholder="t('LIST.ALL')"
                     ></v-autocomplete>
                 </v-col>
             </v-row>
@@ -31,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
     import {useVacancyPageStore} from '../../store';
     import handleApiResponse, {clearFormErrors, processApiResponse} from '../../../../module/HandleApiResponse';
@@ -39,9 +40,11 @@
     import VacancyDetails from '../../../../model/vacancy/VacancyDetails';
     import {itemsIsResumeStatusOptions} from '../types/itemsIsResumeStatusOptions';
 
+    const {t} = useI18n();
     const vacancyPageStore = useVacancyPageStore();
     const emit = defineEmits(['form:done', 'form:unable-load']);
     const loading = ref(false);
+    const statusOptions = itemsIsResumeStatusOptions();
 
     const props = defineProps({
         id: {type: String, required: true},
