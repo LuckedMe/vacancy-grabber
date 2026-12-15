@@ -10,6 +10,7 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Counts every request to the contact form API per IP, also those that later fail the CAPTCHA or validation.
@@ -22,6 +23,7 @@ readonly class ContactUsRequestLimiterSubscriber implements EventSubscriberInter
 
     public function __construct(
         private RateLimiterFactoryInterface $contactUsRequestLimiter,
+        private TranslatorInterface $translator,
     ) {
     }
 
@@ -36,7 +38,7 @@ readonly class ContactUsRequestLimiterSubscriber implements EventSubscriberInter
         $limit = $this->contactUsRequestLimiter->create($request->getClientIp() ?? 'unknown')->consume();
 
         if (!$limit->isAccepted()) {
-            throw new TooManyRequestsHttpException(TooManyRequestsMessage::retryAfter($limit), TooManyRequestsMessage::for('messages', $limit));
+            throw new TooManyRequestsHttpException(TooManyRequestsMessage::retryAfter($limit), TooManyRequestsMessage::for($this->translator, 'MESSAGES', $limit));
         }
     }
 

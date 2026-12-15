@@ -48,7 +48,7 @@ final readonly class SendPasswordResetLinkHandler implements CommandHandlerInter
         $this->userRepository->save($user);
 
         $link = rtrim($this->defaultUri, '/') . '/auth/reset-password#' . $token;
-        $text = $this->translator->trans(id: 'PASSWORD_RESET', parameters: ['%link%' => $link], domain: 'telegram');
+        $text = $this->translator->trans(id: 'PASSWORD_RESET', parameters: ['%link%' => $link], domain: 'telegram', locale: $user->getLocale());
 
         try {
             $this->telegramSender->send((string) $user->getTelegramChatId(), $text);

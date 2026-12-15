@@ -48,18 +48,7 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
             $this->fail('CONTACT.TOO_MANY');
         }
 
-        $text = $this->translator->trans(
-            id: 'CONTACT_US.MESSAGE',
-            parameters: [
-                '%name%'     => $command->name,
-                '%email%'    => $command->email,
-                '%telegram%' => $this->telegramLine($command->telegramUsername),
-                '%message%'  => $command->message,
-            ],
-            domain: 'telegram',
-        );
-
-        if (!$this->send($text)) {
+        if (!$this->send($command)) {
             $this->fail('CONTACT.NOT_SENT');
         }
 
@@ -72,7 +61,7 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
     /**
      * "@name" is clickable in Telegram, whatever form it was typed in.
      */
-    private function telegramLine(?string $username): string
+    private function telegramLine(?string $username, string $locale): string
     {
         if ($username === null) {
             return '';
@@ -80,13 +69,13 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
 
         $username = (string) preg_replace('~^(@|(https?://)?t\.me/)~i', '', $username);
 
-        return $this->translator->trans(id: 'CONTACT_US.TELEGRAM_LINE', parameters: ['%username%' => $username], domain: 'telegram');
+        return $this->translator->trans(id: 'CONTACT_US.TELEGRAM_LINE', parameters: ['%username%' => $username], domain: 'telegram', locale: $locale);
     }
 
     /**
      * @return bool whether at least one admin or supervisor got the message
      */
-    private function send(string $text): bool
+    private function send(SendContactMessageCommand $command): bool
     {
         if (!$this->telegramSender->isEnabled()) {
             $this->logger->warning('A contact message was not sent: the Telegram bot is not configured');
@@ -97,6 +86,19 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
         $delivered = false;
 
         foreach ($this->userRepository->findAllAdminsWithTelegramChat() as $admin) {
+            $locale = $admin->getLocale();
+            $text   = $this->translator->trans(
+                id: 'CONTACT_US.MESSAGE',
+                parameters: [
+                    '%name%'     => $command->name,
+                    '%email%'    => $command->email,
+                    '%telegram%' => $this->telegramLine($command->telegramUsername, $locale),
+                    '%message%'  => $command->message,
+                ],
+                domain: 'telegram',
+                locale: $locale,
+            );
+
             try {
                 $this->telegramSender->send((string) $admin->getTelegramChatId(), $text);
                 $delivered = true;

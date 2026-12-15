@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Presentation\User\Telegram;
 
+use App\Application\Shared\Locale\SupportedLocales;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
 use Luzrain\TelegramBotApi\Event;
@@ -31,17 +32,19 @@ final class ContactCommandController extends TelegramCommand
         private readonly UserRepository $userRepository,
         private readonly StartCommandController $startCommand,
         private readonly TranslatorInterface $translator,
+        private readonly SupportedLocales $supportedLocales,
     ) {
     }
 
     #[OnCommand(command: '/contact', description: 'COMMAND.CONTACT', publish: true)]
     public function request(Type\Message $message): Method
     {
+        $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
+        $this->speak($user);
+
         if ($message->chat->type !== 'private') {
             return $this->reply($this->text('CONTACT.PRIVATE_CHAT_ONLY'));
         }
-
-        $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
 
         if ($user === null) {
             return $this->reply($this->text('COMMON.NOT_LINKED'));
@@ -73,12 +76,13 @@ final class ContactCommandController extends TelegramCommand
             return $this->continue();
         }
 
+        $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
+        $this->speak($user);
+
         // only the user's own contact is accepted, not a forwarded one
         if ($contact->userId === null || $contact->userId !== $message->from?->id) {
             return $this->reply($this->text('CONTACT.NOT_OWN_NUMBER'), replyMarkup: new Type\ReplyKeyboardRemove());
         }
-
-        $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
 
         if ($user === null) {
             return $this->reply($this->text('COMMON.NOT_LINKED'), replyMarkup: new Type\ReplyKeyboardRemove());

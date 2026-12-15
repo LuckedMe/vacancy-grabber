@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\User\Telegram;
 
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\SupportedLocales;
 use App\Application\User\Message\Command\LinkTelegramChatCommand;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
@@ -51,6 +52,7 @@ final class StartCommandController extends TelegramCommand
         private readonly BotApi $botApi,
         private readonly MessageBus $messageBus,
         private readonly TranslatorInterface $translator,
+        private readonly SupportedLocales $supportedLocales,
     ) {
     }
 
@@ -58,16 +60,23 @@ final class StartCommandController extends TelegramCommand
     public function __invoke(Type\Message $message, string $code = ''): Method
     {
         $chatId = (string) $message->chat->id;
-        $text   = $this->text('COMMON.MENU');
+        $linked = null;
 
         // a group must not receive the notifications of one person
         if ($code !== '' && $message->chat->type === 'private') {
-            $text = $this->messageBus->handleCommand(new LinkTelegramChatCommand($code, $chatId))
-                ? $this->text('START.CONNECTED') . "\n\n" . $text
-                : $this->text('START.LINK_EXPIRED');
+            $linked = $this->messageBus->handleCommand(new LinkTelegramChatCommand($code, $chatId));
         }
 
         $user = $this->userRepository->findOneByTelegramChatId($chatId);
+        $this->speak($user);
+
+        $text = $this->text('COMMON.MENU');
+
+        if ($linked !== null) {
+            $text = $linked
+                ? $this->text('START.CONNECTED') . "\n\n" . $text
+                : $this->text('START.LINK_EXPIRED');
+        }
 
         if ($code === '' && $user === null) {
             $text = $this->text('START.HOW_TO_CONNECT') . "\n\n" . $text;
@@ -82,6 +91,8 @@ final class StartCommandController extends TelegramCommand
      */
     public function buildKeyboard(?User $user): Type\ReplyKeyboardMarkup
     {
+        $this->speak($user);
+
         $buttonStart   = new Type\KeyboardButton(text: $this->text(self::BUTTON_START));
         $buttonStatus  = new Type\KeyboardButton(text: $this->text(self::BUTTON_STATUS));
         $buttonCancel  = new Type\KeyboardButton(text: $this->text(self::BUTTON_CANCEL));
@@ -130,7 +141,7 @@ final class StartCommandController extends TelegramCommand
     public function pressed(Type\Message $message): Method|EventCallbackReturn
     {
         // the key of the pressed button, recognised by its label
-        $button = array_find(self::BUTTONS, fn (string $key): bool => $this->text($key) === $message->text);
+        $button = array_find(self::BUTTONS, fn (string $key): bool => $this->isButton($key, $message->text));
 
         if ($button === null) {
             return $this->continue();
@@ -141,6 +152,7 @@ final class StartCommandController extends TelegramCommand
 
         $chatId = (string) $message->chat->id;
         $user   = $this->userRepository->findOneByTelegramChatId($chatId);
+        $this->speak($user);
 
         if ($button === self::BUTTON_ENABLE_NOTIFICATIONS
             || $button === self::BUTTON_DISABLE_NOTIFICATIONS

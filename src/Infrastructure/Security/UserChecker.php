@@ -17,12 +17,13 @@ class UserChecker implements UserCheckerInterface
 
     /**
      * Runs only after the password (or token) is verified, so strangers cannot learn which accounts are inactive.
-     * New sign-ups are inactive until an admin approves them.
+     * New sign-ups are inactive until an admin approves them. The message is a key of translations/security.<locale>.yaml,
+     * translated by the failure handler.
      */
     public function checkPostAuth(UserInterface $user, ?TokenInterface $token = null): void
     {
         if ($user instanceof SecurityUser && !$user->getUser()->isActive()) {
-            throw new CustomUserMessageAccountStatusException('Your account is not active. An administrator has to approve it');
+            throw new CustomUserMessageAccountStatusException('SECURITY.ACCOUNT_NOT_ACTIVE');
         }
     }
 }

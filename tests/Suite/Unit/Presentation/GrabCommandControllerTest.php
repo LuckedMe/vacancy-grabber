@@ -99,6 +99,7 @@ final class GrabCommandControllerTest extends Unit
             'https://example.com/',
             new RateLimiterFactory(['id' => 'grab', 'policy' => 'fixed_window', 'limit' => 2, 'interval' => '15 minutes'], new InMemoryStorage()),
             $this->translator(),
+            $this->supportedLocales(),
         );
         $controller->chatId = 1;
 

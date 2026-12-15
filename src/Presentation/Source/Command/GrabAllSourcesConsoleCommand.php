@@ -128,6 +128,7 @@ final class GrabAllSourcesConsoleCommand extends Command
                     '%link%'    => $link,
                 ],
                 domain: 'telegram',
+                locale: $user->getLocale(),
             );
 
             try {

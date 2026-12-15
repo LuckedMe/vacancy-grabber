@@ -40,13 +40,15 @@ final readonly class NotifyAdminsOfSignUpHandler implements CommandHandlerInterf
             rtrim($this->defaultUri, '/'),
             http_build_query(['filter' => ['email' => ['value' => $command->email]]]),
         );
-        $text = $this->translator->trans(
-            id: 'SIGN_UP',
-            parameters: ['%email%' => $command->email, '%link%' => $link],
-            domain: 'telegram',
-        );
 
         foreach ($this->userRepository->findAllAdminsWithTelegramChat() as $admin) {
+            $text = $this->translator->trans(
+                id: 'SIGN_UP',
+                parameters: ['%email%' => $command->email, '%link%' => $link],
+                domain: 'telegram',
+                locale: $admin->getLocale(),
+            );
+
             try {
                 $this->telegramSender->send((string) $admin->getTelegramChatId(), $text);
             } catch (RuntimeException $e) {

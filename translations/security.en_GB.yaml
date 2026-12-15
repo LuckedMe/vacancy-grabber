@@ -1,2 +1,3 @@
 SECURITY:
     ACCESS_DENIED: 'Access denied'
+    ACCOUNT_NOT_ACTIVE: 'Your account is not active. An administrator has to approve it'

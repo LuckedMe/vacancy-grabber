@@ -17,6 +17,7 @@ use App\Presentation\User\Telegram\StartCommandController;
 use App\Tests\Support\Traits\TranslatorTrait;
 use Codeception\Test\Unit;
 use Luzrain\TelegramBotApi\BotApi;
+use Luzrain\TelegramBotApi\EventCallbackReturn;
 use Luzrain\TelegramBotApi\Method;
 use Luzrain\TelegramBotApi\Type;
 use Luzrain\TelegramBotBundle\Attribute\OnCommand;
@@ -113,13 +114,39 @@ final class TelegramBotTextsTest extends Unit
 
     public function testGrab(): void
     {
-        $source = Source::create(null, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'));
-        new ReflectionProperty($source, 'id')->setValue($source, Uuid::v7());
+        $source = $this->source();
 
         $this->assertReply('This chat is not linked to an account yet. Send /start first.', $this->grab(null, [])($this->message('/grab')));
         $this->assertReply("You have no active sources to grab. \nAdd your own sources here: \nhttps://example.com/sources", $this->grab($this->user(), [])($this->message('/grab')));
         $this->assertReply('🔍 We will report when the grab process is finished.', $this->grab($this->user(), [$source])->pressed($this->message('🔍 Get Updates')));
         $this->assertReply('🔍 Grabbing started for 0 source(s), 1 could not be queued. We will report when the grab process is finished.', $this->grab($this->user(), [$source], fails: true)($this->message('/grab')));
+    }
+
+    public function testTheBotSpeaksTheLanguageOfTheLinkedUser(): void
+    {
+        $ukrainian = $this->user();
+        $ukrainian->changeLocale('uk_UA');
+
+        $this->assertReply('UK menu', $this->start($ukrainian)($this->message('/start')));
+        $this->assertSame([['UK get updates', '⚙️ Status'], ['🔴 Enable notifications', '📱 Share my phone'], ['🚫 Cancel']], $this->buttons($this->start($ukrainian)->buildKeyboard($ukrainian)));
+        $this->assertReply('UK grab started', $this->grab($ukrainian, [$this->source()])->pressed($this->message('UK get updates')));
+
+        // a chat that is not linked, or not yet, is answered in the default language
+        $this->assertReply("To connect your account, press \"Connect Telegram\" on your profile page.\n\n" . self::MENU, $this->start(null)($this->message('/start')));
+    }
+
+    public function testAKeyboardSentBeforeALanguageChangeStillWorks(): void
+    {
+        $user = $this->user();
+        $user->changeLocale('uk_UA');
+
+        // the buttons on the screen are English, the user reads Ukrainian now
+        $this->assertReply('UK menu', $this->start($user)->pressed($this->message('▶️ Start')));
+        $this->assertReply('UK menu', $this->start($user)->pressed($this->message('UK start')));
+        $this->assertReply('UK grab started', $this->grab($user, [$this->source()])->pressed($this->message('🔍 Get Updates')));
+
+        // text that is no button is not taken for one
+        $this->assertInstanceOf(EventCallbackReturn::class, $this->start($user)->pressed($this->message('hello')));
     }
 
     public function testEveryCommandDescriptionIsTranslated(): void
@@ -148,7 +175,7 @@ final class TelegramBotTextsTest extends Unit
         $messageBus = $this->createStub(MessageBus::class);
         $messageBus->method('handleCommand')->willReturn($linked);
 
-        $controller         = new StartCommandController($this->users($user), $this->botApi(), $messageBus, $this->translator());
+        $controller         = new StartCommandController($this->users($user), $this->botApi(), $messageBus, $this->translator(), $this->supportedLocales());
         $controller->chatId = 1;
 
         return $controller;
@@ -156,7 +183,7 @@ final class TelegramBotTextsTest extends Unit
 
     private function contact(?User $user): ContactCommandController
     {
-        $controller         = new ContactCommandController($this->users($user), $this->start($user), $this->translator());
+        $controller         = new ContactCommandController($this->users($user), $this->start($user), $this->translator(), $this->supportedLocales());
         $controller->chatId = 1;
 
         return $controller;
@@ -181,10 +208,19 @@ final class TelegramBotTextsTest extends Unit
             'https://example.com/',
             new RateLimiterFactory(['id' => 'grab', 'policy' => 'fixed_window', 'limit' => 2, 'interval' => '15 minutes'], new InMemoryStorage()),
             $this->translator(),
+            $this->supportedLocales(),
         );
         $controller->chatId = 1;
 
         return $controller;
+    }
+
+    private function source(): Source
+    {
+        $source = Source::create(null, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'));
+        new ReflectionProperty($source, 'id')->setValue($source, Uuid::v7());
+
+        return $source;
     }
 
     private function user(): User

@@ -9,6 +9,7 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function max;
 use function str_starts_with;
@@ -18,6 +19,7 @@ readonly class ApiRequestLimiterSubscriber implements EventSubscriberInterface
 {
     public function __construct(
         private RateLimiterFactoryInterface $apiRequestLimiter,
+        private TranslatorInterface $translator,
     ) {
     }
 
@@ -32,7 +34,7 @@ readonly class ApiRequestLimiterSubscriber implements EventSubscriberInterface
         $limit = $this->apiRequestLimiter->create($request->getClientIp() ?? 'unknown')->consume();
 
         if (!$limit->isAccepted()) {
-            throw new TooManyRequestsHttpException(max(1, $limit->getRetryAfter()->getTimestamp() - time()), 'Too many requests.');
+            throw new TooManyRequestsHttpException(max(1, $limit->getRetryAfter()->getTimestamp() - time()), $this->translator->trans(id: 'RATE_LIMIT.REQUESTS', domain: 'validators'));
         }
     }
 

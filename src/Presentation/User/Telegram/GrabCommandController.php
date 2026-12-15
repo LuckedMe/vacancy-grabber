@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Presentation\User\Telegram;
 
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\SupportedLocales;
 use App\Application\Source\Message\Command\GrabSourceAsyncCommand;
 use App\Domain\Source\Entity\Source;
 use App\Domain\Source\Repository\SourceRepository;
 use App\Domain\User\Repository\UserRepository;
-use App\Presentation\Shared\TooManyGrabsMessage;
+use App\Presentation\Shared\TooManyRequestsMessage;
 use Luzrain\TelegramBotApi\BotApi;
 use Luzrain\TelegramBotApi\Event;
 use Luzrain\TelegramBotApi\EventCallbackReturn;
@@ -46,6 +47,7 @@ final class GrabCommandController extends TelegramCommand
         #[Autowire(service: 'limiter.grab')]
         private readonly RateLimiterFactoryInterface $grabLimiter,
         private readonly TranslatorInterface $translator,
+        private readonly SupportedLocales $supportedLocales,
     ) {
     }
 
@@ -58,7 +60,7 @@ final class GrabCommandController extends TelegramCommand
     #[OnEvent(Event\Message::class)]
     public function pressed(Type\Message $message): Method|EventCallbackReturn
     {
-        if ($message->text !== $this->text(StartCommandController::BUTTON_GRAB)) {
+        if (!$this->isButton(StartCommandController::BUTTON_GRAB, $message->text)) {
             return $this->continue();
         }
 
@@ -71,6 +73,7 @@ final class GrabCommandController extends TelegramCommand
         $this->deleteMessage($message);
 
         $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
+        $this->speak($user);
 
         if ($user === null) {
             return $this->reply($this->text('GRAB.NOT_LINKED'));
@@ -90,7 +93,7 @@ final class GrabCommandController extends TelegramCommand
         $limit = $this->grabLimiter->create((string) $user->getId())->consume();
 
         if (!$limit->isAccepted()) {
-            return $this->reply(TooManyGrabsMessage::for($limit));
+            return $this->reply(TooManyRequestsMessage::for($this->translator, 'GRABS', $limit, $this->locale));
         }
 
         $queued = $failed = 0;

@@ -29,6 +29,7 @@ use Symfony\Component\Security\Http\SecurityRequestAttributes;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
 use Symfony\Component\Serializer\Exception\ExceptionInterface;
 use Symfony\Component\Serializer\SerializerInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class MainAuthenticator extends AbstractAuthenticator implements AuthenticationEntryPointInterface, InteractiveAuthenticatorInterface
 {
@@ -40,6 +41,7 @@ class MainAuthenticator extends AbstractAuthenticator implements AuthenticationE
         private readonly RegularUserProvider $userProvider,
         private readonly SerializerInterface $serializer,
         private readonly MessageBus $messageBus,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -112,7 +114,7 @@ class MainAuthenticator extends AbstractAuthenticator implements AuthenticationE
         }
 
         $json = $this->serializer->serialize(
-            new ErrorDTO(Response::HTTP_UNAUTHORIZED, $exception->getMessage()),
+            new ErrorDTO(Response::HTTP_UNAUTHORIZED, $this->translator->trans($exception->getMessageKey(), $exception->getMessageData(), 'security')),
             'json'
         );
 

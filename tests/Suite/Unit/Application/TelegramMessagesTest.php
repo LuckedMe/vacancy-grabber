@@ -22,6 +22,7 @@ use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
 use App\Infrastructure\Telegram\TelegramNotifier;
 use App\Presentation\Source\Command\GrabAllSourcesConsoleCommand;
+use App\Tests\Support\Traits\TranslatorTrait;
 use Codeception\Test\Unit;
 use DateTimeImmutable;
 use Psr\Log\NullLogger;
@@ -34,11 +35,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
-use Symfony\Component\Translation\Loader\YamlFileLoader;
-use Symfony\Component\Translation\Translator;
 use Symfony\Component\Uid\Uuid;
 
-use function dirname;
 use function preg_replace;
 
 /**
@@ -47,6 +45,8 @@ use function preg_replace;
  */
 final class TelegramMessagesTest extends Unit
 {
+    use TranslatorTrait;
+
     /** @var list<string> */
     private array $sent = [];
 
@@ -138,6 +138,90 @@ final class TelegramMessagesTest extends Unit
         $this->assertSame(["Grab finished: Dou\nVacancies created: 3\nVacancies updated: 0\nhttps://example.com/vacancies?not-viewed"], $this->sent);
     }
 
+    public function testEveryRecipientIsWrittenToInTheirOwnLanguage(): void
+    {
+        $english   = $this->admin('1', 'en_GB');
+        $ukrainian = $this->admin('2', 'uk_UA');
+
+        $users = $this->createStub(UserRepository::class);
+        $users->method('findAllAdminsWithTelegramChat')->willReturn([$english, $ukrainian]);
+
+        (new NotifyAdminsOfSignUpHandler($users, $this->sender(), new NullLogger(), 'https://example.com/', $this->translator()))(new NotifyAdminsOfSignUpCommand('new@example.com'));
+
+        $captcha = $this->createStub(CaptchaVerifier::class);
+        $captcha->method('verify')->willReturn(true);
+        (new SendContactMessageHandler($this->translator(), $captcha, $users, $this->sender(), new NullLogger(), $this->limiter(), $this->createStub(MessageBus::class)))(
+            new SendContactMessageCommand('Ann', 'ann@example.com', 'Hi', 'token', '203.0.113.1', '@ann_lee'),
+        );
+
+        $this->assertSame([
+            "New sign-up waiting for approval: new@example.com\nhttps://example.com/admin/user-regular/list?filter%5Bemail%5D%5Bvalue%5D=new%40example.com",
+            'UK sign-up new@example.com https://example.com/admin/user-regular/list?filter%5Bemail%5D%5Bvalue%5D=new%40example.com',
+            "Contact us message\nFrom: Ann <ann@example.com>\nTelegram: @ann_lee\n\nHi",
+            "UK contact Ann <ann@example.com>\nUK telegram @ann_lee\n\nHi",
+        ], $this->sent);
+    }
+
+    public function testThePasswordResetLinkComesInTheLanguageOfTheUser(): void
+    {
+        $user = User::register('me@example.com');
+        $user->changeLocale('uk_UA');
+        $now = new DateTimeImmutable();
+        $user->linkTelegramByCode($user->issueTelegramLinkCode($now), '42', $now);
+
+        $users = $this->createStub(UserRepository::class);
+        $users->method('findOneByIdentifier')->willReturn($user);
+
+        (new SendPasswordResetLinkHandler($users, $this->sender(), new NullLogger(), $this->limiter(), 'https://example.com/', $this->translator()))(new SendPasswordResetLinkCommand('me@example.com'));
+
+        $this->assertMatchesRegularExpression('~^UK reset https://example.com/auth/reset-password#[0-9a-f]{64}$~', $this->sent[0]);
+    }
+
+    public function testGrabReportsComeInTheLanguageOfTheOwner(): void
+    {
+        $owner = $this->admin('42', 'uk_UA');
+        new ReflectionProperty($owner, 'id')->setValue($owner, Uuid::v7());
+
+        $handler = new ReflectionClass(GrabSourceHandler::class)->newInstanceWithoutConstructor();
+        $this->inject($handler, ['translator' => $this->translator(), 'messageBus' => $this->bus(), 'defaultUri' => 'https://example.com/']);
+        $source = Source::create(null, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'));
+        $notify = new ReflectionMethod($handler, 'notifyOwner');
+
+        $notify->invoke($handler, $owner, $source, new GrabSourceResultDTO(vacanciesCreated: 2, vacanciesUpdated: 1));
+        $notify->invoke($handler, $owner, $source, new GrabSourceResultDTO(vacanciesCreated: 0, vacanciesUpdated: 0));
+
+        $users = $this->createStub(UserRepository::class);
+        $users->method('findAllByIds')->willReturn([$owner]);
+        $command = new ReflectionClass(GrabAllSourcesConsoleCommand::class)->newInstanceWithoutConstructor();
+        $this->inject($command, [
+            'translator'       => $this->translator(),
+            'messageBus'       => $this->bus(),
+            'userRepository'   => $users,
+            'telegramNotifier' => new TelegramNotifier(new MockHttpClient(), 'token'),
+            'defaultUri'       => 'https://example.com/',
+        ]);
+        new ReflectionMethod($command, 'notifyUsers')->invoke(
+            $command,
+            new SymfonyStyle(new ArrayInput([]), new NullOutput()),
+            [$owner->getId()->toString() => ['source' => 'Dou', 'created' => 3, 'updated' => 0]],
+        );
+
+        $this->assertSame([
+            'UK grab Dou 2 1 https://example.com/vacancies?not-viewed',
+            'UK none Dou',
+            'UK grab Dou 3 0 https://example.com/vacancies?not-viewed',
+        ], $this->sent);
+    }
+
+    private function admin(string $chatId, string $locale): User
+    {
+        $admin = new User();
+        $admin->changeTelegramChatId($chatId);
+        $admin->changeLocale($locale);
+
+        return $admin;
+    }
+
     /**
      * @param array<string, mixed> $properties
      */
@@ -185,17 +269,5 @@ final class TelegramMessagesTest extends Unit
     private function limiter(): RateLimiterFactory
     {
         return new RateLimiterFactory(['id' => 'test', 'policy' => 'fixed_window', 'limit' => 5, 'interval' => '1 hour'], new InMemoryStorage());
-    }
-
-    private function translator(): Translator
-    {
-        $translator = new Translator('en_GB');
-        $translator->addLoader('yaml', new YamlFileLoader());
-
-        foreach (['messages', 'telegram'] as $domain) {
-            $translator->addResource('yaml', dirname(__DIR__, 4) . "/translations/{$domain}.en_GB.yaml", 'en_GB', $domain);
-        }
-
-        return $translator;
     }
 }

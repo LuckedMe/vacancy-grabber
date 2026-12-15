@@ -10,6 +10,13 @@ GENERAL:
     OUT_OF_RANGE: 'Out of range'
 
 
+# %count% is the number of minutes; the forms are chosen by the plural rules of the language
+RATE_LIMIT:
+    REQUESTS: 'Too many requests.'
+    GRABS: '{1}Too many grabs. Try again in %count% minute.|]1,Inf[Too many grabs. Try again in %count% minutes.'
+    MESSAGES: '{1}Too many messages. Try again in %count% minute.|]1,Inf[Too many messages. Try again in %count% minutes.'
+
+
 COMPANY:
     NOT_FOUND: 'Company not found'
 

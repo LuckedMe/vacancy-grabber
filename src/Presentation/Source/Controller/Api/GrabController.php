@@ -9,7 +9,7 @@ use App\Application\Source\DTO\GrabSourceResultDTO;
 use App\Application\Source\Message\Command\GrabSourceCommand;
 use App\Infrastructure\Security\SecurityUser;
 use App\Presentation\Shared\ApiDocTag;
-use App\Presentation\Shared\TooManyGrabsMessage;
+use App\Presentation\Shared\TooManyRequestsMessage;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -21,6 +21,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Uid\Uuid;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function max;
 use function time;
@@ -59,11 +60,12 @@ final class GrabController extends AbstractController
         MessageBus $messageBus,
         #[Autowire(service: 'limiter.grab')]
         RateLimiterFactoryInterface $grabLimiter,
+        TranslatorInterface $translator,
     ): JsonResponse {
         $limit = $grabLimiter->create((string) $user->getId())->consume();
 
         if (!$limit->isAccepted()) {
-            throw new TooManyRequestsHttpException(max(1, $limit->getRetryAfter()->getTimestamp() - time()), TooManyGrabsMessage::for($limit));
+            throw new TooManyRequestsHttpException(max(1, $limit->getRetryAfter()->getTimestamp() - time()), TooManyRequestsMessage::for($translator, 'GRABS', $limit));
         }
 
         /** @var GrabSourceResultDTO $result */
