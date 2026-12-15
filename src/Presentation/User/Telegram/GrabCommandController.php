@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\User\Telegram;
 
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Application\Shared\Locale\SupportedLocales;
 use App\Application\Source\Message\Command\GrabSourceAsyncCommand;
 use App\Domain\Source\Entity\Source;
@@ -27,7 +28,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 
 use function array_filter;
-use function rtrim;
 
 /**
  * "/grab" (the "Get Updates" button): grabs vacancies from the active sources of the user linked to the chat.
@@ -42,8 +42,7 @@ final class GrabCommandController extends TelegramCommand
         private readonly SourceRepository $sourceRepository,
         private readonly MessageBus $messageBus,
         private readonly BotApi $botApi,
-        #[Autowire('%env(DEFAULT_URI)%')]
-        private readonly string $defaultUri,
+        private readonly LocalizedSiteUrl $siteUrl,
         #[Autowire(service: 'limiter.grab')]
         private readonly RateLimiterFactoryInterface $grabLimiter,
         private readonly TranslatorInterface $translator,
@@ -85,7 +84,7 @@ final class GrabCommandController extends TelegramCommand
         );
 
         if ($sources === []) {
-            $link = rtrim($this->defaultUri, '/') . '/sources';
+            $link = $this->siteUrl->to('/sources', $user->getLocale());
 
             return $this->reply($this->text('GRAB.NO_ACTIVE_SOURCES', ['%link%' => $link]));
         }

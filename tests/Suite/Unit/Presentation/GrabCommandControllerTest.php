@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Suite\Unit\Presentation;
 
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\LocalePathPrefix;
+use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Domain\Shared\ValueObject\Url;
 use App\Domain\Source\Entity\Source;
 use App\Domain\Source\Repository\SourceRepository;
@@ -96,7 +98,7 @@ final class GrabCommandControllerTest extends Unit
             $sourceRepository,
             $messageBus,
             new BotApi($http, $http, $http, 'token'),
-            'https://example.com/',
+            new LocalizedSiteUrl('https://example.com/', new LocalePathPrefix($this->supportedLocales())),
             new RateLimiterFactory(['id' => 'grab', 'policy' => 'fixed_window', 'limit' => 2, 'interval' => '15 minutes'], new InMemoryStorage()),
             $this->translator(),
             $this->supportedLocales(),

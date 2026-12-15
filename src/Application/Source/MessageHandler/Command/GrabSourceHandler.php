@@ -8,6 +8,7 @@ use App\Application\Exception\Security\AccessDeniedException;
 use App\Application\Security\Voter\SourceVoter;
 use App\Application\Shared\Bus\CommandHandlerInterface;
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Application\Source\DTO\GrabSourceResultDTO;
 use App\Application\Source\Message\Command\GrabSourceAsyncCommand;
 use App\Application\Source\Message\Command\GrabSourceCommand;
@@ -21,11 +22,8 @@ use App\Domain\Source\Service\VacancySynchronizer;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
 use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
-
-use function rtrim;
 
 final readonly class GrabSourceHandler implements CommandHandlerInterface
 {
@@ -38,8 +36,7 @@ final readonly class GrabSourceHandler implements CommandHandlerInterface
         private VacancyImporter $vacancyImporter,
         private VacancySynchronizer $vacancySynchronizer,
         private MessageBus $messageBus,
-        #[Autowire('%env(DEFAULT_URI)%')]
-        private string $defaultUri,
+        private LocalizedSiteUrl $siteUrl,
     ) {
     }
 
@@ -92,7 +89,7 @@ final readonly class GrabSourceHandler implements CommandHandlerInterface
                 '%source%'  => (string) $source->getName(),
                 '%created%' => $result->vacanciesCreated,
                 '%updated%' => $result->vacanciesUpdated,
-                '%link%'    => rtrim($this->defaultUri, '/') . '/vacancies?not-viewed',
+                '%link%'    => $this->siteUrl->to('/vacancies?not-viewed', $owner->getLocale()),
             ];
 
             $message = ($result->vacanciesCreated > 0 || $result->vacanciesUpdated > 0)

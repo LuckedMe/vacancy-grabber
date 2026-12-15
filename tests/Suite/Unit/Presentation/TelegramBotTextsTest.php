@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Suite\Unit\Presentation;
 
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\LocalePathPrefix;
+use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Domain\Shared\ValueObject\Url;
 use App\Domain\Source\Entity\Source;
 use App\Domain\Source\Repository\SourceRepository;
@@ -112,6 +114,19 @@ final class TelegramBotTextsTest extends Unit
         $this->assertSame([['📱 Update my phone']], $this->buttons(new ReflectionProperty($request, 'replyMarkup')->getValue($request)));
     }
 
+    public function testTheLinkToTheSourcesIsInTheLanguageOfTheUser(): void
+    {
+        foreach (['uk_UA' => 'https://example.com/uk-ua/sources', 'ru_UA' => 'https://example.com/ru-ua/sources', 'en_GB' => 'https://example.com/sources'] as $locale => $link) {
+            $user = $this->user();
+            $user->changeLocale($locale);
+
+            $reply = $this->grab($user, [])($this->message('/grab'));
+
+            $this->assertInstanceOf(Method\SendMessage::class, $reply);
+            $this->assertStringContainsString($link, new ReflectionProperty($reply, 'text')->getValue($reply), $locale);
+        }
+    }
+
     public function testGrab(): void
     {
         $source = $this->source();
@@ -205,7 +220,7 @@ final class TelegramBotTextsTest extends Unit
             $sourceRepository,
             $messageBus,
             $this->botApi(),
-            'https://example.com/',
+            new LocalizedSiteUrl('https://example.com/', new LocalePathPrefix($this->supportedLocales())),
             new RateLimiterFactory(['id' => 'grab', 'policy' => 'fixed_window', 'limit' => 2, 'interval' => '15 minutes'], new InMemoryStorage()),
             $this->translator(),
             $this->supportedLocales(),

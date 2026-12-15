@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\User\MessageHandler\Command;
 
 use App\Application\Shared\Bus\CommandHandlerInterface;
+use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Application\Telegram\TelegramSender;
 use App\Application\User\Message\Command\SendPasswordResetLinkCommand;
 use App\Domain\User\Repository\UserRepository;
@@ -15,8 +16,6 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-use function rtrim;
-
 final readonly class SendPasswordResetLinkHandler implements CommandHandlerInterface
 {
     public function __construct(
@@ -25,8 +24,7 @@ final readonly class SendPasswordResetLinkHandler implements CommandHandlerInter
         private LoggerInterface $logger,
         #[Autowire(service: 'limiter.password_reset_link')]
         private RateLimiterFactoryInterface $linkLimiter,
-        #[Autowire('%env(DEFAULT_URI)%')]
-        private string $defaultUri,
+        private LocalizedSiteUrl $siteUrl,
         private TranslatorInterface $translator,
     ) {
     }
@@ -47,7 +45,7 @@ final readonly class SendPasswordResetLinkHandler implements CommandHandlerInter
         $token = $user->issuePasswordResetToken(new DateTimeImmutable());
         $this->userRepository->save($user);
 
-        $link = rtrim($this->defaultUri, '/') . '/auth/reset-password#' . $token;
+        $link = $this->siteUrl->to('/auth/reset-password#' . $token, $user->getLocale());
         $text = $this->translator->trans(id: 'PASSWORD_RESET', parameters: ['%link%' => $link], domain: 'telegram', locale: $user->getLocale());
 
         try {

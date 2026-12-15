@@ -6,6 +6,9 @@ namespace App\Tests\Suite\Unit\Application;
 
 use App\Application\Security\CaptchaVerifier;
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\LocalePathPrefix;
+use App\Application\Shared\Locale\LocalizedSiteUrl;
+use App\Application\Shared\Locale\SupportedLocales;
 use App\Application\Source\DTO\GrabSourceResultDTO;
 use App\Application\Source\MessageHandler\Command\GrabSourceHandler;
 use App\Application\Telegram\Message\Command\SendTelegramNotificationAsyncCommand;
@@ -59,7 +62,7 @@ final class TelegramMessagesTest extends Unit
         $users = $this->createStub(UserRepository::class);
         $users->method('findOneByIdentifier')->willReturn($user);
 
-        (new SendPasswordResetLinkHandler($users, $this->sender(), new NullLogger(), $this->limiter(), 'https://example.com/', $this->translator()))(new SendPasswordResetLinkCommand('me@example.com'));
+        (new SendPasswordResetLinkHandler($users, $this->sender(), new NullLogger(), $this->limiter(), $this->siteUrl(), $this->translator()))(new SendPasswordResetLinkCommand('me@example.com'));
 
         $this->assertSame(
             ["Set a new password:\nhttps://example.com/auth/reset-password#TOKEN\n\nThe link works once, for 30 minutes. If you did not ask for it, ignore this message."],
@@ -95,7 +98,7 @@ final class TelegramMessagesTest extends Unit
     public function testGrabReportOfOneSource(): void
     {
         $handler = new ReflectionClass(GrabSourceHandler::class)->newInstanceWithoutConstructor();
-        $this->inject($handler, ['translator' => $this->translator(), 'messageBus' => $this->bus(), 'defaultUri' => 'https://example.com/']);
+        $this->inject($handler, ['translator' => $this->translator(), 'messageBus' => $this->bus(), 'siteUrl' => $this->siteUrl()]);
 
         $owner = new User();
         $owner->changeTelegramChatId('42');
@@ -126,7 +129,7 @@ final class TelegramMessagesTest extends Unit
             'messageBus'       => $this->bus(),
             'userRepository'   => $users,
             'telegramNotifier' => new TelegramNotifier(new MockHttpClient(), 'token'),
-            'defaultUri'       => 'https://example.com/',
+            'siteUrl'          => $this->siteUrl(),
         ]);
 
         new ReflectionMethod($command, 'notifyUsers')->invoke(
@@ -172,9 +175,9 @@ final class TelegramMessagesTest extends Unit
         $users = $this->createStub(UserRepository::class);
         $users->method('findOneByIdentifier')->willReturn($user);
 
-        (new SendPasswordResetLinkHandler($users, $this->sender(), new NullLogger(), $this->limiter(), 'https://example.com/', $this->translator()))(new SendPasswordResetLinkCommand('me@example.com'));
+        (new SendPasswordResetLinkHandler($users, $this->sender(), new NullLogger(), $this->limiter(), $this->siteUrl(), $this->translator()))(new SendPasswordResetLinkCommand('me@example.com'));
 
-        $this->assertMatchesRegularExpression('~^UK reset https://example.com/auth/reset-password#[0-9a-f]{64}$~', $this->sent[0]);
+        $this->assertMatchesRegularExpression('~^UK reset https://example.com/uk-ua/auth/reset-password#[0-9a-f]{64}$~', $this->sent[0]);
     }
 
     public function testGrabReportsComeInTheLanguageOfTheOwner(): void
@@ -183,7 +186,7 @@ final class TelegramMessagesTest extends Unit
         new ReflectionProperty($owner, 'id')->setValue($owner, Uuid::v7());
 
         $handler = new ReflectionClass(GrabSourceHandler::class)->newInstanceWithoutConstructor();
-        $this->inject($handler, ['translator' => $this->translator(), 'messageBus' => $this->bus(), 'defaultUri' => 'https://example.com/']);
+        $this->inject($handler, ['translator' => $this->translator(), 'messageBus' => $this->bus(), 'siteUrl' => $this->siteUrl()]);
         $source = Source::create(null, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'));
         $notify = new ReflectionMethod($handler, 'notifyOwner');
 
@@ -198,7 +201,7 @@ final class TelegramMessagesTest extends Unit
             'messageBus'       => $this->bus(),
             'userRepository'   => $users,
             'telegramNotifier' => new TelegramNotifier(new MockHttpClient(), 'token'),
-            'defaultUri'       => 'https://example.com/',
+            'siteUrl'          => $this->siteUrl(),
         ]);
         new ReflectionMethod($command, 'notifyUsers')->invoke(
             $command,
@@ -207,9 +210,9 @@ final class TelegramMessagesTest extends Unit
         );
 
         $this->assertSame([
-            'UK grab Dou 2 1 https://example.com/vacancies?not-viewed',
+            'UK grab Dou 2 1 https://example.com/uk-ua/vacancies?not-viewed',
             'UK none Dou',
-            'UK grab Dou 3 0 https://example.com/vacancies?not-viewed',
+            'UK grab Dou 3 0 https://example.com/uk-ua/vacancies?not-viewed',
         ], $this->sent);
     }
 
@@ -225,6 +228,11 @@ final class TelegramMessagesTest extends Unit
     /**
      * @param array<string, mixed> $properties
      */
+    private function siteUrl(): LocalizedSiteUrl
+    {
+        return new LocalizedSiteUrl('https://example.com/', new LocalePathPrefix(new SupportedLocales(['en_GB', 'uk_UA', 'ru_UA'], 'en_GB')));
+    }
+
     private function inject(object $service, array $properties): void
     {
         foreach ($properties as $name => $value) {
