@@ -12,12 +12,12 @@ The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), an
 | Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Reset link form: the link comes through Telegram | [auth-forgot-password.md](en_GB/auth-forgot-password.md) | [uk_UA](uk_UA/auth-forgot-password.md), [ru_UA](ru_UA/auth-forgot-password.md) |
 | New password | `auth-reset-password` | `/auth/reset-password` | public (with a link) | New password form | [auth-reset-password.md](en_GB/auth-reset-password.md) | [uk_UA](uk_UA/auth-reset-password.md), [ru_UA](ru_UA/auth-reset-password.md) |
 | Profile | `auth-profile` | `/auth/profile` | login | Profile form, Telegram linking and notifications | [auth-profile.md](en_GB/auth-profile.md) | [uk_UA](uk_UA/auth-profile.md), [ru_UA](ru_UA/auth-profile.md) |
-| Dashboard | `dashboard` | `/dashboard` | login | Help for the charts | missing | - |
-| Vacancies | `vacancies` | `/vacancies` | login | Help for statuses, filters and notes | missing | - |
-| Sources | `sources` | `/sources` | login | How to add a search URL and grab it | missing | - |
-| Notes | `notes` | `/notes` | login | Help for notes | missing | - |
-| Companies | `companies` | `/companies` | login | Help for companies and their notes | missing | - |
-| Grab logs | `grab-logs` | `/grab-logs` | login | What a grab log shows | missing | - |
+| Dashboard | `dashboard` | `/dashboard` | login | Help for the charts | [dashboard.md](en_GB/dashboard.md) | [uk_UA](uk_UA/dashboard.md), [ru_UA](ru_UA/dashboard.md) |
+| Vacancies | `vacancies` | `/vacancies` | login | Help for statuses, filters and notes | [vacancies.md](en_GB/vacancies.md) | [uk_UA](uk_UA/vacancies.md), [ru_UA](ru_UA/vacancies.md) |
+| Sources | `sources` | `/sources` | login | How to add a search URL and grab it | [sources.md](en_GB/sources.md) | [uk_UA](uk_UA/sources.md), [ru_UA](ru_UA/sources.md) |
+| Notes | `notes` | `/notes` | login | Help for notes | [notes.md](en_GB/notes.md) | [uk_UA](uk_UA/notes.md), [ru_UA](ru_UA/notes.md) |
+| Companies | `companies` | `/companies` | login | Help for companies and their notes | [companies.md](en_GB/companies.md) | [uk_UA](uk_UA/companies.md), [ru_UA](ru_UA/companies.md) |
+| Grab logs | `grab-logs` | `/grab-logs` | login | What a grab log shows | [grab-logs.md](en_GB/grab-logs.md) | [uk_UA](uk_UA/grab-logs.md), [ru_UA](ru_UA/grab-logs.md) |
 | Articles | `article-*` | `/article-*` | public | Optional articles, type `article` | none needed | - |
 
 An application screen still works while its page is missing, only without the text; a `/<slug>` address without a page answers 404.
