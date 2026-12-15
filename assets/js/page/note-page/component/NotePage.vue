@@ -12,49 +12,55 @@
         v-model:items-per-page="notePageStore.filters.perPage as number"
         v-model:items-length="notePageStore.paginator.total as number"
         v-model:sort-by="tableSortBy"
+        :cell-props="cellProps"
+        :mobile="stacked"
+        class="note-table"
         :loading="loading"
         :must-sort="true"
         :multi-sort="false"
         :headers="headers"
         :items="items"
         :items-per-page-options="itemsPerPageOptions"
-        :mobile="xs"
+        item-value="id"
         @update:options="onTableOptionsUpdated"
     >
-        <template #item.company="{ item }">
-            <div class="mb-5 mt-5">
-                <a v-if="item.companyUrl" :href="item.companyUrl" target="_blank">{{ item.companyName }}</a>
-                <template v-else>
-                    {{ item.companyName }}
-                </template>
+        <template #item.description="{ item: entry }">
+            <div class="note-content">
+                <div v-if="entry.companyName">
+                    <strong>
+                        <a v-if="entry.companyUrl" :href="entry.companyUrl" target="_blank">{{ entry.companyName }}</a>
+                        <template v-else>{{ entry.companyName }}</template>
+                    </strong>
+                </div>
+
+                <app-html :html="entry.description" max-width="800px"></app-html>
             </div>
-        </template>
 
-        <template #item.description="{ item }">
-            <app-html :html="item.description" max-width="800px"></app-html>
-        </template>
-
-        <template #item.created_at="{ item }">
-            {{ formatDateTime(item.createdAt) }}
-        </template>
-
-        <template #item.actions="{ item, index }">
-            <v-card-actions>
+            <v-card-actions v-if="entry.companyId" class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <v-btn
                     text="Vacancies"
-                    class="ml-1"
+                    :prepend-icon="mdiBriefcase"
                     color="primary"
                     variant="tonal"
-                    :href="RouteGenerator.generate('web.vacancy', filterUrlParams({company: item.companyId}))"
+                    :href="RouteGenerator.generate('web.vacancy', filterUrlParams({company: entry.companyId}))"
                 ></v-btn>
+
                 <v-btn
-                    text="Notes"
-                    class="ml-1"
+                    text="Company Notes"
+                    :prepend-icon="mdiNoteMultiple"
                     color="primary"
                     variant="tonal"
-                    :href="RouteGenerator.generate('web.note', filterUrlParams({company: item.companyId}))"
+                    :href="RouteGenerator.generate('web.note', filterUrlParams({company: entry.companyId}))"
                 ></v-btn>
             </v-card-actions>
+        </template>
+
+        <template #item.noted_at="{ item: entry }">
+            {{ formatDateTime(entry.notedAt) }}
+        </template>
+
+        <template #item.created_at="{ item: entry }">
+            {{ formatDateTime(entry.createdAt) }}
         </template>
     </v-data-table-server>
 </template>
@@ -79,20 +85,21 @@
     import {filterUrlParams} from '../../../utils/UrlUtils';
     import {scrollToDataTable} from '../../../utils/ScrollUtils';
     import AppHtml from '../../../component/general/AppHtml.vue';
+    import {mdiBriefcase, mdiNoteMultiple} from '@mdi/js';
 
     const notePageStore = useNotePageStore();
     const loading = computed(() => notePageStore.loading);
     const flashStore = useFlashStore();
 
-    // on phones every row is shown as a stacked block instead of scrolling sideways
-    const {xs} = useDisplay();
+    // as on the companies page: below 850px every note is shown as a stacked block
+    const {width} = useDisplay();
+    const stacked = computed(() => width.value < 850);
+    const cellProps = ({column}: { column: { key: string | null } }) => ({class: `note-cell-${column.key}`});
 
     const headers = computed(() => [
-        {title: 'Company', key: 'company', sortable: false, width: '200px'},
-        {title: 'Note', key: 'description', sortable: false},
-
+        {title: 'Note Description', key: 'description', sortable: false},
+        {title: 'Noted At', key: 'noted_at', sortable: notePageStore.hasSortBy('noted_at'), width: '150px'},
         {title: 'Created At', key: 'created_at', sortable: notePageStore.hasSortBy('created_at'), width: '150px'},
-        {title: 'Actions', key: 'actions', sortable: false, width: '150px'},
     ]);
 
     const items = ref([] as NoteInfo[]);
@@ -146,3 +153,34 @@
     };
 
 </script>
+
+<style lang="scss">
+    .note-table .v-data-table__tbody td {
+        padding-top: 20px;
+        vertical-align: top;
+    }
+
+    // a long word or URL breaks anywhere instead of widening the table;
+    // the note text sets its own wrapping inline, hence !important
+    .note-table .note-content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+
+        > div {
+            overflow-wrap: anywhere !important;
+        }
+    }
+
+    // stacked layout: the note and the buttons take the whole width under their label
+    .note-table .v-data-table__tr--mobile {
+        > .note-cell-description {
+            grid-template-columns: minmax(0, 1fr);
+
+            .v-data-table__td-value {
+                justify-self: start;
+                text-align: start;
+                min-width: 0;
+            }
+        }
+    }
+</style>
