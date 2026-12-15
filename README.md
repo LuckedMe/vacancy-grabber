@@ -55,7 +55,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **Vacancy tracking**: statuses, resume sent date, deadline, companies, grab log per run.
 - **Notes** on a vacancy, or on a company so that they show at each of its vacancies, see [Notes](#notes).
 - **Dashboards** with vacancy status and resume statistics.
-- **Web app** (Vue 3) on top of a REST API secured with JWT, usable on phone, tablet and desktop (on small screens the lists become stacked rows), plus a **Sonata admin** at `/admin`.
+- **Web app** (Vue 3) on top of a REST API secured with JWT, usable on phone, tablet and desktop, see [Lists](#lists), plus a **Sonata admin** at `/admin`.
 - **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
 - **CMS pages and menu**: page texts, SEO fields and the main menu come from an external CMS; the menu is a tree in the burger drawer. See [CMS pages and navigation](#cms-pages-and-navigation).
 - **Forms placed by the CMS**: the login, sign-up, password and profile forms are components that the CMS page of the screen places among its own text, see [Embedded forms](#embedded-forms).
@@ -202,9 +202,13 @@ Optionally copy `docker-compose.override.yaml.dist` to `docker-compose.override.
 | Adminer | <https://adminer.vacancy-grabber.local> |
 | Selenium viewer (acceptance tests) | <http://localhost:7900> |
 
+### Lists
+
+Vacancies, Companies, Sources, Notes and Grab logs share one layout: a search field with the filters behind a button, and each row's actions under its description. Below 850px the rows are stacked and a **Sort by** field replaces the column headers. The sort order is kept in the URL, so it survives a reload. On <https://vacancy-grabber.local/grab-logs>, **See Grabbed Vacancies** opens the vacancies of that day that you have not viewed yet, from all sources.
+
 ### Notes
 
-On <https://vacancy-grabber.local/vacancies> each vacancy has **Add Vacancy Note** and, when its company is known, **Add Company Note**. A company note belongs to the company, so it shows at every one of your vacancies there. **Notes** opens both lists to read, edit and delete them. On <https://vacancy-grabber.local/notes> the company filter finds a company's own notes and the notes on its vacancies. You see only your own notes.
+On <https://vacancy-grabber.local/vacancies> each vacancy has **Add Vacancy Note** and, when its company is known, **Add Company Note**. A company note belongs to the company, so it shows at every one of your vacancies there. **Notes** opens both lists to read, edit and delete them. On <https://vacancy-grabber.local/companies> each company has **Add Company Note**, **Latest Notes** and **Notes** for its own notes, and **All Notes** opens them on the Notes page. On <https://vacancy-grabber.local/notes> the company filter finds a company's own notes and the notes on its vacancies. You see only your own notes.
 
 | API | Methods |
 |---|---|
@@ -563,8 +567,8 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |
 | [docs/ddd-structure-result.md](docs/ddd-structure-result.md) | result of the last DDD layer check |
 | [docs/frontend-view-result.md](docs/frontend-view-result.md) | result of the last frontend layout check |
-| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of the profile, sign-up, password reset and contact pages, the Telegram one-time link and the company notes API |
-| [docs/superpowers/plans/](docs/superpowers/plans/) | implementation plans of the profile, sign-up, password reset and contact pages and the company notes API |
+| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of features: account pages, contact page, Telegram one-time link, company notes, list filters and page layouts |
+| [docs/superpowers/plans/](docs/superpowers/plans/) | implementation plans of those features |
 
 ## License
 
