@@ -21,19 +21,18 @@
         v-model:items-per-page="grabLogPageStore.filters.perPage as number"
         v-model:items-length="grabLogPageStore.paginator.total as number"
         v-model:sort-by="tableSortBy"
+        :cell-props="cellProps"
+        :mobile="stacked"
+        class="grab-log-table"
         :loading="loading"
         :must-sort="true"
         :multi-sort="false"
         :headers="headers"
         :items="items"
         :items-per-page-options="itemsPerPageOptions"
-        :mobile="xs"
+        item-value="id"
         @update:options="onTableOptionsUpdated"
     >
-        <template #item.source="{ item }">
-            {{ item.source }}
-        </template>
-
         <template #item.counter_company_created="{ item }">
             <strong>{{ item.counterCompanyCreated }}</strong>
         </template>
@@ -47,23 +46,23 @@
         </template>
 
         <template #item.description="{ item }">
-            {{ item.description }}
-        </template>
+            <div class="grab-log-source">
+                <strong>{{ item.source }}</strong>
+            </div>
 
-        <template #item.created_at="{ item }">
-            {{ formatDateTime(item.createdAt) }}
-        </template>
-
-        <template #item.actions="{ item, index }">
-            <v-card-actions class="mb-5">
+            <v-card-actions v-if="item.createdAt" class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <v-btn
                     text="See Grabbed Vacancies"
-                    class="ml-1"
+                    :prepend-icon="mdiBriefcase"
                     color="primary"
                     variant="tonal"
                     :href="RouteGenerator.generate('web.vacancy', filterUrlParams({startDay: formatDateUrl(item.createdAt), endDay: formatDateUrl(item.createdAt), viewed: 0}))"
                 ></v-btn>
             </v-card-actions>
+        </template>
+
+        <template #item.created_at="{ item }">
+            {{ formatDateTime(item.createdAt) }}
         </template>
     </v-data-table-server>
 </template>
@@ -88,22 +87,23 @@
     import GrabLogInfoCollectionFactory from '../../../model-factory/grab-log/GrabLogInfoCollectionFactory';
     import GrabLogInfoCollection from '../../../model/grab-log/GrabLogInfoCollection';
     import {scrollToDataTable} from '../../../utils/ScrollUtils';
+    import {mdiBriefcase} from '@mdi/js';
 
     const grabLogPageStore = useGrabLogPageStore();
     const loading = computed(() => grabLogPageStore.loading);
     const flashStore = useFlashStore();
 
-    // on phones every row is shown as a stacked block instead of scrolling sideways
-    const {xs} = useDisplay();
+    // as on the other list pages: below 850px every log is shown as a stacked block
+    const {width} = useDisplay();
+    const stacked = computed(() => width.value < 850);
+    const cellProps = ({column}: { column: { key: string | null } }) => ({class: `grab-log-cell-${column.key}`});
 
     const headers = computed(() => [
-        //{title: 'Description', key: 'description', sortable: grabLogPageStore.hasSortBy('description') },
-        {title: 'Source', key: 'source', sortable: grabLogPageStore.hasSortBy('source'), width: '100px'},
-        {title: 'Company Created', key: 'counter_company_created', sortable: grabLogPageStore.hasSortBy('counter_company_created'), width: '200px'},
-        {title: 'Vacancy Created', key: 'counter_vacancy_created', sortable: grabLogPageStore.hasSortBy('counter_vacancy_created'), width: '200px'},
-        {title: 'Vacancy Updated', key: 'counter_vacancy_updated', sortable: grabLogPageStore.hasSortBy('counter_vacancy_updated'), width: '200px'},
-        {title: 'Created At', key: 'created_at', sortable: grabLogPageStore.hasSortBy('created_at'), width: '200px'},
-        //{title: 'Actions', key: 'actions', sortable: false, width: '150px'},
+        {title: 'Grab Log Description', key: 'description', sortable: false},
+        {title: 'Company Created', key: 'counter_company_created', sortable: grabLogPageStore.hasSortBy('counter_company_created'), width: '150px'},
+        {title: 'Vacancy Created', key: 'counter_vacancy_created', sortable: grabLogPageStore.hasSortBy('counter_vacancy_created'), width: '150px'},
+        {title: 'Vacancy Updated', key: 'counter_vacancy_updated', sortable: grabLogPageStore.hasSortBy('counter_vacancy_updated'), width: '150px'},
+        {title: 'Created At', key: 'created_at', sortable: grabLogPageStore.hasSortBy('created_at'), width: '150px'},
     ]);
 
     const items = ref([] as GrabLogInfo[]);
@@ -155,3 +155,29 @@
         scrollToDataTable();
     };
 </script>
+
+<style lang="scss">
+    .grab-log-table .v-data-table__tbody td {
+        padding-top: 20px;
+        vertical-align: top;
+    }
+
+    // a long source name breaks anywhere instead of widening the table
+    .grab-log-table .grab-log-source {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    // stacked layout: the source and the button take the whole width under their label
+    .grab-log-table .v-data-table__tr--mobile {
+        > .grab-log-cell-description {
+            grid-template-columns: minmax(0, 1fr);
+
+            .v-data-table__td-value {
+                justify-self: start;
+                text-align: start;
+                min-width: 0;
+            }
+        }
+    }
+</style>
