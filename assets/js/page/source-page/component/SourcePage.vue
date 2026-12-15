@@ -13,46 +13,66 @@
         v-model:items-per-page="sourcePageStore.filters.perPage as number"
         v-model:items-length="sourcePageStore.paginator.total as number"
         v-model:sort-by="tableSortBy"
+        :cell-props="cellProps"
+        :mobile="stacked"
+        class="source-table"
         :loading="loading"
         :must-sort="true"
         :multi-sort="false"
         :headers="headers"
         :items="items"
         :items-per-page-options="itemsPerPageOptions"
-        :mobile="xs"
+        item-value="id"
         @update:options="onTableOptionsUpdated"
     >
-        <template #item.name="{ item: entry }">
-            <a :href="entry.url ?? undefined" target="_blank">{{ entry.name }}</a>
-        </template>
+        <template #item.name="{ item: entry, index }">
+            <div :class="{'d-flex align-center ga-4': !stacked}">
+                <v-switch
+                    v-model="entry.active"
+                    class="flex-grow-0"
+                    hide-details
+                    :loading="loading"
+                    :true-icon="mdiCheck"
+                    :false-icon="mdiClose"
+                    color="success"
+                    size="x-large"
+                    @update:model-value="handleDialogActivator('active', sourcePageStore.items[index])"
+                ></v-switch>
 
-        <template #item.url="{ item: entry }">
-            <div style="max-width: 300px; overflow-wrap: break-word; white-space: normal;">
-                <a :href="entry.url ?? undefined" target="_blank">{{ entry.url }}</a>
+                <div class="source-link">
+                    <div>
+                        <strong><a :href="entry.url ?? undefined" target="_blank">{{ entry.name }}</a></strong>
+                    </div>
+                    <div v-if="entry.url">
+                        <a :href="entry.url" target="_blank">{{ entry.url }}</a>
+                    </div>
+                </div>
             </div>
-        </template>
 
-        <template #item.active="{ item: entry, index }">
-            <v-switch
-                v-model="entry.active"
-                :loading="loading"
-                :true-icon="mdiCheck"
-                :false-icon="mdiClose"
-                color="success"
-                size="x-large"
-                @update:model-value="handleDialogActivator('active', sourcePageStore.items[index])"
-            ></v-switch>
-        </template>
-
-        <template #item.action-grab="{ item: entry, index }">
-            <v-card-actions>
+            <v-card-actions class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <v-btn
                     :disabled="!entry.active"
                     text="Grab"
-                    class="ml-1"
+                    :prepend-icon="mdiDownload"
                     color="secondary"
                     variant="tonal"
                     @click.prevent="handleDialogActivator('grab', sourcePageStore.items[index])"
+                ></v-btn>
+
+                <v-btn
+                    text="Edit"
+                    :prepend-icon="mdiPencil"
+                    color="primary"
+                    variant="tonal"
+                    @click.prevent="handleDialogActivator('edit', sourcePageStore.items[index])"
+                ></v-btn>
+
+                <v-btn
+                    text="Delete"
+                    :prepend-icon="mdiDelete"
+                    color="error"
+                    variant="tonal"
+                    @click.prevent="handleDialogActivator('delete', sourcePageStore.items[index])"
                 ></v-btn>
             </v-card-actions>
         </template>
@@ -63,27 +83,6 @@
 
         <template #item.created_at="{ item: entry }">
             {{ formatDateTime(entry.createdAt) }}
-        </template>
-
-        <template #item.actions="{ item: entry, index }">
-            <v-card-actions>
-                <v-btn
-                    text="Edit"
-                    class="ml-1"
-                    color="primary"
-                    variant="tonal"
-                    @click.prevent="handleDialogActivator('edit', sourcePageStore.items[index])"
-                ></v-btn>
-
-                <v-btn
-                    text="Delete"
-                    class="ml-1"
-                    color="error"
-                    variant="tonal"
-                    :prepend-icon="mdiDelete"
-                    @click.prevent="handleDialogActivator('delete', sourcePageStore.items[index])"
-                ></v-btn>
-            </v-card-actions>
         </template>
     </v-data-table-server>
 
@@ -148,7 +147,7 @@
     import ErrorResponse from '../../../model/transport-response/ErrorResponse';
     import SourceInfoCollection from '../../../model/source/SourceInfoCollection';
     import SourceInfoCollectionFactory from '../../../model-factory/source/SourceInfoCollectionFactory';
-    import {mdiCheck, mdiClose, mdiDelete} from '@mdi/js';
+    import {mdiCheck, mdiClose, mdiDelete, mdiDownload, mdiPencil} from '@mdi/js';
     import {formatDateTime} from '../../../utils/DateUtils';
     import {scrollToDataTable} from '../../../utils/ScrollUtils';
 
@@ -156,18 +155,15 @@
     const loading = computed(() => sourcePageStore.loading);
     const flashStore = useFlashStore();
 
-    // on phones every row is shown as a stacked block instead of scrolling sideways
-    const {xs} = useDisplay();
+    // as on the companies page: below 850px every source is shown as a stacked block
+    const {width} = useDisplay();
+    const stacked = computed(() => width.value < 850);
+    const cellProps = ({column}: { column: { key: string | null } }) => ({class: `source-cell-${column.key}`});
 
     const headers = computed(() => [
-        {title: 'Name / URL', key: 'name', sortable: sourcePageStore.hasSortBy('name'), width: '200px'},
-        // {title: 'URL', key: 'url', sortable: sourcePageStore.hasSortBy('url')},
-        {title: 'Active', key: 'active', sortable: sourcePageStore.hasSortBy('active'), width: '100px'},
-        {title: 'Grab', key: 'action-grab', sortable: false, width: '100px'},
-
-        {title: 'Last Grabbed At', key: 'last_grabbed_at', sortable: false, width: '100px'},
+        {title: 'Source Description', key: 'name', sortable: sourcePageStore.hasSortBy('name')},
+        {title: 'Last Grabbed At', key: 'last_grabbed_at', sortable: false, width: '150px'},
         {title: 'Created At', key: 'created_at', sortable: sourcePageStore.hasSortBy('created_at'), width: '150px'},
-        {title: 'Actions', key: 'actions', sortable: false, width: '150px'},
     ]);
 
     const item = ref(null as SourceInfo | null);
@@ -260,3 +256,29 @@
     };
 
 </script>
+
+<style lang="scss">
+    .source-table .v-data-table__tbody td {
+        padding-top: 20px;
+        vertical-align: top;
+    }
+
+    // a long URL breaks anywhere instead of widening the table
+    .source-table .source-link {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    // stacked layout: the source and the buttons take the whole width under their label
+    .source-table .v-data-table__tr--mobile {
+        > .source-cell-name {
+            grid-template-columns: minmax(0, 1fr);
+
+            .v-data-table__td-value {
+                justify-self: start;
+                text-align: start;
+                min-width: 0;
+            }
+        }
+    }
+</style>
