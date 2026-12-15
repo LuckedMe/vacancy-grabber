@@ -8,6 +8,7 @@ use App\Presentation\Shared\ApiDocTag;
 use OpenApi\Attributes as OA;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route(path: '/api/auth')]
@@ -47,7 +48,9 @@ class AuthController extends AbstractController
     #[OA\Tag(name: ApiDocTag::AUTH)]
     public function login(): void
     {
-        throw new RuntimeException('Should be handled by security component');
+        // the `json_login` authenticator of the firewall answers every JSON request; a request that reaches the action
+        // had no JSON content type, so it is a bad request, not a server error
+        throw new BadRequestHttpException('Invalid JSON request');
     }
 
     #[Route(

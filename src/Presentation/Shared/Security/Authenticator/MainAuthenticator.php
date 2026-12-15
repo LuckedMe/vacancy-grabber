@@ -32,6 +32,8 @@ use Symfony\Component\Serializer\Exception\ExceptionInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+use function is_string;
+
 class MainAuthenticator extends AbstractAuthenticator implements AuthenticationEntryPointInterface, InteractiveAuthenticatorInterface
 {
     use TargetPathTrait;
@@ -54,6 +56,11 @@ class MainAuthenticator extends AbstractAuthenticator implements AuthenticationE
     public function authenticate(Request $request): Passport
     {
         $token = $request->request->get('token');
+
+        // a request without a token (or with a list or an empty text) is no token, not a server error
+        if (!is_string($token) || $token === '') {
+            throw new InvalidTokenException('Invalid JWT Token');
+        }
 
         try {
             if (!$payload = $this->jwtManager->parse($token)) {
