@@ -55,6 +55,30 @@ class LocaleCest
         $I->assertStringContainsString(self::UKRAINIAN, $I->grabDataFromResponseByJsonPath('$.errors.fields.email')[0]);
     }
 
+    /** The Vue app names the language of the page it runs in: that is the language of its API calls. */
+    #[DataProvider('pageLanguages')]
+    public function theLanguageOfThePageBeatsEverythingElse(ApiTester $I, Example $example): void
+    {
+        if ($example['saved'] !== null) {
+            UserFactory::createUser(['email' => 'saved@example.com', 'locale' => $example['saved']]);
+            $I->loginAsUser('saved@example.com');
+        }
+
+        $I->haveHttpHeader('Accept-Language', $example['browser']);
+        $I->haveHttpHeader('X-Locale', $example['page']);
+
+        if ($example['cookie'] !== null) {
+            $I->haveCookie('locale', $example['cookie']);
+        }
+
+        $example['saved'] === null
+            ? $I->sendPost('/api/auth/register', ['email' => 'not-an-email'])
+            : $I->sendPut('/api/profile', ['email' => 'not-an-email', 'telegram_notifications_enabled' => false]);
+
+        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
+        $I->assertStringContainsString($example['message'], $I->grabDataFromResponseByJsonPath('$.errors.fields.email')[0]);
+    }
+
     public function signUpKeepsTheBrowsingLanguage(ApiTester $I): void
     {
         $I->haveHttpHeader('Accept-Language', 'ru');
@@ -68,6 +92,19 @@ class LocaleCest
 
         $I->seeResponseCodeIs(HttpCode::CREATED);
         $I->assertSame('ru_UA', $I->grabFromRepository(User::class, 'locale', ['email' => 'new@example.com']));
+    }
+
+    protected function pageLanguages(): array
+    {
+        return [
+            'guest, browser English'           => ['page' => 'uk_UA', 'browser' => 'en_GB', 'cookie' => null, 'saved' => null, 'message' => self::UKRAINIAN],
+            'guest, the cookie says Russian'   => ['page' => 'uk_UA', 'browser' => 'ru', 'cookie' => 'ru_UA', 'saved' => null, 'message' => self::UKRAINIAN],
+            'signed in, saved English'         => ['page' => 'uk_UA', 'browser' => 'en_GB', 'cookie' => null, 'saved' => 'en_GB', 'message' => self::UKRAINIAN],
+            'signed in, saved Ukrainian'       => ['page' => 'ru_UA', 'browser' => 'uk', 'cookie' => null, 'saved' => 'uk_UA', 'message' => self::RUSSIAN],
+            'the default language of the page' => ['page' => 'en_GB', 'browser' => 'uk', 'cookie' => 'uk_UA', 'saved' => 'uk_UA', 'message' => self::ENGLISH],
+            'an unsupported page language'     => ['page' => 'de_DE', 'browser' => 'ru', 'cookie' => null, 'saved' => null, 'message' => self::RUSSIAN],
+            'an unsupported one, signed in'    => ['page' => '!', 'browser' => 'en_GB', 'cookie' => null, 'saved' => 'uk_UA', 'message' => self::UKRAINIAN],
+        ];
     }
 
     protected function guests(): array

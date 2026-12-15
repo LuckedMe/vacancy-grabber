@@ -9,14 +9,15 @@ use Codeception\Util\HttpCode;
 
 class CmsLocaleCest
 {
-    public function pageAndMenuComeInTheVisitorsLanguage(ApiTester $I): void
+    public function pageAndMenuComeInTheLanguageOfTheAddress(ApiTester $I): void
     {
         $I->haveHttpHeader('Accept', 'text/html');
         $I->haveHttpHeader('Content-Type', 'text/html');
 
-        foreach (['uk_UA' => '-uk_UA', 'ru_UA' => '-ru_UA', 'en_GB' => ''] as $locale => $suffix) {
+        // the address names the language, see LocalizedPagesCest
+        foreach (['uk_UA' => ['-uk_UA', '/uk-ua'], 'ru_UA' => ['-ru_UA', '/ru-ua'], 'en_GB' => ['', '']] as $locale => [$suffix, $prefix]) {
             $I->haveHttpHeader('Accept-Language', $locale);
-            $I->sendGet('/contact-us');
+            $I->sendGet($prefix . '/contact-us');
 
             $I->seeResponseCodeIs(HttpCode::OK);
             $I->seeResponseContains("<title>Contact us{$suffix}</title>");

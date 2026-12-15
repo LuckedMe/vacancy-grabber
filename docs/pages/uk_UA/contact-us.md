@@ -53,7 +53,7 @@
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Вже користуєтеся?</v-card-title>
             <v-card-text>
-                Натисніть <strong>Підключити Telegram</strong> на <a href="/auth/profile">сторінці профілю</a> та ввімкніть
+                Натисніть <strong>Підключити Telegram</strong> на <a href="/uk-ua/auth/profile">сторінці профілю</a> та ввімкніть
                 сповіщення, щоб отримувати звіти про збір від
                 <a href="https://telegram.me/VacancyGrabberLuckedMeBot" target="_blank" rel="noopener">бота Vacancy Grabber</a>.
                 Надішліть йому <code>/grab</code>, щоб одразу отримати оновлення.

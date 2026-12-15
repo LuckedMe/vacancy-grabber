@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\Source\Command;
 
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Application\Source\DTO\GrabSourceResultDTO;
 use App\Application\Source\Message\Command\GrabSourceCommand;
 use App\Application\Telegram\Message\Command\SendTelegramNotificationAsyncCommand;
@@ -16,14 +17,12 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 
 use function array_keys;
 use function array_map;
-use function rtrim;
 use function sprintf;
 
 #[AsCommand(name: 'app:source:grab-all', description: 'Grab vacancies from all active sources stored in the database')]
@@ -35,8 +34,7 @@ final class GrabAllSourcesConsoleCommand extends Command
         private readonly MessageBus $messageBus,
         private readonly TelegramNotifier $telegramNotifier,
         private readonly TranslatorInterface $translator,
-        #[Autowire('%env(DEFAULT_URI)%')]
-        private readonly string $defaultUri,
+        private readonly LocalizedSiteUrl $siteUrl,
     ) {
         parent::__construct();
     }
@@ -109,7 +107,6 @@ final class GrabAllSourcesConsoleCommand extends Command
 
         $ids   = array_map(static fn (string $uuid) => Uuid::fromString($uuid), array_keys($notify));
         $users = $ids ? $this->userRepository->findAllByIds($ids) : [];
-        $link  = rtrim($this->defaultUri, '/') . '/vacancies?not-viewed';
 
         foreach ($users as $user) {
             $chatId = $user->getTelegramChatId();
@@ -125,7 +122,7 @@ final class GrabAllSourcesConsoleCommand extends Command
                     '%source%'  => $stat['source'],
                     '%created%' => $stat['created'],
                     '%updated%' => $stat['updated'],
-                    '%link%'    => $link,
+                    '%link%'    => $this->siteUrl->to('/vacancies?not-viewed', $user->getLocale()),
                 ],
                 domain: 'telegram',
                 locale: $user->getLocale(),

@@ -15,9 +15,10 @@ use Symfony\Component\Translation\LocaleSwitcher;
 
 use function is_string;
 use function preg_match;
+use function str_starts_with;
 
 /**
- * Chooses the language of a request: the route's `_locale`, the signed-in user's saved one, the `locale` cookie
+ * Chooses the language of a request: the route's `_locale`, the page language the web app names in `X-Locale` (API only), the signed-in user's saved one, the `locale` cookie
  * of the language menu, the browser's Accept-Language, DEFAULT_LOCALE.
  *
  * The admin interface is not translated: it keeps the default, or the locale of its content switcher.
@@ -25,6 +26,9 @@ use function preg_match;
 readonly class LocaleSubscriber implements EventSubscriberInterface
 {
     public const string COOKIE = 'locale';
+
+    /** The language of the page the Vue app runs in; it names the language of that app's API calls. */
+    public const string PAGE_HEADER = 'X-Locale';
 
     public function __construct(
         private SupportedLocales $supportedLocales,
@@ -49,6 +53,7 @@ readonly class LocaleSubscriber implements EventSubscriberInterface
 
         $this->apply($request, $this->supportedLocales->resolve(
             $route,
+            $this->pageLanguage($request),
             // a cookie such as locale[]=x is an array: it is no language, and no reason to fail
             is_string($cookie = $request->cookies->all()[self::COOKIE] ?? null) ? $cookie : null,
             ...$request->getLanguages(),
@@ -60,7 +65,7 @@ readonly class LocaleSubscriber implements EventSubscriberInterface
     {
         $request = $event->getRequest();
 
-        if (!$event->isMainRequest() || $this->isAdmin($request) || is_string($request->attributes->get('_locale'))) {
+        if (!$event->isMainRequest() || $this->isAdmin($request) || is_string($request->attributes->get('_locale')) || $this->pageLanguage($request) !== null) {
             return;
         }
 
@@ -81,6 +86,14 @@ readonly class LocaleSubscriber implements EventSubscriberInterface
                 ['onUserKnown', 7],
             ],
         ];
+    }
+
+    /** The language an API call of the web app names, if it is one of ours; the address of a page names its own. */
+    private function pageLanguage(Request $request): ?string
+    {
+        $language = $request->headers->get(self::PAGE_HEADER);
+
+        return str_starts_with($request->getPathInfo(), '/api/') && $this->supportedLocales->supports($language) ? $language : null;
     }
 
     private function apply(Request $request, string $locale): void

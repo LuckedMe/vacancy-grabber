@@ -125,7 +125,7 @@
     import {scrollToFormFieldError} from '../../../utils/ScrollUtils';
     import Profile from '../../../model/user/Profile';
     import ProfileFactory from '../../../model-factory/user/ProfileFactory';
-    import {localeName, rememberLocale, supportedLocales} from '../../../utils/LocaleUtils';
+    import {localeName, openInLocale, rememberLocale, supportedLocales} from '../../../utils/LocaleUtils';
 
     const {t} = useI18n();
     const profilePageStore = useProfilePageStore();
@@ -234,9 +234,9 @@
             return;
         }
 
-        // the server renders the page in the new language
+        // the address names the language: the same page at the address of the new one
         if (localeChanged) {
-            window.location.reload();
+            openInLocale(formData.value.locale);
             return;
         }
 

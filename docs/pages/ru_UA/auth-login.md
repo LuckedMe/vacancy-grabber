@@ -39,19 +39,19 @@
         </div>
 
         <p class="text-body-1 mb-4">
-            <a href="/auth/forgot-password">Забыли пароль?</a>
+            <a href="/ru-ua/auth/forgot-password">Забыли пароль?</a>
         </p>
         
         <p class="text-body-1 mb-4">
             Ещё нет аккаунта?
-            <a href="/auth/register">Зарегистрируйтесь</a>. Каждый новый аккаунт одобряет администратор.
+            <a href="/ru-ua/auth/register">Зарегистрируйтесь</a>. Каждый новый аккаунт одобряет администратор.
         </p>
         
     </v-col>
     <v-col cols="12" md="4">
 
         <v-card variant="outlined">
-            <v-alert title="Только смотрите?" type="info" variant="tonal"><a href="/auth/login">Войдите</a> с демо-аккаунтом
+            <v-alert title="Только смотрите?" type="info" variant="tonal"><a href="/ru-ua/auth/login">Войдите</a> с демо-аккаунтом
                 <strong>demo@example.com</strong> / <strong>demo</strong>. Он сбрасывается каждый день.
             </v-alert>
         </v-card>
@@ -60,7 +60,7 @@
             <v-card-title>Есть вопросы?</v-card-title>
             <v-card-text>
                 Слишком долго ждёте одобрения или что-то не работает?
-                <a href="/contact-us">Напишите нам</a>.
+                <a href="/ru-ua/contact-us">Напишите нам</a>.
             </v-card-text>
         </v-card>
 

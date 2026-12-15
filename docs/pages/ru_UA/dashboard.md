@@ -39,7 +39,7 @@
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Откуда берутся цифры</v-card-title>
             <v-card-text>
-                Измените статус вакансии или отметьте её резюме как отправленное на странице <a href="/vacancies">«Вакансии»</a> — и графики обновятся. Новые вакансии приходят из ваших <a href="/sources">источников</a>.
+                Измените статус вакансии или отметьте её резюме как отправленное на странице <a href="/ru-ua/vacancies">«Вакансии»</a> — и графики обновятся. Новые вакансии приходят из ваших <a href="/ru-ua/sources">источников</a>.
             </v-card-text>
         </v-card>
     </v-col>
@@ -47,7 +47,7 @@
         <v-card variant="outlined">
             <v-card-title>Есть вопросы?</v-card-title>
             <v-card-text>
-                Что-то не работает? <a href="/contact-us">Напишите нам</a>.
+                Что-то не работает? <a href="/ru-ua/contact-us">Напишите нам</a>.
             </v-card-text>
         </v-card>
     </v-col>

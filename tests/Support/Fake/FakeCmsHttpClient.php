@@ -83,6 +83,11 @@ final class FakeCmsHttpClient extends MockHttpClient
             ['title' => 'About us', 'link' => ['type' => 'page', 'slug' => 'about-us']],
             ['title' => 'Djinni', 'link' => ['type' => 'link', 'url' => 'https://djinni.co/jobs/']],
         ]],
+        // a link typed into the CMS: an address of the app, one that is already in a language, and one with no language
+        ['title' => 'Vacancies', 'link' => ['type' => 'link', 'url' => '/vacancies?status=1']],
+        ['title' => 'Notes', 'link' => ['type' => 'link', 'url' => '/ru-ua/notes']],
+        ['title' => 'Docs', 'link' => ['type' => 'link', 'url' => '/api/doc']],
+        ['title' => 'Start', 'link' => ['type' => 'link', 'url' => '/']],
     ];
 
     public function __construct()

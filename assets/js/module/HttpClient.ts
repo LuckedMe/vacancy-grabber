@@ -11,7 +11,8 @@ import {ServerValidationErrorInterface} from '../types/ValidationErrorTypes';
 const HTTP_BAD_REQUEST = 400;
 const HTTP_UNAUTHORIZED = 401;
 
-let currentLocale = 'en_GB';
+// the language of the page, which the address names: <html lang="uk_UA">
+let currentLocale = document.documentElement.lang || 'en_GB';
 
 const HttpClient = Axios.create({
     baseURL: '/',
@@ -27,6 +28,9 @@ const HttpClient = Axios.create({
     // adapter: throttleAdapterEnhancer(cacheAdapterEnhancer(Axios.defaults.adapter)),
     // adapter: throttleAdapterEnhancer(Axios.defaults.adapter as AxiosAdapter),
 });
+
+// an API call answers in the language of the page, not of the browser or of the saved profile
+HttpClient.defaults.headers.common['X-Locale'] = currentLocale;
 
 EventBus.on(events.LOGIN_SUCCESS, function (token) {
     HttpClient.defaults.headers.common['Authorization'] = 'Bearer ' + token;
@@ -45,6 +49,7 @@ EventBus.on(events.LOGIN_REQUIRED, function () {
 
 EventBus.on(events.LOCALE_CHANGE, function (locale) {
     currentLocale = locale as string;
+    HttpClient.defaults.headers.common['X-Locale'] = currentLocale;
 });
 
 HttpClient.interceptors.response.use(response => {
@@ -70,6 +75,7 @@ HttpClient.interceptors.response.use(response => {
 export default {
     setLocale(locale: string) {
         currentLocale = locale;
+        HttpClient.defaults.headers.common['X-Locale'] = locale;
     },
 
     hasAuthorization(): boolean {

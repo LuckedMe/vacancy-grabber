@@ -8,6 +8,7 @@ use App\Tests\Support\ApiTester;
 use Codeception\Util\HttpCode;
 
 use function array_map;
+use function array_slice;
 use function html_entity_decode;
 use function json_decode;
 use function preg_match;
@@ -27,7 +28,7 @@ class CmsNavigationCest
         $I->seeResponseCodeIs(HttpCode::OK);
 
         $items = $this->menuItems($I->grabResponse());
-        $I->assertCount(2, $items);
+        $I->assertCount(6, $items);
 
         // a page link; it is the current page, so it is active; known URLs get an icon
         $I->assertSame(
@@ -46,6 +47,28 @@ class CmsNavigationCest
             ],
             array_map(static fn (array $item): array => [$item['title'], $item['url'], $item['active'], $item['prependIcon']], $items[1]['items']),
         );
+    }
+
+    /**
+     * The address of a link typed into the CMS is the address of that page in the language of the page the menu is on:
+     * the menu is one list for every language, but the address names the language.
+     */
+    public function linksOfTheAppInTheMenuAreInTheLanguageOfThePage(ApiTester $I): void
+    {
+        $examples = [
+            '/contact-us'       => ['/vacancies?status=1', '/ru-ua/notes', '/api/doc', '/'],
+            '/uk-ua/contact-us' => ['/uk-ua/vacancies?status=1', '/ru-ua/notes', '/api/doc', '/uk-ua'],
+            '/ru-ua/contact-us' => ['/ru-ua/vacancies?status=1', '/ru-ua/notes', '/api/doc', '/ru-ua'],
+        ];
+
+        foreach ($examples as $path => $expected) {
+            $I->sendGet($path);
+
+            $urls = array_map(static fn (array $item): ?string => $item['url'], $this->menuItems($I->grabResponse()));
+
+            // the page link, the group, and then the four links typed into the CMS
+            $I->assertSame($expected, array_slice($urls, 2), $path);
+        }
     }
 
     /**

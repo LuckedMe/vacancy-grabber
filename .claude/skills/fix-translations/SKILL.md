@@ -53,7 +53,8 @@ Read the existing file of the target language first: its wording is the glossary
 
 Copy `docs/pages/en_GB/<slug>.md` to `docs/pages/<locale>/<slug>.md` and translate in place:
 
-- Keep: the file name, the `slug`, `type`, `isHomepage`, `indexed`, `sitemap` rows, every HTML tag and attribute, the CMS embed blocks (`data-cms-embed-id`, their labels), Vuetify tags, site-relative links (`/auth/register`), the demo account, `<!-- TODO -->` comments.
+- Keep: the file name, the `slug`, `type`, `isHomepage`, `indexed`, `sitemap` rows, every HTML tag and attribute, the CMS embed blocks (`data-cms-embed-id`, their labels), Vuetify tags, the demo account, `<!-- TODO -->` comments.
+- Links: every site-relative link gets the prefix of the language of the draft, the locale in lowercase with `-`: `/auth/register` becomes `/uk-ua/auth/register` in `uk_UA` and `/ru-ua/auth/register` in `ru_UA`, `/` becomes `/uk-ua`. The address names the language, so a link without the prefix would switch the visitor back to English. `/auth/logout`, `/api` and `/admin` have no prefix. Section D of the check fails on a link that differs.
 - Translate: the title and intro lines of the draft, the values of `title`, `metaTitle` (up to 60 characters), `metaDescription` (up to 160), `metaKeywords`, `ogTitle`, `ogDescription`, and the visible text of `content`.
 - Never write `{{` or `}}` (see `docs/pages/README.md`, "Authoring rules"). Every claim stays true to the code: do not add a feature or a number the source does not have.
 - The index in `docs/pages/README.md` stays in English; it only needs a note when a language folder is added.

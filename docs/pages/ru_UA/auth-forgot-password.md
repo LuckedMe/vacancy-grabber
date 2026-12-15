@@ -39,7 +39,7 @@
         </div>
 
         <p class="text-body-1 mb-4">
-            Вспомнили? <a href="/auth/login">Войти</a>.
+            Вспомнили? <a href="/ru-ua/auth/login">Войти</a>.
         </p>
 
     </v-col>
@@ -57,7 +57,7 @@
             <v-card-title>Нет сообщения?</v-card-title>
             <v-card-text>
                 Ваш аккаунт ещё не активен или к нему не подключён Telegram, либо вы запрашивали слишком часто.
-                <a href="/contact-us">Напишите нам</a>, и администратор установит новый пароль.
+                <a href="/ru-ua/contact-us">Напишите нам</a>, и администратор установит новый пароль.
             </v-card-text>
         </v-card>
 

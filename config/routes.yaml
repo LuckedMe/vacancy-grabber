@@ -7,10 +7,40 @@
 # To list all registered routes, run the following command:
 #   bin/console debug:router
 
+# Everything but the web pages: the API, the Telegram bot, ... Their addresses have no language.
 controllers:
-    resource: routing.controllers
+    resource: ../src/Presentation/
+    type: attribute
+    exclude: ['../src/Presentation/*/Controller/Web/']
+
+# Logout is one address: the firewall matches one fixed path.
+logout_route:
+    resource: ../src/Presentation/User/Controller/Web/LogoutController.php
+    type: attribute
+
+# The web pages: an address per language, the default one without a prefix. `/uk-ua/<name>` is the route
+# `web.<name>.uk_UA`. The prefixes follow LocalePathPrefix (env LOCALES); a test keeps them equal.
+web_controllers:
+    resource: ../src/Presentation/
+    type: attribute
+    trailing_slash_on_root: false
+    exclude:
+        - '../src/Presentation/*/Controller/Api/'
+        - '../src/Presentation/*/Controller/Admin/'
+        - '../src/Presentation/User/Controller/Web/LogoutController.php'
+        - '../src/Presentation/Shared/Controller/Web/CmsController.php'
+    prefix: &locale_prefixes
+        en_GB: ''
+        uk_UA: '/uk-ua'
+        ru_UA: '/ru-ua'
+
+# The controllers of bundles (the CMS cache-clear hook): `routing.controllers` listed them with the application's own.
+bundle_controllers:
+    resource: '@LuckedMeCmsClientBundle/src/Controller/'
+    type: attribute
 
 # must be always last
 cms_routes:
     resource: ../src/Presentation/Shared/Controller/Web/CmsController.php
     type: attribute
+    prefix: *locale_prefixes

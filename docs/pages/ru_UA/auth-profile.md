@@ -61,7 +61,7 @@
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Есть вопросы?</v-card-title>
             <v-card-text>
-                Что-то не работает? <a href="/contact-us">Напишите нам</a>.
+                Что-то не работает? <a href="/ru-ua/contact-us">Напишите нам</a>.
             </v-card-text>
         </v-card>
 

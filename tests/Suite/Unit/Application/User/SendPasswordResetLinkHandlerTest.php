@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Suite\Unit\Application\User;
 
+use App\Application\Shared\Locale\LocalePathPrefix;
+use App\Application\Shared\Locale\LocalizedSiteUrl;
+use App\Application\Shared\Locale\SupportedLocales;
 use App\Application\Telegram\TelegramSender;
 use App\Application\User\Message\Command\SendPasswordResetLinkCommand;
 use App\Application\User\MessageHandler\Command\SendPasswordResetLinkHandler;
@@ -39,6 +42,19 @@ final class SendPasswordResetLinkHandlerTest extends Unit
 
         $hasher = $this->createStub(PasswordHasher::class);
         self::assertTrue($user->resetPassword($match[1], 'new-password', $hasher, new DateTimeImmutable()));
+    }
+
+    public function testTheLinkIsInTheLanguageOfTheUser(): void
+    {
+        foreach (['uk_UA' => 'https://example.test/uk-ua/auth/reset-password#', 'ru_UA' => 'https://example.test/ru-ua/auth/reset-password#', 'en_GB' => 'https://example.test/auth/reset-password#'] as $locale => $start) {
+            $this->sent = [];
+            $user       = $this->userWithChat();
+            $user->changeLocale($locale);
+
+            $this->handler($user)(new SendPasswordResetLinkCommand('me@example.com'));
+
+            self::assertStringContainsString($start, $this->sent[0][1], $locale);
+        }
     }
 
     public function testSendsNothingToAnAccountThatCannotReset(): void
@@ -101,6 +117,6 @@ final class SendPasswordResetLinkHandlerTest extends Unit
             new InMemoryStorage(),
         );
 
-        return new SendPasswordResetLinkHandler($repository, $sender, new NullLogger(), $limiter, 'https://example.test/', $this->translator());
+        return new SendPasswordResetLinkHandler($repository, $sender, new NullLogger(), $limiter, new LocalizedSiteUrl('https://example.test/', new LocalePathPrefix(new SupportedLocales(['en_GB', 'uk_UA', 'ru_UA'], 'en_GB'))), $this->translator());
     }
 }

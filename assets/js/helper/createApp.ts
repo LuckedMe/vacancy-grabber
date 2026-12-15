@@ -61,7 +61,8 @@ export default function createApp(components: object = {}, mount = '#app') {
             loadDayjsLocale(lang),
             loadApexLocale(lang),
         ]).then(() => {
-            RouteGenerator.setLocale(lang);
+            // the full locale ('uk_UA'): the routes of the web pages are named after it, 'web.vacancy.uk_UA'
+            RouteGenerator.setLocale(locale ?? DEFAULT_LOCALE);
             HttpClient.setLocale(locale ?? lang);
 
             // create vue

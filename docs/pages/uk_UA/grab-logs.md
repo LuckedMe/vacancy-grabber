@@ -39,7 +39,7 @@
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Перегляд результату</v-card-title>
             <v-card-text>
-                <strong>Усі непереглянуті вакансії</strong> відкриває <a href="/vacancies">вакансії</a>, які ви ще не переглядали. <strong>Переглянути зібрані вакансії</strong> відкриває непереглянуті вакансії, створені в день цього журналу.
+                <strong>Усі непереглянуті вакансії</strong> відкриває <a href="/uk-ua/vacancies">вакансії</a>, які ви ще не переглядали. <strong>Переглянути зібрані вакансії</strong> відкриває непереглянуті вакансії, створені в день цього журналу.
             </v-card-text>
         </v-card>
     </v-col>
@@ -47,7 +47,7 @@
         <v-card variant="outlined">
             <v-card-title>Є запитання?</v-card-title>
             <v-card-text>
-                Щось не працює? <a href="/contact-us">Напишіть нам</a>.
+                Щось не працює? <a href="/uk-ua/contact-us">Напишіть нам</a>.
             </v-card-text>
         </v-card>
     </v-col>
