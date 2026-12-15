@@ -38,7 +38,7 @@
 
             <v-card-actions v-if="entry.companyId" class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <v-btn
-                    text="Vacancies"
+                    :text="t('NOTE.VACANCIES')"
                     :prepend-icon="mdiBriefcase"
                     color="primary"
                     variant="tonal"
@@ -46,7 +46,7 @@
                 ></v-btn>
 
                 <v-btn
-                    text="Company Notes"
+                    :text="t('NOTE.COMPANY_NOTES')"
                     :prepend-icon="mdiNoteMultiple"
                     color="primary"
                     variant="tonal"
@@ -66,6 +66,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, ref, watch} from 'vue';
     import {useDisplay} from 'vuetify';
     import {useNotePageStore} from '../store';
@@ -87,6 +88,7 @@
     import AppHtml from '../../../component/general/AppHtml.vue';
     import {mdiBriefcase, mdiNoteMultiple} from '@mdi/js';
 
+    const {t} = useI18n();
     const notePageStore = useNotePageStore();
     const loading = computed(() => notePageStore.loading);
     const flashStore = useFlashStore();
@@ -97,9 +99,9 @@
     const cellProps = ({column}: { column: { key: string | null } }) => ({class: `note-cell-${column.key}`});
 
     const headers = computed(() => [
-        {title: 'Note Description', key: 'description', sortable: false},
-        {title: 'Noted At', key: 'noted_at', sortable: notePageStore.hasSortBy('noted_at'), width: '150px'},
-        {title: 'Created At', key: 'created_at', sortable: notePageStore.hasSortBy('created_at'), width: '150px'},
+        {title: t('NOTE.COLUMN_DESCRIPTION'), key: 'description', sortable: false},
+        {title: t('COMMON.NOTED_AT'), key: 'noted_at', sortable: notePageStore.hasSortBy('noted_at'), width: '150px'},
+        {title: t('COMMON.CREATED_AT'), key: 'created_at', sortable: notePageStore.hasSortBy('created_at'), width: '150px'},
     ]);
 
     const items = ref([] as NoteInfo[]);

@@ -77,6 +77,9 @@ LIST:
 
 NOTE:
     DELETE_CONFIRM: 'Do you really want to delete the note?'
+    VACANCIES: 'Vacancies'
+    COMPANY_NOTES: 'Company Notes'
+    COLUMN_DESCRIPTION: 'Note Description'
 
 COMPANY_NOTE:
     ADD_TITLE: 'Add Company Note'
@@ -177,6 +180,8 @@ FILTER:
         RESUME: 'Resume'
         DEADLINE: 'Deadline'
         SOURCE: 'Source'
+        GRAB_LOG: 'Grab log'
+        NOTE: 'Note'
     IS_ACTIVE: 'Is Active?'
     IS_ACTIVE_CHIP: 'Is active'
     FROM: 'From'
@@ -185,6 +190,8 @@ FILTER:
     IS_VIEWED_CHIP: 'Is viewed'
     CREATED_FROM: 'Created from'
     CREATED_TO: 'Created to'
+    CREATED_AT_FROM: 'Created At From'
+    CREATED_AT_TO: 'Created At To'
     IS_RESUME_SENT: 'Is Resume Sent?'
     IS_RESUME_SENT_CHIP: 'Resume sent'
     SENT_FROM: 'Sent From'
@@ -225,3 +232,17 @@ SOURCE:
     NAME: 'Source Name'
     HANDLER: 'Handler'
     HANDLER_PLACEHOLDER: 'Grabber Handler'
+
+GRAB_LOG:
+    ALL_NOT_VIEWED: 'All Not Viewed Vacancies'
+    SEE_GRABBED: 'See Grabbed Vacancies'
+    COLUMN_DESCRIPTION: 'Grab Log Description'
+    COMPANY_CREATED: 'Company Created'
+    VACANCY_CREATED: 'Vacancy Created'
+    VACANCY_UPDATED: 'Vacancy Updated'
+
+COMPANY:
+    ALL_NOTES: 'All Notes'
+    COLUMN_DESCRIPTION: 'Company Description'
+    NOTES_TITLE: 'Company Notes'
+    NO_NOTES: 'No company notes.'

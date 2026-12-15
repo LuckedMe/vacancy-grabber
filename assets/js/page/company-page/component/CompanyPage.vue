@@ -34,7 +34,7 @@
 
             <v-card-actions class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <v-btn
-                    text="Vacancies"
+                    :text="t('NOTE.VACANCIES')"
                     :prepend-icon="mdiBriefcase"
                     color="primary"
                     variant="tonal"
@@ -42,7 +42,7 @@
                 ></v-btn>
 
                 <v-btn
-                    text="All Notes"
+                    :text="t('COMPANY.ALL_NOTES')"
                     :prepend-icon="mdiNoteMultiple"
                     color="primary"
                     variant="tonal"
@@ -50,7 +50,7 @@
                 ></v-btn>
 
                 <v-btn
-                    text="Add Company Note"
+                    :text="t('VACANCY.ADD_COMPANY_NOTE')"
                     :prepend-icon="mdiNotePlus"
                     color="primary"
                     variant="tonal"
@@ -58,7 +58,7 @@
                 ></v-btn>
 
                 <v-btn
-                    :text="'Latest Notes: ' + entry.notesCount"
+                    :text="t('VACANCY.LATEST_NOTES', {count: entry.notesCount})"
                     :disabled="entry.notesCount === 0"
                     :prepend-icon="isExpanded(entry) ? mdiChevronUp : mdiChevronDown"
                     color="primary"
@@ -67,7 +67,7 @@
                 ></v-btn>
 
                 <v-btn
-                    :text="'Notes: ' + entry.notesCount"
+                    :text="t('VACANCY.NOTES', {count: entry.notesCount})"
                     :disabled="entry.notesCount === 0"
                     :prepend-icon="mdiViewList"
                     color="primary"
@@ -85,7 +85,7 @@
             <tr v-if="entry.notesCount > 0">
                 <td :colspan="columns.length" class="py-3">
                     <h3 class="mb-2">
-                        Company Notes: {{ entry.notesCount }}
+                        {{ t('VACANCY.COMPANY_NOTES_COUNT', {count: entry.notesCount}) }}
                     </h3>
                     <company-notes-list
                         :key="entry.notesCount"
@@ -115,6 +115,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, ref, watch} from 'vue';
     import {useDisplay} from 'vuetify';
     import {useCompanyPageStore} from '../store';
@@ -138,6 +139,7 @@
     import CompanyNotesDialog from './dialog/CompanyNotesDialog.vue';
     import {mdiBriefcase, mdiChevronDown, mdiChevronUp, mdiNoteMultiple, mdiNotePlus, mdiViewList} from '@mdi/js';
 
+    const {t} = useI18n();
     const companyPageStore = useCompanyPageStore();
     const loading = computed(() => companyPageStore.loading);
     const flashStore = useFlashStore();
@@ -148,8 +150,8 @@
     const cellProps = ({column}: { column: { key: string | null } }) => ({class: `company-cell-${column.key}`});
 
     const headers = computed(() => [
-        {title: 'Company Description', key: 'name', sortable: companyPageStore.hasSortBy('name')},
-        {title: 'Created At', key: 'created_at', sortable: companyPageStore.hasSortBy('created_at'), width: '150px'},
+        {title: t('COMPANY.COLUMN_DESCRIPTION'), key: 'name', sortable: companyPageStore.hasSortBy('name')},
+        {title: t('COMMON.CREATED_AT'), key: 'created_at', sortable: companyPageStore.hasSortBy('created_at'), width: '150px'},
     ]);
 
     const item = ref(null as CompanyInfo | null);

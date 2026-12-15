@@ -16,6 +16,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref} from 'vue';
     import {processApiResponse} from '../../../module/HandleApiResponse';
     import ErrorValidation from '../../../model/transport-response/ErrorValidation';
@@ -27,6 +28,7 @@
     import ListFilters from '../../../component/general/list-filters/ListFilters.vue';
     import {useGrabLogPageStore} from '../store';
 
+    const {t} = useI18n();
     const grabLogPageStore = useGrabLogPageStore();
     const emit = defineEmits(['filters:submit', 'filters:update', 'filters:reset']);
 
@@ -41,11 +43,11 @@
     });
 
     const groups = computed(() => [{
-        title: 'Grab log',
+        title: t('FILTER.GROUP.GRAB_LOG'),
         fields: [
-            {key: 'source', label: 'Source', items: toFilterOptions(sourceSummaryItems.value)},
-            {key: 'startDay', label: 'Created At From', chip: 'Created from'},
-            {key: 'endDay', label: 'Created At To', chip: 'Created to'},
+            {key: 'source', label: t('VACANCY.SOURCE'), items: toFilterOptions(sourceSummaryItems.value)},
+            {key: 'startDay', label: t('FILTER.CREATED_AT_FROM'), chip: t('FILTER.CREATED_FROM')},
+            {key: 'endDay', label: t('FILTER.CREATED_AT_TO'), chip: t('FILTER.CREATED_TO')},
         ],
     }]);
 </script>

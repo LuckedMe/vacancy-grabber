@@ -6,7 +6,7 @@
     >
         <template #actions>
             <v-btn
-                text="All Not Viewed Vacancies"
+                :text="t('GRAB_LOG.ALL_NOT_VIEWED')"
                 color="primary"
                 variant="tonal"
                 :href="RouteGenerator.generate('web.vacancy', filterUrlParams({viewed: 0}))"
@@ -55,7 +55,7 @@
 
             <v-card-actions v-if="item.createdDay" class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <v-btn
-                    text="See Grabbed Vacancies"
+                    :text="t('GRAB_LOG.SEE_GRABBED')"
                     :prepend-icon="mdiBriefcase"
                     color="primary"
                     variant="tonal"
@@ -71,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
 
     import {computed, ref, watch} from 'vue';
     import {useDisplay} from 'vuetify';
@@ -92,6 +93,7 @@
     import {scrollToDataTable} from '../../../utils/ScrollUtils';
     import {mdiBriefcase} from '@mdi/js';
 
+    const {t} = useI18n();
     const grabLogPageStore = useGrabLogPageStore();
     const loading = computed(() => grabLogPageStore.loading);
     const flashStore = useFlashStore();
@@ -102,11 +104,11 @@
     const cellProps = ({column}: { column: { key: string | null } }) => ({class: `grab-log-cell-${column.key}`});
 
     const headers = computed(() => [
-        {title: 'Grab Log Description', key: 'description', sortable: false},
-        {title: 'Company Created', key: 'counter_company_created', sortable: grabLogPageStore.hasSortBy('counter_company_created'), width: '150px'},
-        {title: 'Vacancy Created', key: 'counter_vacancy_created', sortable: grabLogPageStore.hasSortBy('counter_vacancy_created'), width: '150px'},
-        {title: 'Vacancy Updated', key: 'counter_vacancy_updated', sortable: grabLogPageStore.hasSortBy('counter_vacancy_updated'), width: '150px'},
-        {title: 'Created At', key: 'created_at', sortable: grabLogPageStore.hasSortBy('created_at'), width: '150px'},
+        {title: t('GRAB_LOG.COLUMN_DESCRIPTION'), key: 'description', sortable: false},
+        {title: t('GRAB_LOG.COMPANY_CREATED'), key: 'counter_company_created', sortable: grabLogPageStore.hasSortBy('counter_company_created'), width: '150px'},
+        {title: t('GRAB_LOG.VACANCY_CREATED'), key: 'counter_vacancy_created', sortable: grabLogPageStore.hasSortBy('counter_vacancy_created'), width: '150px'},
+        {title: t('GRAB_LOG.VACANCY_UPDATED'), key: 'counter_vacancy_updated', sortable: grabLogPageStore.hasSortBy('counter_vacancy_updated'), width: '150px'},
+        {title: t('COMMON.CREATED_AT'), key: 'created_at', sortable: grabLogPageStore.hasSortBy('created_at'), width: '150px'},
     ]);
 
     const items = ref([] as GrabLogInfo[]);

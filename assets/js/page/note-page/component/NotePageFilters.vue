@@ -16,6 +16,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref} from 'vue';
     import {processApiResponse} from '../../../module/HandleApiResponse';
     import ErrorValidation from '../../../model/transport-response/ErrorValidation';
@@ -27,6 +28,7 @@
     import ListFilters from '../../../component/general/list-filters/ListFilters.vue';
     import {useNotePageStore} from '../store';
 
+    const {t} = useI18n();
     const notePageStore = useNotePageStore();
     const emit = defineEmits(['filters:submit', 'filters:update', 'filters:reset']);
 
@@ -56,7 +58,7 @@
     });
 
     const groups = computed(() => [{
-        title: 'Note',
-        fields: [{key: 'company', label: 'Company', items: toFilterOptions(companySummaryItems.value)}],
+        title: t('FILTER.GROUP.NOTE'),
+        fields: [{key: 'company', label: t('VACANCY.COMPANY'), items: toFilterOptions(companySummaryItems.value)}],
     }]);
 </script>
