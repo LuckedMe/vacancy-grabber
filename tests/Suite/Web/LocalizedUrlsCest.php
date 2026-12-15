@@ -67,9 +67,9 @@ class LocalizedUrlsCest
         $I->seeCurrentUrlEquals('/auth/login');
         $this->seeLanguage($I, 'en_GB');
 
-        // a language with no page of that name is still only a slug: the same answer as for any unknown slug
+        // the shape of a language prefix is public (security.yaml), so a mistyped language is a plain 404, not a login
         $I->amOnPage('/de-de');
-        $I->seeCurrentUrlEquals('/auth/login');
+        $I->seeResponseCodeIs(404);
     }
 
     public function logoutStaysOneAddress(WebTester $I): void

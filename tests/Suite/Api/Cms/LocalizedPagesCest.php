@@ -129,7 +129,7 @@ class LocalizedPagesCest
 
         preg_match('~<html[^>]*\bdata-locale-prefixes="([^"]*)"~', $I->grabResponse(), $match);
 
-        $I->assertSame(
+        $I->assertEqualsCanonicalizing(
             ['en_GB' => '', 'uk_UA' => '/uk-ua', 'ru_UA' => '/ru-ua'],
             json_decode(html_entity_decode($match[1] ?? 'null'), true),
         );
@@ -149,7 +149,8 @@ class LocalizedPagesCest
             $html = $I->grabResponse();
 
             preg_match_all('~<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">~', $html, $links);
-            $I->assertSame($expected, array_combine($links[1], $links[2]), $path);
+            // the order of the languages is the order of LOCALES: it does not matter here
+            $I->assertEqualsCanonicalizing($expected, array_combine($links[1], $links[2]), $path);
 
             preg_match_all('~<link rel="canonical" href="([^"]+)">~', $html, $canonical);
             $I->assertSame([$own], $canonical[1], $path);

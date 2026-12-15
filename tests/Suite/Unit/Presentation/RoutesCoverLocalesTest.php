@@ -12,7 +12,6 @@ use Symfony\Component\Yaml\Yaml;
 use function dirname;
 use function file_get_contents;
 use function json_decode;
-use function ltrim;
 use function preg_match;
 use function trim;
 
@@ -24,21 +23,30 @@ use const JSON_THROW_ON_ERROR;
  */
 final class RoutesCoverLocalesTest extends Unit
 {
+    /** The optional language prefix in the `access_control` rules. */
+    private const string ACCESS_PREFIX = '^(/[a-z]{2}-[a-z]{2})?';
+
     public function testTheRoutesFileHasThePrefixOfEveryLanguage(): void
     {
         $routes = Yaml::parseFile($this->root() . '/config/routes.yaml');
 
-        $this->assertSame($this->prefixes()->all(), $routes['web_controllers']['prefix'], 'config/routes.yaml web_controllers prefix');
-        $this->assertSame($this->prefixes()->all(), $routes['cms_routes']['prefix'], 'config/routes.yaml cms_routes prefix');
+        // the order of the languages does not matter
+        $this->assertEqualsCanonicalizing($this->prefixes()->all(), $routes['web_controllers']['prefix'], 'config/routes.yaml web_controllers prefix');
+        $this->assertEqualsCanonicalizing($this->prefixes()->all(), $routes['cms_routes']['prefix'], 'config/routes.yaml cms_routes prefix');
     }
 
-    public function testTheAccessRulesKnowThePrefixOfEveryLanguage(): void
+    public function testTheAccessRulesTakeAnyPrefixOfTheShapeOfOurs(): void
     {
         $security = file_get_contents($this->root() . '/config/packages/security.yaml');
 
+        // the rules use one pattern for the language of an address, not a list of the languages
+        $this->assertStringContainsString(self::ACCESS_PREFIX . '/auth/profile', $security);
+        $this->assertStringNotContainsString('(/uk-ua|/ru-ua)', $security);
+
+        // so every prefix of LOCALES has to be of its shape: two letters, '-', two letters
         foreach ($this->prefixes()->all() as $locale => $prefix) {
             if ($prefix !== '') {
-                $this->assertStringContainsString(ltrim($prefix, '/'), $security, 'config/packages/security.yaml has no rule for ' . $locale);
+                $this->assertSame(1, preg_match('~^/[a-z]{2}-[a-z]{2}$~', $prefix), "the prefix of {$locale} does not fit the access rules of config/packages/security.yaml");
             }
         }
     }
