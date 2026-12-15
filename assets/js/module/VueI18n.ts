@@ -40,6 +40,17 @@ export const i18n = createI18n({
 const REQUEST_TIMEOUT = 5000;
 const storageKey = (locale: string): string => `translations.${locale}`;
 
+/** The texts the server put into the page (<script id="web-translations">), if they are for this language. */
+const readInlineMessages = (locale: string): Record<string, unknown> | null => {
+    try {
+        const data = JSON.parse(document.getElementById('web-translations')?.textContent ?? 'null');
+
+        return data?.locale === locale && data.messages ? data.messages : null;
+    } catch {
+        return null;
+    }
+};
+
 const fetchMessages = async (locale: string): Promise<Record<string, unknown>> => {
     const response = await fetch(`/api/translations/${encodeURIComponent(locale)}`, {
         headers: {Accept: 'application/json'},
@@ -54,12 +65,19 @@ const fetchMessages = async (locale: string): Promise<Record<string, unknown>> =
 };
 
 /**
- * Loads the texts of a language from the server and makes it the language of the app.
+ * Makes a language the language of the app: its texts come with the page, else from the server.
  * It never rejects: when the server does not answer, the last copy that worked is used, and without one the
  * screens show the keys, but they open.
  */
 export async function loadLocale(locale: string): Promise<void> {
-    let messages: Record<string, unknown> | null;
+    let messages: Record<string, unknown> | null = readInlineMessages(locale);
+
+    // the page carries the texts of its language: nothing to wait for, and no old copy
+    if (messages) {
+        i18n.global.setLocaleMessage(locale, messages);
+        i18n.global.locale.value = locale;
+        return;
+    }
 
     try {
         messages = await fetchMessages(locale);

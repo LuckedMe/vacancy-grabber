@@ -49,7 +49,8 @@ readonly class LocaleSubscriber implements EventSubscriberInterface
 
         $this->apply($request, $this->supportedLocales->resolve(
             $route,
-            $request->cookies->getString(self::COOKIE),
+            // a cookie such as locale[]=x is an array: it is no language, and no reason to fail
+            is_string($cookie = $request->cookies->all()[self::COOKIE] ?? null) ? $cookie : null,
             ...$request->getLanguages(),
         ));
     }

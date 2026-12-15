@@ -76,6 +76,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 | Telegram | `luzrain/telegram-bot-bundle` | 2 | reports, bot commands (webhook), reset links |
 | CMS | `lucked-me/cms-client-bundle` | dev-main | page content, main menu, CMS pages (`/<slug>`), saved contact messages |
 | Frontend | Vue, Vuetify, Pinia, TypeScript | 3, 4, 4, 6 | web app |
+| Languages | vue-i18n, Symfony Translation | 11, 8 | texts of the web app, server and Telegram messages in `en_GB`, `uk_UA`, `ru_UA`, see [Languages](#languages) |
 | Charts | ApexCharts, `vue3-apexcharts` | 7, 1 | dashboard charts |
 | Frontend build | Webpack Encore, Sass, Yarn on Node.js | 7, 1, 24 | assets |
 | Tests | Codeception, Selenium | 5 | unit, api, web and browser tests |
@@ -323,7 +324,7 @@ The site, the server messages and the Telegram messages come in `en_GB` (the def
 
 | Domain | Used for |
 |---|---|
-| `web` | all texts of the Vue app (`assets/js`), served by `GET /api/translations/<locale>` and loaded by `createApp.ts` before the page is mounted; placeholders are `{name}`, plural forms are separated by ` \| ` |
+| `web` | all texts of the Vue app (`assets/js`), put into every page as JSON (`<script id="web-translations">`, `WebTranslationsExtension`), so no request is needed to show text; `GET /api/translations/<locale>` serves the same texts as a fallback; placeholders are `{name}`, plural forms are separated by ` \| ` |
 | `messages` | navigation and page headings |
 | `validators` | API errors and rate-limit messages (`%count%` minutes, plural forms separated by `\|`) |
 | `security` | login and access messages |
@@ -332,7 +333,7 @@ The site, the server messages and the Telegram messages come in `en_GB` (the def
 The page texts, menu and banners come from the external CMS: the bundle sends the language in `Accept-Language` and keeps the cache per language, so a page that the CMS does not translate shows its default text.
 
 **Add a language**
-1. Add it to `LOCALES` in `.env`, `.env.test`, `.env.prod.dist` and the server's `.env.prod.local`, and to `assets/js/utils/LocaleUtils.ts` (the name in the menu).
+1. Add it to `LOCALES` in `.env`, `.env.test`, `.env.prod.dist` and the server's `.env.prod.local`. The name in the language menu comes from the browser (`Intl.DisplayNames`); the admin shows it from `LOCALE.<locale>` in `src/Presentation/User/Resources/translations/admin-messages.en_GB.yaml`, add it there.
 2. Copy the five `*.en_GB.yaml` files to `*.<locale>.yaml` and translate the values, not the keys. Plural texts need the forms of the language: three for Ukrainian and Russian (`1 день | 2 дні | 5 днів`); the rule is in `assets/js/module/VueI18n.ts` for the Vue app, Symfony picks it for the rest.
 3. Add the Vuetify, dayjs and ApexCharts locale in `assets/js/helper/createApp.ts` and `VueI18n.ts`.
 4. Run `./vendor/bin/codecept run unit Presentation`: `TranslationFilesTest` fails on a missing file or key, a changed placeholder or a wrong number of plural forms, and `WebTranslationKeysTest` on a key that the Vue app uses but `web.en_GB.yaml` lacks. Write keys as literal `t('GROUP.KEY')` calls, so the test can see them.
@@ -444,6 +445,9 @@ Examples per suite:
 ./vendor/bin/codecept run unit                                                  # whole suite
 ./vendor/bin/codecept run unit Application/Telegram/SendTelegramNotificationHandlerTest                 # one class
 ./vendor/bin/codecept run unit Application/Telegram/SendTelegramNotificationHandlerTest::testSendsTheMessageToTheChat   # one method
+
+# the translation files: same keys, placeholders and plural forms in every language
+./vendor/bin/codecept run unit Presentation/TranslationFilesTest
 
 # Api suite
 ./vendor/bin/codecept run api                                                   # whole suite
@@ -572,6 +576,8 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | No password reset link arrives | the user never pressed **Connect Telegram**, the account is inactive, already got 3 links this hour, or the `worker` is not running |
 | Contact messages arrive in Telegram but not in the CMS | check the `LUCKED_ME_CMS_CLIENT_*` values, that the `worker` is running, and `bin/console messenger:failed:show` |
 | "Contact us" returns 500 in development after the Telegram message was sent | with `MESSENGER_TRANSPORT_DSN=sync://` the CMS is called during the request: make the CMS reachable, or use the `doctrine://` transport |
+| A page or the menu shows English text for a user who chose another language | the CMS has no translation of it, or the user's saved language is `en_GB`: check `users.locale` in the admin, and the content in the CMS ([Languages](#languages)) |
+| Pages after a cache clear are slow or `Site Not Found`, the CMS answers 429 | the bundle logs in to the CMS on every cache miss and each language has its own cache: warm the pages one by one instead of a burst of requests |
 | A page or the menu shows old or no CMS content | the content is cached, also when the CMS could not be reached: fix the CMS settings if needed, then [clear the cache](#cms-content-cache) |
 | "Too many grabs. Try again in ..." | the [grab limit](#grab-limit) is reached: wait, or raise `RATE_LIMIT_GRAB_MAX_REQUESTS` |
 | Contact form: "Too many messages. Try again in ..." (429) | more than `RATE_LIMIT_CONTACT_US_MAX_REQUESTS` requests from one IP in the interval, valid or not: wait, or raise the limit |
