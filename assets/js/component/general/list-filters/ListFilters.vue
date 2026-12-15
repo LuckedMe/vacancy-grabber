@@ -19,7 +19,7 @@
                 :loading="loading"
                 :disabled="loading"
                 clearable
-                label="Search"
+                :label="t('LIST.SEARCH')"
                 hide-details="auto"
                 @click:clear="onSearchClear"
                 @keydown.enter.prevent="onSubmit"
@@ -27,7 +27,7 @@
                 <template #append-inner>
                     <v-btn
                         :icon="mdiMagnify"
-                        aria-label="Search"
+                        :aria-label="t('LIST.SEARCH')"
                         variant="text"
                         density="comfortable"
                         @click="onSubmit"
@@ -37,7 +37,7 @@
 
             <v-btn
                 v-if="fields.length"
-                :text="chips.length ? `Filters (${chips.length})` : 'Filters'"
+                :text="chips.length ? t('LIST.FILTERS_ACTIVE', {count: chips.length}) : t('LIST.FILTERS')"
                 :prepend-icon="mdiFilterVariant"
                 :aria-expanded="isOpen"
                 :variant="isOpen ? 'flat' : 'tonal'"
@@ -47,7 +47,7 @@
 
             <slot name="actions"></slot>
 
-            <span class="text-medium-emphasis">Total rows: {{ total }}</span>
+            <span class="text-medium-emphasis">{{ t('LIST.TOTAL_ROWS', {total}) }}</span>
         </div>
 
         <div v-if="chips.length || values.query" class="d-flex flex-wrap align-center ga-2 mt-3">
@@ -55,7 +55,7 @@
                 v-for="chip in chips"
                 :key="chip.key"
                 closable
-                :close-label="`Remove ${chip.label}`"
+                :close-label="t('LIST.REMOVE_FILTER', {name: chip.label})"
                 :disabled="loading"
                 @click:close="onRemove(chip.key)"
             >
@@ -63,7 +63,7 @@
             </v-chip>
 
             <v-btn
-                text="Clear all"
+                :text="t('LIST.CLEAR_ALL')"
                 variant="text"
                 color="secondary"
                 size="small"
@@ -115,7 +115,7 @@
                             :items="field.items"
                             :label="field.label"
                             clearable
-                            placeholder="All"
+                            :placeholder="t('LIST.ALL')"
                             autocomplete="off"
                             density="compact"
                             hide-details="auto"
@@ -129,6 +129,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, nextTick, onMounted, type PropType, ref, useTemplateRef, watch} from 'vue';
     import {useDisplay} from 'vuetify';
     import {mdiChevronDown, mdiChevronUp, mdiFilterVariant, mdiMagnify} from '@mdi/js';
@@ -137,6 +138,7 @@
     import ErrorValidation from '../../../model/transport-response/ErrorValidation';
     import type {FilterGroup} from './types';
 
+    const {t} = useI18n();
     const props = defineProps({
         // the filters object of the page's store: the bar writes into it
         filters: {type: Object, required: true},

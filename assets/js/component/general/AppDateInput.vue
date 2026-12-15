@@ -2,7 +2,7 @@
     <v-text-field
         v-model="model"
         type="date"
-        :label="props.label as string"
+        :label="props.label ?? t('COMMON.DATE')"
         :loading="loading"
         :clearable="props.clearable"
     ></v-text-field>
@@ -10,6 +10,7 @@
 
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {watch} from 'vue';
 
     const props = defineProps({
@@ -19,9 +20,10 @@
         maxWidth: {type: [String, Number], default: 200},
         minWidth: {type: [String, Number], default: 200},
 
-        label: {type: [String, null], default: 'Date'},
+        label: {type: [String, null], default: null},
     });
 
+    const {t} = useI18n();
     const emit = defineEmits(['update:modelValue']);
     const model = defineModel('model', {type: String, default: null});
     watch(

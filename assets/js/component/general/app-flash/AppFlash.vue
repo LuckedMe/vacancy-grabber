@@ -13,7 +13,7 @@
         <template #actions="{ item, props }">
             <v-icon-btn
                 v-if="!isVertical(item)"
-                aria-label="Close"
+                :aria-label="t('COMMON.CLOSE')"
                 icon="$close"
                 size="small"
                 variant="text"
@@ -21,7 +21,7 @@
             ></v-icon-btn>
             <v-btn
                 v-else
-                text="Close"
+                :text="t('COMMON.CLOSE')"
                 variant="text"
                 v-bind="props"
             ></v-btn>
@@ -47,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
 
     import {computed} from 'vue';
     import {VSnackbarQueue} from 'vuetify/components';
@@ -56,6 +57,7 @@
     // Vuetify does not export its message type; take it from the component's props
     type SnackbarMessage = NonNullable<InstanceType<typeof VSnackbarQueue>['$props']['modelValue']>[number];
 
+    const {t} = useI18n();
     defineProps({
         example: {type: Boolean, default: false},
         absolute: {type: Boolean, default: false},

@@ -12,6 +12,16 @@ COMMON:
     LAST_NAME: 'Last name'
     SAVE: 'Save'
     CAPTCHA_LOAD_FAILED: 'The check that you are human could not be loaded, please reload the page'
+    CLOSE: 'Close'
+    CANCEL: 'Cancel'
+    CONFIRM: 'Confirm'
+    DELETE: 'Delete'
+    DATE: 'Date'
+    NOTE: 'Note'
+    NOTED_AT: 'Noted At'
+    ACTIONS: 'Actions'
+    EDIT: 'Edit'
+    OK: 'Ok'
 
 AUTH:
     LOGIN:
@@ -47,3 +57,29 @@ PROFILE:
     CONNECT_ANOTHER: 'Connect another chat'
     OPEN_TELEGRAM: 'Open Telegram'
     TELEGRAM_LINK_HINT: 'Press Start in Telegram, then reload this page. The link works once, for 15 minutes.'
+
+DIALOG:
+    CONFIRM_DELETION: 'Confirm deletion'
+    CONFIRM_DELETION_TEXT: 'Are you sure you want to delete?'
+    CONFIRM_ACTION: 'Confirm action'
+    CONFIRM_ACTION_TEXT: 'Are you sure you want to continue the current action?'
+
+LIST:
+    SEARCH: 'Search'
+    FILTERS: 'Filters'
+    FILTERS_ACTIVE: 'Filters ({count})'
+    TOTAL_ROWS: 'Total rows: {total}'
+    REMOVE_FILTER: 'Remove {name}'
+    CLEAR_ALL: 'Clear all'
+    ALL: 'All'
+
+NOTE:
+    DELETE_CONFIRM: 'Do you really want to delete the note?'
+
+COMPANY_NOTE:
+    ADD_TITLE: 'Add Company Note'
+    ADDED: 'Company note was successfully added'
+    UPDATED: 'Company note was successfully updated'
+    DELETED: 'Company note was successfully deleted'
+    UPDATE_FAILED: 'Unable to update company note '
+    DELETE_FAILED: 'Unable to delete company note '

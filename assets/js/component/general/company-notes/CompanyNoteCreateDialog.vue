@@ -4,7 +4,7 @@
         v-model:dialog="dialog"
         form
         leave-open
-        title="Add Company Note"
+        :title="t('COMPANY_NOTE.ADD_TITLE')"
         :btn-confirm-active="btnConfirmActive"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
@@ -23,11 +23,13 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {ref, useTemplateRef} from 'vue';
     import AppConfirmDialog from '../../../component/general/app-dialog/AppConfirmDialog.vue';
     import {useFlashStore} from '../../../component/general/app-flash/store';
     import CompanyNoteForm from './CompanyNoteForm.vue';
 
+    const {t} = useI18n();
     defineProps({
         companyId: {type: String, required: true},
     });
@@ -44,7 +46,7 @@
     };
 
     const onFormDone = () => {
-        flashStore.addSuccess({text: 'Company note was successfully added'});
+        flashStore.addSuccess({text: t('COMPANY_NOTE.ADDED')});
         emit('confirmed');
     };
 

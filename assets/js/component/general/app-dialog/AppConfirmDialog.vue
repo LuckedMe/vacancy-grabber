@@ -24,7 +24,7 @@
                     :disabled="loading"
                     variant="text"
                     density="comfortable"
-                    aria-label="Close"
+                    :aria-label="t('COMMON.CLOSE')"
                     @click="onCanceled()"
                 ></v-btn>
             </template>
@@ -85,6 +85,7 @@
 
 <script setup>
     import {computed} from 'vue';
+    import {useI18n} from 'vue-i18n';
     import {useDisplay} from 'vuetify';
     import {mdiAlertCircleOutline, mdiCancel, mdiCheckCircleOutline, mdiClose, mdiDelete} from '@mdi/js';
 
@@ -108,40 +109,42 @@
         title: {type: [String, null], default: null},
         subtitle: {type: [String, null], default: null},
 
-        titleDelete: {type: [String, null], default: 'Confirm deletion'},
-        titleConfirm: {type: [String, null], default: 'Confirm action'},
+        titleDelete: {type: [String, null], default: null},
+        titleConfirm: {type: [String, null], default: null},
 
         text: {type: [String, null], default: null},
-        textConfirm: {type: [String, null], default: 'Are you sure you want to continue the current action?'},
-        textDelete: {type: [String, null], default: 'Are you sure you want to delete?'},
+        textConfirm: {type: [String, null], default: null},
+        textDelete: {type: [String, null], default: null},
 
         opacity: {type: [Number, null], default: 0.5},
 
         btnCancelActive: {type: Boolean, default: true},
         btnCancelColor: {type: [String], default: 'secondary'},
-        btnCancelLabel: {type: [String], default: 'Cancel'},
+        btnCancelLabel: {type: [String, null], default: null},
 
         btnConfirmActive: {type: Boolean, default: true},
         btnConfirmColor: {type: [String], default: 'primary'},
-        btnConfirmLabel: {type: [String], default: 'Confirm'},
+        btnConfirmLabel: {type: [String, null], default: null},
 
         btnDeleteColor: {type: [String], default: 'error'},
-        btnDeleteLabel: {type: [String], default: 'Delete'},
+        btnDeleteLabel: {type: [String, null], default: null},
     });
 
+    const {t} = useI18n();
     // phones, upright or turned sideways
     const {xs, height} = useDisplay();
     const fullscreen = computed(() => props.form && (xs.value || height.value < 500));
 
-    const title = computed(() => props.title ? props.title : (props.delete ? props.titleDelete : props.titleConfirm));
+    // a text that is not given is the translated default
+    const title = computed(() => props.title ? props.title : (props.delete ? (props.titleDelete ?? t('DIALOG.CONFIRM_DELETION')) : (props.titleConfirm ?? t('DIALOG.CONFIRM_ACTION'))));
     const subtitle = computed(() => props.subtitle ? props.subtitle : null);
-    const text = computed(() => props.text ? props.text : (props.delete ? props.textDelete : props.textConfirm));
+    const text = computed(() => props.text ? props.text : (props.delete ? (props.textDelete ?? t('DIALOG.CONFIRM_DELETION_TEXT')) : (props.textConfirm ?? t('DIALOG.CONFIRM_ACTION_TEXT'))));
 
-    const btnCancelLabel = computed(() => props.btnCancelLabel);
+    const btnCancelLabel = computed(() => props.btnCancelLabel ?? t('COMMON.CANCEL'));
     const btnCancelIcon = computed(() => mdiCancel);
     const btnCancelColor = computed(() => props.btnCancelColor);
 
-    const btnConfirmLabel = computed(() => props.delete ? props.btnDeleteLabel : props.btnConfirmLabel);
+    const btnConfirmLabel = computed(() => props.delete ? (props.btnDeleteLabel ?? t('COMMON.DELETE')) : (props.btnConfirmLabel ?? t('COMMON.CONFIRM')));
     const btnConfirmIcon = computed(() => props.delete ? mdiDelete : mdiCheckCircleOutline);
     const btnConfirmColor = computed(() => props.delete ? props.btnDeleteColor : props.btnConfirmColor);
 
