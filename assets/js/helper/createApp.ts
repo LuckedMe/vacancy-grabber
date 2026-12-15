@@ -55,8 +55,12 @@ export default function createApp(components: object = {}, mount = '#app') {
 
     // load routes and the texts of the language
     Promise
-        .all([RouteGenerator.loadRoutes(), loadLocale(locale ?? DEFAULT_LOCALE), loadDayjsLocale(lang), loadApexLocale(lang)])
-        .then(() => {
+        .all([
+            RouteGenerator.loadRoutes(),
+            loadLocale(locale ?? DEFAULT_LOCALE),
+            loadDayjsLocale(lang),
+            loadApexLocale(lang)
+        ]).then(() => {
             RouteGenerator.setLocale(lang);
             HttpClient.setLocale(locale ?? lang);
 
