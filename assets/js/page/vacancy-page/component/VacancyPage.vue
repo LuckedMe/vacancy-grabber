@@ -69,7 +69,7 @@
                 <app-html :html="entry.description" :max-width="null"></app-html>
             </div>
 
-            <v-card-actions :class="['mb-5', {'flex-wrap': stacked}]" style="position: relative; left: -10px;">
+            <v-card-actions class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <v-btn
                     :text="t('VACANCY.ADD_DETAILS')"
                     :prepend-icon="mdiNotePlus"
@@ -352,7 +352,7 @@
     const {t} = useI18n();
     const flashStore = useFlashStore();
 
-    // the full table needs about 1220px: below that every vacancy is shown as a stacked block
+    // below 850px every vacancy is shown as a stacked block; wider, the buttons under a vacancy wrap, so the table fits its sheet
     const {width} = useDisplay();
     const stacked = computed(() => width.value < 850);
     const cellProps = ({column}: { column: { key: string | null } }) => ({class: ['align-top', `vacancy-cell-${column.key}`]});
