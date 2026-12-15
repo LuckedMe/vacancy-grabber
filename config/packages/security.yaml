@@ -118,6 +118,7 @@ security:
             # switch_user: true
 
     # Note: Only the *first* matching rule is applied
+    # (/uk-ua|/ru-ua)? is the language prefix of a web address, see config/routes.yaml; a test keeps it equal to LOCALES
     access_control:
         - { path: '^/(css|js|images|assets|favicon\.ico)', roles: PUBLIC_ACCESS }
         - { path: '^/lucked-me-cms-client/cache-clear', roles: PUBLIC_ACCESS, methods: [ POST ] }
@@ -129,11 +130,11 @@ security:
         - { path: '^/api/cms', roles: PUBLIC_ACCESS }
         - { path: '^/api/translations/', roles: PUBLIC_ACCESS, methods: [ GET ] }
         - { path: '^/api', roles: IS_AUTHENTICATED_FULLY }
-        - { path: '^/auth/(login|forgot-password|reset-password|register)', roles: PUBLIC_ACCESS }
-        - { path: '^/about-us$', roles: PUBLIC_ACCESS }
-        - { path: '^/contact-us$', roles: PUBLIC_ACCESS }
-        - { path: '^/article-.*', roles: PUBLIC_ACCESS }
-        - { path: '^/$', roles: PUBLIC_ACCESS }
+        - { path: '^(/uk-ua|/ru-ua)?/auth/(login|forgot-password|reset-password|register)', roles: PUBLIC_ACCESS }
+        - { path: '^(/uk-ua|/ru-ua)?/about-us$', roles: PUBLIC_ACCESS }
+        - { path: '^(/uk-ua|/ru-ua)?/contact-us$', roles: PUBLIC_ACCESS }
+        - { path: '^(/uk-ua|/ru-ua)?/article-.*', roles: PUBLIC_ACCESS }
+        - { path: '^(/uk-ua|/ru-ua)?/?$', roles: PUBLIC_ACCESS }
         - { path: '^/',  roles: ROLE_USER }
 
 when@test:

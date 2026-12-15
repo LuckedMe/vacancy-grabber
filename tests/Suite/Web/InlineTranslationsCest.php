@@ -17,10 +17,9 @@ use const JSON_THROW_ON_ERROR;
  */
 class InlineTranslationsCest
 {
-    public function thePageCarriesItsTextsInTheLanguageOfTheCookie(WebTester $I): void
+    public function thePageCarriesItsTextsInTheLanguageOfTheAddress(WebTester $I): void
     {
-        $I->setCookie('locale', 'uk_UA');
-        $I->amOnPage('/auth/login');
+        $I->amOnPage('/uk-ua/auth/login');
 
         $this->assertInline($I, 'uk_UA', 'Мова');
     }
