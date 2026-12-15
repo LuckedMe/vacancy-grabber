@@ -1,0 +1,55 @@
+NAVIGATION:
+    GROUP:
+        COMPANY: 'Companies'
+        VACANCY: 'Vacancies'
+    ITEM:
+        DASHBOARD: 'Dashboard'
+        SOURCE: 'My Sources'
+        GRAB_LOG: 'Grab Logs'
+        COMPANY: 'Companies'
+        VACANCY: 'My Vacancies'
+        NOTE: 'Notes'
+    USER:
+        USER: 'User'
+        LOGIN: 'Login'
+        REGISTER: 'Register'
+        LOGOUT: 'Logout'
+        PROFILE: 'Profile'
+    CONTACT_US: 'Contact Us'
+
+
+COMPANY:
+    NOT_FOUND: 'Source not found'
+    HEADER_TITLE: 'Companies'
+
+
+DASHBOARD:
+    HEADER_TITLE: 'Dashboard'
+
+
+GRAB_LOG:
+    NOT_FOUND: 'Grab log not found'
+    HEADER_TITLE: 'Grab logs'
+
+
+NOTE:
+    NOT_FOUND: 'Note not found'
+    HEADER_TITLE: 'Notes'
+
+
+SOURCE:
+    HEADER_TITLE: 'Sources'
+    GRAB_REPORT:
+        NO_UPDATES: |-
+            Grab finished: %source%
+            No updates
+        DONE: |-
+            Grab finished: %source%
+            Vacancies created: %created%
+            Vacancies updated: %updated%
+            %link%
+
+
+VACANCY:
+    NOT_FOUND: 'Vacancy not found'
+    HEADER_TITLE: 'Vacancies'
