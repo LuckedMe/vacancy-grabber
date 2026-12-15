@@ -13,18 +13,20 @@ use App\Application\User\Message\Command\SendContactMessageCommand;
 use App\Application\User\MessageHandler\Command\SendContactMessageHandler;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
+use App\Tests\Support\Traits\TranslatorTrait;
 use Codeception\Test\Unit;
 use Psr\Log\NullLogger;
 use RuntimeException;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function in_array;
 use function random_int;
 
 final class SendContactMessageHandlerTest extends Unit
 {
+    use TranslatorTrait;
+
     /** @var array<string, string> */
     private array $sent = [];
 
@@ -129,7 +131,7 @@ final class SendContactMessageHandlerTest extends Unit
         });
 
         $handler = new SendContactMessageHandler(
-            $this->createStub(TranslatorInterface::class),
+            $this->translator(),
             $captcha,
             $repository,
             $sender,

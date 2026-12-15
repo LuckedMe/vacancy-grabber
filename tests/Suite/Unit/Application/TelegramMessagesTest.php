@@ -1,0 +1,201 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Suite\Unit\Application;
+
+use App\Application\Security\CaptchaVerifier;
+use App\Application\Shared\Bus\MessageBus;
+use App\Application\Source\DTO\GrabSourceResultDTO;
+use App\Application\Source\MessageHandler\Command\GrabSourceHandler;
+use App\Application\Telegram\Message\Command\SendTelegramNotificationAsyncCommand;
+use App\Application\Telegram\TelegramSender;
+use App\Application\User\Message\Command\NotifyAdminsOfSignUpCommand;
+use App\Application\User\Message\Command\SendContactMessageCommand;
+use App\Application\User\Message\Command\SendPasswordResetLinkCommand;
+use App\Application\User\MessageHandler\Command\NotifyAdminsOfSignUpHandler;
+use App\Application\User\MessageHandler\Command\SendContactMessageHandler;
+use App\Application\User\MessageHandler\Command\SendPasswordResetLinkHandler;
+use App\Domain\Shared\ValueObject\Url;
+use App\Domain\Source\Entity\Source;
+use App\Domain\User\Entity\User;
+use App\Domain\User\Repository\UserRepository;
+use App\Infrastructure\Telegram\TelegramNotifier;
+use App\Presentation\Source\Command\GrabAllSourcesConsoleCommand;
+use Codeception\Test\Unit;
+use DateTimeImmutable;
+use Psr\Log\NullLogger;
+use ReflectionClass;
+use ReflectionMethod;
+use ReflectionProperty;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\NullOutput;
+use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use Symfony\Component\Translation\Loader\YamlFileLoader;
+use Symfony\Component\Translation\Translator;
+use Symfony\Component\Uid\Uuid;
+
+use function dirname;
+use function preg_replace;
+
+/**
+ * Every message the application sends to Telegram outside the bot's replies, word for word:
+ * the wording lives in translations/telegram.en_GB.yaml.
+ */
+final class TelegramMessagesTest extends Unit
+{
+    /** @var list<string> */
+    private array $sent = [];
+
+    public function testPasswordResetLink(): void
+    {
+        $user = User::register('me@example.com');
+        $now  = new DateTimeImmutable();
+        $user->linkTelegramByCode($user->issueTelegramLinkCode($now), '42', $now);
+
+        $users = $this->createStub(UserRepository::class);
+        $users->method('findOneByIdentifier')->willReturn($user);
+
+        (new SendPasswordResetLinkHandler($users, $this->sender(), new NullLogger(), $this->limiter(), 'https://example.com/', $this->translator()))(new SendPasswordResetLinkCommand('me@example.com'));
+
+        $this->assertSame(
+            ["Set a new password:\nhttps://example.com/auth/reset-password#TOKEN\n\nThe link works once, for 30 minutes. If you did not ask for it, ignore this message."],
+            preg_replace('~#[0-9a-f]{64}~', '#TOKEN', $this->sent),
+        );
+    }
+
+    public function testSignUpNotice(): void
+    {
+        (new NotifyAdminsOfSignUpHandler($this->admins(), $this->sender(), new NullLogger(), 'https://example.com/', $this->translator()))(new NotifyAdminsOfSignUpCommand('new@example.com'));
+
+        $this->assertSame(
+            ["New sign-up waiting for approval: new@example.com\nhttps://example.com/admin/user-regular/list?filter%5Bemail%5D%5Bvalue%5D=new%40example.com"],
+            $this->sent,
+        );
+    }
+
+    public function testContactMessage(): void
+    {
+        $captcha = $this->createStub(CaptchaVerifier::class);
+        $captcha->method('verify')->willReturn(true);
+
+        $handler = new SendContactMessageHandler($this->translator(), $captcha, $this->admins(), $this->sender(), new NullLogger(), $this->limiter(), $this->createStub(MessageBus::class));
+        $handler(new SendContactMessageCommand('Ann', 'ann@example.com', 'Hi %email%', 'token', '203.0.113.1', '@ann_lee'));
+        $handler(new SendContactMessageCommand('Ann', 'ann@example.com', 'Hi', 'token', '203.0.113.1', null));
+
+        $this->assertSame([
+            "Contact us message\nFrom: Ann <ann@example.com>\nTelegram: @ann_lee\n\nHi %email%",
+            "Contact us message\nFrom: Ann <ann@example.com>\n\nHi",
+        ], $this->sent);
+    }
+
+    public function testGrabReportOfOneSource(): void
+    {
+        $handler = new ReflectionClass(GrabSourceHandler::class)->newInstanceWithoutConstructor();
+        $this->inject($handler, ['translator' => $this->translator(), 'messageBus' => $this->bus(), 'defaultUri' => 'https://example.com/']);
+
+        $owner = new User();
+        $owner->changeTelegramChatId('42');
+        $source = Source::create(null, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'));
+        $notify = new ReflectionMethod($handler, 'notifyOwner');
+
+        $notify->invoke($handler, $owner, $source, new GrabSourceResultDTO(vacanciesCreated: 2, vacanciesUpdated: 1));
+        $notify->invoke($handler, $owner, $source, new GrabSourceResultDTO(vacanciesCreated: 0, vacanciesUpdated: 0));
+
+        $this->assertSame([
+            "Grab finished: Dou\nVacancies created: 2\nVacancies updated: 1\nhttps://example.com/vacancies?not-viewed",
+            "Grab finished: Dou\nNo updates",
+        ], $this->sent);
+    }
+
+    public function testGrabReportOfTheCronRun(): void
+    {
+        $owner = new User();
+        $owner->changeTelegramChatId('42');
+        new ReflectionProperty($owner, 'id')->setValue($owner, Uuid::v7());
+
+        $users = $this->createStub(UserRepository::class);
+        $users->method('findAllByIds')->willReturn([$owner]);
+
+        $command = new ReflectionClass(GrabAllSourcesConsoleCommand::class)->newInstanceWithoutConstructor();
+        $this->inject($command, [
+            'translator'       => $this->translator(),
+            'messageBus'       => $this->bus(),
+            'userRepository'   => $users,
+            'telegramNotifier' => new TelegramNotifier(new MockHttpClient(), 'token'),
+            'defaultUri'       => 'https://example.com/',
+        ]);
+
+        new ReflectionMethod($command, 'notifyUsers')->invoke(
+            $command,
+            new SymfonyStyle(new ArrayInput([]), new NullOutput()),
+            [$owner->getId()->toString() => ['source' => 'Dou', 'created' => 3, 'updated' => 0]],
+        );
+
+        $this->assertSame(["Grab finished: Dou\nVacancies created: 3\nVacancies updated: 0\nhttps://example.com/vacancies?not-viewed"], $this->sent);
+    }
+
+    /**
+     * @param array<string, mixed> $properties
+     */
+    private function inject(object $service, array $properties): void
+    {
+        foreach ($properties as $name => $value) {
+            new ReflectionProperty($service, $name)->setValue($service, $value);
+        }
+    }
+
+    private function sender(): TelegramSender
+    {
+        $sender = $this->createStub(TelegramSender::class);
+        $sender->method('isEnabled')->willReturn(true);
+        $sender->method('send')->willReturnCallback(function (string $chatId, string $text): void {
+            $this->sent[] = $text;
+        });
+
+        return $sender;
+    }
+
+    private function bus(): MessageBus
+    {
+        $bus = $this->createStub(MessageBus::class);
+        $bus->method('handleCommand')->willReturnCallback(function (SendTelegramNotificationAsyncCommand $command): null {
+            $this->sent[] = $command->message;
+
+            return null;
+        });
+
+        return $bus;
+    }
+
+    private function admins(): UserRepository
+    {
+        $admin = new User();
+        $admin->changeTelegramChatId('1');
+
+        $users = $this->createStub(UserRepository::class);
+        $users->method('findAllAdminsWithTelegramChat')->willReturn([$admin]);
+
+        return $users;
+    }
+
+    private function limiter(): RateLimiterFactory
+    {
+        return new RateLimiterFactory(['id' => 'test', 'policy' => 'fixed_window', 'limit' => 5, 'interval' => '1 hour'], new InMemoryStorage());
+    }
+
+    private function translator(): Translator
+    {
+        $translator = new Translator('en_GB');
+        $translator->addLoader('yaml', new YamlFileLoader());
+
+        foreach (['messages', 'telegram'] as $domain) {
+            $translator->addResource('yaml', dirname(__DIR__, 4) . "/translations/{$domain}.en_GB.yaml", 'en_GB', $domain);
+        }
+
+        return $translator;
+    }
+}

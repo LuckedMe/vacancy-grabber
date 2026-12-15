@@ -14,6 +14,7 @@ use App\Presentation\User\Telegram\CommandDescriptionTranslator;
 use App\Presentation\User\Telegram\ContactCommandController;
 use App\Presentation\User\Telegram\GrabCommandController;
 use App\Presentation\User\Telegram\StartCommandController;
+use App\Tests\Support\Traits\TranslatorTrait;
 use Codeception\Test\Unit;
 use Luzrain\TelegramBotApi\BotApi;
 use Luzrain\TelegramBotApi\Method;
@@ -27,18 +28,17 @@ use Symfony\Component\HttpClient\Psr18Client;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
-use Symfony\Component\Translation\Loader\YamlFileLoader;
-use Symfony\Component\Translation\Translator;
 use Symfony\Component\Uid\Uuid;
 
 use function array_map;
-use function dirname;
 
 /**
  * Every text the bot sends, word for word: the wording lives in translations/telegram.en_GB.yaml.
  */
 final class TelegramBotTextsTest extends Unit
 {
+    use TranslatorTrait;
+
     private const string MENU     = 'Choose an action using the buttons below the input field:';
     private const string UNLINKED = 'This chat is not linked to an account yet. Press "Connect Telegram" on your profile page.';
 
@@ -208,15 +208,6 @@ final class TelegramBotTextsTest extends Unit
         $http = new Psr18Client(new MockHttpClient(static fn (): MockResponse => new MockResponse('{"ok":true,"result":true}')));
 
         return new BotApi($http, $http, $http, 'token');
-    }
-
-    private function translator(): Translator
-    {
-        $translator = new Translator('en_GB');
-        $translator->addLoader('yaml', new YamlFileLoader());
-        $translator->addResource('yaml', dirname(__DIR__, 4) . '/translations/telegram.en_GB.yaml', 'en_GB', 'telegram');
-
-        return $translator;
     }
 
     private function message(string $text, string $chatType = 'private'): Type\Message

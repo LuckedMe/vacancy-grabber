@@ -11,6 +11,7 @@ use App\Domain\User\Repository\UserRepository;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function http_build_query;
 use function rtrim;
@@ -24,6 +25,7 @@ final readonly class NotifyAdminsOfSignUpHandler implements CommandHandlerInterf
         private LoggerInterface $logger,
         #[Autowire('%env(DEFAULT_URI)%')]
         private string $defaultUri,
+        private TranslatorInterface $translator,
     ) {
     }
 
@@ -38,7 +40,11 @@ final readonly class NotifyAdminsOfSignUpHandler implements CommandHandlerInterf
             rtrim($this->defaultUri, '/'),
             http_build_query(['filter' => ['email' => ['value' => $command->email]]]),
         );
-        $text = sprintf("New sign-up waiting for approval: %s\n%s", $command->email, $link);
+        $text = $this->translator->trans(
+            id: 'SIGN_UP',
+            parameters: ['%email%' => $command->email, '%link%' => $link],
+            domain: 'telegram',
+        );
 
         foreach ($this->userRepository->findAllAdminsWithTelegramChat() as $admin) {
             try {

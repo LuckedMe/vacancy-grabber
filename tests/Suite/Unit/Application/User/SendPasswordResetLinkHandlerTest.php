@@ -10,6 +10,7 @@ use App\Application\User\MessageHandler\Command\SendPasswordResetLinkHandler;
 use App\Domain\User\Entity\User;
 use App\Domain\User\PasswordHasher;
 use App\Domain\User\Repository\UserRepository;
+use App\Tests\Support\Traits\TranslatorTrait;
 use Codeception\Test\Unit;
 use DateTimeImmutable;
 use Psr\Log\NullLogger;
@@ -21,6 +22,8 @@ use function preg_match;
 
 final class SendPasswordResetLinkHandlerTest extends Unit
 {
+    use TranslatorTrait;
+
     /** @var list<array{string, string}> */
     private array $sent = [];
 
@@ -98,6 +101,6 @@ final class SendPasswordResetLinkHandlerTest extends Unit
             new InMemoryStorage(),
         );
 
-        return new SendPasswordResetLinkHandler($repository, $sender, new NullLogger(), $limiter, 'https://example.test/');
+        return new SendPasswordResetLinkHandler($repository, $sender, new NullLogger(), $limiter, 'https://example.test/', $this->translator());
     }
 }

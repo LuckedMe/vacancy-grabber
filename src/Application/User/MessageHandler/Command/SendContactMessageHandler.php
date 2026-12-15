@@ -19,7 +19,6 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function preg_replace;
-use function sprintf;
 
 /**
  * The message is sent while the visitor waits, so they learn when it reached nobody.
@@ -49,13 +48,18 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
             $this->fail('CONTACT.TOO_MANY');
         }
 
-        if (!$this->send(sprintf(
-            "Contact us message\nFrom: %s <%s>\n%s\n%s",
-            $command->name,
-            $command->email,
-            $this->telegramLine($command->telegramUsername),
-            $command->message,
-        ))) {
+        $text = $this->translator->trans(
+            id: 'CONTACT_US.MESSAGE',
+            parameters: [
+                '%name%'     => $command->name,
+                '%email%'    => $command->email,
+                '%telegram%' => $this->telegramLine($command->telegramUsername),
+                '%message%'  => $command->message,
+            ],
+            domain: 'telegram',
+        );
+
+        if (!$this->send($text)) {
             $this->fail('CONTACT.NOT_SENT');
         }
 
@@ -74,7 +78,9 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
             return '';
         }
 
-        return sprintf("Telegram: @%s\n", preg_replace('~^(@|(https?://)?t\.me/)~i', '', $username));
+        $username = (string) preg_replace('~^(@|(https?://)?t\.me/)~i', '', $username);
+
+        return $this->translator->trans(id: 'CONTACT_US.TELEGRAM_LINE', parameters: ['%username%' => $username], domain: 'telegram');
     }
 
     /**

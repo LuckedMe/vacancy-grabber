@@ -39,15 +39,6 @@ NOTE:
 
 SOURCE:
     HEADER_TITLE: 'Sources'
-    GRAB_REPORT:
-        NO_UPDATES: |-
-            Grab finished: %source%
-            No updates
-        DONE: |-
-            Grab finished: %source%
-            Vacancies created: %created%
-            Vacancies updated: %updated%
-            %link%
 
 
 VACANCY:

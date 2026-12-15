@@ -11,6 +11,7 @@ use App\Domain\Source\Repository\SourceRepository;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
 use App\Presentation\User\Telegram\GrabCommandController;
+use App\Tests\Support\Traits\TranslatorTrait;
 use Codeception\Test\Unit;
 use Luzrain\TelegramBotApi\BotApi;
 use Luzrain\TelegramBotApi\Method;
@@ -21,14 +22,12 @@ use Symfony\Component\HttpClient\Psr18Client;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
-use Symfony\Component\Translation\Loader\YamlFileLoader;
-use Symfony\Component\Translation\Translator;
 use Symfony\Component\Uid\Uuid;
-
-use function dirname;
 
 final class GrabCommandControllerTest extends Unit
 {
+    use TranslatorTrait;
+
     private int $queued = 0;
 
     public function testThirdGrabWithinTheIntervalQueuesNothing(): void
@@ -104,15 +103,6 @@ final class GrabCommandControllerTest extends Unit
         $controller->chatId = 1;
 
         return $controller;
-    }
-
-    private function translator(): Translator
-    {
-        $translator = new Translator('en_GB');
-        $translator->addLoader('yaml', new YamlFileLoader());
-        $translator->addResource('yaml', dirname(__DIR__, 4) . '/translations/telegram.en_GB.yaml', 'en_GB', 'telegram');
-
-        return $translator;
     }
 
     private function grab(GrabCommandController $controller): string

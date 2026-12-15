@@ -96,8 +96,8 @@ final readonly class GrabSourceHandler implements CommandHandlerInterface
             ];
 
             $message = ($result->vacanciesCreated > 0 || $result->vacanciesUpdated > 0)
-                ? $this->translator->trans(id: 'SOURCE.GRAB_REPORT.DONE', parameters: $params, domain: 'messages')
-                : $this->translator->trans(id: 'SOURCE.GRAB_REPORT.NO_UPDATES', parameters: $params, domain: 'messages');
+                ? $this->translator->trans(id: 'GRAB_REPORT.DONE', parameters: $params, domain: 'telegram')
+                : $this->translator->trans(id: 'GRAB_REPORT.NO_UPDATES', parameters: $params, domain: 'telegram');
 
             // sent by the worker after the current (transactional) bus has finished and the grab is saved
             $this->messageBus->handleCommand(

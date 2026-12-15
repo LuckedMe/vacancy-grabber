@@ -9,12 +9,15 @@ use App\Application\User\Message\Command\NotifyAdminsOfSignUpCommand;
 use App\Application\User\MessageHandler\Command\NotifyAdminsOfSignUpHandler;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
+use App\Tests\Support\Traits\TranslatorTrait;
 use Codeception\Test\Unit;
 use Psr\Log\NullLogger;
 use RuntimeException;
 
 final class NotifyAdminsOfSignUpHandlerTest extends Unit
 {
+    use TranslatorTrait;
+
     public function testOneFailingChatDoesNotStopTheOthersOrTheSignUp(): void
     {
         $first = new User();
@@ -36,7 +39,7 @@ final class NotifyAdminsOfSignUpHandlerTest extends Unit
             $sent[$chatId] = $text;
         });
 
-        (new NotifyAdminsOfSignUpHandler($repository, $sender, new NullLogger(), 'https://example.com/'))(new NotifyAdminsOfSignUpCommand('new+tag@example.com'));
+        (new NotifyAdminsOfSignUpHandler($repository, $sender, new NullLogger(), 'https://example.com/', $this->translator()))(new NotifyAdminsOfSignUpCommand('new+tag@example.com'));
 
         self::assertStringContainsString('new+tag@example.com', $sent['2']);
         self::assertStringContainsString(

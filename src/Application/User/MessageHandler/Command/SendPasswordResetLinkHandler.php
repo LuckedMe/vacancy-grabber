@@ -13,9 +13,9 @@ use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function rtrim;
-use function sprintf;
 
 final readonly class SendPasswordResetLinkHandler implements CommandHandlerInterface
 {
@@ -27,6 +27,7 @@ final readonly class SendPasswordResetLinkHandler implements CommandHandlerInter
         private RateLimiterFactoryInterface $linkLimiter,
         #[Autowire('%env(DEFAULT_URI)%')]
         private string $defaultUri,
+        private TranslatorInterface $translator,
     ) {
     }
 
@@ -46,11 +47,8 @@ final readonly class SendPasswordResetLinkHandler implements CommandHandlerInter
         $token = $user->issuePasswordResetToken(new DateTimeImmutable());
         $this->userRepository->save($user);
 
-        $text = sprintf(
-            "Set a new password:\n%s/auth/reset-password#%s\n\nThe link works once, for 30 minutes. If you did not ask for it, ignore this message.",
-            rtrim($this->defaultUri, '/'),
-            $token,
-        );
+        $link = rtrim($this->defaultUri, '/') . '/auth/reset-password#' . $token;
+        $text = $this->translator->trans(id: 'PASSWORD_RESET', parameters: ['%link%' => $link], domain: 'telegram');
 
         try {
             $this->telegramSender->send((string) $user->getTelegramChatId(), $text);

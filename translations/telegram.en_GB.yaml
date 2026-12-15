@@ -1,4 +1,5 @@
-# Texts of the Telegram bot (src/Presentation/User/Telegram), translation domain "telegram".
+# Everything the application writes in Telegram, translation domain "telegram": the bot's replies
+# (src/Presentation/User/Telegram) and the messages it sends on its own.
 # A button is recognised by its label: after a change, users press "Start" to get the new keyboard.
 
 # descriptions of the bot menu; apply a change with `bin/console telegram:button:update`
@@ -54,3 +55,24 @@ CONTACT:
     UNCHANGED: 'Your phone number %phone% is already saved, nothing changed.'
     UPDATED: 'Done! Your phone number is updated: %phone% (was %previous%).'
     NAME_FILLED: 'Your name is filled in from Telegram: %name%.'
+
+# sent to a user when vacancies are grabbed in the background or by cron
+GRAB_REPORT:
+    NO_UPDATES: |-
+        Grab finished: %source%
+        No updates
+    DONE: |-
+        Grab finished: %source%
+        Vacancies created: %created%
+        Vacancies updated: %updated%
+        %link%
+
+PASSWORD_RESET: "Set a new password:\n%link%\n\nThe link works once, for 30 minutes. If you did not ask for it, ignore this message."
+
+# to the admins
+SIGN_UP: "New sign-up waiting for approval: %email%\n%link%"
+
+# to the admins and supervisors; %telegram% is the TELEGRAM_LINE, or empty
+CONTACT_US:
+    MESSAGE: "Contact us message\nFrom: %name% <%email%>\n%telegram%\n%message%"
+    TELEGRAM_LINE: "Telegram: @%username%\n"

@@ -120,14 +120,14 @@ final class GrabAllSourcesConsoleCommand extends Command
             }
 
             $message = $this->translator->trans(
-                id: 'SOURCE.GRAB_REPORT.DONE',
+                id: 'GRAB_REPORT.DONE',
                 parameters: [
                     '%source%'  => $stat['source'],
                     '%created%' => $stat['created'],
                     '%updated%' => $stat['updated'],
                     '%link%'    => $link,
                 ],
-                domain: 'messages',
+                domain: 'telegram',
             );
 
             try {
