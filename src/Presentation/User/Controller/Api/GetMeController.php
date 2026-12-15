@@ -6,7 +6,7 @@ namespace App\Presentation\User\Controller\Api;
 
 use App\Application\Shared\Bus\MessageBus;
 use App\Application\User\DTO\MeDTO;
-use App\Application\User\Message\Query\GeMeQuery;
+use App\Application\User\Message\Query\GetMeQuery;
 use App\Infrastructure\Security\SecurityUser;
 use App\Presentation\Shared\ApiDocTag;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -42,7 +42,7 @@ final class GetMeController extends AbstractController
         #[CurrentUser] SecurityUser $user,
         MessageBus $messageBus,
     ): JsonResponse {
-        $dto = $messageBus->handleQuery(new GeMeQuery(userId: $user->getId()));
+        $dto = $messageBus->handleQuery(new GetMeQuery(userId: $user->getId()));
 
         return $this->json(data: $dto, context: ['groups' => ['me_details']]);
     }
