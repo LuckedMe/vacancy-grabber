@@ -4,11 +4,15 @@
 
 
 {% block content %}
-    {% if page?.description ?? null
+    {% if (page_content ?? false)
+        or (page_description ?? false)
+        or (page_sub_content ?? false)
+        or page?.description ?? null
         or page?.content ?? null
         or page?.subContent ?? null
     %}
         <cms-article
+            :full-width="{{ (page_full_width ?? false) ? 'true' : 'false' }}"
             data-user-name="{{ app.user?.user?.fullName }}"
             data-user-email="{{ app.user?.user?.email }}"
             data-user-telegram-username="{{ app.user?.user?.telegramUsername }}"
@@ -16,23 +20,26 @@
             :image="{{ (page?.image ?? '')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
             :image-alt="{{ (page?.imageAlt ?? '')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
         >
-            {% if page?.description ?? null %}
+            {% if (page_description ?? false) or page?.description ?? null %}
                 <template #description>
-                    {{ page.description | raw }}
+                    {{ (page?.description ?? '') | raw }}
+                    {% block page_description %}{% endblock %}
                 </template>
             {% endif %}
 
 
-            {% if page?.content ?? null %}
+            {% if (page_content ?? false) or page?.content ?? null %}
                 <template #content>
-                    {{ page.content | raw }}
+                    {{ (page?.content ?? '') | raw }}
+                    {% block page_content %}{% endblock %}
                 </template>
             {% endif %}
 
 
-            {% if page?.subContent ?? null %}
+            {% if (page_sub_content ?? false) or page?.subContent ?? null %}
                 <template #sub-content>
-                    {{ page.subContent | raw }}
+                    {{ (page?.subContent ?? '') | raw }}
+                    {% block page_sub_content %}{% endblock %}
                 </template>
             {% endif %}
 

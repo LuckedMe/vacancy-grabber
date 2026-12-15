@@ -12,7 +12,9 @@
     {{ encore_entry_script_tags('js/page/dashboard-page') }}
 {% endblock %}
 
-{% block content %}
+{% set page_content = true %}
+{% set page_full_width = true %}
+
+{% block page_content %}
     <dashboard-page></dashboard-page>
-    {{ parent() }}
 {% endblock %}

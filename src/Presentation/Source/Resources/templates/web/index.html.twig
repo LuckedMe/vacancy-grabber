@@ -12,7 +12,9 @@
     {{ encore_entry_script_tags('js/page/source-page') }}
 {% endblock %}
 
-{% block content %}
+{% set page_content = true %}
+{% set page_full_width = true %}
+
+{% block page_content %}
     <source-page></source-page>
-    {{ parent() }}
 {% endblock %}

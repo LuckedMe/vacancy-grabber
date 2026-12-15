@@ -13,7 +13,9 @@
     {{ encore_entry_script_tags('js/page/note-page') }}
 {% endblock %}
 
-{% block content %}
+{% set page_content = true %}
+{% set page_full_width = true %}
+
+{% block page_content %}
     <note-page></note-page>
-    {{ parent() }}
 {% endblock %}

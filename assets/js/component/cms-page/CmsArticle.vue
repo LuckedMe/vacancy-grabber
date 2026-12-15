@@ -65,9 +65,11 @@
 
     // side margins only where there is room for them
     const {xs} = useDisplay();
-    const sheetWidth = computed(() => xs.value ? '100%' : '80%');
+    const sheetWidth = computed(() => xs.value || props.fullWidth ? '100%' : '80%');
 
-    defineProps({
+    const props = defineProps({
+        // the sheets use the whole width, for an application screen with a wide table
+        fullWidth: {type: Boolean, required: false, default: false},
         title: {type: String, required: false, default: null},
         subTitle: {type: String, required: false, default: null},
         image: {type: String, required: false, default: null},

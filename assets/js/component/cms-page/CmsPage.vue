@@ -1,6 +1,8 @@
 <template>
     <!-- the component has several roots, so the attributes from the twig tag (data-*) are bound here explicitly -->
+    <!-- the first sheet only when there is something for it: an app screen can fill the content slot of a page the CMS does not have -->
     <v-sheet
+        v-if="$slots.title || title || $slots['sub-title'] || subTitle || $slots.description || description"
         v-bind="$attrs"
         class="pa-4 mx-auto"
         elevation="4"
@@ -107,7 +109,7 @@
     // side margins only where there is room for them
     const {t} = useI18n();
     const {xs} = useDisplay();
-    const sheetWidth = computed(() => xs.value ? '100%' : '80%');
+    const sheetWidth = computed(() => xs.value || props.fullWidth ? '100%' : '80%');
 
     interface RelatedArticle {
         id: string;
@@ -118,7 +120,9 @@
         imageAlt?: string | null;
     }
 
-    defineProps({
+    const props = defineProps({
+        // the sheets use the whole width, for an application screen with a wide table
+        fullWidth: {type: Boolean, required: false, default: false},
         title: {type: String, required: false, default: null},
         subTitle: {type: String, required: false, default: null},
         description: {type: String, required: false, default: null},

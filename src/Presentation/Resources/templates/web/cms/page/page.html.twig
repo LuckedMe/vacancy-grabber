@@ -3,13 +3,21 @@
 {# @var \LuckedMe\CmsClientBundle\DTO\Data\Page\PageDetailsDTO page #}
 
 
+{# A screen of the application (the page of a Vue component) fills a slot of the CMS page: it sets the variable
+   page_description, page_content or page_sub_content to true AND fills the block of the same name. Both are needed:
+   a block without its variable shows nothing. The CMS text comes first in the slot, the block after it, and the
+   slot is shown even when the CMS has no page. page_full_width = true makes the sheets as wide as the screen. #}
 {% block content %}
-    {% if page?.description ?? null
+    {% if (page_content ?? false)
+        or (page_description ?? false)
+        or (page_sub_content ?? false)
+        or page?.description ?? null
         or page?.content ?? null
         or page?.subContent ?? null
         or ((page?.relatedArticlesTitle ?? null) and (page?.relatedArticles ?? null))
     %}
         <cms-page
+            :full-width="{{ (page_full_width ?? false) ? 'true' : 'false' }}"
             data-user-name="{{ app.user?.user?.fullName }}"
             data-user-email="{{ app.user?.user?.email }}"
             data-user-telegram-username="{{ app.user?.user?.telegramUsername }}"
@@ -17,23 +25,26 @@
             :related-articles-title="{{ (page?.relatedArticlesTitle ?? '')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
             :related-articles="{{ (page?.relatedArticles ?? '[]')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
         >
-            {% if page?.description ?? null %}
+            {% if (page_description ?? false) or page?.description ?? null %}
                 <template #description>
-                    {{ page.description | raw }}
+                    {{ (page?.description ?? '') | raw }}
+                    {% block page_description %}{% endblock %}
                 </template>
             {% endif %}
 
 
-            {% if page?.content ?? null %}
+            {% if (page_content ?? false) or page?.content ?? null %}
                 <template #content>
-                    {{ page.content | raw }}
+                    {{ (page?.content ?? '') | raw }}
+                    {% block page_content %}{% endblock %}
                 </template>
             {% endif %}
 
 
-            {% if page?.subContent ?? null %}
+            {% if (page_sub_content ?? false) or page?.subContent ?? null %}
                 <template #sub-content>
-                    {{ page.subContent | raw }}
+                    {{ (page?.subContent ?? '') | raw }}
+                    {% block page_sub_content %}{% endblock %}
                 </template>
             {% endif %}
 

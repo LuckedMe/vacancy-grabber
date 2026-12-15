@@ -12,7 +12,9 @@
     {{ encore_entry_script_tags('js/page/company-page') }}
 {% endblock %}
 
-{% block content %}
+{% set page_content = true %}
+{% set page_full_width = true %}
+
+{% block page_content %}
     <company-page></company-page>
-    {{ parent() }}
 {% endblock %}
