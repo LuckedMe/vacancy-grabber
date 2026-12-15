@@ -2,6 +2,7 @@ twig:
     file_name_pattern: '*.twig'
     globals:
         supported_locales: '%locales%'
+        default_locale: '%default_locale%'
 
 when@test:
     twig:

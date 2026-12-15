@@ -17,6 +17,18 @@
     {% block seo %}
     {% endblock %}
 
+    {# the same page in every language, and this one as the canonical address #}
+    {% block localized_alternates %}
+        {% set alternates = localized_alternates() %}
+        {% for locale, href in alternates %}
+            <link rel="alternate" hreflang="{{ locale|replace({'_': '-'}) }}" href="{{ href }}">
+        {% endfor %}
+        {% if alternates is not empty %}
+            <link rel="alternate" hreflang="x-default" href="{{ alternates[default_locale] }}">
+            <link rel="canonical" href="{{ alternates[app.request.locale] ?? alternates[default_locale] }}">
+        {% endif %}
+    {% endblock %}
+
     {% block stylesheets %}
         {{ encore_entry_link_tags('css/main') }}
     {% endblock %}

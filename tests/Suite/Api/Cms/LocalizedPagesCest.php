@@ -7,6 +7,7 @@ namespace App\Tests\Suite\Api\Cms;
 use App\Tests\Support\ApiTester;
 use Codeception\Util\HttpCode;
 
+use function array_combine;
 use function html_entity_decode;
 use function json_decode;
 use function preg_match;
@@ -132,5 +133,47 @@ class LocalizedPagesCest
             ['en_GB' => '', 'uk_UA' => '/uk-ua', 'ru_UA' => '/ru-ua'],
             json_decode(html_entity_decode($match[1] ?? 'null'), true),
         );
+    }
+
+    public function everyLocalizedPageLinksItsOtherLanguagesAndItself(ApiTester $I): void
+    {
+        $expected = [
+            'en-GB'     => 'http://localhost/contact-us',
+            'uk-UA'     => 'http://localhost/uk-ua/contact-us',
+            'ru-UA'     => 'http://localhost/ru-ua/contact-us',
+            'x-default' => 'http://localhost/contact-us',
+        ];
+
+        foreach (['/contact-us' => 'http://localhost/contact-us', '/uk-ua/contact-us' => 'http://localhost/uk-ua/contact-us'] as $path => $own) {
+            $I->sendGet($path);
+            $html = $I->grabResponse();
+
+            preg_match_all('~<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">~', $html, $links);
+            $I->assertSame($expected, array_combine($links[1], $links[2]), $path);
+
+            preg_match_all('~<link rel="canonical" href="([^"]+)">~', $html, $canonical);
+            $I->assertSame([$own], $canonical[1], $path);
+        }
+    }
+
+    public function theLanguageHomeAndTheAppPagesAreLinkedToo(ApiTester $I): void
+    {
+        $I->sendGet('/ru-ua');
+        $I->seeResponseContains('<link rel="alternate" hreflang="uk-UA" href="http://localhost/uk-ua">');
+        $I->seeResponseContains('<link rel="canonical" href="http://localhost/ru-ua">');
+
+        $I->sendGet('/uk-ua/auth/login');
+        $I->seeResponseContains('<link rel="alternate" hreflang="en-GB" href="http://localhost/auth/login">');
+    }
+
+    public function addressesWithoutALanguageHaveNoAlternates(ApiTester $I): void
+    {
+        $I->sendGet('/admin/login');
+        $I->seeResponseCodeIs(HttpCode::OK);
+        $I->dontSeeResponseContains('hreflang');
+        $I->dontSeeResponseContains('rel="canonical"');
+
+        $I->sendGet('/auth/logout');
+        $I->dontSeeResponseContains('hreflang');
     }
 }
