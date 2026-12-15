@@ -10,7 +10,7 @@
             variant="tonal"
             class="mb-4"
         >
-            Profile saved
+            {{ t('PROFILE.SAVED') }}
         </v-alert>
 
         <v-form
@@ -21,24 +21,24 @@
             @submit.prevent="onSubmit"
         >
             <v-card variant="outlined" class="mb-4">
-                <v-card-title>Account</v-card-title>
+                <v-card-title>{{ t('PROFILE.ACCOUNT') }}</v-card-title>
                 <v-card-text>
                     <v-text-field
                         v-model="formData.firstName"
                         :rules="formRules.firstName"
-                        label="First name"
+                        :label="t('COMMON.FIRST_NAME')"
                         autocomplete="given-name"
                     ></v-text-field>
                     <v-text-field
                         v-model="formData.lastName"
                         :rules="formRules.lastName"
-                        label="Last name"
+                        :label="t('COMMON.LAST_NAME')"
                         autocomplete="family-name"
                     ></v-text-field>
                     <v-text-field
                         v-model="formData.email"
                         :rules="formRules.email"
-                        label="Email"
+                        :label="t('COMMON.EMAIL')"
                         type="email"
                         autocomplete="email"
                     ></v-text-field>
@@ -46,38 +46,38 @@
                         v-model="formData.locale"
                         :items="localeItems"
                         :error-messages="formErrors.fields.locale ?? []"
-                        label="Language"
+                        :label="t('LOCALE.LABEL')"
                     ></v-select>
                     <v-text-field
                         v-if="emailChanged"
                         v-model="formData.currentPassword"
                         :rules="formRules.currentPassword"
-                        label="Current password"
+                        :label="t('PROFILE.CURRENT_PASSWORD')"
                         type="password"
                         autocomplete="current-password"
-                        hint="Needed to change the email. You will be logged out and sign in with the new one."
+                        :hint="t('PROFILE.CURRENT_PASSWORD_HINT')"
                         persistent-hint
                     ></v-text-field>
                 </v-card-text>
             </v-card>
 
             <v-card variant="outlined" class="mb-4">
-                <v-card-title>Telegram</v-card-title>
+                <v-card-title>{{ t('PROFILE.TELEGRAM') }}</v-card-title>
                 <v-card-text>
                     <v-text-field
                         v-model="formData.telegramUsername"
                         :rules="formRules.telegramUsername"
-                        label="Username"
+                        :label="t('PROFILE.TELEGRAM_USERNAME')"
                         placeholder="@username"
                     ></v-text-field>
                     <v-switch
                         v-model="formData.telegramNotificationsEnabled"
                         :rules="formRules.telegramNotificationsEnabled"
-                        label="Notifications"
+                        :label="t('PROFILE.NOTIFICATIONS')"
                         color="primary"
                     ></v-switch>
-                    <div>Phone: {{ profile.telegramPhone ?? 'not shared (send /contact to the bot)' }}</div>
-                    <div>Chat: {{ profile.telegramChatLinked ? 'linked' : 'not linked' }}</div>
+                    <div>{{ t('PROFILE.PHONE', {phone: profile.telegramPhone ?? t('PROFILE.PHONE_NOT_SHARED')}) }}</div>
+                    <div>{{ t('PROFILE.CHAT', {state: profile.telegramChatLinked ? t('PROFILE.CHAT_LINKED') : t('PROFILE.CHAT_NOT_LINKED')}) }}</div>
 
                     <div class="mt-3">
                         <v-btn
@@ -87,7 +87,7 @@
                             :loading="profilePageStore.loading"
                             @click="connectTelegram"
                         >
-                            {{ profile.telegramChatLinked ? 'Connect another chat' : 'Connect Telegram' }}
+                            {{ profile.telegramChatLinked ? t('PROFILE.CONNECT_ANOTHER') : t('PROFILE.CONNECT') }}
                         </v-btn>
                         <template v-else>
                             <v-btn
@@ -96,10 +96,10 @@
                                 rel="noopener"
                                 color="primary"
                             >
-                                Open Telegram
+                                {{ t('PROFILE.OPEN_TELEGRAM') }}
                             </v-btn>
                             <div class="mt-2">
-                                Press Start in Telegram, then reload this page. The link works once, for 15 minutes.
+                                {{ t('PROFILE.TELEGRAM_LINK_HINT') }}
                             </div>
                         </template>
                     </div>
@@ -108,7 +108,7 @@
 
             <div class="d-flex justify-end">
                 <v-btn type="submit" color="primary" :loading="profilePageStore.loading">
-                    Save
+                    {{ t('COMMON.SAVE') }}
                 </v-btn>
             </div>
         </v-form>
@@ -116,6 +116,7 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
     import {useProfilePageStore} from './store';
     import handleApiResponse, {clearFormErrors, normalizeFormToRequest, processApiResponse} from '../../../module/HandleApiResponse';
@@ -126,6 +127,7 @@
     import ProfileFactory from '../../../model-factory/user/ProfileFactory';
     import {localeName, rememberLocale, supportedLocales} from '../../../utils/LocaleUtils';
 
+    const {t} = useI18n();
     const profilePageStore = useProfilePageStore();
     const form = useTemplateRef<{validate: () => Promise<{valid: boolean}>, resetValidation: () => void}>('form');
     const profile = ref<Profile | null>(null);

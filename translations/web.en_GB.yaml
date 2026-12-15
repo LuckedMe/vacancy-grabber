@@ -3,3 +3,47 @@
 
 LOCALE:
     LABEL: 'Language'
+
+COMMON:
+    EMAIL: 'Email'
+    PASSWORD: 'Password'
+    REPEAT_PASSWORD: 'Repeat password'
+    FIRST_NAME: 'First name'
+    LAST_NAME: 'Last name'
+    SAVE: 'Save'
+    CAPTCHA_LOAD_FAILED: 'The check that you are human could not be loaded, please reload the page'
+
+AUTH:
+    LOGIN:
+        USERNAME: 'Username'
+        SUBMIT: 'Login'
+    FORGOT:
+        SENT: 'If this account has Telegram connected, we sent a link there. No message? Ask an administrator.'
+        SUBMIT: 'Send reset link'
+    RESET:
+        CHANGED: 'Password changed. {login}'
+        LOG_IN: 'Log in'
+        INCOMPLETE: 'This link is incomplete. Open it from the Telegram message, or {link}.'
+        ASK_NEW: 'ask for a new one'
+        NEW_PASSWORD: 'New password'
+    REGISTER:
+        DONE: 'Thanks! You can log in once your account is approved.'
+        SUBMIT: 'Register'
+
+PROFILE:
+    SAVED: 'Profile saved'
+    ACCOUNT: 'Account'
+    CURRENT_PASSWORD: 'Current password'
+    CURRENT_PASSWORD_HINT: 'Needed to change the email. You will be logged out and sign in with the new one.'
+    TELEGRAM: 'Telegram'
+    TELEGRAM_USERNAME: 'Username'
+    NOTIFICATIONS: 'Notifications'
+    PHONE: 'Phone: {phone}'
+    PHONE_NOT_SHARED: 'not shared (send /contact to the bot)'
+    CHAT: 'Chat: {state}'
+    CHAT_LINKED: 'linked'
+    CHAT_NOT_LINKED: 'not linked'
+    CONNECT: 'Connect Telegram'
+    CONNECT_ANOTHER: 'Connect another chat'
+    OPEN_TELEGRAM: 'Open Telegram'
+    TELEGRAM_LINK_HINT: 'Press Start in Telegram, then reload this page. The link works once, for 15 minutes.'

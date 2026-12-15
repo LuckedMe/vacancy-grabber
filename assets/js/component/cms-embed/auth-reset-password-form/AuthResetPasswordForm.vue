@@ -2,14 +2,21 @@
     <v-card variant="outlined" class="mx-auto">
         <v-card-text v-if="changed">
             <v-alert type="success" variant="tonal">
-                Password changed. <a :href="RouteGenerator.login()">Log in</a>
+                <i18n-t keypath="AUTH.RESET.CHANGED" tag="span">
+                    <template #login>
+                        <a :href="RouteGenerator.login()">{{ t('AUTH.RESET.LOG_IN') }}</a>
+                    </template>
+                </i18n-t>
             </v-alert>
         </v-card-text>
 
         <v-card-text v-else-if="!formData.token">
             <v-alert type="warning" variant="tonal">
-                This link is incomplete. Open it from the Telegram message, or
-                <a :href="forgotPasswordUrl">ask for a new one</a>.
+                <i18n-t keypath="AUTH.RESET.INCOMPLETE" tag="span">
+                    <template #link>
+                        <a :href="forgotPasswordUrl">{{ t('AUTH.RESET.ASK_NEW') }}</a>
+                    </template>
+                </i18n-t>
             </v-alert>
         </v-card-text>
 
@@ -28,7 +35,7 @@
                 <v-text-field
                     v-model="formData.password"
                     :rules="passwordRules"
-                    label="New password"
+                    :label="t('AUTH.RESET.NEW_PASSWORD')"
                     name="password"
                     type="password"
                     autocomplete="new-password"
@@ -36,14 +43,14 @@
                 <v-text-field
                     v-model="formData.passwordRepeat"
                     :rules="passwordRepeatRules"
-                    label="Repeat password"
+                    :label="t('COMMON.REPEAT_PASSWORD')"
                     name="password_repeat"
                     type="password"
                     autocomplete="new-password"
                 ></v-text-field>
 
                 <v-btn type="submit" color="primary" variant="tonal" :loading="loading">
-                    Save
+                    {{ t('COMMON.SAVE') }}
                 </v-btn>
             </v-form>
         </v-card-text>
@@ -51,12 +58,14 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {ref, useTemplateRef} from 'vue';
     import HttpClient from '../../../module/HttpClient';
     import handleApiResponse, {clearFormErrors, normalizeFormToRequest} from '../../../module/HandleApiResponse';
     import RouteGenerator from '../../../module/RouteGenerator';
     import FormGlobalError from '../../../component/general/FormGlobalError.vue';
 
+    const {t} = useI18n();
     const form = useTemplateRef<{validate: () => Promise<{valid: boolean}>, resetValidation: () => void}>('form');
     const loading = ref(false);
     const changed = ref(false);

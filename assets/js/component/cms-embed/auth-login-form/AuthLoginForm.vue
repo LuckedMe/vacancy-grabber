@@ -21,7 +21,7 @@
                     :autofocus="true"
                     clearable
                     name="username"
-                    label="Username"
+                    :label="t('AUTH.LOGIN.USERNAME')"
                     type="text"
                     autocomplete="username"
                 ></v-text-field>
@@ -31,7 +31,7 @@
                     :loading="loading"
                     clearable
                     name="password"
-                    label="Password"
+                    :label="t('COMMON.PASSWORD')"
                     :type="passwordVisible ? 'text' : 'password'"
                     autocomplete="current-password"
                     :append-inner-icon="passwordVisible ? mdiEyeOff : mdiEye"
@@ -44,7 +44,7 @@
                     :disabled="loading"
                     type="submit"
                     color="primary"
-                    text="Login"
+                    :text="t('AUTH.LOGIN.SUBMIT')"
                     class="px-4"
                     variant="tonal"
                 ></v-btn>
@@ -54,12 +54,14 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, ref, useTemplateRef} from 'vue';
     import {useLoginPageStore} from './store';
     import {clearFormErrors} from '../../../module/HandleApiResponse';
     import FormGlobalError from '../../../component/general/FormGlobalError.vue';
     import {mdiEye, mdiEyeOff, mdiLoginVariant} from '@mdi/js';
 
+    const {t} = useI18n();
     const loginPageStore = useLoginPageStore();
     const loading = ref(false);
 

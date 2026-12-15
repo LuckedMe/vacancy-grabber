@@ -2,7 +2,7 @@
     <v-card variant="outlined" class="mx-auto">
         <v-card-text v-if="registered">
             <v-alert type="success" variant="tonal">
-                Thanks! You can log in once your account is approved.
+                {{ t('AUTH.REGISTER.DONE') }}
             </v-alert>
         </v-card-text>
 
@@ -18,21 +18,21 @@
                 <v-text-field
                     v-model="formData.firstName"
                     :rules="formRules.firstName"
-                    label="First name"
+                    :label="t('COMMON.FIRST_NAME')"
                     name="first_name"
                     autocomplete="given-name"
                 ></v-text-field>
                 <v-text-field
                     v-model="formData.lastName"
                     :rules="formRules.lastName"
-                    label="Last name"
+                    :label="t('COMMON.LAST_NAME')"
                     name="last_name"
                     autocomplete="family-name"
                 ></v-text-field>
                 <v-text-field
                     v-model="formData.email"
                     :rules="formRules.email"
-                    label="Email"
+                    :label="t('COMMON.EMAIL')"
                     name="email"
                     type="email"
                     autocomplete="email"
@@ -40,7 +40,7 @@
                 <v-text-field
                     v-model="formData.password"
                     :rules="formRules.password"
-                    label="Password"
+                    :label="t('COMMON.PASSWORD')"
                     name="password"
                     type="password"
                     autocomplete="new-password"
@@ -48,7 +48,7 @@
                 <v-text-field
                     v-model="formData.passwordRepeat"
                     :rules="formRules.passwordRepeat"
-                    label="Repeat password"
+                    :label="t('COMMON.REPEAT_PASSWORD')"
                     name="password_repeat"
                     type="password"
                     autocomplete="new-password"
@@ -65,7 +65,7 @@
                     variant="tonal"
                     :loading="registerPageStore.loading"
                 >
-                    Register
+                    {{ t('AUTH.REGISTER.SUBMIT') }}
                 </v-btn>
             </v-form>
         </v-card-text>
@@ -73,12 +73,14 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {computed, onMounted, ref, useTemplateRef} from 'vue';
     import {useRegisterPageStore} from './store';
     import {loadTurnstile, Turnstile} from '../../../module/Turnstile';
     import handleApiResponse, {clearFormErrors, normalizeFormToRequest} from '../../../module/HandleApiResponse';
     import FormGlobalError from '../../../component/general/FormGlobalError.vue';
 
+    const {t} = useI18n();
     const registerPageStore = useRegisterPageStore();
     const form = useTemplateRef<{validate: () => Promise<{valid: boolean}>, resetValidation: () => void}>('form');
     const captcha = useTemplateRef<HTMLElement>('captcha');
@@ -131,7 +133,7 @@
             });
         } catch (e) {
             console.error(e);
-            formErrors.value.message = 'The check that you are human could not be loaded, please reload the page';
+            formErrors.value.message = t('COMMON.CAPTCHA_LOAD_FAILED');
         }
     });
 

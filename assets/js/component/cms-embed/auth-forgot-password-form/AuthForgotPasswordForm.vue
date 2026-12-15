@@ -2,8 +2,7 @@
     <v-card variant="outlined" class="mx-auto">
         <v-card-text v-if="sent">
             <v-alert type="success" variant="tonal">
-                If this account has Telegram connected, we sent a link there.
-                No message? Ask an administrator.
+                {{ t('AUTH.FORGOT.SENT') }}
             </v-alert>
         </v-card-text>
 
@@ -19,7 +18,7 @@
                 <v-text-field
                     v-model="formData.email"
                     :rules="emailRules"
-                    label="Email"
+                    :label="t('COMMON.EMAIL')"
                     name="email"
                     type="email"
                     autocomplete="email"
@@ -31,7 +30,7 @@
                 </div>
 
                 <v-btn type="submit" color="primary" variant="tonal" :loading="loading">
-                    Send reset link
+                    {{ t('AUTH.FORGOT.SUBMIT') }}
                 </v-btn>
             </v-form>
         </v-card-text>
@@ -39,12 +38,14 @@
 </template>
 
 <script setup lang="ts">
+    import {useI18n} from 'vue-i18n';
     import {onMounted, ref, useTemplateRef} from 'vue';
     import HttpClient from '../../../module/HttpClient';
     import handleApiResponse, {clearFormErrors, normalizeFormToRequest} from '../../../module/HandleApiResponse';
     import {loadTurnstile, Turnstile} from '../../../module/Turnstile';
     import FormGlobalError from '../../../component/general/FormGlobalError.vue';
 
+    const {t} = useI18n();
     const form = useTemplateRef<{validate: () => Promise<{valid: boolean}>, resetValidation: () => void}>('form');
     const captcha = useTemplateRef<HTMLElement>('captcha');
     const loading = ref(false);
@@ -77,7 +78,7 @@
             });
         } catch (e) {
             console.error(e);
-            formErrors.value.message = 'The check that you are human could not be loaded, please reload the page';
+            formErrors.value.message = t('COMMON.CAPTCHA_LOAD_FAILED');
         }
     });
 
