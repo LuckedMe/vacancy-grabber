@@ -10,12 +10,12 @@ use RecursiveIteratorIterator;
 use Symfony\Component\Yaml\Yaml;
 
 use function array_diff;
-use function array_values;
 use function array_keys;
 use function array_unique;
+use function array_values;
 use function dirname;
-use function in_array;
 use function file_get_contents;
+use function in_array;
 use function is_array;
 use function preg_match_all;
 use function sort;

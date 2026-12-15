@@ -19,8 +19,8 @@
             <v-col cols="12" sm="8" md="6" lg="4">
                 <auth-register-form></auth-register-form>
                 <p class="text-center mt-4">
-                    Already have an account? <a href="{{ path('web.auth.login') }}">Log in</a>.<br>
-                    <a href="/contact-us">Contact us</a>
+                    {{ 'PAGE.HAVE_ACCOUNT'|trans({}, 'web') }} <a href="{{ path('web.auth.login') }}">{{ 'PAGE.LOG_IN_LINK'|trans({}, 'web') }}</a>.<br>
+                    <a href="/contact-us">{{ 'PAGE.CONTACT_US'|trans({}, 'web') }}</a>
                 </p>
             </v-col>
         </v-row>

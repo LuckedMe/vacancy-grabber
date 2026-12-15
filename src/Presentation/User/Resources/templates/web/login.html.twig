@@ -19,9 +19,9 @@
             <v-col cols="12" sm="8" md="6" lg="4">
                 <auth-login-form></auth-login-form>
                 <p class="text-center mt-4">
-                    <a href="{{ path('web.auth.forgot_password') }}">Forgot password?</a><br>
-                    No account yet? Please <a href="{{ path('web.auth.register') }}">register</a>.<br>
-                    <a href="/contact-us">Contact us</a>
+                    <a href="{{ path('web.auth.forgot_password') }}">{{ 'PAGE.FORGOT_PASSWORD'|trans({}, 'web') }}</a><br>
+                    {{ 'PAGE.NO_ACCOUNT'|trans({}, 'web') }} <a href="{{ path('web.auth.register') }}">{{ 'PAGE.REGISTER_LINK'|trans({}, 'web') }}</a>.<br>
+                    <a href="/contact-us">{{ 'PAGE.CONTACT_US'|trans({}, 'web') }}</a>
                 </p>
             </v-col>
         </v-row>

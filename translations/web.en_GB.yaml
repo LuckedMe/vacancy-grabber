@@ -283,3 +283,13 @@ HOMEPAGE:
 ERROR:
     BAD_REQUEST: 'Bad request'
     UNEXPECTED_RESPONSE: 'Data received from the server does not match the viewed factory'
+
+PAGE:
+    FORGOT_PASSWORD: 'Forgot password?'
+    NO_ACCOUNT: 'No account yet? Please'
+    REGISTER_LINK: 'register'
+    CONTACT_US: 'Contact us'
+    HAVE_ACCOUNT: 'Already have an account?'
+    LOG_IN_LINK: 'Log in'
+    BACK_TO_LOG_IN: 'Back to log in'
+    NEW_LINK: 'Ask for a new link'
