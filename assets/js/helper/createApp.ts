@@ -4,6 +4,7 @@ import Cookies from 'js-cookie';
 // Vuetify
 // import 'vuetify/styles';
 import {createVuetify} from 'vuetify';
+import {en, ru, uk} from 'vuetify/locale';
 import * as vuetifyComponents from 'vuetify/components';
 import * as vuetifyDirectives from 'vuetify/directives';
 import {aliases, mdi} from 'vuetify/iconsets/mdi-svg';
@@ -11,6 +12,7 @@ import {aliases, mdi} from 'vuetify/iconsets/mdi-svg';
 import {createPinia} from 'pinia';
 import HttpClient from '../module/HttpClient';
 import RouteGenerator from '../module/RouteGenerator';
+import {DEFAULT_LOCALE, i18n, loadLocale} from '../module/VueI18n';
 import {useGlobalStore} from '../component/global/store';
 import AppHeader from '../component/general/app-header/AppHeader.vue';
 import AppAlert from '../component/general/app-alert/AppAlert.vue';
@@ -21,20 +23,39 @@ import {useHeaderStore} from '../component/general/app-header/store';
 import CmsPage from '../component/cms-page/CmsPage.vue';
 import CmsArticle from '../component/cms-page/CmsArticle.vue';
 
+/** The language of the dates; English when dayjs has no file for the language. */
+async function loadDayjsLocale(lang: string): Promise<void> {
+    try {
+        await import(/* webpackInclude: /\.js$/ */ 'dayjs/locale/' + lang);
+        dayjs.locale(lang);
+    } catch {
+        dayjs.locale('en');
+    }
+}
+
+/** The month and day names, and the menu of the charts. */
+async function loadApexLocale(lang: string): Promise<void> {
+    if (lang === 'en') {
+        return;
+    }
+
+    try {
+        const apexLocale = await import(/* webpackInclude: /(uk|ru)\.json$/ */ 'apexcharts-locales/' + lang + '.json');
+
+        (window as unknown as {Apex: object}).Apex = {chart: {defaultLocale: lang, locales: [apexLocale.default ?? apexLocale]}};
+    } catch {
+        // the charts stay in English
+    }
+}
+
 export default function createApp(components: object = {}, mount = '#app') {
     const locale = document.querySelector('html')?.getAttribute('lang') as string | null;
     const lang = locale?.split('_')[0] ?? 'en';
     const userId = document.documentElement.dataset.userId || null;
 
-    // import days locale
-    try {
-        import(/* webpackInclude: /\.js$/ */ 'dayjs/locale/' + lang).then((v) => dayjs.locale(v));
-    } catch {
-        import('dayjs/locale/en').then((v) => dayjs.locale(v));
-    }
-
-    // load routes
-    RouteGenerator.loadRoutes()
+    // load routes and the texts of the language
+    Promise
+        .all([RouteGenerator.loadRoutes(), loadLocale(locale ?? DEFAULT_LOCALE), loadDayjsLocale(lang), loadApexLocale(lang)])
         .then(() => {
             RouteGenerator.setLocale(lang);
             HttpClient.setLocale(locale ?? lang);
@@ -89,6 +110,7 @@ export default function createApp(components: object = {}, mount = '#app') {
             }));
 
             app.use(createPinia());
+            app.use(i18n);
             app.use(createVuetify({
                 icons: {
                     defaultSet: 'mdi',
@@ -101,9 +123,11 @@ export default function createApp(components: object = {}, mount = '#app') {
                 //         qiraLightTheme,
                 //     },
                 // },
-                // locale: {
-                //     adapter: createVueI18nAdapter({i18n, useI18n}),
-                // },
+                locale: {
+                    locale: lang,
+                    fallback: 'en',
+                    messages: {en, uk, ru},
+                },
 
                 components: {
                     ...vuetifyComponents,

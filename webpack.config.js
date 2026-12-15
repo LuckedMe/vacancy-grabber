@@ -70,6 +70,11 @@ Encore
     })
     .enableIntegrityHashes(Encore.isProduction())
 
+    // apexcharts does not export its translations, an alias reaches the files (see helper/createApp.ts)
+    .addAliases({
+        'apexcharts-locales': path.resolve(dirname, 'node_modules/apexcharts/dist/locales'),
+    })
+
     .copyFiles([
         {
             from: './assets/images',

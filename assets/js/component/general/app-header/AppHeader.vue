@@ -13,6 +13,32 @@
         <slot name="header-bar">
         </slot>
 
+        <v-menu v-if="locales.length > 1">
+            <template #activator="{props}">
+                <v-btn
+                    v-bind="props"
+                    :icon="mdiTranslate"
+                    :aria-label="t('LOCALE.LABEL')"
+                    :title="t('LOCALE.LABEL')"
+                    data-test="locale-menu"
+                ></v-btn>
+            </template>
+
+            <v-list
+                :selected="[activeLocale]"
+                density="compact"
+                mandatory
+            >
+                <v-list-item
+                    v-for="item in locales"
+                    :key="item.value"
+                    :value="item.value"
+                    :title="item.title"
+                    @click="onSelectLocale(item.value)"
+                ></v-list-item>
+            </v-list>
+        </v-menu>
+
         <v-app-bar-nav-icon
             :icon="mdiAccount"
             @click="onClickRightLeftDrawer"
@@ -41,7 +67,20 @@
 </template>
 
 <script setup lang="ts">
-    import {mdiAccount} from '@mdi/js';
+    import {mdiAccount, mdiTranslate} from '@mdi/js';
+    import {useI18n} from 'vue-i18n';
+    import {currentLocale, localeName, supportedLocales, switchLocale} from '../../../utils/LocaleUtils';
+
+    const {t} = useI18n();
+
+    const locales = supportedLocales().map(value => ({value, title: localeName(value)}));
+    const activeLocale = currentLocale();
+
+    const onSelectLocale = (locale: string) => {
+        if (locale !== activeLocale) {
+            switchLocale(locale);
+        }
+    };
 
     const leftDrawer = defineModel('leftDrawer', {type: Boolean, default: false});
     const rightDrawer = defineModel('rightDrawer', {type: Boolean, default: false});

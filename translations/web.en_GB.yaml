@@ -1,0 +1,5 @@
+# The texts of the Vue app (assets/js), served by GET /api/translations/<locale>.
+# Placeholders are {name}; plural forms are separated by " | " (vue-i18n).
+
+LOCALE:
+    LABEL: 'Language'
