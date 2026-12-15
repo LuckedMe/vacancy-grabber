@@ -1,6 +1,6 @@
 # Localized URLs: design
 
-Status: waiting for approval. Branch for the work: `localized-urls`.
+Status: implemented and merged into `main`. Later changes, and where the built version differs from the text below, are in "As built" at the end.
 
 ## Intent
 
@@ -32,7 +32,7 @@ indexed per language; a link means the same to everyone.
   of the page or of the recipient.
 - A language switch moves to the same page in the other language.
 - Search engines can tell the versions apart (`hreflang`, canonical).
-- A new language costs one line in `config/routes.yaml` and the env var.
+- A new language costs one entry in the env var `LOCALES` and nothing else (as built; first planned as one line in `config/routes.yaml`).
 
 ## Non-goals, anti-goals
 
@@ -64,7 +64,7 @@ fixed path.
 **One rule for the prefix.** A small pure class in `Application/Shared/Locale` turns a locale into its path prefix
 (default: empty; other: `/` + lowercase, `_` to `-`). It is used by the password reset link and by the page that tells
 the Vue app the prefixes (`data-locale-prefixes` on `<html>`, next to `data-locales`). A guard test checks that
-`routes.yaml` agrees with it for every locale of `LOCALES`.
+the routes agree with it for every locale of `LOCALES` (as built: `config/routes_web.php` builds the prefixes with that class, see "As built").
 
 **Language of a request.** For a web route the route's `_locale` wins (`LocaleSubscriber` already ranks it first;
 the second listener already skips such requests). For `/api` and other routes without `_locale` nothing changes, with
@@ -92,10 +92,10 @@ a canonical link, built from `_canonical_route` and its parameters for each `_lo
 
 **Text and docs.** The uk and ru drafts in `docs/pages/` get `/uk-ua/...` and `/ru-ua/...` links; `fix-translations`
 (`check.py` section D, SKILL.md step 3) and `fix-cms-pages` expect the prefix; README ("Languages", "Add a language")
-describes URLs and the `routes.yaml` line. The CMS entries are made by hand by the editor (same as now).
+describes URLs and how to add a language. The CMS entries are made by hand by the editor (same as now).
 
 **Access rules.** The literal paths in `security.yaml` (`^/auth/(...)`, `^/about-us$`, `^/contact-us$`, `^/article-.*`,
-`^/$`) accept an optional language prefix, generated from `LOCALES`.
+`^/$`) accept an optional language prefix (as built: one generic pattern `(/[a-z]{2}-[a-z]{2})?`, and later only the restricted paths are listed, see "As built").
 
 ## Decided by me (change if wrong)
 
@@ -118,3 +118,31 @@ generation, and the order of tasks.
 - The firewall: a guest on `/uk-ua/vacancies` is sent to the login of the same language.
 - The password reset link of a Ukrainian user opens `/uk-ua/auth/reset-password#token` and the form still reads the token.
 - Existing unprefixed API and web tests stay green with no change.
+
+## As built
+
+What differs from the text above, in the order it happened.
+
+- **Routes.** The import of the web controllers has `exclude` lists and `trailing_slash_on_root: false` (the home of a
+  language is `/uk-ua`, not `/uk-ua/`); logout and the CMS catch-all are imported on their own. The matcher sets the
+  request attribute `_route` to the plain name (`web.homepage`) and drops `_canonical_route`, so the code reads `_route`.
+- **Language of a request.** The route `_locale`, then (for `/api` only) the header `X-Locale`, then the signed-in
+  user's language, the cookie `locale`, `Accept-Language`, `DEFAULT_LOCALE`. `/` is the only adaptive address.
+- **Router locale of the Vue app** is the full locale (`uk_UA`), not the bare language: the routes are named `web.x.uk_UA`.
+- **CMS menu** items of type "Link" get the prefix of the page's language in `CmsNavigationExtension`; the links inside
+  the text of a CMS page are still written by hand.
+- **Access rules** (`security.yaml`): the pattern is `(/[a-z]{2}-[a-z]{2})?`, any language, no list to keep. An address
+  that no rule matches is public, so only what is restricted is listed (`/admin`, `/api`, `/auth/profile`, the docs).
+  A prefix that is no language has no route and answers 404.
+- **Routes from the environment (a28a5ad).** The prefix map is no longer written in `config/routes.yaml`: YAML cannot
+  take it from the environment (the languages are the keys). `config/routes_web.php` builds it from `LOCALES` and
+  `DEFAULT_LOCALE` with `LocalePathPrefix` (through `LocalizedRoutePrefixes`) and imports the web controllers and the
+  CMS catch-all, which stays last. The routes are compiled into the cache, and the production image warms it at build
+  time with the committed `.env`: `bin/console app:routes:check-locales` fails when the compiled routes do not answer a
+  language of `LOCALES`, and `bin/deploy.sh` runs it. After a change of `LOCALES`: `cache:clear`, in production rebuild
+  the image.
+- **Unknown single-segment addresses** such as `/de-de` are 404 (the shape of a prefix is public); other unknown slugs
+  still send a guest to the login, as before.
+- **Deferred:** menu links lose the prefix when a page was requested by POST; the cookie `locale` is written on a first
+  page view without a consent step; `<html lang="uk_UA">` is not valid BCP 47; the canonical link drops the query string;
+  `/` has no `Vary` header (matters only behind an HTML cache or CDN).
