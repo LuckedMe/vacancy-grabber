@@ -4,7 +4,11 @@
 
 
 {% block content %}
-    {% if page?.content ?? null or page?.sources or ((page?.relatedArticlesTitle ?? null) and (page?.relatedArticles ?? null)) %}
+    {% if page?.description ?? null
+        or page?.content ?? null
+        or page?.subContent ?? null
+        or ((page?.relatedArticlesTitle ?? null) and (page?.relatedArticles ?? null))
+    %}
         <cms-page
             data-user-name="{{ app.user?.user?.fullName }}"
             data-user-email="{{ app.user?.user?.email }}"
@@ -13,17 +17,26 @@
             :related-articles-title="{{ (page?.relatedArticlesTitle ?? '')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
             :related-articles="{{ (page?.relatedArticles ?? '[]')|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}"
         >
+            {% if page?.description ?? null %}
+                <template #description>
+                    {{ page.description | raw }}
+                </template>
+            {% endif %}
+
+
             {% if page?.content ?? null %}
                 <template #content>
                     {{ page.content | raw }}
                 </template>
             {% endif %}
 
-            {% if page?.sources ?? null %}
-                <template #sources>
-                    {{ page.sources | raw }}
+
+            {% if page?.subContent ?? null %}
+                <template #sub-content>
+                    {{ page.subContent | raw }}
                 </template>
             {% endif %}
+
 
             {#        <template #related-articles> #}
             {#            {{ dump(page.relatedArticles) }} #}

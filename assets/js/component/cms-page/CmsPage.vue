@@ -12,12 +12,16 @@
             <h1>{{ title }}</h1>
         </slot>
 
-        <slot v-if="$slots.content || content" name="content">
-            <app-html :html="content" no-nl2br :max-width="null" :max-height="null"></app-html>
+        <slot v-if="$slots['sub-title'] || subTitle" name="sub-title">
+            <h2>{{ subTitle }}</h2>
+        </slot>
+
+        <slot v-if="$slots.description || description" name="description">
+            <app-html :html="description" no-nl2br :max-width="null" :max-height="null"></app-html>
         </slot>
     </v-sheet>
 
-    <template v-if="$slots.sources || sources">
+    <template v-if="$slots['content'] || content">
         <v-sheet
             v-bind="$attrs"
             class="pa-4 mx-auto mt-5"
@@ -26,8 +30,23 @@
             rounded="lg"
             :width="sheetWidth"
         >
-            <slot v-if="$slots.sources || sources" name="sources">
-                <app-html :html="sources" no-nl2br :max-width="null" :max-height="null"></app-html>
+            <slot v-if="$slots['content'] || content" name="content">
+                <app-html :html="content" no-nl2br :max-width="null" :max-height="null"></app-html>
+            </slot>
+        </v-sheet>
+    </template>
+
+    <template v-if="$slots['sub-content'] || subContent">
+        <v-sheet
+            v-bind="$attrs"
+            class="pa-4 mx-auto mt-5"
+            elevation="4"
+            :max-width="sheetWidth"
+            rounded="lg"
+            :width="sheetWidth"
+        >
+            <slot v-if="$slots['sub-content'] || subContent" name="sub-content">
+                <app-html :html="subContent" no-nl2br :max-width="null" :max-height="null"></app-html>
             </slot>
         </v-sheet>
     </template>
@@ -101,8 +120,10 @@
 
     defineProps({
         title: {type: String, required: false, default: null},
+        subTitle: {type: String, required: false, default: null},
+        description: {type: String, required: false, default: null},
         content: {type: String, required: false, default: null},
-        sources: {type: String, required: false, default: null},
+        subContent: {type: String, required: false, default: null},
         relatedArticlesTitle: {type: String, required: false, default: null},
         relatedArticles: {type: Array as PropType<RelatedArticle[]>, required: false, default: () => []},
     });
