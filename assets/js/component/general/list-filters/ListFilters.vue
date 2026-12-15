@@ -1,7 +1,7 @@
 <template>
     <v-form
         ref="form"
-        class="list-filters mt-5"
+        class="list-filters mt-3"
         validate-on="submit"
         :loading="loading"
         @submit.prevent="onSubmit"
