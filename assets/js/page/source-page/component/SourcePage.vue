@@ -78,7 +78,7 @@
         </template>
 
         <template #item.last_grabbed_at="{ item: entry }">
-            {{ formatDateTime(entry.lastGrabbedAt) }}
+            {{ formatDateTime(entry.lastGrabbedAt) ?? 'Never' }}
         </template>
 
         <template #item.created_at="{ item: entry }">

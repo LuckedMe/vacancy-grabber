@@ -186,6 +186,9 @@
         () => {
             items.value = cloneItems();
 
+            // a row whose last note was deleted has nothing to show: it is collapsed
+            expanded.value = expanded.value.filter(id => !items.value.some(row => row.id === id && row.notesCount === 0));
+
             // the notes dialog shows the count of its company: give it the reloaded one
             if (dialogs.value.noteList.model) {
                 item.value = items.value.find(row => row.id === item.value?.id) ?? item.value;

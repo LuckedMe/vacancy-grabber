@@ -6,7 +6,7 @@
     >
         <template #actions>
             <v-btn
-                text="All None Viewed Vacancies"
+                text="All Not Viewed Vacancies"
                 color="primary"
                 variant="tonal"
                 :href="RouteGenerator.generate('web.vacancy', filterUrlParams({viewed: 0}))"
@@ -48,6 +48,9 @@
         <template #item.description="{ item }">
             <div class="grab-log-source">
                 <strong>{{ item.source }}</strong>
+            </div>
+            <div v-if="item.description" class="grab-log-description">
+                {{ item.description }}
             </div>
 
             <v-card-actions v-if="item.createdAt" class="mb-5 flex-wrap" style="position: relative; left: -10px;">
@@ -162,10 +165,16 @@
         vertical-align: top;
     }
 
-    // a long source name breaks anywhere instead of widening the table
-    .grab-log-table .grab-log-source {
+    // a long source name or description breaks anywhere instead of widening the table
+    .grab-log-table .grab-log-source,
+    .grab-log-table .grab-log-description {
         min-width: 0;
         overflow-wrap: anywhere;
+    }
+
+    // plain text written in the admin: keep its line breaks
+    .grab-log-table .grab-log-description {
+        white-space: pre-line;
     }
 
     // stacked layout: the source and the button take the whole width under their label

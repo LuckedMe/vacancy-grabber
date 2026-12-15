@@ -1,5 +1,6 @@
 <template>
     <div
+        :class="{'app-html-scroll': props.maxHeight !== null}"
         :style="style"
         v-html="htmlContent"
     ></div>
@@ -33,3 +34,16 @@
     });
 
 </script>
+
+<style scoped lang="scss">
+    // a shadow at the edge where the text continues: the two "covers" scroll with the text and hide it at the ends
+    .app-html-scroll {
+        // inside a flex row the box would shrink to its longest line, and the shadow with it
+        width: 100%;
+        background:
+            linear-gradient(rgb(var(--v-theme-surface)) 30%, transparent) top / 100% 40px no-repeat local,
+            linear-gradient(transparent, rgb(var(--v-theme-surface)) 70%) bottom / 100% 40px no-repeat local,
+            radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, .25), transparent) top / 100% 14px no-repeat scroll,
+            radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, .25), transparent) bottom / 100% 14px no-repeat scroll;
+    }
+</style>

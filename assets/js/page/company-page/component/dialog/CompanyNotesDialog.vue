@@ -21,6 +21,9 @@
                     @deleted="emit('deleted')"
                 ></company-notes-list>
             </template>
+            <p v-else>
+                No company notes.
+            </p>
         </template>
     </app-confirm-dialog>
 </template>
