@@ -83,7 +83,8 @@ export default function createApp(components: object = {}, mount = '#app') {
                             userId ? this.globalStore.loadMe() : () => null,
                             delay(400, true),
                         ])
-                        .then(() => this.globalStore.setInit(true));
+                        // the page opens even when the account details can not be loaded
+                        .finally(() => this.globalStore.setInit(true));
                 },
             }));
 
