@@ -53,13 +53,13 @@
                 {{ item.description }}
             </div>
 
-            <v-card-actions v-if="item.createdAt" class="mb-5 flex-wrap" style="position: relative; left: -10px;">
+            <v-card-actions v-if="item.createdDay" class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <v-btn
                     text="See Grabbed Vacancies"
                     :prepend-icon="mdiBriefcase"
                     color="primary"
                     variant="tonal"
-                    :href="RouteGenerator.generate('web.vacancy', filterUrlParams({startDay: formatDateUrl(item.createdAt), endDay: formatDateUrl(item.createdAt), viewed: 0}))"
+                    :href="RouteGenerator.generate('web.vacancy', filterUrlParams({startDay: item.createdDay, endDay: item.createdDay, viewed: 0}))"
                 ></v-btn>
             </v-card-actions>
         </template>
@@ -82,7 +82,7 @@
     import _debounce from 'lodash/debounce';
     import BaseCollectionTableOptions, {SortByInterface} from '../../../types/BaseCollectionTableOptions';
     import RouteGenerator from '../../../module/RouteGenerator';
-    import {formatDateTime, formatDateUrl} from '../../../utils/DateUtils';
+    import {formatDateTime} from '../../../utils/DateUtils';
     import {filterUrlParams} from '../../../utils/UrlUtils';
     import {useFlashStore} from '../../../component/general/app-flash/store';
     import {clearFormErrors, processApiResponse} from '../../../module/HandleApiResponse';

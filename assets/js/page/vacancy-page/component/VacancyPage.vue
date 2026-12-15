@@ -167,15 +167,15 @@
             </v-btn>
 
             <div v-if="entry.resumeSentAt">
-                <strong v-if="dayjs().diff(entry.resumeSentAt, 'day') === 0">Sent: Today</strong>
-                <strong v-else-if="dayjs().diff(entry.resumeSentAt, 'day') === 1">Sent: Yesterday</strong>
-                <strong v-else>Sent: {{ dayjs().diff(entry.resumeSentAt, 'day') }} days ago</strong>
+                <strong v-if="daysSince(entry.resumeSentAt) === 0">Sent: Today</strong>
+                <strong v-else-if="daysSince(entry.resumeSentAt) === 1">Sent: Yesterday</strong>
+                <strong v-else>Sent: {{ daysSince(entry.resumeSentAt) }} days ago</strong>
             </div>
 
             <div v-if="entry.deadLineAt">
-                <strong v-if="entry.deadLineAt?.diff(dayjs(), 'day') === 0">Dead Line: Today</strong>
-                <strong v-else-if="entry.deadLineAt?.diff(dayjs(), 'day') === 1">Dead Line: Tomorrow</strong>
-                <strong v-else>Dead Line: {{ entry.deadLineAt?.diff(dayjs(), 'day') }} days</strong>
+                <strong v-if="daysUntil(entry.deadLineAt) === 0">Dead Line: Today</strong>
+                <strong v-else-if="daysUntil(entry.deadLineAt) === 1">Dead Line: Tomorrow</strong>
+                <strong v-else>Dead Line: {{ daysUntil(entry.deadLineAt) }} days</strong>
             </div>
         </template>
 
@@ -338,6 +338,10 @@
 
     const vacancyPageStore = useVacancyPageStore();
     const loading = computed(() => vacancyPageStore.loading);
+
+    // whole calendar days between a date and today
+    const daysSince = (date: dayjs.ConfigType): number => dayjs().startOf('day').diff(dayjs(date).startOf('day'), 'day');
+    const daysUntil = (date: dayjs.ConfigType): number => -daysSince(date);
     const flashStore = useFlashStore();
 
     // the full table needs about 1220px: below that every vacancy is shown as a stacked block

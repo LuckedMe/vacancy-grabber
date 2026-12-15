@@ -1,16 +1,17 @@
 import * as Yup from 'yup';
-import dayjs from 'dayjs';
+import {parseServerDate} from '../../utils/DateUtils';
 import {InferType as YupInferType, object as YupObject} from 'yup';
 import ResumeSentDashboardInfo from '../../model/dashboard/ResumeSentDashboardInfo';
 import FactoryInterface from '../../types/FactoryInterface';
 
 export const ResumeSentDashboardInfoValidator = {
-    date: Yup.date().required().nullable(),
+    // kept as sent: parseServerDate needs the server's own day
+    day: Yup.string().required().nullable(),
     number: Yup.number().required().nullable(),
 };
 
 export const ResumeSentDashboardInfoSchema = YupObject({
-    date: ResumeSentDashboardInfoValidator.date,
+    date: ResumeSentDashboardInfoValidator.day,
     vacancies: ResumeSentDashboardInfoValidator.number,
     resume_sent: ResumeSentDashboardInfoValidator.number,
     dead_line: ResumeSentDashboardInfoValidator.number,
@@ -32,7 +33,7 @@ export default class ResumeSentDashboardInfoFactory implements FactoryInterface<
         data = ResumeSentDashboardInfoSchema.validateSync(data);
 
         return new ResumeSentDashboardInfo(
-            dayjs(data.date),
+            parseServerDate(data.date as string),
             data.vacancies as number,
             data.resume_sent as number,
             data.dead_line as number,

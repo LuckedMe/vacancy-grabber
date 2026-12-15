@@ -1,5 +1,6 @@
 import * as Yup from 'yup';
 import dayjs from 'dayjs';
+import {parseServerDate} from '../../utils/DateUtils';
 import {InferType as YupInferType, object as YupObject} from 'yup';
 import VacancyInfo from '../../model/vacancy/VacancyInfo';
 import FactoryInterface from '../../types/FactoryInterface';
@@ -10,6 +11,8 @@ export const VacancyInfoValidator = {
     url: Yup.string().required().url().nullable().transform((value, original) => (original === '' ? null : value)),
     boolean: Yup.boolean().required(),
     date: Yup.date().required().nullable(),
+    // kept as sent: parseServerDate needs the server's own day
+    day: Yup.string().required().nullable(),
     number: Yup.number().required().nullable(),
 };
 
@@ -28,8 +31,8 @@ export const VacancyInfoSchema = YupObject({
     status: VacancyInfoValidator.text,
     notes_count: VacancyInfoValidator.number,
     viewed: VacancyInfoValidator.boolean,
-    resume_sent_at: VacancyInfoValidator.date,
-    dead_line_at: VacancyInfoValidator.date,
+    resume_sent_at: VacancyInfoValidator.day,
+    dead_line_at: VacancyInfoValidator.day,
     created_at: VacancyInfoValidator.date,
 });
 
@@ -63,8 +66,8 @@ export default class VacancyInfoFactory implements FactoryInterface<VacancyInfo>
             data.status as string | null,
             data.notes_count as number | null,
             data.viewed as boolean | true,
-            data.resume_sent_at ? dayjs(data.resume_sent_at) : null,
-            data.dead_line_at ? dayjs(data.dead_line_at) : null,
+            data.resume_sent_at ? parseServerDate(data.resume_sent_at) : null,
+            data.dead_line_at ? parseServerDate(data.dead_line_at) : null,
             data.created_at ? dayjs(data.created_at) : null,
         );
     }

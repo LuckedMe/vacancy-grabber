@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import {parseServerDate} from '../../utils/DateUtils';
 import * as Yup from 'yup';
 import {InferType as YupInferType, object as YupObject} from 'yup';
 import NoteInfo from '../../model/note/NoteInfo';
@@ -9,6 +10,8 @@ export const NoteInfoValidator = {
     text: Yup.string().required().nullable().transform((value, original) => (original === '' ? null : value)),
     url: Yup.string().required().url().nullable().transform((value, original) => (original === '' ? null : value)),
     date: Yup.date().required().nullable(),
+    // kept as sent: parseServerDate needs the server's own day
+    day: Yup.string().required().nullable(),
 };
 
 export const NoteInfoSchema = YupObject({
@@ -19,7 +22,7 @@ export const NoteInfoSchema = YupObject({
     vacancy_id: NoteInfoValidator.text,
     description: NoteInfoValidator.text,
     created_at: NoteInfoValidator.date,
-    noted_at: NoteInfoValidator.date,
+    noted_at: NoteInfoValidator.day,
 });
 
 export default class NoteInfoFactory implements FactoryInterface<NoteInfo> {
@@ -45,7 +48,7 @@ export default class NoteInfoFactory implements FactoryInterface<NoteInfo> {
             data.vacancy_id as string | null,
             data.description as string | null,
             data.created_at ? dayjs(data.created_at) : null,
-            data.noted_at ? dayjs(data.noted_at) : null,
+            data.noted_at ? parseServerDate(data.noted_at) : null,
         );
     }
 }

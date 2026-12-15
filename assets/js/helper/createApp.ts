@@ -77,10 +77,12 @@ export default function createApp(components: object = {}, mount = '#app') {
                     }
 
                     const delay = (ms, value) => new Promise(resolve => setTimeout(() => resolve(value), ms));
-                    const tasks = [delay(400, true)];
 
                     Promise
-                        .all(tasks)
+                        .all([
+                            userId ? this.globalStore.loadMe() : () => null,
+                            delay(400, true),
+                        ])
                         .then(() => this.globalStore.setInit(true));
                 },
             }));

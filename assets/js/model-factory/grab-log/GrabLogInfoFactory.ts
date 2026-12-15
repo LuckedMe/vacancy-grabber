@@ -47,6 +47,7 @@ export default class GrabLogInfoFactory implements FactoryInterface<GrabLogInfo>
             data.counter_company_created as number | null,
             data.counter_vacancy_created as number | null,
             data.counter_vacancy_updated as number | null,
+            data.created_at ? data.created_at.slice(0, 10) : null,
         );
     }
 }

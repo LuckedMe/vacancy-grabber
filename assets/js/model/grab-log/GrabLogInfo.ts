@@ -9,6 +9,8 @@ export default class GrabLogInfo {
         public readonly counterCompanyCreated: number | null,
         public readonly counterVacancyCreated: number | null,
         public readonly counterVacancyUpdated: number | null,
+        // the server's calendar day of the grab, as the vacancy filters expect it
+        public readonly createdDay: string | null,
     ) {
     }
 }
