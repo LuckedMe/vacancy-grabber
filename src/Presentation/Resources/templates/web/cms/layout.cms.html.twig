@@ -47,6 +47,8 @@
 {% block header_title %}
     {% if page.title ?? null %}
         {{ page.title | raw }}
+    {% else %}
+        {{ parent() }}
     {% endif %}
 {% endblock %}
 

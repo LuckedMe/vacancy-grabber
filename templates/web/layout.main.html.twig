@@ -33,6 +33,7 @@
             <app-header>
                 <template #header-title>
                     {% block header_title %}
+                        {{ header_title ?? null }}
                     {% endblock %}
                 </template>
 
