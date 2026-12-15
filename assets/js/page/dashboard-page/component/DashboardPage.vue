@@ -13,6 +13,20 @@
     <v-row justify="center">
         <v-col cols="12" md="12">
             <v-card variant="outlined" class="mx-auto" min-height="200px">
+                <v-card-title>Last 30 Days Resume Sent</v-card-title>
+                <v-card-item>
+                    <p v-if="nothingSentRecently" class="py-4">
+                        No resumes sent in the last 30 days.
+                    </p>
+                    <dashboard-resume-sent-daily v-else title="Resume Sent, Last 30 Days" :days="30" :height="200" :items="monthlyItems"></dashboard-resume-sent-daily>
+                </v-card-item>
+            </v-card>
+        </v-col>
+    </v-row>
+
+    <v-row justify="center">
+        <v-col cols="12" md="12">
+            <v-card variant="outlined" class="mx-auto" min-height="200px">
                 <v-card-title>Monthly Resume Sent</v-card-title>
                 <v-card-item>
                     <p v-if="nothingSent" class="py-4">
@@ -27,12 +41,12 @@
     <v-row justify="center">
         <v-col cols="12" md="12">
             <v-card variant="outlined" class="mx-auto" min-height="200px">
-                <v-card-title>Daily Resume Sent</v-card-title>
+                <v-card-title>All-Time Daily Resume Sent</v-card-title>
                 <v-card-item>
                     <p v-if="nothingSent" class="py-4">
                         No resumes sent yet.
                     </p>
-                    <dashboard-resume-sent-daily v-else :height="200" :items="monthlyItems"></dashboard-resume-sent-daily>
+                    <dashboard-resume-sent-daily v-else title="All-Time Resume Sent by Day" :height="200" :items="monthlyItems"></dashboard-resume-sent-daily>
                 </v-card-item>
             </v-card>
         </v-col>
@@ -74,7 +88,10 @@
     const monthlyItems = ref<ResumeSentDashboardInfo[]>([] as ResumeSentDashboardInfo[]);
     // an empty grid says nothing: once the data is here and holds no sent resume, a text is shown instead
     const isResumeSentLoaded = ref(false);
-    const nothingSent = computed(() => isResumeSentLoaded.value && !monthlyItems.value.some(item => (item.resumeSent ?? 0) > 0));
+    const hasSent = (items: ResumeSentDashboardInfo[]): boolean => items.some(item => (item.resumeSent ?? 0) > 0);
+    const nothingSent = computed(() => isResumeSentLoaded.value && !hasSent(monthlyItems.value));
+    // the entries are days, up to today
+    const nothingSentRecently = computed(() => isResumeSentLoaded.value && !hasSent(monthlyItems.value.slice(-30)));
 
     onMounted(async () => {
         // loadDashboardVacancyStatus
