@@ -32,6 +32,15 @@ class TranslationsCest
         }
     }
 
+    public function theTextsComeInTheLanguageOfTheRequest(ApiTester $I): void
+    {
+        $I->sendGet('/api/translations/uk_UA');
+        $I->seeResponseContainsJson(['messages' => ['LOCALE' => ['LABEL' => 'Мова']]]);
+
+        $I->sendGet('/api/translations/ru_UA');
+        $I->seeResponseContainsJson(['messages' => ['LOCALE' => ['LABEL' => 'Язык']]]);
+    }
+
     public function otherLanguagesAreNotFound(ApiTester $I): void
     {
         foreach (['de_DE', 'uk', 'xx'] as $locale) {

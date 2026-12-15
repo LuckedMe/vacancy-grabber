@@ -39,6 +39,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - [Usage](#usage)
 - [Accounts](#accounts)
 - [CMS pages and navigation](#cms-pages-and-navigation)
+- [Languages](#languages)
 - [Development](#development)
 - [Testing](#testing)
 - [Architecture](#architecture)
@@ -301,11 +302,40 @@ After a contact message is delivered in Telegram, `PostContactCommand` goes to t
 
 ### CMS content cache
 
-Content from the CMS (pages and menu) is cached, in production for 30 days with the value from `.env.prod.dist`. After editing a page in the CMS, clear the cache. The request needs the site token (`LUCKED_ME_CMS_CLIENT_SITE_TOKEN`); replace the host for production:
+Content from the CMS (pages and menu) is cached, in production for 30 days with the value from `.env.prod.dist`. The cache is kept per language. After editing a page in the CMS, clear the cache. The request needs the site token (`LUCKED_ME_CMS_CLIENT_SITE_TOKEN`); replace the host for production:
 
 ```bash
 curl -X POST -H "X-API-KEY: <site token>" https://vacancy-grabber.local/lucked-me-cms-client/cache-clear
 ```
+
+## Languages
+
+The site, the server messages and the Telegram messages come in `en_GB` (the default), `uk_UA` and `ru_UA`. The set is `LOCALES` and the fallback is `DEFAULT_LOCALE` (see [Configuration](#configuration)).
+
+**Which language applies**, first match wins: the `_locale` of the route; the saved language of the signed-in user (`users.locale`, `en_GB` for a new account that did not ask for another); the cookie `locale`; the first supported language of the browser's `Accept-Language`; `DEFAULT_LOCALE`. An unsupported or malformed value never fails: it falls through to the next one. The admin keeps its own switch (session `_locale`) for `/admin` and `/api/admin`; the admin interface itself stays English.
+
+**Where to change it**
+- A guest uses the language menu in the top bar (it sets the cookie `locale`); a signed-in user's choice is saved to the profile (`PUT /api/profile/locale`) and also lives in the language field on `/auth/profile`. `GET /api/auth/me` returns `locale`.
+- An admin or supervisor sees and edits each user's language in `/admin/user-supervisor/list`, `/admin/user-admin/list` and `/admin/user-regular/list`.
+- Telegram: the reports, the password reset link and the bot's replies use the **recipient's** saved language; a chat that is not linked to an account gets `DEFAULT_LOCALE`. A keyboard button is recognised in every language, so an old keyboard keeps working after a change. The command menu of the bot (`/grab`, ...) is set without a language and stays in the default one.
+
+**Where the texts live**, one file per translation domain and language in `translations/`:
+
+| Domain | Used for |
+|---|---|
+| `web` | all texts of the Vue app (`assets/js`), served by `GET /api/translations/<locale>` and loaded by `createApp.ts` before the page is mounted; placeholders are `{name}`, plural forms are separated by ` \| ` |
+| `messages` | navigation and page headings |
+| `validators` | API errors and rate-limit messages (`%count%` minutes, plural forms separated by `\|`) |
+| `security` | login and access messages |
+| `telegram` | everything written in Telegram, placeholders are `%name%` |
+
+The page texts, menu and banners come from the external CMS: the bundle sends the language in `Accept-Language` and keeps the cache per language, so a page that the CMS does not translate shows its default text.
+
+**Add a language**
+1. Add it to `LOCALES` in `.env`, `.env.test`, `.env.prod.dist` and the server's `.env.prod.local`, and to `assets/js/utils/LocaleUtils.ts` (the name in the menu).
+2. Copy the five `*.en_GB.yaml` files to `*.<locale>.yaml` and translate the values, not the keys. Plural texts need the forms of the language: three for Ukrainian and Russian (`1 день | 2 дні | 5 днів`); the rule is in `assets/js/module/VueI18n.ts` for the Vue app, Symfony picks it for the rest.
+3. Add the Vuetify, dayjs and ApexCharts locale in `assets/js/helper/createApp.ts` and `VueI18n.ts`.
+4. Run `./vendor/bin/codecept run unit Presentation`: `TranslationFilesTest` fails on a missing file or key, a changed placeholder or a wrong number of plural forms, and `WebTranslationKeysTest` on a key that the Vue app uses but `web.en_GB.yaml` lacks. Write keys as literal `t('GROUP.KEY')` calls, so the test can see them.
 
 ## Development
 

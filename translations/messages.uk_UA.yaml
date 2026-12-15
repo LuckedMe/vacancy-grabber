@@ -1,0 +1,46 @@
+NAVIGATION:
+    GROUP:
+        COMPANY: 'Компанії'
+        VACANCY: 'Вакансії'
+    ITEM:
+        DASHBOARD: 'Панель'
+        SOURCE: 'Мої джерела'
+        GRAB_LOG: 'Журнали збору'
+        COMPANY: 'Компанії'
+        VACANCY: 'Мої вакансії'
+        NOTE: 'Нотатки'
+    USER:
+        USER: 'Користувач'
+        LOGIN: 'Вхід'
+        REGISTER: 'Реєстрація'
+        LOGOUT: 'Вихід'
+        PROFILE: 'Профіль'
+    CONTACT_US: 'Зв’язатися з нами'
+
+
+COMPANY:
+    NOT_FOUND: 'Джерело не знайдено'
+    HEADER_TITLE: 'Компанії'
+
+
+DASHBOARD:
+    HEADER_TITLE: 'Панель'
+
+
+GRAB_LOG:
+    NOT_FOUND: 'Журнал збору не знайдено'
+    HEADER_TITLE: 'Журнали збору'
+
+
+NOTE:
+    NOT_FOUND: 'Нотатку не знайдено'
+    HEADER_TITLE: 'Нотатки'
+
+
+SOURCE:
+    HEADER_TITLE: 'Джерела'
+
+
+VACANCY:
+    NOT_FOUND: 'Вакансію не знайдено'
+    HEADER_TITLE: 'Вакансії'
