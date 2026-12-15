@@ -4,7 +4,7 @@
 
 
 {% block content %}
-    {% if page ?? null %}
+    {% if page?.content ?? null or page?.sources or ((page?.relatedArticlesTitle ?? null) and (page?.relatedArticles ?? null)) %}
         <cms-page
             data-user-name="{{ app.user?.user?.fullName }}"
             data-user-email="{{ app.user?.user?.email }}"
