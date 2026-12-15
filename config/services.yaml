@@ -14,9 +14,9 @@ parameters:
 imports:
     # admins
     - { resource: ./admin.yaml }
-    # VacancyGrabber
-    - { resource: ../src/Presentation/Resources/config/services.yaml }
+    # services
     - { resource: ../src/Infrastructure/Resources/config/services.yaml }
+    - { resource: ../src/Presentation/Resources/config/services.yaml }
 
 
 services:
