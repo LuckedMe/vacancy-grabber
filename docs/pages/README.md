@@ -2,23 +2,23 @@
 
 The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), and drafts to enter there by hand. `/` shows the page `homepage`, the list screens and the dashboard show their page under their own content, the `/auth/...` screens show their page with the form placed inside it, and `/<slug>` shows any other page (`CmsController`, route `web.cms`, template `src/Presentation/Resources/templates/web/cms/page/page.html.twig`).
 
-| Page | Slug | URL | Access | Purpose | Draft |
-|---|---|---|---|---|---|
-| Homepage | `homepage` (marked as homepage) | `/` | public | What the product does, how it works, sign up / demo | [homepage.md](en_GB/homepage.md) |
-| About us | `about-us` | `/about-us` | public | Why the project exists and how it works | [about-us.md](en_GB/about-us.md) |
-| Contact us | `contact-us` | `/contact-us` | public | The contact form | [contact-us.md](en_GB/contact-us.md) |
-| Log in | `auth-login` | `/auth/login` | public | Login form, demo account, way to sign up | [auth-login.md](en_GB/auth-login.md) |
-| Sign up | `auth-register` | `/auth/register` | public | Sign-up form and its steps: approval by an admin | [auth-register.md](en_GB/auth-register.md) |
-| Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Reset link form: the link comes through Telegram | [auth-forgot-password.md](en_GB/auth-forgot-password.md) |
-| New password | `auth-reset-password` | `/auth/reset-password` | public (with a link) | New password form | [auth-reset-password.md](en_GB/auth-reset-password.md) |
-| Profile | `auth-profile` | `/auth/profile` | login | Profile form, Telegram linking and notifications | [auth-profile.md](en_GB/auth-profile.md) |
-| Dashboard | `dashboard` | `/dashboard` | login | Help for the charts | missing |
-| Vacancies | `vacancies` | `/vacancies` | login | Help for statuses, filters and notes | missing |
-| Sources | `sources` | `/sources` | login | How to add a search URL and grab it | missing |
-| Notes | `notes` | `/notes` | login | Help for notes | missing |
-| Companies | `companies` | `/companies` | login | Help for companies and their notes | missing |
-| Grab logs | `grab-logs` | `/grab-logs` | login | What a grab log shows | missing |
-| Articles | `article-*` | `/article-*` | public | Optional articles, type `article` | none needed |
+| Page | Slug | URL | Access | Purpose | Draft | Translations |
+|---|---|---|---|---|---|---|
+| Homepage | `homepage` (marked as homepage) | `/` | public | What the product does, how it works, sign up / demo | [homepage.md](en_GB/homepage.md) | [uk_UA](uk_UA/homepage.md), [ru_UA](ru_UA/homepage.md) |
+| About us | `about-us` | `/about-us` | public | Why the project exists and how it works | [about-us.md](en_GB/about-us.md) | [uk_UA](uk_UA/about-us.md), [ru_UA](ru_UA/about-us.md) |
+| Contact us | `contact-us` | `/contact-us` | public | The contact form | [contact-us.md](en_GB/contact-us.md) | [uk_UA](uk_UA/contact-us.md), [ru_UA](ru_UA/contact-us.md) |
+| Log in | `auth-login` | `/auth/login` | public | Login form, demo account, way to sign up | [auth-login.md](en_GB/auth-login.md) | [uk_UA](uk_UA/auth-login.md), [ru_UA](ru_UA/auth-login.md) |
+| Sign up | `auth-register` | `/auth/register` | public | Sign-up form and its steps: approval by an admin | [auth-register.md](en_GB/auth-register.md) | [uk_UA](uk_UA/auth-register.md), [ru_UA](ru_UA/auth-register.md) |
+| Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Reset link form: the link comes through Telegram | [auth-forgot-password.md](en_GB/auth-forgot-password.md) | [uk_UA](uk_UA/auth-forgot-password.md), [ru_UA](ru_UA/auth-forgot-password.md) |
+| New password | `auth-reset-password` | `/auth/reset-password` | public (with a link) | New password form | [auth-reset-password.md](en_GB/auth-reset-password.md) | [uk_UA](uk_UA/auth-reset-password.md), [ru_UA](ru_UA/auth-reset-password.md) |
+| Profile | `auth-profile` | `/auth/profile` | login | Profile form, Telegram linking and notifications | [auth-profile.md](en_GB/auth-profile.md) | [uk_UA](uk_UA/auth-profile.md), [ru_UA](ru_UA/auth-profile.md) |
+| Dashboard | `dashboard` | `/dashboard` | login | Help for the charts | missing | - |
+| Vacancies | `vacancies` | `/vacancies` | login | Help for statuses, filters and notes | missing | - |
+| Sources | `sources` | `/sources` | login | How to add a search URL and grab it | missing | - |
+| Notes | `notes` | `/notes` | login | Help for notes | missing | - |
+| Companies | `companies` | `/companies` | login | Help for companies and their notes | missing | - |
+| Grab logs | `grab-logs` | `/grab-logs` | login | What a grab log shows | missing | - |
+| Articles | `article-*` | `/article-*` | public | Optional articles, type `article` | none needed | - |
 
 An application screen still works while its page is missing, only without the text; a `/<slug>` address without a page answers 404.
 
