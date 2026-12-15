@@ -11,10 +11,15 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Translation\LocaleSwitcher;
 
+use function array_find;
 use function is_string;
+use function preg_match;
 
 readonly class LocaleSubscriber implements EventSubscriberInterface
 {
+    // a language with optional script and region: "en", "uk_UA", "zh_Hans_CN"
+    private const string LOCALE_PATTERN = '/^[a-z]{2,3}(_[a-z0-9]+)*$/i';
+
     public function __construct(
         #[Autowire(param: 'default_locale')]
         private string $defaultLocale,
@@ -35,7 +40,11 @@ readonly class LocaleSubscriber implements EventSubscriberInterface
         }
 
         if (!is_string($locale) && $this->apiRequestDetector->isApiRequest($request)) {
-            $locale = $request->getPreferredLanguage();
+            // the header is the client's free text, e.g. "*": the translator throws on anything but a locale name
+            $locale = array_find(
+                $request->getLanguages(),
+                static fn (string $language): bool => preg_match(self::LOCALE_PATTERN, $language) === 1,
+            );
         }
 
         if (!is_string($locale) || $locale === '') {
