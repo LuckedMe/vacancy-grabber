@@ -28,7 +28,7 @@ class CmsNavigationCest
         $I->seeResponseCodeIs(HttpCode::OK);
 
         $items = $this->menuItems($I->grabResponse());
-        $I->assertCount(5, $items);
+        $I->assertCount(6, $items);
 
         // a page link; it is the current page, so it is active; known URLs get an icon
         $I->assertSame(
@@ -56,9 +56,9 @@ class CmsNavigationCest
     public function linksOfTheAppInTheMenuAreInTheLanguageOfThePage(ApiTester $I): void
     {
         $examples = [
-            '/contact-us'       => ['/vacancies?status=1', '/ru-ua/notes', '/api/doc'],
-            '/uk-ua/contact-us' => ['/uk-ua/vacancies?status=1', '/ru-ua/notes', '/api/doc'],
-            '/ru-ua/contact-us' => ['/ru-ua/vacancies?status=1', '/ru-ua/notes', '/api/doc'],
+            '/contact-us'       => ['/vacancies?status=1', '/ru-ua/notes', '/api/doc', '/'],
+            '/uk-ua/contact-us' => ['/uk-ua/vacancies?status=1', '/ru-ua/notes', '/api/doc', '/uk-ua'],
+            '/ru-ua/contact-us' => ['/ru-ua/vacancies?status=1', '/ru-ua/notes', '/api/doc', '/ru-ua'],
         ];
 
         foreach ($examples as $path => $expected) {
@@ -66,7 +66,7 @@ class CmsNavigationCest
 
             $urls = array_map(static fn (array $item): ?string => $item['url'], $this->menuItems($I->grabResponse()));
 
-            // the page link, the group, and then the three links typed into the CMS
+            // the page link, the group, and then the four links typed into the CMS
             $I->assertSame($expected, array_slice($urls, 2), $path);
         }
     }

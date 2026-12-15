@@ -124,6 +124,13 @@ class CmsNavigationExtension extends AbstractNavigationExtension
 
         $prefix = $this->prefixes->forLocale($this->requestStack->getMainRequest()?->getLocale() ?? '');
 
-        return $isPageOfTheApp ? $prefix . ($path === '/' ? '' : $path) . substr($href, strlen($path)) : $href;
+        if (!$isPageOfTheApp) {
+            return $href;
+        }
+
+        // the home of a language is its prefix alone, and the home of the default language is '/'
+        $localized = $prefix . ($path === '/' ? '' : $path);
+
+        return ($localized === '' ? '/' : $localized) . substr($href, strlen($path));
     }
 }

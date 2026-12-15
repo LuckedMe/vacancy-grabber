@@ -87,6 +87,7 @@ final class FakeCmsHttpClient extends MockHttpClient
         ['title' => 'Vacancies', 'link' => ['type' => 'link', 'url' => '/vacancies?status=1']],
         ['title' => 'Notes', 'link' => ['type' => 'link', 'url' => '/ru-ua/notes']],
         ['title' => 'Docs', 'link' => ['type' => 'link', 'url' => '/api/doc']],
+        ['title' => 'Start', 'link' => ['type' => 'link', 'url' => '/']],
     ];
 
     public function __construct()
