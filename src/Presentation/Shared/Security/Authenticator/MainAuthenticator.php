@@ -6,6 +6,7 @@ namespace App\Presentation\Shared\Security\Authenticator;
 
 use App\Application\Shared\Bus\MessageBus;
 use App\Application\Shared\DTO\ErrorDTO;
+use App\Infrastructure\Security\SecurityUser;
 use App\Infrastructure\Security\UserProvider\RegularUserProvider;
 use Lexik\Bundle\JWTAuthenticationBundle\Exception\ExpiredTokenException;
 use Lexik\Bundle\JWTAuthenticationBundle\Exception\InvalidPayloadException;
@@ -98,7 +99,11 @@ class MainAuthenticator extends AbstractAuthenticator implements AuthenticationE
         }
 
         if (!$targetPath) {
-            $targetPath = $this->urlGenerator->generate('web.dashboard', [], UrlGeneratorInterface::ABSOLUTE_URL);
+            // the address names the language: the dashboard of the language saved in the profile, not of the login page
+            $user       = $token->getUser();
+            $parameters = $user instanceof SecurityUser ? ['_locale' => $user->getUser()->getLocale()] : [];
+
+            $targetPath = $this->urlGenerator->generate('web.dashboard', $parameters, UrlGeneratorInterface::ABSOLUTE_URL);
         }
 
         return new JsonResponse(['redirect' => $targetPath]);
