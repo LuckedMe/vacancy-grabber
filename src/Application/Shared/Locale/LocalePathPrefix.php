@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Application\Shared\Locale;
+
+use function array_find_key;
+use function in_array;
+use function str_replace;
+use function str_starts_with;
+use function strtolower;
+
+/**
+ * The part of a web address that names the language: none for the default language, `/uk-ua` for `uk_UA`.
+ * The one rule for code that may not use the router (messages, the language switch); `config/routes.yaml` has the
+ * same prefixes, and a test keeps both equal.
+ */
+final readonly class LocalePathPrefix
+{
+    public function __construct(
+        private SupportedLocales $locales,
+    ) {
+    }
+
+    public function forLocale(string $locale): string
+    {
+        if ($locale === $this->locales->default() || !in_array($locale, $this->locales->all(), true)) {
+            return '';
+        }
+
+        return '/' . strtolower(str_replace('_', '-', $locale));
+    }
+
+    /**
+     * @return array<string, string> language => prefix
+     */
+    public function all(): array
+    {
+        $all = [];
+
+        foreach ($this->locales->all() as $locale) {
+            $all[$locale] = $this->forLocale($locale);
+        }
+
+        return $all;
+    }
+
+    /** The language a path is in: the one whose prefix it starts with, else the default language. */
+    public function localeOf(string $path): string
+    {
+        $locale = array_find_key(
+            $this->all(),
+            static fn (string $prefix): bool => $prefix !== '' && ($path === $prefix || str_starts_with($path, $prefix . '/')),
+        );
+
+        return $locale ?? $this->locales->default();
+    }
+}
