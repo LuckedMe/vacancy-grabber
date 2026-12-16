@@ -52,6 +52,8 @@ The page at `/sources`: the help text under the source list. Only logged-in user
         </v-card>
     </v-col>
 </v-row>
+
+<faq faq-id="TODO-sources"></faq>
 ```
 
 ## Notes for editors
@@ -59,3 +61,4 @@ The page at `/sources`: the help text under the source list. Only logged-in user
 - The CMS slug is `sources`. `/sources` is the address of the screen, not a slug.
 - The screen itself comes from the application. This page only adds the help text under it, so keep it short.
 - Only logged-in users see this page, so it is not indexed and not in the sitemap.
+- `<faq faq-id="TODO-sources"></faq>` shows the FAQ of [docs/faq/en_GB/sources.md](../../faq/en_GB/sources.md): create it in the CMS and replace `TODO-sources` with its id before publishing.

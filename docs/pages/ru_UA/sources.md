@@ -52,6 +52,8 @@
         </v-card>
     </v-col>
 </v-row>
+
+<faq faq-id="TODO-sources"></faq>
 ```
 
 ## Notes for editors
@@ -59,3 +61,4 @@
 - Slug в CMS — `sources`. `/sources` — это адрес экрана, а не slug.
 - Сам экран предоставляет приложение. Эта страница лишь добавляет справочный текст под ним, поэтому не делайте его длинным.
 - Эту страницу видят только вошедшие пользователи, поэтому она не индексируется и не попадает в sitemap.
+- `<faq faq-id="TODO-sources"></faq>` показывает FAQ из [docs/faq/ru_UA/sources.md](../../faq/ru_UA/sources.md): создайте его в CMS и замените `TODO-sources` на его id перед публикацией.

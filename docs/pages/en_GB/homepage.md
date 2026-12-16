@@ -121,6 +121,8 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
     <v-btn color="primary" size="large" class="ma-2" href="/auth/register">Create an account</v-btn>
     <v-btn size="large" class="ma-2" variant="outlined" href="/contact-us">Questions? Contact us</v-btn>
 </v-sheet>
+
+<faq faq-id="TODO-homepage"></faq>
 ```
 
 ## Notes for editors
@@ -128,3 +130,4 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
 - The "Try the demo" button opens the login page; the demo credentials are shown under the buttons.
 - Keep the job boards list in step with the grabbers (`Djinni`, `DOU`).
 - The application sends no message when an account is approved, so do not promise one.
+- `<faq faq-id="TODO-homepage"></faq>` shows the FAQ of [docs/faq/en_GB/homepage.md](../../faq/en_GB/homepage.md): create it in the CMS and replace `TODO-homepage` with its id before publishing.

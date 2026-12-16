@@ -52,6 +52,8 @@
         </v-card>
     </v-col>
 </v-row>
+
+<faq faq-id="TODO-dashboard"></faq>
 ```
 
 ## Notes for editors
@@ -59,3 +61,4 @@
 - Slug у CMS — `dashboard`. `/dashboard` — це адреса екрана, а не slug.
 - Сам екран надає застосунок. Ця сторінка лише додає довідковий текст під ним, тож не робіть його довгим.
 - Цю сторінку бачать лише користувачі, які увійшли, тому вона не індексується й не потрапляє до sitemap.
+- `<faq faq-id="TODO-dashboard"></faq>` показує FAQ з [docs/faq/uk_UA/dashboard.md](../../faq/uk_UA/dashboard.md): створіть його в CMS і замініть `TODO-dashboard` на його id перед публікацією.

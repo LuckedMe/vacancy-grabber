@@ -52,6 +52,8 @@
         </v-card>
     </v-col>
 </v-row>
+
+<faq faq-id="TODO-vacancies"></faq>
 ```
 
 ## Notes for editors
@@ -59,3 +61,4 @@
 - Slug у CMS — `vacancies`. `/vacancies` — це адреса екрана, а не slug.
 - Сам екран надає застосунок. Ця сторінка лише додає довідковий текст під ним, тож не робіть його довгим.
 - Цю сторінку бачать лише користувачі, які увійшли, тому вона не індексується й не потрапляє до sitemap.
+- `<faq faq-id="TODO-vacancies"></faq>` показує FAQ з [docs/faq/uk_UA/vacancies.md](../../faq/uk_UA/vacancies.md): створіть його в CMS і замініть `TODO-vacancies` на його id перед публікацією.
