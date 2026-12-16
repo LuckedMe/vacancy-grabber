@@ -3,11 +3,11 @@
 
     <!-- an unknown FAQ or a CMS that does not answer leaves the page as if there were no block -->
     <section v-else-if="faq && faq.items.length" class="mb-4">
-        <h2 v-if="faq.title" class="text-h5 mb-3">
+        <h2 v-if="faq.title" class="text-h5">
             {{ faq.title }}
         </h2>
 
-        <v-expansion-panels variant="accordion">
+        <v-expansion-panels variant="accordion" class="mt-3">
             <v-expansion-panel v-for="(item, index) in faq.items" :key="index">
                 <v-expansion-panel-title>{{ item.title }}</v-expansion-panel-title>
                 <v-expansion-panel-text>
