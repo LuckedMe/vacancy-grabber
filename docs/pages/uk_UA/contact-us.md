@@ -61,6 +61,8 @@
         </v-card>
     </v-col>
 </v-row>
+
+<faq faq-id="TODO-contact-us"></faq>
 ```
 
 ## Notes for editors
@@ -68,3 +70,4 @@
 - `<contact-us-form></contact-us-form>` має лишатися в контенті: це і є форма. Вона не приймає атрибутів; ключ CAPTCHA і дані користувача беруться з самої сторінки.
 - Форму захищено CAPTCHA Cloudflare Turnstile, а для однієї IP-адреси діє ліміт: 15 надісланих повідомлень і 30 спроб на годину (`config/packages/rate_limiter.yaml`, `RATE_LIMIT_CONTACT_US_*`).
 - Посилання на бота відкриває `VacancyGrabberLuckedMeBot` — того самого бота, на якого веде меню застосунку (`HeaderNavigationExtension`). Змінюйте обидва посилання разом.
+- `<faq faq-id="TODO-contact-us"></faq>` показує FAQ з [docs/faq/uk_UA/contact-us.md](../../faq/uk_UA/contact-us.md): створіть його в CMS і замініть `TODO-contact-us` на його id перед публікацією.

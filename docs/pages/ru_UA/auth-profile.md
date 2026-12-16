@@ -67,6 +67,8 @@
 
     </v-col>
 </v-row>
+
+<faq faq-id="TODO-auth-profile"></faq>
 ```
 
 ## Notes for editors
@@ -74,3 +76,4 @@
 - Slug в CMS — `auth-profile`, через дефис. `/auth/profile` — это адрес экрана, а не slug.
 - `<auth-profile-form></auth-profile-form>` — это форма. Если её нет в контенте или страницы не существует, приложение само показывает форму.
 - Эту страницу видят только вошедшие пользователи.
+- `<faq faq-id="TODO-auth-profile"></faq>` показывает FAQ из [docs/faq/ru_UA/auth-profile.md](../../faq/ru_UA/auth-profile.md): создайте его в CMS и замените `TODO-auth-profile` на его id перед публикацией.

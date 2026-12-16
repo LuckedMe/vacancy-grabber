@@ -63,6 +63,8 @@ The page at `/auth/forgot-password`: the form that asks for a password reset lin
 
     </v-col>
 </v-row>
+
+<faq faq-id="TODO-auth-forgot-password"></faq>
 ```
 
 ## Notes for editors
@@ -72,3 +74,4 @@ The page at `/auth/forgot-password`: the form that asks for a password reset lin
 - The form answers the same whether the account exists or not: do not promise a message for every email address.
 - A link goes only to an active account that was connected with **Connect Telegram**. At most 3 links per hour are sent to one account, and 5 requests per hour are accepted from one IP address.
 - A visitor who is logged in never sees this page: the application sends them to the homepage.
+- `<faq faq-id="TODO-auth-forgot-password"></faq>` shows the FAQ of [docs/faq/en_GB/auth-forgot-password.md](../../faq/en_GB/auth-forgot-password.md): create it in the CMS and replace `TODO-auth-forgot-password` with its id before publishing.

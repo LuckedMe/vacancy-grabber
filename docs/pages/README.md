@@ -34,6 +34,7 @@ This list and the drafts are maintained with the `/fix-cms-pages` skill.
 
   | Tag | What it does |
   |---|---|
+  | `<faq faq-id="…"></faq>` | A FAQ of the CMS as an accordion, on any page. Drafts: [docs/faq](../faq/README.md). |
   | `<contact-us-form></contact-us-form>` | The contact form (Turnstile CAPTCHA, prefilled for logged-in users). Settings come from the page's `data-*` attributes, not from tag attributes. |
   | `<auth-login-form></auth-login-form>` | The login form, only on `auth-login`. |
   | `<auth-register-form></auth-register-form>` | The sign-up form (CAPTCHA), only on `auth-register`. |
@@ -41,7 +42,7 @@ This list and the drafts are maintained with the `/fix-cms-pages` skill.
   | `<auth-reset-password-form></auth-reset-password-form>` | The new password form, only on `auth-reset-password`. |
   | `<auth-profile-form></auth-profile-form>` | The profile form, only on `auth-profile`. |
 
-  The components take no attributes. An `auth-*` screen shows its form itself when the page is missing or lacks the tag; `contact-us` has no such fallback. In the CMS editor a tag is inserted as the embed block that the drafts contain.
+  The form components take no attributes. An `auth-*` screen shows its form itself when the page is missing or lacks the tag; `contact-us` has no such fallback. In the CMS editor a tag is inserted as the embed block that the drafts contain.
 
 - **Links** use site paths (`/auth/register`, `/auth/login`, `/contact-us`), so they work on dev and production. In a translated draft the path carries the prefix of the language (`/uk-ua/auth/register`, `/ru-ua/contact-us`; the home of a language is `/uk-ua`), because the address names the language and a CMS text cannot adapt a link to the visitor. `/auth/logout`, `/api/...` and `/admin/...` have no prefix.
 - **HTML comments** (`<!-- TODO: ... -->`) mark the spots that need the owner's details. They are invisible on the site, but fill them in or remove them before publishing.
