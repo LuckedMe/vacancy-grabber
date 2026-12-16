@@ -107,7 +107,7 @@ export default function createApp(components: object = {}, mount = '#app') {
                     Promise
                         .all([
                             userId ? this.globalStore.loadMe() : () => null,
-                            delay(400, true),
+                            // delay(400, true),
                         ])
                         // the page opens even when the account details can not be loaded
                         .finally(() => this.globalStore.setInit(true));
