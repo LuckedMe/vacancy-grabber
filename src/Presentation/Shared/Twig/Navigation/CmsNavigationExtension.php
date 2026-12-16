@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Presentation\Shared\Twig\Navigation;
 
+use App\Application\Cms\DTO\MenuItemDTO;
+use App\Application\Cms\SiteProvider;
 use App\Application\Shared\DTO\Navigation\NavigationDTO;
 use App\Application\Shared\Locale\LocalePathPrefix;
-use LuckedMe\CmsClientBundle\DTO\Data\NavigationDTO as CmsNavigationDTO;
-use LuckedMe\CmsClientBundle\Service\SiteService;
 use Symfony\Component\Routing\Exception\ExceptionInterface;
 use Twig\TwigFunction;
 
@@ -20,7 +20,7 @@ use function substr;
 class CmsNavigationExtension extends AbstractNavigationExtension
 {
     public function __construct(
-        private readonly SiteService $siteService,
+        private readonly SiteProvider $siteProvider,
         private readonly LocalePathPrefix $prefixes,
     ) {
     }
@@ -37,13 +37,13 @@ class CmsNavigationExtension extends AbstractNavigationExtension
      */
     public function getCmsMainNavigation(): array
     {
-        return $this->convertCmsNavigation($this->siteService->getSite()?->mainNavigation ?? []);
+        return $this->convertCmsNavigation($this->siteProvider->mainNavigation());
     }
 
     /**
      * Converts the CMS navigation tree into the project's navigation DTOs, so the CMS menu renders like the header navigation.
      *
-     * @param array<int, CmsNavigationDTO> $cmsItems
+     * @param list<MenuItemDTO> $cmsItems
      *
      * @return array<int, NavigationDTO>
      */
@@ -65,7 +65,7 @@ class CmsNavigationExtension extends AbstractNavigationExtension
         ];
 
         foreach ($cmsItems as $index => $cmsItem) {
-            $href = $cmsItem->link?->href;
+            $href = $cmsItem->href;
             // the menu is one list for every language: an address in a language (typed into the CMS or not) is looked up as the address of the default one
             $plain = $href === null ? null : $this->prefixes->withoutPrefix($href);
 
@@ -84,14 +84,14 @@ class CmsNavigationExtension extends AbstractNavigationExtension
             $url = $this->localize($href);
 
             $items[] = new NavigationDTO(
-                key: $cmsItem->link?->slug ?? $href ?? 'cms-' . $index . '-' . $cmsItem->title,
+                key: $cmsItem->slug ?? $href ?? 'cms-' . $index . '-' . $cmsItem->title,
                 route: null,
                 url: $url,
                 title: $cmsItem->title,
                 // internal links only: an external URL never matches the current path
                 active: $url !== null && $currentPath !== null && $url === $currentPath,
                 prependIcon: $prependIcons[$plain] ?? null,
-                target: $cmsItem->link?->target->value ?? null,
+                target: $cmsItem->target,
                 items: $children,
             );
         }

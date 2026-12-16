@@ -1,6 +1,6 @@
 # DDD structure check result
 
-Date: 2026-12-16 · Branch: main · Commit: 16dbdb6
+Date: 2026-12-16 · Branch: main · Commit: 2598964, uncommitted changes (`SiteProvider`)
 Command: `bash .claude/skills/ddd-structure/scripts/check.sh` · Exit code: 0
 
 ## Summary
@@ -31,12 +31,13 @@ None.
 
 ## Recommendations
 
-The structure is clean for every rule the script checks. The points below come from a manual look at the `use` lines of Domain and Application. They break no script rule and are optional.
+The structure is clean for every rule the script checks. The points below come from a manual look at the `use` lines. They break no script rule and are optional.
 
-1. `Application/Exception/Validation/ValidationFailedException.php:8` imports HttpFoundation `Response` for the 422 code. The exception would be free of HTTP if the API layer chose the status, but this is a small point.
+1. `Application/Exception/Validation/ValidationFailedException.php` imports HttpFoundation `Response` for the 422 code. The exception would be free of HTTP if the API layer chose the status, but this is a small point.
 2. Application DTOs carry OpenApi, Nelmio and Serializer attributes. They describe the API output from inside Application. Moving them would mean separate response classes in Presentation, which is probably not worth it.
+3. The CMS client bundle is used by `Infrastructure/Cms` (contacts, FAQ, site menu, locale) and by web controllers in Presentation (`CmsService`). Both are allowed. A `PageProvider` port was considered and left out: the controllers only hand the page to Twig.
 
 What the check does not cover:
 
-- D2 bans only Doctrine ORM/DBAL, Symfony (except Uid) and Gesdinet in Domain. Another library would pass. Today Domain imports only `Uuid`, `CarbonImmutable` and Doctrine Collections from vendors, all allowed.
+- D2 bans only Doctrine ORM/DBAL, Symfony (except Uid) and Gesdinet in Domain. Another library would pass.
 - It matches names in the source text. It cannot see runtime service lookups, or logic that sits in the wrong layer without an import that shows it.
