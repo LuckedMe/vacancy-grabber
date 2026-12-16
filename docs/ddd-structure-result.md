@@ -1,6 +1,6 @@
 # DDD structure check result
 
-Date: 2026-12-16 · Branch: main · Commit: 7cef31b, uncommitted changes
+Date: 2026-12-16 · Branch: main · Commit: 16dbdb6
 Command: `bash .claude/skills/ddd-structure/scripts/check.sh` · Exit code: 0
 
 ## Summary

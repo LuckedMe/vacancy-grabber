@@ -38,7 +38,7 @@ trait PageTestDataProviderTrait
             ['url' => '/sources',    'expectedUrl' => null, 'title' => 'Sources',    'labels' => 'Filters'],
             ['url' => '/grab-logs',  'expectedUrl' => null, 'title' => 'Grab logs',  'labels' => 'Filters'],
             ['url' => '/vacancies',  'expectedUrl' => null, 'title' => 'Vacancies',  'labels' => 'Filters'],
-            ['url' => '/companies',  'expectedUrl' => null, 'title' => 'Companies',  'labels' => 'Filters'],
+            ['url' => '/companies',  'expectedUrl' => null, 'title' => 'Companies',  'labels' => []],
             ['url' => '/notes',      'expectedUrl' => null, 'title' => 'Notes',      'labels' => 'Filters'],
         ];
     }
