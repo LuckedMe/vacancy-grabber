@@ -1,6 +1,7 @@
 GENERAL:
     BAD_REQUEST: 'Bad request'
     NOT_FOUND: 'Not found'
+    CMS_UNAVAILABLE: 'The content is temporarily unavailable'
     UNPROCESSABLE_ENTITY: 'Unprocessable Entity'
     VALIDATION_FAILED: 'Validation failed'
     ENTITY_EXISTS: 'Entity "%entity%" with property "%property%": "%value%" does not exist'

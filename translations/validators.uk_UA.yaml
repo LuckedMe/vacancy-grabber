@@ -1,6 +1,7 @@
 GENERAL:
     BAD_REQUEST: 'Некоректний запит'
     NOT_FOUND: 'Не знайдено'
+    CMS_UNAVAILABLE: 'Вміст тимчасово недоступний'
     UNPROCESSABLE_ENTITY: 'Дані неможливо опрацювати'
     VALIDATION_FAILED: 'Перевірка не пройдена'
     ENTITY_EXISTS: 'Сутність "%entity%" з властивістю "%property%": "%value%" не існує'
