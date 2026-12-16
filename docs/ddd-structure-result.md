@@ -1,6 +1,6 @@
 # DDD structure check result
 
-Date: 2026-11-23 · Branch: main · Commit: 60b2b0f
+Date: 2026-12-16 · Branch: main · Commit: 7cef31b, uncommitted changes
 Command: `bash .claude/skills/ddd-structure/scripts/check.sh` · Exit code: 0
 
 ## Summary
@@ -31,10 +31,12 @@ None.
 
 ## Recommendations
 
-1. The structure is clean for every rule the script checks; nothing to fix.
-2. Resolved since the last run: no file under `src/Application` imports `App\Infrastructure` any more (checked with `grep -rn 'App\\Infrastructure' src/Application`, no hits).
-   - `SendTelegramNotificationHandler` depends on the Application port `App\Application\Telegram\TelegramSender`, implemented by `Infrastructure/Telegram/TelegramNotifier`.
-   - `GrabSourceHandler` and `GetDashboardCollectionHandler` depend on the Application port `App\Application\Shared\Bus\MessageBus`, implemented by `Infrastructure/Messenger/MessageBusHandler`.
-3. Rule A3 (Application must not depend on Infrastructure) now enforces this, so it can not come back unnoticed.
-4. Presentation now uses the `MessageBus` port too (35 files switched). Nothing outside `Infrastructure/Messenger/MessageBusHandler.php` references the concrete class, so the port is the only entry point to the bus.
-5. The script greps imports only. It cannot see fully-qualified class names used inline without `use`, runtime service lookups, or logic that belongs in another layer.
+The structure is clean for every rule the script checks. The points below come from a manual look at the `use` lines of Domain and Application. They break no script rule and are optional.
+
+1. `Application/Exception/Validation/ValidationFailedException.php:8` imports HttpFoundation `Response` for the 422 code. The exception would be free of HTTP if the API layer chose the status, but this is a small point.
+2. Application DTOs carry OpenApi, Nelmio and Serializer attributes. They describe the API output from inside Application. Moving them would mean separate response classes in Presentation, which is probably not worth it.
+
+What the check does not cover:
+
+- D2 bans only Doctrine ORM/DBAL, Symfony (except Uid) and Gesdinet in Domain. Another library would pass. Today Domain imports only `Uuid`, `CarbonImmutable` and Doctrine Collections from vendors, all allowed.
+- It matches names in the source text. It cannot see runtime service lookups, or logic that sits in the wrong layer without an import that shows it.
