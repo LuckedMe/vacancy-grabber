@@ -21,4 +21,5 @@ modules:
               depends: Symfony
               cleanup: true
         - App\Tests\Support\Helper\Web
+        - App\Tests\Support\Helper\Foundry
         - Asserts

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Vacancy Grabber: a Symfony 8.1 / PHP 8.4 application that grabs job vacancies (Djinni, DOU), tracks applications and reports in Telegram. It has a REST API with JWT for a Vue 3 web app, Twig pages, a Sonata admin and CMS pages from `lucked-me/cms-client-bundle`. Read [README.md](../README.md) first: it has the setup, commands, configuration and troubleshooting. This file holds the rules for changing the code.
+Vacancy Grabber: a Symfony 8.2 / PHP 8.4 application that grabs job vacancies (Djinni, DOU), tracks applications and reports in Telegram. It has a REST API with JWT for a Vue 3 web app, Twig pages, a Sonata admin and CMS pages from `lucked-me/cms-client-bundle`. Read [README.md](../README.md) first: it has the setup, commands, configuration and troubleshooting. This file holds the rules for changing the code.
 
 The stack is decided: Doctrine ORM on MySQL, Twig pages plus a Vue / Vuetify / Pinia app, JWT for the API, Sonata for the admin, Messenger for async work, Codeception for tests. Do not ask which persistence or interface to use, and do not add a second one.
 
@@ -121,7 +121,7 @@ Framework APIs change between versions. Look things up in the project:
 - `bin/console about`, `debug:router`, `debug:container`, `debug:autowiring <name>`, `debug:config <bundle>`, `config:dump-reference <bundle>`
 - `bin/console lint:container`, `lint:twig templates/`, `lint:yaml config/`
 - the installed source and docblocks under `vendor/`
-- <https://symfony.com/doc/8.1/>
+- <https://symfony.com/doc/8.2/>
 
 ## Project skills and docs
 

@@ -27,6 +27,7 @@ modules:
               depends: Symfony
               cleanup: false
         - App\Tests\Support\Helper\Acceptance
+        - App\Tests\Support\Helper\Foundry
         - Asserts
 
         - Db:
