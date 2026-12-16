@@ -18,7 +18,7 @@ use function substr;
 use const PHP_URL_PATH;
 
 /**
- * Answers the login, site and page requests of the CMS client. Titles asked for in another language than
+ * Answers the login, site, page and FAQ requests of the CMS client. Titles asked for in another language than
  * English end in its locale, as if the editors had translated them.
  */
 final class FakeCmsHttpClient extends MockHttpClient
@@ -75,6 +75,19 @@ final class FakeCmsHttpClient extends MockHttpClient
     ];
 
     /**
+     * FAQs by id, as the CMS API returns them.
+     */
+    private const array FAQS = [
+        'general' => [
+            'title' => 'Questions',
+            'items' => [
+                ['title' => 'Is it free?', 'content' => '<p>Yes.</p>'],
+                ['title' => 'Which sites?', 'content' => '<p>Djinni and DOU.</p>'],
+            ],
+        ],
+    ];
+
+    /**
      * The main navigation of the site, as the CMS API returns it.
      */
     private const array MAIN_NAVIGATION = [
@@ -102,6 +115,8 @@ final class FakeCmsHttpClient extends MockHttpClient
                     str_ends_with($path, '/login')                    => self::json(['token' => 't', 'refresh_token' => 'r', 'refresh_token_expiration' => 2000000000]),
                     $method === 'POST'                                => self::json([], 201),
                     (bool) preg_match('#/pages/([^/]+)$#', $path, $m) => isset(self::PAGES[$m[1]]) ? self::json(self::translate(self::PAGES[$m[1]], $locale)) : self::notFound(),
+                    str_ends_with($path, '/faqs/broken')              => self::json(['message' => 'secret detail'], 500),
+                    (bool) preg_match('#/faqs/([^/]+)$#', $path, $m)  => isset(self::FAQS[$m[1]]) ? self::json(self::translate(self::FAQS[$m[1]], $locale)) : self::notFound(),
                     str_ends_with($path, '/')                         => self::json(['domain' => 'vacancy-grabber.test', 'title' => 'Vacancy Grabber', 'homepage' => 'home', 'main_navigation' => self::translate(self::MAIN_NAVIGATION, $locale)]),
                     default                                           => self::notFound(),
                 };

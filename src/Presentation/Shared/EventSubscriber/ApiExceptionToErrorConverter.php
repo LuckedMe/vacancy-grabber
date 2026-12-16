@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\Shared\EventSubscriber;
 
 use App\Application\Exception\AppException;
+use App\Application\Exception\CommunicationException;
 use App\Application\Exception\Security\AccessDeniedException;
 use App\Application\Exception\Validation\ValidationFailedException;
 use App\Application\Shared\DTO\ErrorDTO;
@@ -38,6 +39,7 @@ final readonly class ApiExceptionToErrorConverter implements EventSubscriberInte
         AccessDeniedHttpException::class    => Response::HTTP_FORBIDDEN,
         AccessDeniedException::class        => Response::HTTP_FORBIDDEN,
         UnprocessableEntityException::class => Response::HTTP_UNPROCESSABLE_ENTITY,
+        CommunicationException::class       => Response::HTTP_BAD_GATEWAY,
         AppException::class                 => Response::HTTP_BAD_REQUEST,
         DomainException::class              => Response::HTTP_BAD_REQUEST,
         TooManyRequestsHttpException::class => Response::HTTP_TOO_MANY_REQUESTS,
