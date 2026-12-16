@@ -15,7 +15,7 @@
 ## When are sources grabbed?
 
 ```html
-<p>Active sources are grabbed every hour from 08:00 to 20:00. A report comes to Telegram when something is new or changed and notifications are on.</p>
+<p>Active sources are grabbed every day from 08:00 to 20:00. A report comes to Telegram when something is new or changed and notifications are on.</p>
 ```
 
 ## Why is Grab refused?
