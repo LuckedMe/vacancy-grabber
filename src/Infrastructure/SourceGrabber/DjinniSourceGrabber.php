@@ -14,6 +14,7 @@ use function array_last;
 use function explode;
 use function max;
 use function sleep;
+use function str_contains;
 
 class DjinniSourceGrabber extends AbstractSourceGrabber
 {
@@ -39,7 +40,10 @@ class DjinniSourceGrabber extends AbstractSourceGrabber
 
     public function grabPage(string $url, int $page): array
     {
-        $url .= "&page=$page";
+        // whatever follows "#" is never sent, so the page number must not come after it
+        $url = explode('#', $url, 2)[0];
+        $url .= (str_contains($url, '?') ? '&' : '?') . "page=$page";
+
         $response = $this->httpClient->request('GET', $url);
         $crawler  = new Crawler($response->getContent());
 
