@@ -31,22 +31,22 @@
         "sonata-project/doctrine-orm-admin-bundle": "^4.21",
         "sonata-project/google-authenticator": "^2.3",
         "stof/doctrine-extensions-bundle": "^1.15",
-        "symfony/console": ">=8.1.14",
-        "symfony/css-selector": "8.1.*",
-        "symfony/doctrine-messenger": "8.1.*",
-        "symfony/dom-crawler": "8.1.*",
-        "symfony/dotenv": ">=8.1.14",
+        "symfony/console": "8.2.*",
+        "symfony/css-selector": "8.2.*",
+        "symfony/doctrine-messenger": "8.2.*",
+        "symfony/dom-crawler": "8.2.*",
+        "symfony/dotenv": "8.2.*",
         "symfony/flex": "*",
-        "symfony/framework-bundle": ">=8.1.14",
-        "symfony/http-client": ">=8.1.14",
-        "symfony/messenger": ">=8.1.14",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/http-client": "8.2.*",
+        "symfony/messenger": "8.2.*",
         "symfony/monolog-bundle": "^4.1",
-        "symfony/rate-limiter": "8.1.*",
-        "symfony/runtime": ">=8.1.14",
-        "symfony/string": "8.1.*",
-        "symfony/uid": ">=8.1.14",
+        "symfony/rate-limiter": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/string": "8.2.*",
+        "symfony/uid": "8.2.*",
         "symfony/webpack-encore-bundle": "^2.4.2",
-        "symfony/yaml": "8.1.*"
+        "symfony/yaml": "8.2.*"
     },
     "require-dev": {
         "codeception/module-asserts": "^3.3",
@@ -54,12 +54,12 @@
         "codeception/module-doctrine": "^3.3",
         "codeception/module-phpbrowser": "^4.1",
         "codeception/module-rest": "^3.4",
-        "codeception/module-symfony": "^3.11",
+        "codeception/module-symfony": "dev-main#9f531dc52ae2ef613666da8b4691c3ebcfc0ea15 as 3.11.99",
         "codeception/module-webdriver": "^4.0",
         "fakerphp/faker": "^1.24",
         "friendsofphp/php-cs-fixer": "^3.95.33",
         "symfony/maker-bundle": "^1.68",
-        "symfony/web-profiler-bundle": "8.1.*",
+        "symfony/web-profiler-bundle": "8.2.*",
         "zenstruck/foundry": "^2.17.1"
     },
     "config": {
@@ -141,7 +141,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "8.1.*"
+            "require": "8.2.*"
         }
     }
 }

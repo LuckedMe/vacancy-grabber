@@ -18,6 +18,7 @@ modules:
               depends: Symfony
               cleanup: true
         - App\Tests\Support\Helper\Api
+        - App\Tests\Support\Helper\Foundry
         - Asserts
 
 step_decorators:
