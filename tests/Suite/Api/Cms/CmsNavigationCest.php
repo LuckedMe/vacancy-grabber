@@ -43,6 +43,7 @@ class CmsNavigationCest
         $I->assertSame(
             [
                 ['About us', '/about-us', false, 'mdi-book-open-page-variant-Outline'],
+                ['Sitemap', '/sitemap', false, 'mdi-sitemap-outline'],
                 ['Djinni', 'https://djinni.co/jobs/', false, null],
             ],
             array_map(static fn (array $item): array => [$item['title'], $item['url'], $item['active'], $item['prependIcon']], $items[1]['items']),

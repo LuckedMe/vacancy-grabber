@@ -18,7 +18,7 @@ use function substr;
 use const PHP_URL_PATH;
 
 /**
- * Answers the login, site, page and FAQ requests of the CMS client. Titles asked for in another language than
+ * Answers the login, site, sitemap, page and FAQ requests of the CMS client. Titles asked for in another language than
  * English end in its locale, as if the editors had translated them.
  */
 final class FakeCmsHttpClient extends MockHttpClient
@@ -88,12 +88,32 @@ final class FakeCmsHttpClient extends MockHttpClient
     ];
 
     /**
+     * The tree sitemap, as the CMS API returns it: no titles, those come from the list of pages.
+     */
+    private const array SITEMAP = [
+        ['id' => '10', 'slug' => 'about-us', 'indexed' => true, 'children' => [
+            ['id' => '1', 'slug' => 'contact-us', 'indexed' => true],
+        ]],
+        ['id' => '11', 'slug' => 'secret-page', 'indexed' => false],
+    ];
+
+    /**
+     * The list of pages of the site, as the CMS API returns it.
+     */
+    private const array PAGE_LIST = [
+        ['id' => '10', 'slug' => 'about-us', 'type' => 'page', 'title' => 'About us'],
+        ['id' => '1', 'slug' => 'contact-us', 'type' => 'page', 'title' => 'Contact us'],
+        ['id' => '11', 'slug' => 'secret-page', 'type' => 'page', 'title' => 'Secret'],
+    ];
+
+    /**
      * The main navigation of the site, as the CMS API returns it.
      */
     private const array MAIN_NAVIGATION = [
         ['title' => 'Contact us', 'link' => ['type' => 'page', 'slug' => 'contact-us']],
         ['title' => 'More', 'link' => ['type' => 'none'], 'children' => [
             ['title' => 'About us', 'link' => ['type' => 'page', 'slug' => 'about-us']],
+            ['title' => 'Sitemap', 'link' => ['type' => 'page', 'slug' => 'sitemap']],
             ['title' => 'Djinni', 'link' => ['type' => 'link', 'url' => 'https://djinni.co/jobs/']],
         ]],
         // a link typed into the CMS: an address of the app, one that is already in a language, and one with no language
@@ -114,6 +134,8 @@ final class FakeCmsHttpClient extends MockHttpClient
                 return match (true) {
                     str_ends_with($path, '/login')                    => self::json(['token' => 't', 'refresh_token' => 'r', 'refresh_token_expiration' => 2000000000]),
                     $method === 'POST'                                => self::json([], 201),
+                    str_ends_with($path, '/sitemap')                  => self::json(['items' => self::SITEMAP]),
+                    str_ends_with($path, '/pages')                    => self::json(['items' => self::translate(self::PAGE_LIST, $locale), 'meta' => ['paginator' => ['page' => 1, 'per_page' => 100, 'total' => 3]]]),
                     (bool) preg_match('#/pages/([^/]+)$#', $path, $m) => isset(self::PAGES[$m[1]]) ? self::json(self::translate(self::PAGES[$m[1]], $locale)) : self::notFound(),
                     str_ends_with($path, '/faqs/broken')              => self::json(['message' => 'secret detail'], 500),
                     (bool) preg_match('#/faqs/([^/]+)$#', $path, $m)  => isset(self::FAQS[$m[1]]) ? self::json(self::translate(self::FAQS[$m[1]], $locale)) : self::notFound(),

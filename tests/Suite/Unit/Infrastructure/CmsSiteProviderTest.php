@@ -10,6 +10,7 @@ use Codeception\Test\Unit;
 use LuckedMe\CmsClientBundle\DTOFactory\Data\LinkDTOFactory;
 use LuckedMe\CmsClientBundle\DTOFactory\Data\NavigationDTOFactory;
 use LuckedMe\CmsClientBundle\DTOFactory\Data\SiteDTOFactory;
+use LuckedMe\CmsClientBundle\DTOFactory\Data\SitemapItemDTOFactory;
 use LuckedMe\CmsClientBundle\DTOFactory\Data\TokenDTOFactory;
 use LuckedMe\CmsClientBundle\Locale\ConfiguredLocaleProvider;
 use LuckedMe\CmsClientBundle\Service\AuthService;
@@ -52,6 +53,7 @@ class CmsSiteProviderTest extends Unit
         return new CmsSiteProvider(new SiteService(
             $auth,
             new SiteDTOFactory(new NavigationDTOFactory($links)),
+            new SitemapItemDTOFactory(),
             true,
             new ArrayAdapter(),
             new MockHttpClient($site, 'https://cms.test/'),

@@ -58,6 +58,7 @@ class CmsNavigationExtension extends AbstractNavigationExtension
             '/'           => 'mdi-home-outline',
             '/about-us'   => 'mdi-book-open-page-variant-Outline',
             '/contact-us' => 'mdi-email-plus-outline',
+            '/sitemap'    => 'mdi-sitemap-outline',
             '/dashboard'  => 'mdi-monitor-dashboard',
             '/vacancies'  => 'mdi-source-pull',
             '/sources'    => 'mdi-play-list-edit',

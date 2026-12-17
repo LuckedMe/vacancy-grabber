@@ -14,6 +14,7 @@ import {
     mdiSend,
     mdiOfficeBuildingOutline,
     mdiNoteTextOutline,
+    mdiSitemapOutline,
 } from '@mdi/js';
 
 export const useHeaderStore = defineStore('header-store', () => {
@@ -33,6 +34,7 @@ export const useHeaderStore = defineStore('header-store', () => {
         'mdi-send': mdiSend,
         'mdi-office-building-outline': mdiOfficeBuildingOutline,
         'mdi-note-text-outline': mdiNoteTextOutline,
+        'mdi-sitemap-outline': mdiSitemapOutline,
     };
 
     const getIcon = (icon: string) => iconsMap[icon] || null;

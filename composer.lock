@@ -1929,22 +1929,22 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/LuckedMe/cms-client-bundle.git",
-                "reference": "68780b9e3b29dadd3f83b4c02dd48435d109cb89"
+                "reference": "050e10431d1be6f96c1426a1bfedd2f78b6ec8f5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LuckedMe/cms-client-bundle/zipball/68780b9e3b29dadd3f83b4c02dd48435d109cb89",
-                "reference": "68780b9e3b29dadd3f83b4c02dd48435d109cb89",
+                "url": "https://api.github.com/repos/LuckedMe/cms-client-bundle/zipball/050e10431d1be6f96c1426a1bfedd2f78b6ec8f5",
+                "reference": "050e10431d1be6f96c1426a1bfedd2f78b6ec8f5",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4",
-                "symfony/framework-bundle": "^8.1",
-                "symfony/http-client": "^8.1",
-                "symfony/process": "^8.1",
-                "symfony/string": "^8.1",
-                "symfony/twig-bundle": "^8.1",
-                "symfony/yaml": "^8.1"
+                "symfony/framework-bundle": "^8.2",
+                "symfony/http-client": "^8.2",
+                "symfony/process": "^8.2",
+                "symfony/string": "^8.2",
+                "symfony/twig-bundle": "^8.2",
+                "symfony/yaml": "^8.2"
             },
             "default-branch": true,
             "type": "symfony-bundle",
@@ -1966,7 +1966,7 @@
                 "source": "https://github.com/LuckedMe/cms-client-bundle/tree/main",
                 "issues": "https://github.com/LuckedMe/cms-client-bundle/issues"
             },
-            "time": "2026-12-17T04:00:24+00:00"
+            "time": "2026-12-17T10:09:59+00:00"
         },
         {
             "name": "luzrain/telegram-bot-api",

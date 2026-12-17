@@ -153,6 +153,7 @@ export default function createApp(components: object = {}, mount = '#app') {
                     AuthResetPasswordForm: defineAsyncComponent(() => import('../component/cms-embed/auth-reset-password-form/AuthResetPasswordForm.vue')),
                     ContactUsForm: defineAsyncComponent(() => import('../component/cms-embed/contact-us-form/ContactUsForm.vue')),
                     Faq: defineAsyncComponent(() => import('../component/cms-embed/faq/Faq.vue')),
+                    Sitemap: defineAsyncComponent(() => import('../component/cms-embed/sitemap/Sitemap.vue')),
                 },
 
                 directives: vuetifyDirectives,

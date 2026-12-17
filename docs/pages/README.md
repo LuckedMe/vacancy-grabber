@@ -7,6 +7,7 @@ The pages the site asks the external CMS for (`lucked-me/cms-client-bundle`), an
 | Homepage | `homepage` (marked as homepage) | `/` | public | What the product does, how it works, sign up / demo | [homepage.md](en_GB/homepage.md) | [uk_UA](uk_UA/homepage.md), [ru_UA](ru_UA/homepage.md) |
 | About us | `about-us` | `/about-us` | public | Why the project exists and how it works | [about-us.md](en_GB/about-us.md) | [uk_UA](uk_UA/about-us.md), [ru_UA](ru_UA/about-us.md) |
 | Contact us | `contact-us` | `/contact-us` | public | The contact form | [contact-us.md](en_GB/contact-us.md) | [uk_UA](uk_UA/contact-us.md), [ru_UA](ru_UA/contact-us.md) |
+| Sitemap | `sitemap` | `/sitemap` | public | Tree of the site's pages | [sitemap.md](en_GB/sitemap.md) | [uk_UA](uk_UA/sitemap.md), [ru_UA](ru_UA/sitemap.md) |
 | Log in | `auth-login` | `/auth/login` | public | Login form, demo account, way to sign up | [auth-login.md](en_GB/auth-login.md) | [uk_UA](uk_UA/auth-login.md), [ru_UA](ru_UA/auth-login.md) |
 | Sign up | `auth-register` | `/auth/register` | public | Sign-up form and its steps: approval by an admin | [auth-register.md](en_GB/auth-register.md) | [uk_UA](uk_UA/auth-register.md), [ru_UA](ru_UA/auth-register.md) |
 | Forgot password | `auth-forgot-password` | `/auth/forgot-password` | public | Reset link form: the link comes through Telegram | [auth-forgot-password.md](en_GB/auth-forgot-password.md) | [uk_UA](uk_UA/auth-forgot-password.md), [ru_UA](ru_UA/auth-forgot-password.md) |
@@ -35,6 +36,7 @@ This list and the drafts are maintained with the `/fix-cms-pages` skill.
   | Tag | What it does |
   |---|---|
   | `<faq faq-id="…"></faq>` | A FAQ of the CMS as an accordion, on any page. Drafts: [docs/faq](../faq/README.md). |
+  | `<sitemap></sitemap>` | The pages of the CMS sitemap as a tree of links, on the page `sitemap`. |
   | `<contact-us-form></contact-us-form>` | The contact form (Turnstile CAPTCHA, prefilled for logged-in users). Settings come from the page's `data-*` attributes, not from tag attributes. |
   | `<auth-login-form></auth-login-form>` | The login form, only on `auth-login`. |
   | `<auth-register-form></auth-register-form>` | The sign-up form (CAPTCHA), only on `auth-register`. |
