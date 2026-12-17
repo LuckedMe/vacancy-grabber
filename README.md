@@ -68,7 +68,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 
 | Layer | Technology | Version | Purpose |
 |---|---|---|---|
-| Backend | PHP, Symfony | 8.4, 8.1 | application, REST API, console, queues (Messenger) |
+| Backend | PHP, Symfony | 8.4, 8.2 | application, REST API, console, queues (Messenger) |
 | Persistence | Doctrine ORM, MySQL | 3, 8.0 | entities with XML mappings, migrations |
 | Admin | Sonata Admin | 4 | back office, two-step login with Google Authenticator |
 | API auth | LexikJWTAuthenticationBundle, JWT refresh tokens | 3, 3 | login of the web app |
@@ -171,7 +171,7 @@ Never commit secrets: put tokens, passwords and keys into the `*.local` files.
 | `APP_SECRET` | Symfony secret (**secret**) | set your own |
 | `TIMEZONE` | time zone of the application and of the [cron jobs](#scheduled-jobs), a name such as `Europe/Kyiv` | `UTC`; `.env.prod.dist` has `Europe/Kyiv` |
 | `DEFAULT_LOCALE` | language used when the user's one can not be determined | `en_GB` |
-| `LOCALES` | the languages of the site and the Telegram messages, a JSON array | `["en_GB","uk_UA","ru_UA"]` |
+| `LOCALES` | the languages of the site and the Telegram messages, a JSON array | `["en_GB","ru_UA","uk_UA"]` |
 | `DEFAULT_URI` | public base URL, used in the links sent to Telegram | `https://vacancy-grabber.local/` |
 | `CORS_ALLOW_ORIGIN` | origins allowed to call the API | localhost only |
 | `DATABASE_URL` | MySQL connection (**secret**) | the dev database |
@@ -282,7 +282,17 @@ Of the `/<slug>` pages, `/about-us`, `/contact-us` and `/article-*` are public; 
 
 The burger button opens a drawer with the CMS **main navigation** as a tree, followed by the application's own links. The top bar shows the CMS page's `title`, and the heading above the content is its `subTitle` (a page without one has no heading; an article shows its `title` in both places). Menu items that lead to `/dashboard`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
 
-Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages (one folder per language, `en_GB` first) and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones.
+Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages (one folder per language, `en_GB` first) and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones. Drafts of the FAQs that these pages show are in [docs/faq/](docs/faq/README.md).
+
+### Code blocks
+
+HTML or scripts entered in the CMS are printed unescaped on the pages built on the CMS layout (`src/Presentation/Resources/templates/web/cms/layout.cms.html.twig`), so only trusted editors should be able to change them:
+
+| CMS field | Where it is printed |
+|---|---|
+| site `codeBlockHeader` | end of `<head>` |
+| site `codeBlockContent` | start of `<body>` |
+| page `codeBlock`, then site `codeBlockBottom` | end of `<body>` |
 
 ### Embedded forms
 
@@ -619,6 +629,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/telegram-webhook.md](docs/telegram-webhook.md) | Telegram webhook and bot commands |
 | [docs/crontab.md](docs/crontab.md) | crontab on the server: the cron scripts, install, logs and troubleshooting |
 | [docs/pages/](docs/pages/README.md) | drafts and authoring rules of the CMS pages |
+| [docs/faq/](docs/faq/README.md) | drafts of the CMS FAQs, and the facts their answers depend on |
 | [docs/deploy.md](docs/deploy.md) | production deploy |
 | [docs/download-live-dump.md](docs/download-live-dump.md) | downloading the live database and loading it locally |
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |
