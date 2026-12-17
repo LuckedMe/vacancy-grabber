@@ -44,6 +44,21 @@
 {% endblock %}
 
 
+{%- block before_head_end -%}
+    {{ parent() }}
+    {% if site.codeBlockHeader ?? null %}
+        {{ site.codeBlockHeader | raw }}
+    {% endif %}
+{%- endblock -%}
+
+{% block after_body_start %}
+    {{ parent() }}
+    {% if site.codeBlockContent ?? null %}
+        {{ site.codeBlockContent | raw }}
+    {% endif %}
+{% endblock %}
+
+
 {% block header_title %}
     {% if page.title ?? null %}
         {{ page.title | raw }}
@@ -58,7 +73,11 @@
 
 
 {% block before_body_end %}
+    {{ parent() }}
     {% if page.codeBlock ?? null %}
         {{ page.codeBlock | raw }}
+    {% endif %}
+    {% if site.codeBlockBottom ?? null %}
+        {{ site.codeBlockBottom | raw }}
     {% endif %}
 {% endblock %}
