@@ -32,7 +32,7 @@ The page at `/companies`: the help text under the company list. Only logged-in u
         <v-card variant="tonal">
             <v-card-title>What you can do</v-card-title>
             <v-card-text>
-                The company name opens its page on the job board. <strong>Vacancies</strong> shows only its vacancies, <strong>All Notes</strong> lists its notes, and you can add a company note or open the latest ones right from the list.
+                The company name opens its page on the job board. <strong>Vacancies</strong> shows only its vacancies and <strong>All Notes</strong> lists its notes on the Notes page. <strong>Add Company Note</strong> adds a note, and <strong>Notes</strong> opens the company's notes right from the list, to read, edit or delete them.
             </v-card-text>
         </v-card>
 
