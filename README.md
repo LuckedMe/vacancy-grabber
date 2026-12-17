@@ -60,6 +60,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **Accounts**: sign-up with admin approval, a profile page, and password reset through Telegram.
 - **CMS pages and menu**: page texts, SEO fields and the main menu come from an external CMS; the menu is a tree in the burger drawer. See [CMS pages and navigation](#cms-pages-and-navigation).
 - **Forms placed by the CMS**: the login, sign-up, password and profile forms are components that the CMS page of the screen places among its own text, see [Embedded forms](#embedded-forms).
+- **Sitemap**: the CMS page `/sitemap` shows the site's pages as a tree, see [Sitemap](#sitemap).
 - **Contact us**: a form embedded in the CMS page `/contact-us` that sends the message to admins and supervisors in Telegram and saves it in the CMS.
 - **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.
 - **Scheduled jobs** by cron (grabbing through the day, a nightly demo account reset) and **async processing** by a Symfony Messenger worker.
@@ -278,7 +279,7 @@ The texts of the site live in an external CMS, read through `lucked-me/cms-clien
 | `/auth/login`, `/auth/register`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/profile` | `auth-login`, `auth-register`, `auth-forgot-password`, `auth-reset-password`, `auth-profile` |
 | `/<slug>` | `<slug>` (`CmsController`) |
 
-Of the `/<slug>` pages, `/about-us`, `/contact-us` and `/article-*` are public; the others need a login (`access_control` in `config/packages/security.yaml`).
+The CMS pages served by `CmsController` (`/about-us`, `/contact-us`, `/sitemap`, `/article-*`, ...) are public. `/dashboard`, `/vacancies`, `/sources`, `/notes`, `/companies` and `/grab-logs` send a guest to the login page, and `/auth/profile` needs a login too (`access_control` in `config/packages/security.yaml`).
 
 The burger button opens a drawer with the CMS **main navigation** as a tree, followed by the application's own links. The top bar shows the CMS page's `title`, and the heading above the content is its `subTitle` (a page without one has no heading; an article shows its `title` in both places). Menu items that lead to `/dashboard`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
 
@@ -296,7 +297,7 @@ HTML or scripts entered in the CMS are printed unescaped on the pages built on t
 
 ### Embedded forms
 
-A CMS page places a form with its tag; the components live in `assets/js/component/cms-embed/` and are registered in `assets/js/helper/createApp.ts`.
+A CMS page places a component with its tag; the components live in `assets/js/component/cms-embed/` and are registered in `assets/js/helper/createApp.ts`.
 
 | Tag | Screen |
 |---|---|
@@ -309,13 +310,22 @@ A CMS page places a form with its tag; the components live in `assets/js/compone
 
 On the five `/auth/...` screens the application shows the form itself when the CMS page is missing or has no tag, so a CMS mistake cannot lock anyone out. `/contact-us` has no such fallback. The drafts `docs/pages/en_GB/auth-*.md` and `contact-us.md` contain each form's embed block.
 
+### Sitemap
+
+The CMS page `sitemap` places `<sitemap></sitemap>` in its content; the draft [docs/pages/en_GB/sitemap.md](docs/pages/en_GB/sitemap.md) contains the embed block. It shows the CMS sitemap as a tree of links in the visitor's language, read from the public `GET /api/cms/sitemap` (route `api.cms.sitemap`).
+
+- A sitemap entry has no title in the CMS answer, so titles come from the CMS page list, matched by slug.
+- Only `indexed` entries with a title are shown; the visible children of a left out entry take its place.
+- Pages that need a login are listed for guests too while they are `indexed`.
+- A CMS that can not be reached makes the API answer 502, and the block shows nothing.
+
 ### Contact messages in the CMS
 
 After a contact message is delivered in Telegram, `PostContactCommand` goes to the `queue_standard_priority` transport and the `worker` posts the name, email, Telegram username and message to the CMS. A failed request is retried like a Telegram delivery, then moved to the `failed` transport.
 
 ### CMS content cache
 
-Content from the CMS (pages and menu) is cached, in production for 30 days with the value from `.env.prod.dist`. The cache is kept per language. After editing a page in the CMS, clear the cache. The request needs the site token (`LUCKED_ME_CMS_CLIENT_SITE_TOKEN`); replace the host for production:
+Content from the CMS (pages, menu and sitemap) is cached, in production for 30 days with the value from `.env.prod.dist`. The cache is kept per language. After editing a page in the CMS, clear the cache. The request needs the site token (`LUCKED_ME_CMS_CLIENT_SITE_TOKEN`); replace the host for production:
 
 ```bash
 curl -X POST -H "X-API-KEY: <site token>" https://vacancy-grabber.local/lucked-me-cms-client/cache-clear
@@ -516,7 +526,7 @@ Presentation  ->  Infrastructure  ->  Application  ->  Domain
 Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy; the Application layer also has Security (voters, CAPTCHA port) and Telegram. Code shared by modules, such as the CMS controllers and rate-limit listeners, is in `Shared`. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface`, `QueryHandlerInterface` or `EventHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.
 
 ```text
-assets/       Vue + TypeScript: component/ (cms-embed/ has the forms placed by CMS pages), page/ (one Webpack entry per page), helper/, module/
+assets/       Vue + TypeScript: component/ (cms-embed/ has the components placed by CMS pages), page/ (one Webpack entry per page), helper/, module/
 bin/          console, deploy and live dump scripts; crontab/ has the cron job scripts
 config/       Symfony configuration
 docs/         guides, CMS page drafts, design notes
@@ -614,6 +624,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | Contact form: "Too many messages from your address" (422) | 15 messages that passed the CAPTCHA were sent from one IP this hour (limiter `contact_us` in `config/packages/rate_limiter.yaml`) |
 | The burger menu has no CMS pages | the CMS site has no main navigation, or it was cached while the CMS was unreachable: then [clear the cache](#cms-content-cache) |
 | An `/auth/...` screen shows a centred form without the page layout | its CMS page is missing or lacks the [form tag](#embedded-forms): add the embed block and [clear the cache](#cms-content-cache) |
+| `/sitemap` misses a page, or a new title | the page is not `indexed` or has no title, or the old list is cached: [clear the cache](#cms-content-cache) |
 | `/contact-us` shows the page text but no form | the CMS page content lacks `<contact-us-form></contact-us-form>` |
 | Images of CMS articles are broken | known limitation: the CMS sends paths such as `/images/article/...` that exist only on the CMS host; the related-article cards hide such an image, the article page shows it broken |
 | No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
@@ -636,7 +647,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |
 | [docs/ddd-structure-result.md](docs/ddd-structure-result.md) | result of the last DDD layer check |
 | [docs/frontend-view-result.md](docs/frontend-view-result.md) | result of the last frontend layout check |
-| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of features: account pages, contact page, Telegram one-time link, company notes, list filters and page layouts |
+| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of features: account pages, contact page, Telegram one-time link, company notes, list filters, page layouts, languages, FAQ blocks and the sitemap |
 | [docs/superpowers/plans/](docs/superpowers/plans/) | implementation plans of those features |
 
 ## License
