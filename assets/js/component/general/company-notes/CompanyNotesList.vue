@@ -60,21 +60,24 @@
 
         <template #item.actions="{ item: entry, index }">
             <v-card-actions>
-                <v-btn
-                    :text="t('COMMON.EDIT')"
-                    color="primary"
-                    :disabled="entry.edit"
-                    :prepend-icon="mdiPencil"
-                    @click.prevent="entry.edit=true"
-                ></v-btn>
+                <div class="d-flex ga-2">
+                    <v-btn
+                        :text="t('COMMON.EDIT')"
+                        color="primary"
+                        variant="tonal"
+                        :disabled="entry.edit"
+                        :prepend-icon="mdiPencil"
+                        @click.prevent="entry.edit=true"
+                    ></v-btn>
 
-                <v-btn
-                    class="ml-3"
-                    :text="t('COMMON.DELETE')"
-                    color="error"
-                    :prepend-icon="mdiDelete"
-                    @click.prevent="handleConfirmDelete(entry)"
-                ></v-btn>
+                    <v-btn
+                        :text="t('COMMON.DELETE')"
+                        color="error"
+                        variant="tonal"
+                        :prepend-icon="mdiDelete"
+                        @click.prevent="handleConfirmDelete(entry)"
+                    ></v-btn>
+                </div>
             </v-card-actions>
         </template>
     </v-data-table-server>
