@@ -12,7 +12,6 @@
         v-model:items-per-page="companyPageStore.filters.perPage as number"
         v-model:items-length="companyPageStore.paginator.total as number"
         v-model:sort-by="tableSortBy"
-        v-model:expanded="expanded"
         :cell-props="cellProps"
         :mobile="stacked"
         class="company-table"
@@ -58,15 +57,6 @@
                 ></v-btn>
 
                 <v-btn
-                    :text="t('VACANCY.LATEST_NOTES', {count: entry.notesCount})"
-                    :disabled="entry.notesCount === 0"
-                    :prepend-icon="isExpanded(entry) ? mdiChevronUp : mdiChevronDown"
-                    color="primary"
-                    variant="tonal"
-                    @click.prevent="toggleExpanded(entry)"
-                ></v-btn>
-
-                <v-btn
                     :text="t('VACANCY.NOTES', {count: entry.notesCount})"
                     :disabled="entry.notesCount === 0"
                     :prepend-icon="mdiViewList"
@@ -79,21 +69,6 @@
 
         <template #item.created_at="{ item: entry }">
             {{ formatDateTime(entry.createdAt) }}
-        </template>
-
-        <template #expanded-row="{ columns, item: entry }">
-            <tr v-if="entry.notesCount > 0">
-                <td :colspan="columns.length" class="py-3">
-                    <h3 class="mb-2">
-                        {{ t('VACANCY.COMPANY_NOTES_COUNT', {count: entry.notesCount}) }}
-                    </h3>
-                    <company-notes-list
-                        :key="entry.notesCount"
-                        :company-id="entry.id"
-                        @deleted="loadCollection"
-                    ></company-notes-list>
-                </td>
-            </tr>
         </template>
     </v-data-table-server>
 
@@ -134,10 +109,9 @@
     import RouteGenerator from '../../../module/RouteGenerator';
     import {filterUrlParams} from '../../../utils/UrlUtils';
     import {scrollToDataTable} from '../../../utils/ScrollUtils';
-    import CompanyNotesList from '../../../component/general/company-notes/CompanyNotesList.vue';
     import CompanyNoteCreateDialog from '../../../component/general/company-notes/CompanyNoteCreateDialog.vue';
     import CompanyNotesDialog from './dialog/CompanyNotesDialog.vue';
-    import {mdiBriefcase, mdiChevronDown, mdiChevronUp, mdiNoteMultiple, mdiNotePlus, mdiViewList} from '@mdi/js';
+    import {mdiBriefcase, mdiNoteMultiple, mdiNotePlus, mdiViewList} from '@mdi/js';
 
     const {t} = useI18n();
     const companyPageStore = useCompanyPageStore();
@@ -156,13 +130,6 @@
 
     const item = ref(null as CompanyInfo | null);
     const items = ref([] as CompanyInfo[]);
-    const expanded = ref([] as string[]);
-    const isExpanded = (row: CompanyInfo): boolean => expanded.value.includes(row.id);
-    const toggleExpanded = (row: CompanyInfo): void => {
-        expanded.value = isExpanded(row)
-            ? expanded.value.filter(id => id !== row.id)
-            : [...expanded.value, row.id];
-    };
 
     // made a copy, items could be changed separated from original version
     const cloneItems = () => _cloneDeep(companyPageStore.items).map(item => ({...item, edit: false}));
@@ -187,9 +154,6 @@
         () => companyPageStore.items,
         () => {
             items.value = cloneItems();
-
-            // a row whose last note was deleted has nothing to show: it is collapsed
-            expanded.value = expanded.value.filter(id => !items.value.some(row => row.id === id && row.notesCount === 0));
 
             // the notes dialog shows the count of its company: give it the reloaded one
             if (dialogs.value.noteList.model) {

@@ -117,7 +117,6 @@ VACANCY:
     ADD_DETAILS: 'Добавить детали'
     ADD_VACANCY_NOTE: 'Добавить заметку о вакансии '
     ADD_COMPANY_NOTE: 'Добавить заметку о компании'
-    LATEST_NOTES: 'Последние заметки: {count}'
     NOTES: 'Заметки: {count}'
     STATUS_BUTTON: 'Статус: {status}'
     STATUS_VALUE:

@@ -117,7 +117,6 @@ VACANCY:
     ADD_DETAILS: 'Add Details'
     ADD_VACANCY_NOTE: 'Add Vacancy Note '
     ADD_COMPANY_NOTE: 'Add Company Note'
-    LATEST_NOTES: 'Latest Notes: {count}'
     NOTES: 'Notes: {count}'
     STATUS_BUTTON: 'Status: {status}'
     STATUS_VALUE:

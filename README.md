@@ -213,7 +213,7 @@ Vacancies, Companies, Sources, Notes and Grab logs share one layout: a search fi
 
 ### Notes
 
-On <https://vacancy-grabber.local/vacancies> each vacancy has **Add Vacancy Note** and, when its company is known, **Add Company Note**. A company note belongs to the company, so it shows at every one of your vacancies there. **Vacancy Notes** and **Company Notes** each open their own list, to read, edit and delete the notes. On <https://vacancy-grabber.local/companies> each company has **Add Company Note**, **Latest Notes** and **Notes** for its own notes, and **All Notes** opens them on the Notes page. On <https://vacancy-grabber.local/notes> the company filter finds a company's own notes and the notes on its vacancies. You see only your own notes.
+On <https://vacancy-grabber.local/vacancies> each vacancy has **Add Vacancy Note** and, when its company is known, **Add Company Note**. A company note belongs to the company, so it shows at every one of your vacancies there. **Vacancy Notes** and **Company Notes** each open their own list, to read, edit and delete the notes. On <https://vacancy-grabber.local/companies> each company has **Add Company Note** and **Notes** for its own notes, and **All Notes** opens them on the Notes page. On <https://vacancy-grabber.local/notes> the company filter finds a company's own notes and the notes on its vacancies. You see only your own notes.
 
 | API | Methods |
 |---|---|
