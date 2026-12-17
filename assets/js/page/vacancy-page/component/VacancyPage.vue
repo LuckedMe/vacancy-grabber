@@ -127,21 +127,24 @@
                 >
                 </v-btn>
 
-                <v-btn
-                    :text="t('COMMON.EDIT')"
-                    color="primary"
-                    variant="tonal"
-                    :prepend-icon="mdiPencil"
-                    @click.prevent="handleDialogActivator('edit', entry)"
-                ></v-btn>
+                <!-- Edit and Delete wrap as a pair; in the stacked layout they always take their own line -->
+                <div class="d-flex ga-2" :class="{'w-100': stacked}">
+                    <v-btn
+                        :text="t('COMMON.EDIT')"
+                        color="primary"
+                        variant="tonal"
+                        :prepend-icon="mdiPencil"
+                        @click.prevent="handleDialogActivator('edit', entry)"
+                    ></v-btn>
 
-                <v-btn
-                    :text="t('COMMON.DELETE')"
-                    color="error"
-                    variant="tonal"
-                    :prepend-icon="mdiDelete"
-                    @click.prevent="handleDialogActivator('delete', entry)"
-                ></v-btn>
+                    <v-btn
+                        :text="t('COMMON.DELETE')"
+                        color="error"
+                        variant="tonal"
+                        :prepend-icon="mdiDelete"
+                        @click.prevent="handleDialogActivator('delete', entry)"
+                    ></v-btn>
+                </div>
             </v-card-actions>
         </template>
 
