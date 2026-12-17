@@ -13,7 +13,6 @@
         v-model:items-per-page="vacancyPageStore.filters.perPage as number"
         v-model:items-length="vacancyPageStore.paginator.total as number"
         v-model:sort-by="tableSortBy"
-        v-model:expanded="expanded"
         :cell-props="cellProps"
         :mobile="stacked"
         class="vacancy-table"
@@ -80,11 +79,30 @@
                 </v-btn>
 
                 <v-btn
+                    :text="t('VACANCY.STATUS_BUTTON', {status: statusText(entry.status)})"
+                    :prepend-icon="mdiFormSelect"
+                    variant="tonal"
+                    color="primary"
+                    @click.prevent="handleDialogActivator('status', entry)"
+                >
+                </v-btn>
+
+                <v-btn
                     :text="t('VACANCY.ADD_VACANCY_NOTE')"
                     :prepend-icon="mdiNotePlus"
                     variant="tonal"
                     color="primary"
                     @click.prevent="handleDialogActivator('noteVacancyCreate', entry)"
+                >
+                </v-btn>
+
+                <v-btn
+                    :disabled="!entry.notesCount"
+                    :text="t('VACANCY.VACANCY_NOTES_COUNT', {count: (entry.notesCount ?? 0)})"
+                    :prepend-icon="mdiViewList"
+                    variant="tonal"
+                    color="primary"
+                    @click.prevent="handleDialogActivator('noteVacancyList', entry)"
                 >
                 </v-btn>
 
@@ -99,31 +117,13 @@
                 </v-btn>
 
                 <v-btn
-                    :text="t('VACANCY.LATEST_NOTES', {count: (entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0)})"
-                    :disabled="entry.notesCount == 0 && entry.companyNotesCount == 0"
-                    :prepend-icon="isExpanded(entry) ? mdiChevronUp : mdiChevronDown"
-                    variant="tonal"
-                    color="primary"
-                    @click.prevent="toggleExpanded(entry)"
-                >
-                </v-btn>
-
-                <v-btn
-                    :text="t('VACANCY.NOTES', {count: (entry.notesCount ?? 0) + (entry.companyNotesCount ?? 0)})"
-                    :disabled="entry.notesCount == 0 && entry.companyNotesCount == 0"
+                    v-if="entry.companyId"
+                    :disabled="!entry.companyNotesCount"
+                    :text="t('VACANCY.COMPANY_NOTES_COUNT', {count: (entry.companyNotesCount ?? 0)})"
                     :prepend-icon="mdiViewList"
                     variant="tonal"
                     color="primary"
-                    @click.prevent="handleDialogActivator('noteList', entry)"
-                >
-                </v-btn>
-
-                <v-btn
-                    :text="t('VACANCY.STATUS_BUTTON', {status: statusText(entry.status)})"
-                    :prepend-icon="mdiFormSelect"
-                    variant="tonal"
-                    color="primary"
-                    @click.prevent="handleDialogActivator('status', entry)"
+                    @click.prevent="handleDialogActivator('noteCompanyList', entry)"
                 >
                 </v-btn>
 
@@ -182,34 +182,6 @@
         <template #item.created_at="{ item: entry }">
             {{ formatDateTime(entry.createdAt) }}
         </template>
-
-        <template #expanded-row="{ columns, item: entry }">
-            <tr class="mb-15">
-                <td :colspan="3" class="py-3">
-                    <template v-if="entry.companyNotesCount">
-                        <h3 class="mb-2">
-                            {{ t('VACANCY.COMPANY_NOTES_COUNT', {count: entry.companyNotesCount}) }}
-                        </h3>
-                        <company-notes-list
-                            :key="entry.companyNotesCount"
-                            :company-id="entry.companyId as string"
-                            @deleted="loadCollection"
-                        ></company-notes-list>
-                    </template>
-
-                    <template v-if="entry.notesCount">
-                        <h3 class="mb-2">
-                            {{ t('VACANCY.VACANCY_NOTES_COUNT', {count: entry.notesCount}) }}
-                        </h3>
-                        <vacancy-item-vacancy-notes-list
-                            :key="entry.notesCount"
-                            :item="entry"
-                            @deleted="loadCollection"
-                        ></vacancy-item-vacancy-notes-list>
-                    </template>
-                </td>
-            </tr>
-        </template>
     </v-data-table-server>
 
     <vacancy-item-viewed-dialog
@@ -261,13 +233,20 @@
     ></vacancy-item-delete-dialog>
 
     <vacancy-item-note-list-dialog
-        v-if="dialogs.noteList.model"
-        v-model:dialog="dialogs.noteList.model"
+        v-if="dialogs.noteVacancyList.model"
+        v-model:dialog="dialogs.noteVacancyList.model"
         :item="item as VacancyInfo"
         @deleted="loadCollection"
-        @confirmed="handleDialogDeActivator('noteList', true)"
-        @canceled="handleDialogDeActivator('noteList', false)"
+        @canceled="handleDialogDeActivator('noteVacancyList', false)"
     ></vacancy-item-note-list-dialog>
+
+    <vacancy-item-company-note-list-dialog
+        v-if="dialogs.noteCompanyList.model"
+        v-model:dialog="dialogs.noteCompanyList.model"
+        :item="item as VacancyInfo"
+        @deleted="loadCollection"
+        @canceled="handleDialogDeActivator('noteCompanyList', false)"
+    ></vacancy-item-company-note-list-dialog>
 
     <vacancy-item-note-create-dialog
         v-if="dialogs.noteVacancyCreate.model"
@@ -319,8 +298,6 @@
     import _cloneDeep from 'lodash/cloneDeep';
     import {
         mdiCheck,
-        mdiChevronDown,
-        mdiChevronUp,
         mdiClose,
         mdiDelete,
         mdiFormSelect,
@@ -329,11 +306,10 @@
     } from '@mdi/js';
     import VacancyItemNoteCreateDialog from './dialog/VacancyItemNoteCreateDialog.vue';
     import VacancyItemNoteListDialog from './dialog/VacancyItemNoteListDialog.vue';
+    import VacancyItemCompanyNoteListDialog from './dialog/VacancyItemCompanyNoteListDialog.vue';
     import VacancyItemDetailsDialog from './dialog/VacancyItemDetailsDialog.vue';
     import dayjs from 'dayjs';
     import {scrollToDataTable} from '../../../utils/ScrollUtils';
-    import CompanyNotesList from '../../../component/general/company-notes/CompanyNotesList.vue';
-    import VacancyItemVacancyNotesList from './vacancy-item-notes/VacancyItemVacancyNotesList.vue';
     import AppHtml from '../../../component/general/AppHtml.vue';
     import CompanyNoteCreateDialog from '../../../component/general/company-notes/CompanyNoteCreateDialog.vue';
 
@@ -365,13 +341,6 @@
 
     const item = ref(null as VacancyInfo | null);
     const items = ref([] as VacancyInfo[]);
-    const expanded = ref([] as string[]);
-    const isExpanded = (row: VacancyInfo): boolean => expanded.value.includes(row.id);
-    const toggleExpanded = (row: VacancyInfo): void => {
-        expanded.value = isExpanded(row)
-            ? expanded.value.filter(id => id !== row.id)
-            : [...expanded.value, row.id];
-    };
 
     // made a copy, items could be changed separated from original version
     const cloneItems = () => _cloneDeep(vacancyPageStore.items).map(item => ({
@@ -400,8 +369,8 @@
         () => {
             items.value = cloneItems();
 
-            // the notes dialog shows the counts of its vacancy: give it the reloaded one
-            if (dialogs.value.noteList.model) {
+            // a notes dialog is open while notes are deleted: give it the reloaded vacancy
+            if (dialogs.value.noteVacancyList.model || dialogs.value.noteCompanyList.model) {
                 item.value = items.value.find(row => row.id === item.value?.id) ?? item.value;
             }
         },
@@ -440,7 +409,8 @@
         edit: {model: false},
         delete: {model: false},
         create: {model: false},
-        noteList: {model: false},
+        noteVacancyList: {model: false},
+        noteCompanyList: {model: false},
         noteVacancyCreate: {model: false},
         noteCompanyCreate: {model: false},
         details: {model: false},

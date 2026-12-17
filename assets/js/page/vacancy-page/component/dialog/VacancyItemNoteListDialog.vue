@@ -6,31 +6,15 @@
         leave-open
         :title="t('VACANCY_NOTE.LIST_TITLE')"
         :btn-confirm-active="btnConfirmActive"
-        @confirmed="onCanceled"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
         @keyup.enter.prevent
     >
         <template #text>
-            <template v-if="(item.companyNotesCount ?? 0) > 0">
-                <h3 class="mb-2">
-                    {{ t('VACANCY.COMPANY_NOTES_COUNT', {count: item.companyNotesCount}) }}
-                </h3>
-                <company-notes-list
-                    :company-id="item.companyId as string"
-                    @deleted="emit('deleted')"
-                ></company-notes-list>
-            </template>
-
-            <template v-if="(item.notesCount ?? 0) > 0">
-                <h3 class="mb-2">
-                    {{ t('VACANCY.VACANCY_NOTES_COUNT', {count: item.notesCount}) }}
-                </h3>
-                <vacancy-item-vacancy-notes-list
-                    :item="item"
-                    @deleted="emit('deleted')"
-                ></vacancy-item-vacancy-notes-list>
-            </template>
+            <vacancy-item-vacancy-notes-list
+                :item="item"
+                @deleted="emit('deleted')"
+            ></vacancy-item-vacancy-notes-list>
         </template>
     </app-confirm-dialog>
 </template>
@@ -41,7 +25,6 @@
     import AppConfirmDialog from '../../../../component/general/app-dialog/AppConfirmDialog.vue';
     import VacancyInfo from '../../../../model/vacancy/VacancyInfo';
     import VacancyItemVacancyNotesList from '../vacancy-item-notes/VacancyItemVacancyNotesList.vue';
-    import CompanyNotesList from '../../../../component/general/company-notes/CompanyNotesList.vue';
 
     const {t} = useI18n();
     defineProps({
@@ -51,7 +34,7 @@
         },
     });
 
-    const emit = defineEmits(['confirmed', 'canceled', 'deleted']);
+    const emit = defineEmits(['canceled', 'deleted']);
     const dialog = defineModel('dialog', {type: Boolean, default: false});
     const btnConfirmActive = ref(false);
 
