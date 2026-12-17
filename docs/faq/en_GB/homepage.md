@@ -21,7 +21,7 @@
 ## How often are vacancies updated?
 
 ```html
-<p>Active sources are grabbed every hour during the day, from 08:00 to 20:00. You can also grab a source yourself at any time, up to 2 grabs in 15 minutes.</p>
+<p>Active sources are grabbed every day, from 08:00 to 20:00. You can also grab a source yourself at any time, up to 2 grabs in 15 minutes.</p>
 ```
 
 ## Do I need Telegram?
