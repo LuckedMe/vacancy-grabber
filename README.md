@@ -61,6 +61,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 - **CMS pages and menu**: page texts, SEO fields and the main menu come from an external CMS; the menu is a tree in the burger drawer. See [CMS pages and navigation](#cms-pages-and-navigation).
 - **Forms placed by the CMS**: the login, sign-up, password and profile forms are components that the CMS page of the screen places among its own text, see [Embedded forms](#embedded-forms).
 - **Sitemap**: the CMS page `/sitemap` shows the site's pages as a tree, see [Sitemap](#sitemap).
+- **FAQs**: a CMS page shows the FAQ with its own slug as expandable questions, see [FAQ blocks](#faq-blocks).
 - **Contact us**: a form embedded in the CMS page `/contact-us` that sends the message to admins and supervisors in Telegram and saves it in the CMS.
 - **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.
 - **Scheduled jobs** by cron (grabbing through the day, a nightly demo account reset) and **async processing** by a Symfony Messenger worker.
@@ -264,7 +265,6 @@ Grabs from the admin and the console are not limited.
 
 - **Approving a sign-up**: in the admin user list switch **Active** to yes. Filter by **Active: no** to see who is waiting. Admins with a linked Telegram chat get a message about each sign-up.
 - **Contact page**: `/contact-us` is a CMS page; its content in the CMS must contain `<contact-us-form></contact-us-form>`, where the form is shown. The form posts to `POST /api/cms/contact-us` (route `api.cms.contact_us`); a logged-in user's name, email and Telegram username are prefilled.
-- **FAQ blocks**: `<faq faq-slug="vacancies"></faq>` shows the FAQ of the CMS with that slug (by convention the slug of the page) as expandable questions, read from `GET /api/cms/faqs/{faqSlug}` (route `api.cms.faq`; letters, digits, `-` and `_` only). The CMS writes the tag itself from the FAQ embed in the `sub_content` of the page, so editors do not type it. An unknown FAQ or an unreachable CMS shows nothing.
 - **Contact messages** go to every active admin and supervisor with a Telegram chat. If none of them gets it, the visitor sees an error. A delivered message is then [saved in the CMS](#contact-messages-in-the-cms); this application does not store it.
 - **Password reset** works only for users who pressed **Connect Telegram** on their profile. A chat ID typed in by an admin, or matched by username, gets notifications but no reset links. For everybody else, set a new password in the admin.
 
@@ -283,7 +283,7 @@ The CMS pages served by `CmsController` (`/about-us`, `/contact-us`, `/sitemap`,
 
 The burger button opens a drawer with the CMS **main navigation** as a tree, followed by the application's own links. The top bar shows the CMS page's `title`, and the heading above the content is its `subTitle` (a page without one has no heading; an article shows its `title` in both places). Menu items that lead to `/dashboard`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
 
-Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages (one folder per language, `en_GB` first) and the authoring rules are in [docs/cms-pages/](docs/cms-pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones. Drafts of the FAQs that these pages show are in [docs/cms-faq/](docs/cms-faq/README.md).
+Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages (one folder per language, `en_GB` first) and the authoring rules are in [docs/cms-pages/](docs/cms-pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks the page and FAQ drafts against the code, adds new ones, translates them and builds the CSV import files. Drafts of the FAQs that these pages show are in [docs/cms-faq/](docs/cms-faq/README.md).
 
 ### Code blocks
 
@@ -318,6 +318,21 @@ The CMS page `sitemap` places `<sitemap></sitemap>` in its content; the draft [d
 - Only `indexed` entries with a title are shown; the visible children of a left out entry take its place.
 - Pages that need a login are listed for guests too while they are `indexed`.
 - A CMS that can not be reached makes the API answer 502, and the block shows nothing.
+
+### FAQ blocks
+
+A page can show a FAQ of the CMS. **The slug of a FAQ is the slug of its page**, and the page places the FAQ in its `sub_content` field with the FAQ embed of the CMS editor. The CMS renders the embed as `<faq faq-slug="vacancies"></faq>`, and `assets/js/component/cms-embed/faq/Faq.vue` shows the questions as an accordion, read from the public `GET /api/cms/faqs/{faqSlug}` (route `api.cms.faq`; letters, digits, `-` and `_`, up to 255). The application asks the CMS for `faqs/{faqSlug}` of the site. An unknown FAQ or an unreachable CMS (502) shows nothing. Drafts of the FAQs are in [docs/cms-faq/](docs/cms-faq/README.md).
+
+### Importing pages and FAQs into the CMS
+
+The CMS imports CSV files, one language per file (`;` delimiter, `"` enclosure, UTF-8 with BOM). The skill `/fix-cms-pages` builds them from the drafts and checks them first (meta lengths, no `{{`, the same questions in every language); one error and nothing is written:
+
+```bash
+python3 .claude/skills/fix-cms-pages/scripts/export_csv.py faq [slug or /uri]     # docs/cms-import/faq_<locale>.csv
+python3 .claude/skills/fix-cms-pages/scripts/export_csv.py pages [slug or /uri]   # docs/cms-import/pages_<locale>.csv
+```
+
+A FAQ row has `slug` (the page slug), `faq_title`, `position`, `active`, `question` and `answer`; a page row has the FAQ embed in `sub_content`. Import the FAQs first, then the pages, `en_GB` before `uk_UA` and `ru_UA`; the homepage flag and `og_image` stay manual. Clear the [CMS content cache](#cms-content-cache) afterwards.
 
 ### Contact messages in the CMS
 
@@ -641,13 +656,14 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/crontab.md](docs/crontab.md) | crontab on the server: the cron scripts, install, logs and troubleshooting |
 | [docs/cms-pages/](docs/cms-pages/README.md) | drafts and authoring rules of the CMS pages |
 | [docs/cms-faq/](docs/cms-faq/README.md) | drafts of the CMS FAQs, and the facts their answers depend on |
+| [docs/cms-import/](docs/cms-import/) | generated CSV import files of the CMS pages and FAQs, one per language |
 | [docs/deploy.md](docs/deploy.md) | production deploy |
 | [docs/download-live-dump.md](docs/download-live-dump.md) | downloading the live database and loading it locally |
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |
 | [docs/ddd-structure-result.md](docs/ddd-structure-result.md) | result of the last DDD layer check |
 | [docs/frontend-view-result.md](docs/frontend-view-result.md) | result of the last frontend layout check |
-| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of features: account pages, contact page, Telegram one-time link, company notes, list filters, page layouts, languages, FAQ blocks and the sitemap |
+| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of features: account pages, contact page, Telegram one-time link, company notes, list filters, page layouts, languages, FAQ blocks, the sitemap and the CMS page and FAQ import files |
 | [docs/superpowers/plans/](docs/superpowers/plans/) | implementation plans of those features |
 
 ## License

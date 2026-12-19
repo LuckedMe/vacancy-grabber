@@ -129,7 +129,7 @@ Framework APIs change between versions. Look things up in the project:
 |---|---|
 | `/ddd-structure` | check the layer rules, result in `docs/ddd-structure-result.md` |
 | `/fix-migrations` | format Doctrine migrations |
-| `/fix-cms-pages` | list, check, create, update and translate the CMS page drafts in `docs/cms-pages/` (all pages or one) |
+| `/fix-cms-pages` | list, check, create, update and translate the CMS page drafts in `docs/cms-pages/` and the FAQ drafts in `docs/cms-faq/` (all or one), build the CSV import files in `docs/cms-import/` |
 | `/fix-translations` | translate `translations/` and `docs/cms-pages/` into the languages of `LOCALES`, check the use of translations |
 | `/fix-frontend-view` | check and fix the Vue screens at phone, tablet and desktop width |
 | `/fix-dockerfile` | check the production `Dockerfile` and prod compose |
