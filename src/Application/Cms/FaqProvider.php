@@ -17,5 +17,5 @@ interface FaqProvider
      *
      * @throws CommunicationException when the source can not be asked
      */
-    public function find(string $faqId): ?FaqDTO;
+    public function find(string $slug): ?FaqDTO;
 }

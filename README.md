@@ -264,7 +264,7 @@ Grabs from the admin and the console are not limited.
 
 - **Approving a sign-up**: in the admin user list switch **Active** to yes. Filter by **Active: no** to see who is waiting. Admins with a linked Telegram chat get a message about each sign-up.
 - **Contact page**: `/contact-us` is a CMS page; its content in the CMS must contain `<contact-us-form></contact-us-form>`, where the form is shown. The form posts to `POST /api/cms/contact-us` (route `api.cms.contact_us`); a logged-in user's name, email and Telegram username are prefilled.
-- **FAQ blocks**: `<faq faq-id="abc123"></faq>` in the content of any CMS page shows that FAQ of the CMS as expandable questions, read from `GET /api/cms/faqs/{faqId}` (route `api.cms.faq`; letters, digits, `-` and `_` only). An unknown FAQ or an unreachable CMS shows nothing.
+- **FAQ blocks**: `<faq faq-slug="vacancies"></faq>` shows the FAQ of the CMS with that slug (by convention the slug of the page) as expandable questions, read from `GET /api/cms/faqs/{faqSlug}` (route `api.cms.faq`; letters, digits, `-` and `_` only). The CMS writes the tag itself from the FAQ embed in the `sub_content` of the page, so editors do not type it. An unknown FAQ or an unreachable CMS shows nothing.
 - **Contact messages** go to every active admin and supervisor with a Telegram chat. If none of them gets it, the visitor sees an error. A delivered message is then [saved in the CMS](#contact-messages-in-the-cms); this application does not store it.
 - **Password reset** works only for users who pressed **Connect Telegram** on their profile. A chat ID typed in by an admin, or matched by username, gets notifications but no reset links. For everybody else, set a new password in the admin.
 

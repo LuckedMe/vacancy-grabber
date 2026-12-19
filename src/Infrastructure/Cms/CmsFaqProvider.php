@@ -25,11 +25,11 @@ final readonly class CmsFaqProvider implements FaqProvider
     ) {
     }
 
-    public function find(string $faqId): ?FaqDTO
+    public function find(string $slug): ?FaqDTO
     {
         try {
             // without the exception the client caches the null of a failure as if it were the FAQ
-            $faq = $this->faqService->getFaq($faqId, throwException: true);
+            $faq = $this->faqService->getFaq($slug, throwException: true);
         } catch (CmsCommunicationException $e) {
             if ($e->getCode() === Response::HTTP_NOT_FOUND) {
                 return null;

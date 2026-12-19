@@ -57,9 +57,9 @@ class FaqCest
         $I->dontSeeResponseContains('secret detail');
     }
 
-    /** The id becomes part of the address asked of the CMS, with the token of the site. */
+    /** The slug becomes part of the address asked of the CMS, with the token of the site. */
     #[DataProvider('unsafeIds')]
-    public function anIdThatCouldChangeTheCmsAddressIsRefused(ApiTester $I, Example $example): void
+    public function aSlugThatCouldChangeTheCmsAddressIsRefused(ApiTester $I, Example $example): void
     {
         $I->sendGet('/api/cms/faqs/' . $example['id']);
 
@@ -72,7 +72,7 @@ class FaqCest
         return [
             ['id' => '..%2Fpages%2Fcontact-us'],
             ['id' => 'general%3Fa=1'],
-            ['id' => str_repeat('a', 65)],
+            ['id' => str_repeat('a', 256)],
         ];
     }
 }

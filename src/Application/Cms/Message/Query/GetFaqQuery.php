@@ -10,7 +10,7 @@ use App\Application\Cms\MessageHandler\Query\GetFaqHandler;
 final readonly class GetFaqQuery
 {
     public function __construct(
-        public string $faqId,
+        public string $faqSlug,
     ) {
     }
 }

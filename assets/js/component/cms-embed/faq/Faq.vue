@@ -24,7 +24,7 @@
     import {useFaqStore} from './store';
     import Faq from '../../../model/faq/Faq';
 
-    const props = defineProps<{faqId: string}>();
+    const props = defineProps<{faqSlug: string}>();
 
     const faqStore = useFaqStore();
     const faq = ref(null as Faq | null);
@@ -32,7 +32,7 @@
 
     onMounted(async () => {
         try {
-            faq.value = await faqStore.load(props.faqId);
+            faq.value = await faqStore.load(props.faqSlug);
         } catch (e) {
             console.error(e);
         } finally {

@@ -21,7 +21,7 @@ final readonly class GetFaqHandler implements QueryHandlerInterface
 
     public function __invoke(GetFaqQuery $query): FaqDTO
     {
-        return $this->faqProvider->find($query->faqId)
+        return $this->faqProvider->find($query->faqSlug)
             ?? throw new EntityNotFoundException($this->translator->trans(id: 'GENERAL.NOT_FOUND', domain: 'validators'));
     }
 }

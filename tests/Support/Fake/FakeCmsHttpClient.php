@@ -75,7 +75,7 @@ final class FakeCmsHttpClient extends MockHttpClient
     ];
 
     /**
-     * FAQs by id, as the CMS API returns them.
+     * FAQs by slug, as the CMS API returns them.
      */
     private const array FAQS = [
         'general' => [

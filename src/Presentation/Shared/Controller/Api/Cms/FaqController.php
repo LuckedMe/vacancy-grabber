@@ -18,10 +18,10 @@ use Symfony\Component\Routing\Attribute\Route;
 final class FaqController extends AbstractController
 {
     #[Route(
-        path: '/api/cms/faqs/{faqId}',
+        path: '/api/cms/faqs/{faqSlug}',
         name: 'api.cms.faq',
-        // the id becomes part of the address asked of the CMS: nothing that could point elsewhere
-        requirements: ['faqId' => '[A-Za-z0-9_-]{1,64}'],
+        // the slug becomes part of the address asked of the CMS: nothing that could point elsewhere
+        requirements: ['faqSlug' => '[A-Za-z0-9_-]{1,255}'],
         options: ['expose' => true],
         methods: ['GET']
     )]
@@ -31,8 +31,8 @@ final class FaqController extends AbstractController
     #[OA\Response(response: Response::HTTP_TOO_MANY_REQUESTS, description: 'Too many requests from this IP, see the Retry-After header')]
     #[OA\Response(ref: '#/components/responses/error', response: Response::HTTP_BAD_GATEWAY)]
     #[OA\Tag(name: ApiDocTag::CMS)]
-    public function __invoke(string $faqId, MessageBus $messageBus): JsonResponse
+    public function __invoke(string $faqSlug, MessageBus $messageBus): JsonResponse
     {
-        return $this->json($messageBus->handleQuery(new GetFaqQuery($faqId)));
+        return $this->json($messageBus->handleQuery(new GetFaqQuery($faqSlug)));
     }
 }
