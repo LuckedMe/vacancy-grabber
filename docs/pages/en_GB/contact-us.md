@@ -61,8 +61,6 @@ The page at `/contact-us` with the contact form. Messages go to the admins and s
         </v-card>
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-contact-us"></faq>
 ```
 
 ## Notes for editors
@@ -70,4 +68,4 @@ The page at `/contact-us` with the contact form. Messages go to the admins and s
 - `<contact-us-form></contact-us-form>` must stay in the content: it is the form. It takes no attributes; the CAPTCHA key and the user data come from the page itself.
 - The form is protected by a Cloudflare Turnstile CAPTCHA and limited per IP to 15 sent messages and 30 attempts per hour (`config/packages/rate_limiter.yaml`, `RATE_LIMIT_CONTACT_US_*`).
 - The bot link opens `VacancyGrabberLuckedMeBot`, the same bot the application's menu links to (`HeaderNavigationExtension`). Change both together.
-- `<faq faq-id="TODO-contact-us"></faq>` shows the FAQ of [docs/faq/en_GB/contact-us.md](../../faq/en_GB/contact-us.md): create it in the CMS and replace `TODO-contact-us` with its id before publishing.
+- The FAQ of this page ([docs/faq/en_GB/contact-us.md](../../faq/en_GB/contact-us.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `contact-us` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `contact-us`.

@@ -59,3 +59,4 @@ The page at `/companies`: the help text under the company list. Only logged-in u
 - The CMS slug is `companies`. `/companies` is the address of the screen, not a slug.
 - The screen itself comes from the application. This page only adds the help text under it, so keep it short.
 - Only logged-in users see this page, so it is not indexed and not in the sitemap.
+- The FAQ of this page ([docs/faq/en_GB/companies.md](../../faq/en_GB/companies.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `companies` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `companies`.

@@ -88,8 +88,6 @@ The page at `/auth/register`: what to fill in, that an administrator approves th
 
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-auth-register"></faq>
 ```
 
 ## Notes for editors
@@ -100,4 +98,4 @@ The page at `/auth/register`: what to fill in, that an administrator approves th
 - Sign-ups that passed the check are limited to 5 per hour from one IP address.
 - The application sends the new user no message on approval. Change step 2 if that changes.
 - Grab reports also need notifications switched on in the profile.
-- `<faq faq-id="TODO-auth-register"></faq>` shows the FAQ of [docs/faq/en_GB/auth-register.md](../../faq/en_GB/auth-register.md): create it in the CMS and replace `TODO-auth-register` with its id before publishing.
+- The FAQ of this page ([docs/faq/en_GB/auth-register.md](../../faq/en_GB/auth-register.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `auth-register` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `auth-register`.

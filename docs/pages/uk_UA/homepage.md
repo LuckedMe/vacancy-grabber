@@ -121,8 +121,6 @@
     <v-btn color="primary" size="large" class="ma-2" href="/uk-ua/auth/register">Створити акаунт</v-btn>
     <v-btn size="large" class="ma-2" variant="outlined" href="/uk-ua/contact-us">Є запитання? Напишіть нам</v-btn>
 </v-sheet>
-
-<faq faq-id="TODO-homepage"></faq>
 ```
 
 ## Notes for editors
@@ -130,4 +128,4 @@
 - Кнопка «Спробувати демо» відкриває сторінку входу; дані демо-акаунта показано під кнопками.
 - Тримайте список сайтів з вакансіями відповідним до грабберів (`Djinni`, `DOU`).
 - Застосунок не надсилає повідомлення, коли акаунт схвалено, тому не обіцяйте його.
-- `<faq faq-id="TODO-homepage"></faq>` показує FAQ з [docs/faq/uk_UA/homepage.md](../../faq/uk_UA/homepage.md): створіть його в CMS і замініть `TODO-homepage` на його id перед публікацією.
+- FAQ цієї сторінки ([docs/faq/uk_UA/homepage.md](../../faq/uk_UA/homepage.md)) не входить до контенту: імпорт CSV кладе вбудований FAQ зі slug `homepage` у поле `sub_content`. Вручну додайте вбудований блок FAQs у редакторі `sub_content` і виберіть FAQ `homepage`.

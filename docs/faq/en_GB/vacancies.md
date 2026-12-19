@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | page | `vacancies` |
-| CMS FAQ id | TODO: fill in after creating it in the CMS |
+| slug | `vacancies` |
 | title | Working with vacancies |
 
 ## What do the statuses mean?

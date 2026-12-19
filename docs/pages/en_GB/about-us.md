@@ -89,3 +89,4 @@ The page at `/about-us`: why Vacancy Grabber exists, what it does and how it tre
 
 - "Your data is yours" describes the access rules: administrators (`ROLE_ADMIN`, `ROLE_SUPERVISOR`) can see every account's data. Add promises such as "we do not sell it" only if the privacy policy says so.
 - The draft names no company, team or dates on purpose; add them where the TODO comment is.
+- The FAQ of this page ([docs/faq/en_GB/about-us.md](../../faq/en_GB/about-us.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `about-us` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `about-us`.

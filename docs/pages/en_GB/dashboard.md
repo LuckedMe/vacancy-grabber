@@ -52,8 +52,6 @@ The page at `/dashboard`: the help text under the charts. Only logged-in users s
         </v-card>
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-dashboard"></faq>
 ```
 
 ## Notes for editors
@@ -61,4 +59,4 @@ The page at `/dashboard`: the help text under the charts. Only logged-in users s
 - The CMS slug is `dashboard`. `/dashboard` is the address of the screen, not a slug.
 - The screen itself comes from the application. This page only adds the help text under it, so keep it short.
 - Only logged-in users see this page, so it is not indexed and not in the sitemap.
-- `<faq faq-id="TODO-dashboard"></faq>` shows the FAQ of [docs/faq/en_GB/dashboard.md](../../faq/en_GB/dashboard.md): create it in the CMS and replace `TODO-dashboard` with its id before publishing.
+- The FAQ of this page ([docs/faq/en_GB/dashboard.md](../../faq/en_GB/dashboard.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `dashboard` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `dashboard`.

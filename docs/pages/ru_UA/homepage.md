@@ -121,8 +121,6 @@
     <v-btn color="primary" size="large" class="ma-2" href="/ru-ua/auth/register">Создать аккаунт</v-btn>
     <v-btn size="large" class="ma-2" variant="outlined" href="/ru-ua/contact-us">Есть вопросы? Напишите нам</v-btn>
 </v-sheet>
-
-<faq faq-id="TODO-homepage"></faq>
 ```
 
 ## Notes for editors
@@ -130,4 +128,4 @@
 - Кнопка «Попробовать демо» открывает страницу входа; данные демо-аккаунта показаны под кнопками.
 - Держите список сайтов с вакансиями в соответствии с грабберами (`Djinni`, `DOU`).
 - Приложение не отправляет сообщение, когда аккаунт одобрен, поэтому не обещайте его.
-- `<faq faq-id="TODO-homepage"></faq>` показывает FAQ из [docs/faq/ru_UA/homepage.md](../../faq/ru_UA/homepage.md): создайте его в CMS и замените `TODO-homepage` на его id перед публикацией.
+- FAQ этой страницы ([docs/faq/ru_UA/homepage.md](../../faq/ru_UA/homepage.md)) не входит в контент: импорт CSV кладёт встроенный FAQ со slug `homepage` в поле `sub_content`. Вручную добавьте встроенный блок FAQs в редакторе `sub_content` и выберите FAQ `homepage`.

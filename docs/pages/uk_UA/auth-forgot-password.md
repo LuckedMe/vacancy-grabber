@@ -63,8 +63,6 @@
 
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-auth-forgot-password"></faq>
 ```
 
 ## Notes for editors
@@ -74,4 +72,4 @@
 - Форма відповідає однаково, чи існує акаунт, чи ні: не обіцяйте повідомлення для кожної адреси електронної пошти.
 - Посилання надсилається лише на активний акаунт, підключений через **Підключити Telegram**. На один акаунт надсилають щонайбільше 3 посилання на годину, а з однієї IP-адреси приймають 5 запитів на годину.
 - Відвідувач, який уже увійшов, ніколи не бачить цієї сторінки: застосунок перенаправляє його на головну.
-- `<faq faq-id="TODO-auth-forgot-password"></faq>` показує FAQ з [docs/faq/uk_UA/auth-forgot-password.md](../../faq/uk_UA/auth-forgot-password.md): створіть його в CMS і замініть `TODO-auth-forgot-password` на його id перед публікацією.
+- FAQ цієї сторінки ([docs/faq/uk_UA/auth-forgot-password.md](../../faq/uk_UA/auth-forgot-password.md)) не входить до контенту: імпорт CSV кладе вбудований FAQ зі slug `auth-forgot-password` у поле `sub_content`. Вручну додайте вбудований блок FAQs у редакторі `sub_content` і виберіть FAQ `auth-forgot-password`.

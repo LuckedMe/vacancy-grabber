@@ -1,0 +1,690 @@
+﻿slug;active;title;sub_title;description;content;sub_content;meta_title;meta_keywords;meta_description;og_title;og_description;redirect;code_block;indexed;sitemap_change_frequency;sitemap_priority;related_articles_title
+homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=""lg"" color=""info"" variant=""flat"">
+    <h1 class=""text-h3 font-weight-bold mb-4"">Stop refreshing job boards</h1>
+    <p class=""text-h6 mb-6 mx-auto"" style=""max-width: 720px;"">
+        Vacancy Grabber collects new vacancies from Djinni and DOU for you,
+        keeps track of where you sent your resume and tells you in Telegram when something new appears.
+    </p>
+    <v-btn color=""primary"" size=""large"" class=""ma-2"" style=""border: 1px solid white;"" href=""/auth/register"">Sign up</v-btn>
+    <v-btn color=""white"" size=""large"" class=""ma-2"" variant=""outlined"" href=""/auth/login"">Try the demo</v-btn>
+    <p class=""text-body-2 mt-4"">
+        Demo account: <strong>demo@example.com</strong> / <strong>demo</strong>.
+        It is reset every day, so feel free to click around.
+    </p>
+</v-sheet>
+
+<h2 class=""text-h4 text-center mt-12 mb-6"">How it works</h2>
+<v-row>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""outlined"">
+            <v-card-title>1. Add a source</v-card-title>
+            <v-card-text>
+                Run a search on Djinni or DOU with your filters (technology, level, remote)
+                and paste its URL into Vacancy Grabber. One account can have as many sources as you need.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""outlined"">
+            <v-card-title>2. Vacancies come to you</v-card-title>
+            <v-card-text>
+                Sources are grabbed on a schedule, or right away with one click or the <code>/grab</code> command
+                of the Telegram bot. New vacancies are added and changed ones are updated.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""outlined"">
+            <v-card-title>3. Track your applications</v-card-title>
+            <v-card-text>
+                Mark vacancies as viewed, set a status, note when you sent your resume and when the deadline is,
+                and get a Telegram report after every grab.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>
+
+<h2 class=""text-h4 text-center mt-12 mb-6"">Everything for your job search</h2>
+<v-row>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Sources and grabbing</v-card-title>
+            <v-card-text>Djinni and DOU searches imported automatically, with a grab log for every run.</v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Vacancy tracking</v-card-title>
+            <v-card-text>Statuses, viewed flag, resume sent date and deadline for every vacancy, with filters and sorting.</v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title class=""text-wrap"">Notes on vacancies and companies</v-card-title>
+            <v-card-text>Keep interview notes on a vacancy, and notes on a company that you see on all its vacancies.</v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Dashboard</v-card-title>
+            <v-card-text>See how many vacancies are pending, in progress and done, and how many resumes you sent per day and month.</v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Telegram bot</v-card-title>
+            <v-card-text>Reports after every grab, the <code>/grab</code> command to get updates now, and password reset through Telegram.</v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Companies</v-card-title>
+            <v-card-text>Every vacancy is linked to its company, so you see all openings of a company in one list.</v-card-text>
+        </v-card>
+    </v-col>
+</v-row>
+
+<v-alert class=""mt-12"" type=""info"" variant=""tonal"" title=""Supported job boards"">
+    Djinni and DOU. Want another one? <a href=""/contact-us"">Tell us</a>.
+</v-alert>
+
+<v-sheet class=""text-center py-10 mt-12"" rounded=""lg"" variant=""outlined"">
+    <h2 class=""text-h4 mb-4"">Ready to start?</h2>
+    <p class=""mb-6"">
+        Sign up for free. An administrator approves new accounts:
+        once yours is active, you can log in.
+    </p>
+    <v-btn color=""primary"" size=""large"" class=""ma-2"" href=""/auth/register"">Create an account</v-btn>
+    <v-btn size=""large"" class=""ma-2"" variant=""outlined"" href=""/contact-us"">Questions? Contact us</v-btn>
+</v-sheet>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""homepage"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Common questions</div>
+    </div>
+</div>";Vacancy Grabber: track Djinni and DOU vacancies in one place;vacancy tracker, job search, Djinni, DOU, IT jobs, resume tracking, Telegram job alerts;Collect vacancies from Djinni and DOU, track statuses, resumes and deadlines, and get Telegram reports about new jobs.;Vacancy Grabber: your job search in one place;Add a Djinni or DOU search once. New vacancies come to you, with statuses, notes and Telegram reports.;;;1;monthly;1.0;
+about-us;1;About Vacancy Grabber;;;"<h2 class=""text-h4 mb-4"">Why we built it</h2>
+<p class=""text-body-1 mb-4"">
+    Looking for a job means checking several job boards every day, opening the same vacancies again
+    and keeping a spreadsheet of where you sent your resume. Sooner or later something gets lost:
+    a vacancy you liked disappears, a deadline passes, or you apply to the same company twice.
+</p>
+<p class=""text-body-1 mb-8"">
+    Vacancy Grabber does the routine part for you. You describe what you are looking for once,
+    and it brings the vacancies to you and remembers what you did with each of them.
+</p>
+<!-- TODO: add a sentence about the author or the team, if you want to -->
+
+<h2 class=""text-h4 mb-4"">What it does</h2>
+<v-list class=""mb-8"" lines=""two"">
+    <v-list-item title=""Collects vacancies"" subtitle=""From your Djinni and DOU searches, on a schedule or on demand.""></v-list-item>
+    <v-list-item title=""Tracks applications"" subtitle=""Status, viewed flag, resume sent date, deadline and notes for every vacancy.""></v-list-item>
+    <v-list-item title=""Remembers companies"" subtitle=""Notes on a company are shown on all its vacancies.""></v-list-item>
+    <v-list-item title=""Shows your progress"" subtitle=""A dashboard with vacancy statuses and resumes sent per day and month.""></v-list-item>
+    <v-list-item title=""Keeps you informed"" subtitle=""Telegram reports after every grab and a bot for instant updates.""></v-list-item>
+</v-list>
+
+<h2 class=""text-h4 mb-4"">How we work</h2>
+<v-row class=""mb-8"">
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Polite to job boards</v-card-title>
+            <v-card-text>
+                We read only the public search pages you add, and grabbing is rate limited,
+                so the job boards are not flooded with requests.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Your data is yours</v-card-title>
+            <v-card-text>
+                Other users cannot see your sources, statuses and notes.
+                The administrators of the service can, to run and support it.
+                <!-- TODO: add here what you promise about the data (publishing, sharing, deletion), as in your privacy policy -->
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Approved accounts</v-card-title>
+            <v-card-text>
+                Every new account is approved by an administrator.
+                It keeps the service small, fast and free of spam.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>
+
+<v-sheet class=""text-center py-8"" rounded=""lg"" variant=""outlined"">
+    <h2 class=""text-h5 mb-4"">See it for yourself</h2>
+    <v-btn color=""primary"" class=""ma-2"" href=""/auth/register"">Sign up</v-btn>
+    <v-btn color=""primary"" class=""ma-2"" variant=""outlined"" href=""/auth/login"">Try the demo</v-btn>
+    <v-btn class=""ma-2"" variant=""outlined"" href=""/contact-us"">Contact us</v-btn>
+    <p class=""text-body-2 mt-4"">Demo account: <strong>demo@example.com</strong> / <strong>demo</strong>.</p>
+</v-sheet>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""about-us"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: About Vacancy Grabber</div>
+    </div>
+</div>";About Vacancy Grabber;about, Vacancy Grabber, job search tool, vacancy tracker;Why Vacancy Grabber exists: one place to collect Djinni and DOU vacancies and keep track of every application.;About Vacancy Grabber;One place to collect vacancies and keep track of every application.;;;1;yearly;0.5;
+contact-us;1;Contact us;;;"<p class=""text-body-1 mb-4"">
+    Have a question, waiting for your account to be approved, found a bug,
+    or want Vacancy Grabber to support another job board? Write to us.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+
+        <div class=""cms-embed contact-us-form"" contenteditable=""false"" data-cms-embed-id=""contact-us-form"">
+            <div class=""cms-embed-label"">Contact Us Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Contact Us Form Embed Content</div>
+        </div>
+        
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""tonal"">
+            <v-card-title>What happens next</v-card-title>
+            <v-card-text>
+                <p class=""mb-2"">Your message goes straight to the team in Telegram, so we usually see it quickly.</p>
+                <p class=""mb-2"">If you are logged in, your name, email and Telegram username are filled in for you.</p>
+                <p>We answer by email or Telegram, whichever you leave us.</p>
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Already a user?</v-card-title>
+            <v-card-text>
+                Press <strong>Connect Telegram</strong> on your <a href=""/auth/profile"">profile page</a> and switch
+                notifications on to get grab reports from the
+                <a href=""https://telegram.me/VacancyGrabberLuckedMeBot"" target=""_blank"" rel=""noopener"">Vacancy Grabber bot</a>.
+                Send it <code>/grab</code> for instant updates.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""contact-us"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Before you write</div>
+    </div>
+</div>";Contact us · Vacancy Grabber;contact, support, Vacancy Grabber, feedback;Questions, access requests, bug reports or a job board you want us to support: write to the Vacancy Grabber team.;Contact the Vacancy Grabber team;Questions, access requests, bug reports or ideas: send us a message.;;;1;yearly;0.5;
+sitemap;1;Sitemap;;;"<p class=""text-body-1 mb-4"">All pages of the site in one place.</p>
+<div class=""cms-embed sitemap"" contenteditable=""false"" data-cms-embed-id=""sitemap"">
+    <div class=""cms-embed-label"">Sitemap</div>
+    <div class=""cms-embed-help"">Sitemap Embed Content</div>
+</div>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""sitemap"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Sitemap</div>
+    </div>
+</div>";Sitemap;sitemap, pages, Vacancy Grabber;All pages of Vacancy Grabber in one list.;Sitemap;All pages of Vacancy Grabber in one list.;;;1;monthly;0.3;
+auth-login;1;Log in;;;"<p class=""text-body-1 mb-4"">
+    Log in to see your new vacancies and keep track of your applications.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+
+        <div class=""cms-embed auth-login-form"" contenteditable=""false"" data-cms-embed-id=""auth-login-form"">
+            <div class=""cms-embed-label"">Auth Login Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Auth Login Form Embed Content</div>
+        </div>
+
+        <p class=""text-body-1 mb-4"">
+            <a href=""/auth/forgot-password"">Forgot password?</a>
+        </p>
+        
+        <p class=""text-body-1 mb-4"">
+            No account yet?
+            <a href=""/auth/register"">Register</a>. An administrator approves every new account.
+        </p>
+        
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+
+        <v-card variant=""outlined"">
+            <v-alert title=""Just looking?"" type=""info"" variant=""tonal""><a href=""/auth/login"">Log in</a> with the demo
+                account <strong>demo@example.com</strong> / <strong>demo</strong>. It is reset every day.
+            </v-alert>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Questions?</v-card-title>
+            <v-card-text>
+                Waiting for approval too long, or something does not work?
+                <a href=""/contact-us"">Contact us</a>.
+            </v-card-text>
+        </v-card>
+
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""auth-login"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Trouble logging in</div>
+    </div>
+</div>";Log in · Vacancy Grabber;log in, sign in, Vacancy Grabber, account;Log in to Vacancy Grabber to see your new Djinni and DOU vacancies and track your applications.;Log in to Vacancy Grabber;Your Djinni and DOU vacancies and every application in one place.;;;1;yearly;0.5;
+auth-register;1;Sign up;;;"<v-row class=""mt-2"">
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>1. Fill in the form</v-card-title>
+            <v-card-text> Your email and a password of at least 8 characters, entered twice. First and last name are
+                optional. Then pass the check that you are human.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>2. Wait for approval</v-card-title>
+            <v-card-text> An administrator approves every new account. No message is sent when that happens, so try to
+                <a href=""/auth/login"">log in</a> a bit later.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>3. Connect Telegram</v-card-title>
+            <v-card-text> After the first login open your <a href=""/auth/profile"">profile</a> and press <strong>Connect
+                Telegram</strong>. It lets you get grab reports and reset a forgotten password.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        
+        <div class=""cms-embed auth-register-form"" contenteditable=""false"" data-cms-embed-id=""auth-register-form"">
+            <div class=""cms-embed-label"">Auth Register Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Auth Register Form Embed Content</div>
+        </div>
+
+    </v-col>
+    
+    <v-col cols=""12"" md=""4"">
+
+        <v-card variant=""outlined"">
+            <v-alert title=""Just looking?"" type=""info"" variant=""tonal""><a href=""/auth/login"">Log in</a> with the demo
+                account <strong>demo@example.com</strong> / <strong>demo</strong>. It is reset every day.
+            </v-alert>
+        </v-card>
+        
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Questions?</v-card-title>
+            <v-card-text>
+                Waiting for approval too long, or something does not work?
+                <a href=""/contact-us"">Contact us</a>.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Already have an account?</v-card-title>
+            <v-card-text>
+                <a href=""/auth/login"">Log in</a>.
+            </v-card-text>
+        </v-card>
+
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""auth-register"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: About signing up</div>
+    </div>
+</div>";Sign up · Vacancy Grabber;sign up, register, Vacancy Grabber, account;Create a Vacancy Grabber account to collect Djinni and DOU vacancies and track your applications.;Create your Vacancy Grabber account;Collect Djinni and DOU vacancies and keep track of every application.;;;1;yearly;0.5;
+auth-forgot-password;1;Forgot password;;;"<p class=""text-body-1 mb-4"">
+    We will send a link to set a new password to your Telegram.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+
+        <div class=""cms-embed auth-forgot-password-form"" contenteditable=""false"" data-cms-embed-id=""auth-forgot-password-form"">
+            <div class=""cms-embed-label"">Auth Forgot Password Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Auth Forgot Password Form Embed Content</div>
+        </div>
+
+        <p class=""text-body-1 mb-4"">
+            Remembered it? <a href=""/auth/login"">Log in</a>.
+        </p>
+
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+
+        <v-card variant=""tonal"">
+            <v-card-title>How it works</v-card-title>
+            <v-card-text>
+                The link works once, for 30 minutes. It is sent only if you pressed
+                <strong>Connect Telegram</strong> on your profile before.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>No message?</v-card-title>
+            <v-card-text>
+                Your account is not active yet or has no Telegram connected, or you asked too often.
+                <a href=""/contact-us"">Contact us</a> and an administrator will set a new password.
+            </v-card-text>
+        </v-card>
+
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""auth-forgot-password"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Password reset</div>
+    </div>
+</div>";Forgot password · Vacancy Grabber;forgot password, reset password, Vacancy Grabber, account;Get a link in Telegram to set a new password for your Vacancy Grabber account.;Reset your Vacancy Grabber password;We send a link to set a new password to your Telegram.;;;1;yearly;0.3;
+auth-reset-password;1;New password;;;"<p class=""text-body-1 mb-4"">
+    Choose a new password of at least 8 characters and enter it twice.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+
+        <div class=""cms-embed auth-reset-password-form"" contenteditable=""false"" data-cms-embed-id=""auth-reset-password-form"">
+            <div class=""cms-embed-label"">Auth Reset Password Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Auth Reset Password Form Embed Content</div>
+        </div>
+
+        <p class=""text-body-1 mb-4"">
+            <a href=""/auth/login"">Log in</a> · <a href=""/auth/forgot-password"">Ask for a new link</a>
+        </p>
+
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+
+        <v-card variant=""tonal"">
+            <v-card-title>About the link</v-card-title>
+            <v-card-text>
+                It works once, for 30 minutes. If it has expired, ask for a new one.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Questions?</v-card-title>
+            <v-card-text>
+                Something does not work? <a href=""/contact-us"">Contact us</a>.
+            </v-card-text>
+        </v-card>
+
+    </v-col>
+</v-row>";;New password · Vacancy Grabber;new password, reset password, Vacancy Grabber, account;Set a new password for your Vacancy Grabber account.;Set a new Vacancy Grabber password;Set a new password with the link you got in Telegram.;;;0;;;
+auth-profile;1;Profile;;;"<p class=""text-body-1 mb-4"">
+    Keep your details up to date, choose the language of the site and of your Telegram messages, and connect Telegram to hear about new vacancies.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+
+        <div class=""cms-embed auth-profile-form"" contenteditable=""false"" data-cms-embed-id=""auth-profile-form"">
+            <div class=""cms-embed-label"">Auth Profile Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Auth Profile Form Embed Content</div>
+        </div>
+
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+
+        <v-card variant=""tonal"">
+            <v-card-title>Telegram reports</v-card-title>
+            <v-card-text>
+                Press <strong>Connect Telegram</strong>, then Start in the bot, and switch
+                <strong>Notifications</strong> on. You get a report after every grab, and you can reset
+                a forgotten password.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Changing your email</v-card-title>
+            <v-card-text>
+                The email is your login. To change it, enter your current password; you are then logged out
+                and sign in with the new one.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Questions?</v-card-title>
+            <v-card-text>
+                Something does not work? <a href=""/contact-us"">Contact us</a>.
+            </v-card-text>
+        </v-card>
+
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""auth-profile"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Profile and Telegram</div>
+    </div>
+</div>";Profile · Vacancy Grabber;profile, account, Telegram, Vacancy Grabber;Your name, email, language and Telegram settings.;Your Vacancy Grabber profile;Your name, email, language and Telegram settings.;;;0;;;
+dashboard;1;Dashboard;;;"<p class=""text-body-1 mb-4"">
+    Your job search in numbers: vacancies by status and the resumes you have sent.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>What the charts show</v-card-title>
+            <v-card-text>
+                <strong>Vacancy Status</strong> counts your vacancies by status: Pending, In Progress and Done. <strong>Last 30 Days Resume Sent</strong>, <strong>Monthly Resume Sent</strong> and <strong>All-Time Daily Resume Sent</strong> show how many resumes you sent. A chart with no sent resume shows a short note instead.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Where the numbers come from</v-card-title>
+            <v-card-text>
+                Change the status of a vacancy or mark its resume as sent on the <a href=""/vacancies"">Vacancies</a> page, and the charts follow. New vacancies come from your <a href=""/sources"">sources</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Questions?</v-card-title>
+            <v-card-text>
+                Something does not work? <a href=""/contact-us"">Contact us</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""dashboard"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: About the charts</div>
+    </div>
+</div>";Dashboard · Vacancy Grabber;dashboard, statistics, resumes sent, Vacancy Grabber;Your vacancies by status and the resumes you sent: the last 30 days, by month and all time.;Your job search in numbers;Vacancies by status and resumes sent over time.;;;0;;;
+vacancies;1;Vacancies;;;"<p class=""text-body-1 mb-4"">
+    Every vacancy the grabber found, with your status, notes and resume tracking.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>Find a vacancy</v-card-title>
+            <v-card-text>
+                Open the filters to narrow the list by <strong>Vacancy</strong> (status, source, company, viewed), <strong>Created</strong> dates, <strong>Resume</strong> (sent or not, and when) and <strong>Deadline</strong>. A click on a company name shows only its vacancies. New vacancies come from your <a href=""/sources"">sources</a>.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Work with a vacancy</v-card-title>
+            <v-card-text>
+                Use the switch to mark a vacancy as viewed. The buttons under it add details, vacancy notes and company notes, show the notes, change the <strong>Status</strong>, <strong>Edit</strong> or <strong>Delete</strong> the vacancy. You can also create a vacancy yourself with <strong>Create</strong>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Questions?</v-card-title>
+            <v-card-text>
+                Something does not work? <a href=""/contact-us"">Contact us</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""vacancies"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Working with vacancies</div>
+    </div>
+</div>";Vacancies · Vacancy Grabber;vacancies, Djinni, DOU, applications, Vacancy Grabber;Find, filter and track the vacancies the grabber found: status, notes, resume and deadline.;Your vacancies in one place;Filter vacancies, add notes and track every application.;;;0;;;
+sources;1;Sources;;;"<p class=""text-body-1 mb-4"">
+    A source is one search on a supported job board. The grabber reads it and saves the vacancies it finds.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>Add a source</v-card-title>
+            <v-card-text>
+                Press <strong>Create</strong>, enter a <strong>Source Name</strong>, choose the <strong>Handler</strong> for the job board (Djinni or DOU) and enter the <strong>URL</strong> of your search results.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Grab it</v-card-title>
+            <v-card-text>
+                <strong>Grab</strong> reads a source right away, after you confirm, and tells you how many vacancies were created and updated. Active sources are also grabbed on a schedule; <strong>Deactivate</strong> takes a source out of it. The list shows when each source was grabbed last. Every run appears in the <a href=""/grab-logs"">grab logs</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Questions?</v-card-title>
+            <v-card-text>
+                Something does not work? <a href=""/contact-us"">Contact us</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""sources"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Sources and grabbing</div>
+    </div>
+</div>";Sources · Vacancy Grabber;sources, Djinni, DOU, grab, Vacancy Grabber;Add Djinni and DOU searches, grab them right away and switch them on or off.;Your Djinni and DOU searches;Add a search, grab it now or let it run on a schedule.;;;0;;;
+notes;1;Notes;;;"<p class=""text-body-1 mb-4"">
+    Your notes in one list, each with the company it belongs to.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>Find a note</v-card-title>
+            <v-card-text>
+                Filter the list by company. A note shows its company; <strong>Vacancies</strong> lists that company's vacancies and <strong>Company Notes</strong> its notes.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Write a note</v-card-title>
+            <v-card-text>
+                Notes are added on the <a href=""/vacancies"">Vacancies</a> page, about a vacancy or its company, and on the <a href=""/companies"">Companies</a> page, about a company.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Questions?</v-card-title>
+            <v-card-text>
+                Something does not work? <a href=""/contact-us"">Contact us</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""notes"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Notes</div>
+    </div>
+</div>";Notes · Vacancy Grabber;notes, companies, vacancies, Vacancy Grabber;Your notes on vacancies and companies in one list, each with its company.;Your notes in one list;Every note with the company it belongs to.;;;0;;;
+companies;1;Companies;;;"<p class=""text-body-1 mb-4"">
+    Every company the grabber found, with your notes about it.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>What you can do</v-card-title>
+            <v-card-text>
+                The company name opens its page on the job board. <strong>Vacancies</strong> shows only its vacancies and <strong>All Notes</strong> lists its notes on the Notes page. <strong>Add Company Note</strong> adds a note, and <strong>Notes</strong> opens the company's notes right from the list, to read, edit or delete them.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Where companies come from</v-card-title>
+            <v-card-text>
+                The grabber creates companies together with their vacancies. The <a href=""/grab-logs"">grab logs</a> count how many each run created.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Questions?</v-card-title>
+            <v-card-text>
+                Something does not work? <a href=""/contact-us"">Contact us</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""companies"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Companies</div>
+    </div>
+</div>";Companies · Vacancy Grabber;companies, employers, notes, Vacancy Grabber;The companies behind your vacancies, with your notes about them.;The companies behind your vacancies;Every company the grabber found, with your notes.;;;0;;;
+grab-logs;1;Grab logs;;;"<p class=""text-body-1 mb-4"">
+    One entry for every grab: when it ran and what it changed.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>Read a log</v-card-title>
+            <v-card-text>
+                Each entry shows when it ran and three counters: <strong>Company Created</strong>, <strong>Vacancy Created</strong> and <strong>Vacancy Updated</strong>. Filter the list by source and by date.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>See the result</v-card-title>
+            <v-card-text>
+                <strong>All Not Viewed Vacancies</strong> opens the <a href=""/vacancies"">vacancies</a> you have not viewed yet. <strong>See Grabbed Vacancies</strong> opens the not viewed vacancies created on the day of that log.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Questions?</v-card-title>
+            <v-card-text>
+                Something does not work? <a href=""/contact-us"">Contact us</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""grab-logs"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Grab logs</div>
+    </div>
+</div>";Grab logs · Vacancy Grabber;grab logs, grab history, Vacancy Grabber;What every grab did: companies and vacancies created, vacancies updated.;What every grab did;Companies and vacancies created or updated by each grab.;;;0;;;

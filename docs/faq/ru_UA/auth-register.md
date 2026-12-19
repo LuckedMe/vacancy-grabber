@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | page | `auth-register` |
-| CMS FAQ id | TODO: fill in after creating it in the CMS |
+| slug | `auth-register` |
 | title | О регистрации |
 
 ## Почему я не могу войти сразу после регистрации?

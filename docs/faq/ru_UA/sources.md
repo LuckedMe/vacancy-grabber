@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | page | `sources` |
-| CMS FAQ id | TODO: fill in after creating it in the CMS |
+| slug | `sources` |
 | title | Источники и сбор |
 
 ## Какой URL-адрес вставлять?

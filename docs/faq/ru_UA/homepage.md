@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | page | `homepage` |
-| CMS FAQ id | TODO: fill in after creating it in the CMS |
+| slug | `homepage` |
 | title | Частые вопросы |
 
 ## Это бесплатно?

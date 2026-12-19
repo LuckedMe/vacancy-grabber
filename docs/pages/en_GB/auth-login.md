@@ -66,8 +66,6 @@ The page at `/auth/login` with the login form, the demo account and the way to s
 
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-auth-login"></faq>
 ```
 
 ## Notes for editors
@@ -75,4 +73,4 @@ The page at `/auth/login` with the login form, the demo account and the way to s
 - The CMS slug is `auth-login`, with a hyphen. `/auth/login` is the address of the screen, not a slug.
 - `<auth-login-form></auth-login-form>` is the form. The "Forgot password?" link is part of the content, not of the form: keep it. If the content lacks the tag, or the page does not exist, the application shows the form with its links itself, so nobody is locked out.
 - A visitor who is logged in never sees this page: the application sends them to the homepage.
-- `<faq faq-id="TODO-auth-login"></faq>` shows the FAQ of [docs/faq/en_GB/auth-login.md](../../faq/en_GB/auth-login.md): create it in the CMS and replace `TODO-auth-login` with its id before publishing.
+- The FAQ of this page ([docs/faq/en_GB/auth-login.md](../../faq/en_GB/auth-login.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `auth-login` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `auth-login`.

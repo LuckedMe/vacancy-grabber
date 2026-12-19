@@ -61,8 +61,6 @@
         </v-card>
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-contact-us"></faq>
 ```
 
 ## Notes for editors
@@ -70,4 +68,4 @@
 - `<contact-us-form></contact-us-form>` должен оставаться в контенте: это и есть форма. Она не принимает атрибутов; ключ CAPTCHA и данные пользователя берутся из самой страницы.
 - Форма защищена CAPTCHA Cloudflare Turnstile, а для одного IP-адреса действует лимит: 15 отправленных сообщений и 30 попыток в час (`config/packages/rate_limiter.yaml`, `RATE_LIMIT_CONTACT_US_*`).
 - Ссылка на бота открывает `VacancyGrabberLuckedMeBot` — того же бота, на которого ведёт меню приложения (`HeaderNavigationExtension`). Меняйте обе ссылки вместе.
-- `<faq faq-id="TODO-contact-us"></faq>` показывает FAQ из [docs/faq/ru_UA/contact-us.md](../../faq/ru_UA/contact-us.md): создайте его в CMS и замените `TODO-contact-us` на его id перед публикацией.
+- FAQ этой страницы ([docs/faq/ru_UA/contact-us.md](../../faq/ru_UA/contact-us.md)) не входит в контент: импорт CSV кладёт встроенный FAQ со slug `contact-us` в поле `sub_content`. Вручную добавьте встроенный блок FAQs в редакторе `sub_content` и выберите FAQ `contact-us`.

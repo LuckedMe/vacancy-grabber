@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | page | `auth-forgot-password` |
-| CMS FAQ id | TODO: fill in after creating it in the CMS |
+| slug | `auth-forgot-password` |
 | title | Password reset |
 
 ## Why did no message arrive?

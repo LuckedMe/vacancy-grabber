@@ -52,8 +52,6 @@ The page at `/vacancies`: the help text under the vacancy list. Only logged-in u
         </v-card>
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-vacancies"></faq>
 ```
 
 ## Notes for editors
@@ -61,4 +59,4 @@ The page at `/vacancies`: the help text under the vacancy list. Only logged-in u
 - The CMS slug is `vacancies`. `/vacancies` is the address of the screen, not a slug.
 - The screen itself comes from the application. This page only adds the help text under it, so keep it short.
 - Only logged-in users see this page, so it is not indexed and not in the sitemap.
-- `<faq faq-id="TODO-vacancies"></faq>` shows the FAQ of [docs/faq/en_GB/vacancies.md](../../faq/en_GB/vacancies.md): create it in the CMS and replace `TODO-vacancies` with its id before publishing.
+- The FAQ of this page ([docs/faq/en_GB/vacancies.md](../../faq/en_GB/vacancies.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `vacancies` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `vacancies`.

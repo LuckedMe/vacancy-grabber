@@ -59,3 +59,4 @@ The page at `/grab-logs`: the help text under the log list. Only logged-in users
 - The CMS slug is `grab-logs`. `/grab-logs` is the address of the screen, not a slug.
 - The screen itself comes from the application. This page only adds the help text under it, so keep it short.
 - Only logged-in users see this page, so it is not indexed and not in the sitemap.
+- The FAQ of this page ([docs/faq/en_GB/grab-logs.md](../../faq/en_GB/grab-logs.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `grab-logs` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `grab-logs`.

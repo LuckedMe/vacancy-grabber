@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | page | `dashboard` |
-| CMS FAQ id | TODO: fill in after creating it in the CMS |
+| slug | `dashboard` |
 | title | About the charts |
 
 ## Why is a chart empty?

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | page | `auth-register` |
-| CMS FAQ id | TODO: fill in after creating it in the CMS |
+| slug | `auth-register` |
 | title | About signing up |
 
 ## Why can't I log in right after signing up?

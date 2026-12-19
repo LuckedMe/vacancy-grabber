@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | page | `contact-us` |
-| CMS FAQ id | TODO: fill in after creating it in the CMS |
+| slug | `contact-us` |
 | title | Перш ніж написати |
 
 ## Коли ви відповісте?

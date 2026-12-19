@@ -27,6 +27,23 @@ The drafts live in one folder per language: `en_GB/` is the source text, a trans
 
 This list and the drafts are maintained with the `/fix-cms-pages` skill.
 
+## Importing
+
+The CMS admin imports pages from a CSV file: one file per language, `;` as the delimiter, `"` as the enclosure, UTF-8 with BOM. Build the files from the drafts:
+
+```bash
+python3 .claude/skills/fix-cms-pages/scripts/export_csv.py pages              # all pages
+python3 .claude/skills/fix-cms-pages/scripts/export_csv.py pages /auth/login  # one page
+```
+
+They are written to `_import/import_pages_<locale>.csv` (one file per language: the CMS imports one language at a time) and checked first (lengths of the meta fields, no `{{`, sitemap values); one error and nothing is written.
+
+1. In the CMS page list pick the language (`?tl=`) and use **Import**. Import `en_GB` first: only that file creates new slugs, in `uk_UA` and `ru_UA` an unknown slug is an error.
+2. Every row is written with `active` = `1`, so imported pages are active at once; deactivate one in the list if it is not ready.
+3. The CSV has no homepage and no `og_image`: mark `homepage` as the homepage and add images by hand.
+4. Import the FAQs first ([docs/faq](../faq/README.md)). A page with a FAQ draft gets the FAQ embed of the CMS (`data-faq-slug` = the slug of the page) in its `sub_content` column; the `content` never holds it.
+5. Clear the CMS cache (README, "CMS content cache").
+
 ## Authoring rules
 
 - **Content is a Vue template.** `page.content` is printed with `|raw` inside the Vue app (`#app`) and compiled in the browser. Vuetify tags (`v-row`, `v-col`, `v-card`, `v-btn`, `v-alert`, ...) work, and plain HTML works too.
@@ -35,7 +52,7 @@ This list and the drafts are maintained with the `/fix-cms-pages` skill.
 
   | Tag | What it does |
   |---|---|
-  | `<faq faq-id="…"></faq>` | A FAQ of the CMS as an accordion, on any page. Drafts: [docs/faq](../faq/README.md). |
+  | `<faq faq-slug="…"></faq>` | A FAQ of the CMS as an accordion. The CMS writes it from the FAQ embed of `sub_content`: never type it into the content. Drafts: [docs/faq](../faq/README.md). |
   | `<sitemap></sitemap>` | The pages of the CMS sitemap as a tree of links, on the page `sitemap`. |
   | `<contact-us-form></contact-us-form>` | The contact form (Turnstile CAPTCHA, prefilled for logged-in users). Settings come from the page's `data-*` attributes, not from tag attributes. |
   | `<auth-login-form></auth-login-form>` | The login form, only on `auth-login`. |

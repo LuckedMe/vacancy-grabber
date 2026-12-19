@@ -1,0 +1,690 @@
+﻿slug;active;title;sub_title;description;content;sub_content;meta_title;meta_keywords;meta_description;og_title;og_description;redirect;code_block;indexed;sitemap_change_frequency;sitemap_priority;related_articles_title
+homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=""lg"" color=""info"" variant=""flat"">
+    <h1 class=""text-h3 font-weight-bold mb-4"">Хватит обновлять сайты с вакансиями</h1>
+    <p class=""text-h6 mb-6 mx-auto"" style=""max-width: 720px;"">
+        Vacancy Grabber собирает новые вакансии с Djinni и DOU за вас,
+        ведёт учёт того, куда вы отправили резюме, и сообщает в Telegram, когда появляется что-то новое.
+    </p>
+    <v-btn color=""primary"" size=""large"" class=""ma-2"" style=""border: 1px solid white;"" href=""/ru-ua/auth/register"">Зарегистрироваться</v-btn>
+    <v-btn color=""white"" size=""large"" class=""ma-2"" variant=""outlined"" href=""/ru-ua/auth/login"">Попробовать демо</v-btn>
+    <p class=""text-body-2 mt-4"">
+        Демо-аккаунт: <strong>demo@example.com</strong> / <strong>demo</strong>.
+        Он сбрасывается каждый день, так что смело нажимайте на всё.
+    </p>
+</v-sheet>
+
+<h2 class=""text-h4 text-center mt-12 mb-6"">Как это работает</h2>
+<v-row>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""outlined"">
+            <v-card-title>1. Добавьте источник</v-card-title>
+            <v-card-text>
+                Запустите поиск на Djinni или DOU со своими фильтрами (технология, уровень, удалённая работа)
+                и вставьте его URL в Vacancy Grabber. В одном аккаунте может быть сколько угодно источников.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""outlined"">
+            <v-card-title>2. Вакансии приходят к вам</v-card-title>
+            <v-card-text>
+                Источники собираются по расписанию или сразу одним кликом либо командой <code>/grab</code>
+                Telegram-бота. Новые вакансии добавляются, а изменённые обновляются.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""outlined"">
+            <v-card-title>3. Отслеживайте отклики</v-card-title>
+            <v-card-text>
+                Отмечайте вакансии просмотренными, ставьте статус, фиксируйте, когда отправили резюме и какой дедлайн,
+                и получайте отчёт в Telegram после каждого сбора.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>
+
+<h2 class=""text-h4 text-center mt-12 mb-6"">Всё для вашего поиска работы</h2>
+<v-row>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Источники и сбор</v-card-title>
+            <v-card-text>Поиски Djinni и DOU импортируются автоматически, а каждый запуск попадает в журнал сбора.</v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Учёт вакансий</v-card-title>
+            <v-card-text>Статусы, отметка «просмотрено», дата отправки резюме и дедлайн для каждой вакансии, с фильтрами и сортировкой.</v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title class=""text-wrap"">Заметки о вакансиях и компаниях</v-card-title>
+            <v-card-text>Храните заметки к собеседованиям в вакансии и заметки о компании, которые видны во всех её вакансиях.</v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Панель</v-card-title>
+            <v-card-text>Смотрите, сколько вакансий ожидает, в процессе и выполнено, и сколько резюме вы отправляли за день и за месяц.</v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Telegram-бот</v-card-title>
+            <v-card-text>Отчёты после каждого сбора, команда <code>/grab</code>, чтобы сразу получить обновления, и сброс пароля через Telegram.</v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" sm=""6"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Компании</v-card-title>
+            <v-card-text>Каждая вакансия связана со своей компанией, поэтому все её открытые позиции видны в одном списке.</v-card-text>
+        </v-card>
+    </v-col>
+</v-row>
+
+<v-alert class=""mt-12"" type=""info"" variant=""tonal"" title=""Поддерживаемые сайты с вакансиями"">
+    Djinni и DOU. Нужен ещё какой-то? <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+</v-alert>
+
+<v-sheet class=""text-center py-10 mt-12"" rounded=""lg"" variant=""outlined"">
+    <h2 class=""text-h4 mb-4"">Готовы начать?</h2>
+    <p class=""mb-6"">
+        Зарегистрируйтесь бесплатно. Новые аккаунты одобряет администратор:
+        как только ваш станет активным, вы сможете войти.
+    </p>
+    <v-btn color=""primary"" size=""large"" class=""ma-2"" href=""/ru-ua/auth/register"">Создать аккаунт</v-btn>
+    <v-btn size=""large"" class=""ma-2"" variant=""outlined"" href=""/ru-ua/contact-us"">Есть вопросы? Напишите нам</v-btn>
+</v-sheet>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""homepage"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Частые вопросы</div>
+    </div>
+</div>";Vacancy Grabber: вакансии Djinni и DOU в одном месте;трекер вакансий, поиск работы, Djinni, DOU, IT-вакансии, учёт резюме, уведомления о вакансиях в Telegram;Собирайте вакансии с Djinni и DOU, отслеживайте статусы, резюме и дедлайны и получайте отчёты в Telegram о новых вакансиях.;Vacancy Grabber: ваш поиск работы в одном месте;Добавьте поиск Djinni или DOU один раз. Новые вакансии приходят к вам со статусами, заметками и отчётами в Telegram.;;;1;monthly;1.0;
+about-us;1;О Vacancy Grabber;;;"<h2 class=""text-h4 mb-4"">Зачем мы это создали</h2>
+<p class=""text-body-1 mb-4"">
+    Поиск работы означает каждый день проверять несколько сайтов с вакансиями, снова открывать те же объявления
+    и вести таблицу, куда вы отправили резюме. Рано или поздно что-то теряется:
+    понравившаяся вакансия исчезает, дедлайн проходит, или вы откликаетесь на одну и ту же компанию дважды.
+</p>
+<p class=""text-body-1 mb-8"">
+    Vacancy Grabber берёт рутину на себя. Вы один раз описываете, что ищете,
+    и он приносит вакансии и помнит, что вы сделали с каждой из них.
+</p>
+<!-- TODO: add a sentence about the author or the team, if you want to -->
+
+<h2 class=""text-h4 mb-4"">Что он делает</h2>
+<v-list class=""mb-8"" lines=""two"">
+    <v-list-item title=""Собирает вакансии"" subtitle=""Из ваших поисков Djinni и DOU, по расписанию или по требованию.""></v-list-item>
+    <v-list-item title=""Ведёт учёт откликов"" subtitle=""Статус, отметка «просмотрено», дата отправки резюме, дедлайн и заметки для каждой вакансии.""></v-list-item>
+    <v-list-item title=""Помнит компании"" subtitle=""Заметки о компании показываются во всех её вакансиях.""></v-list-item>
+    <v-list-item title=""Показывает ваш прогресс"" subtitle=""Панель со статусами вакансий и количеством резюме за день и за месяц.""></v-list-item>
+    <v-list-item title=""Держит в курсе"" subtitle=""Отчёты в Telegram после каждого сбора и бот для мгновенных обновлений.""></v-list-item>
+</v-list>
+
+<h2 class=""text-h4 mb-4"">Как мы работаем</h2>
+<v-row class=""mb-8"">
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Вежливы к сайтам с вакансиями</v-card-title>
+            <v-card-text>
+                Мы читаем только открытые страницы поиска, которые вы добавляете, а сбор ограничен по частоте,
+                поэтому сайты с вакансиями не заваливаются запросами.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Ваши данные — ваши</v-card-title>
+            <v-card-text>
+                Другие пользователи не видят ваших источников, статусов и заметок.
+                Администраторы сервиса видят — чтобы поддерживать и обслуживать его.
+                <!-- TODO: add here what you promise about the data (publishing, sharing, deletion), as in your privacy policy -->
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>Одобренные аккаунты</v-card-title>
+            <v-card-text>
+                Каждый новый аккаунт одобряет администратор.
+                Так сервис остаётся небольшим, быстрым и без спама.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>
+
+<v-sheet class=""text-center py-8"" rounded=""lg"" variant=""outlined"">
+    <h2 class=""text-h5 mb-4"">Убедитесь сами</h2>
+    <v-btn color=""primary"" class=""ma-2"" href=""/ru-ua/auth/register"">Зарегистрироваться</v-btn>
+    <v-btn color=""primary"" class=""ma-2"" variant=""outlined"" href=""/ru-ua/auth/login"">Попробовать демо</v-btn>
+    <v-btn class=""ma-2"" variant=""outlined"" href=""/ru-ua/contact-us"">Напишите нам</v-btn>
+    <p class=""text-body-2 mt-4"">Демо-аккаунт: <strong>demo@example.com</strong> / <strong>demo</strong>.</p>
+</v-sheet>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""about-us"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: О Vacancy Grabber</div>
+    </div>
+</div>";О Vacancy Grabber;о нас, Vacancy Grabber, инструмент поиска работы, трекер вакансий;Зачем существует Vacancy Grabber: одно место, чтобы собирать вакансии Djinni и DOU и вести учёт каждого отклика.;О Vacancy Grabber;Одно место, чтобы собирать вакансии и вести учёт каждого отклика.;;;1;yearly;0.5;
+contact-us;1;Связаться с нами;;;"<p class=""text-body-1 mb-4"">
+    Есть вопрос, ждёте одобрения аккаунта, нашли ошибку
+    или хотите, чтобы Vacancy Grabber поддерживал ещё один сайт с вакансиями? Напишите нам.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+
+        <div class=""cms-embed contact-us-form"" contenteditable=""false"" data-cms-embed-id=""contact-us-form"">
+            <div class=""cms-embed-label"">Contact Us Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Contact Us Form Embed Content</div>
+        </div>
+        
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""tonal"">
+            <v-card-title>Что будет дальше</v-card-title>
+            <v-card-text>
+                <p class=""mb-2"">Ваше сообщение сразу попадает команде в Telegram, поэтому мы обычно видим его быстро.</p>
+                <p class=""mb-2"">Если вы вошли в аккаунт, имя, электронная почта и имя пользователя Telegram подставляются автоматически.</p>
+                <p>Мы отвечаем по электронной почте или в Telegram — в зависимости от того, что вы оставите.</p>
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Уже пользуетесь?</v-card-title>
+            <v-card-text>
+                Нажмите <strong>Подключить Telegram</strong> на <a href=""/ru-ua/auth/profile"">странице профиля</a> и включите
+                уведомления, чтобы получать отчёты о сборе от
+                <a href=""https://telegram.me/VacancyGrabberLuckedMeBot"" target=""_blank"" rel=""noopener"">бота Vacancy Grabber</a>.
+                Отправьте ему <code>/grab</code>, чтобы сразу получить обновления.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""contact-us"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Прежде чем написать</div>
+    </div>
+</div>";Связаться с нами · Vacancy Grabber;контакты, поддержка, Vacancy Grabber, обратная связь;Вопросы, запросы на доступ, сообщения об ошибках или сайт с вакансиями, который стоит поддержать: напишите команде Vacancy Grabber.;Напишите команде Vacancy Grabber;Вопросы, запросы на доступ, сообщения об ошибках или идеи: отправьте нам сообщение.;;;1;yearly;0.5;
+sitemap;1;Карта сайта;;;"<p class=""text-body-1 mb-4"">Все страницы сайта в одном месте.</p>
+<div class=""cms-embed sitemap"" contenteditable=""false"" data-cms-embed-id=""sitemap"">
+    <div class=""cms-embed-label"">Sitemap</div>
+    <div class=""cms-embed-help"">Sitemap Embed Content</div>
+</div>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""sitemap"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Карта сайта</div>
+    </div>
+</div>";Карта сайта;карта сайта, страницы, Vacancy Grabber;Все страницы Vacancy Grabber в одном списке.;Карта сайта;Все страницы Vacancy Grabber в одном списке.;;;1;monthly;0.3;
+auth-login;1;Вход;;;"<p class=""text-body-1 mb-4"">
+    Войдите, чтобы видеть новые вакансии и вести учёт своих откликов.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+
+        <div class=""cms-embed auth-login-form"" contenteditable=""false"" data-cms-embed-id=""auth-login-form"">
+            <div class=""cms-embed-label"">Auth Login Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Auth Login Form Embed Content</div>
+        </div>
+
+        <p class=""text-body-1 mb-4"">
+            <a href=""/ru-ua/auth/forgot-password"">Забыли пароль?</a>
+        </p>
+        
+        <p class=""text-body-1 mb-4"">
+            Ещё нет аккаунта?
+            <a href=""/ru-ua/auth/register"">Зарегистрируйтесь</a>. Каждый новый аккаунт одобряет администратор.
+        </p>
+        
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+
+        <v-card variant=""outlined"">
+            <v-alert title=""Только смотрите?"" type=""info"" variant=""tonal""><a href=""/ru-ua/auth/login"">Войдите</a> с демо-аккаунтом
+                <strong>demo@example.com</strong> / <strong>demo</strong>. Он сбрасывается каждый день.
+            </v-alert>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Есть вопросы?</v-card-title>
+            <v-card-text>
+                Слишком долго ждёте одобрения или что-то не работает?
+                <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+            </v-card-text>
+        </v-card>
+
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""auth-login"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Не получается войти</div>
+    </div>
+</div>";Вход · Vacancy Grabber;вход, войти, Vacancy Grabber, аккаунт;Войдите в Vacancy Grabber, чтобы видеть новые вакансии Djinni и DOU и отслеживать свои отклики.;Вход в Vacancy Grabber;Ваши вакансии Djinni и DOU и каждый отклик в одном месте.;;;1;yearly;0.5;
+auth-register;1;Регистрация;;;"<v-row class=""mt-2"">
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>1. Заполните форму</v-card-title>
+            <v-card-text> Ваша электронная почта и пароль не короче 8 символов, введённый дважды. Имя и фамилия
+                необязательны. Затем пройдите проверку, что вы человек.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>2. Дождитесь одобрения</v-card-title>
+            <v-card-text> Каждый новый аккаунт одобряет администратор. Сообщение об этом не отправляется, поэтому попробуйте
+                <a href=""/ru-ua/auth/login"">войти</a> немного позже.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card class=""h-100"" variant=""tonal"">
+            <v-card-title>3. Подключите Telegram</v-card-title>
+            <v-card-text> После первого входа откройте свой <a href=""/ru-ua/auth/profile"">профиль</a> и нажмите <strong>Подключить
+                Telegram</strong>. Так вы сможете получать отчёты о сборе и сбросить забытый пароль.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        
+        <div class=""cms-embed auth-register-form"" contenteditable=""false"" data-cms-embed-id=""auth-register-form"">
+            <div class=""cms-embed-label"">Auth Register Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Auth Register Form Embed Content</div>
+        </div>
+
+    </v-col>
+    
+    <v-col cols=""12"" md=""4"">
+
+        <v-card variant=""outlined"">
+            <v-alert title=""Только смотрите?"" type=""info"" variant=""tonal""><a href=""/ru-ua/auth/login"">Войдите</a> с демо-аккаунтом
+                <strong>demo@example.com</strong> / <strong>demo</strong>. Он сбрасывается каждый день.
+            </v-alert>
+        </v-card>
+        
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Есть вопросы?</v-card-title>
+            <v-card-text>
+                Слишком долго ждёте одобрения или что-то не работает?
+                <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Уже есть аккаунт?</v-card-title>
+            <v-card-text>
+                <a href=""/ru-ua/auth/login"">Войти</a>.
+            </v-card-text>
+        </v-card>
+
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""auth-register"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: О регистрации</div>
+    </div>
+</div>";Регистрация · Vacancy Grabber;регистрация, зарегистрироваться, Vacancy Grabber, аккаунт;Создайте аккаунт Vacancy Grabber, чтобы собирать вакансии Djinni и DOU и отслеживать свои отклики.;Создайте свой аккаунт Vacancy Grabber;Собирайте вакансии Djinni и DOU и ведите учёт каждого отклика.;;;1;yearly;0.5;
+auth-forgot-password;1;Забыли пароль;;;"<p class=""text-body-1 mb-4"">
+    Мы отправим в ваш Telegram ссылку, чтобы установить новый пароль.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+
+        <div class=""cms-embed auth-forgot-password-form"" contenteditable=""false"" data-cms-embed-id=""auth-forgot-password-form"">
+            <div class=""cms-embed-label"">Auth Forgot Password Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Auth Forgot Password Form Embed Content</div>
+        </div>
+
+        <p class=""text-body-1 mb-4"">
+            Вспомнили? <a href=""/ru-ua/auth/login"">Войти</a>.
+        </p>
+
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+
+        <v-card variant=""tonal"">
+            <v-card-title>Как это работает</v-card-title>
+            <v-card-text>
+                Ссылка действует один раз, 30 минут. Её отправляют, только если вы раньше нажали
+                <strong>Подключить Telegram</strong> в своём профиле.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Нет сообщения?</v-card-title>
+            <v-card-text>
+                Ваш аккаунт ещё не активен или к нему не подключён Telegram, либо вы запрашивали слишком часто.
+                <a href=""/ru-ua/contact-us"">Напишите нам</a>, и администратор установит новый пароль.
+            </v-card-text>
+        </v-card>
+
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""auth-forgot-password"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Сброс пароля</div>
+    </div>
+</div>";Забыли пароль · Vacancy Grabber;забыли пароль, сбросить пароль, Vacancy Grabber, аккаунт;Получите в Telegram ссылку, чтобы установить новый пароль для аккаунта Vacancy Grabber.;Сбросьте пароль Vacancy Grabber;Мы отправляем в Telegram ссылку, чтобы установить новый пароль.;;;1;yearly;0.3;
+auth-reset-password;1;Новый пароль;;;"<p class=""text-body-1 mb-4"">
+    Придумайте новый пароль не короче 8 символов и введите его дважды.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+
+        <div class=""cms-embed auth-reset-password-form"" contenteditable=""false"" data-cms-embed-id=""auth-reset-password-form"">
+            <div class=""cms-embed-label"">Auth Reset Password Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Auth Reset Password Form Embed Content</div>
+        </div>
+
+        <p class=""text-body-1 mb-4"">
+            <a href=""/ru-ua/auth/login"">Войти</a> · <a href=""/ru-ua/auth/forgot-password"">Запросить новую ссылку</a>
+        </p>
+
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+
+        <v-card variant=""tonal"">
+            <v-card-title>О ссылке</v-card-title>
+            <v-card-text>
+                Она действует один раз, 30 минут. Если срок истёк, запросите новую.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Есть вопросы?</v-card-title>
+            <v-card-text>
+                Что-то не работает? <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+            </v-card-text>
+        </v-card>
+
+    </v-col>
+</v-row>";;Новый пароль · Vacancy Grabber;новый пароль, сбросить пароль, Vacancy Grabber, аккаунт;Установите новый пароль для аккаунта Vacancy Grabber.;Установите новый пароль Vacancy Grabber;Установите новый пароль по ссылке, которую вы получили в Telegram.;;;0;;;
+auth-profile;1;Профиль;;;"<p class=""text-body-1 mb-4"">
+    Поддерживайте свои данные в актуальном состоянии, выберите язык сайта и своих сообщений в Telegram и подключите Telegram, чтобы узнавать о новых вакансиях.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+
+        <div class=""cms-embed auth-profile-form"" contenteditable=""false"" data-cms-embed-id=""auth-profile-form"">
+            <div class=""cms-embed-label"">Auth Profile Form</div>
+            <div class=""cms-embed-visibility"">
+                <div class=""cms-embed-visibility-user"">&nbsp;</div>
+            </div>
+            <div class=""cms-embed-help"">Auth Profile Form Embed Content</div>
+        </div>
+
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+
+        <v-card variant=""tonal"">
+            <v-card-title>Отчёты в Telegram</v-card-title>
+            <v-card-text>
+                Нажмите <strong>Подключить Telegram</strong>, затем «Старт» в боте и включите
+                <strong>Уведомления</strong>. Вы будете получать отчёт после каждого сбора и сможете сбросить забытый
+                пароль.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Смена электронной почты</v-card-title>
+            <v-card-text>
+                Электронная почта — это ваш логин. Чтобы изменить её, введите текущий пароль; после этого вы будете
+                выведены из системы и войдёте с новой почтой.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Есть вопросы?</v-card-title>
+            <v-card-text>
+                Что-то не работает? <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+            </v-card-text>
+        </v-card>
+
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""auth-profile"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Профиль и Telegram</div>
+    </div>
+</div>";Профиль · Vacancy Grabber;профиль, аккаунт, Telegram, Vacancy Grabber;Ваше имя, электронная почта, язык и настройки Telegram.;Ваш профиль Vacancy Grabber;Ваше имя, электронная почта, язык и настройки Telegram.;;;0;;;
+dashboard;1;Панель;;;"<p class=""text-body-1 mb-4"">
+    Ваш поиск работы в цифрах: вакансии по статусам и резюме, которые вы отправили.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>Что показывают графики</v-card-title>
+            <v-card-text>
+                <strong>Статус вакансий</strong> считает ваши вакансии по статусам: «Ожидает», «В процессе» и «Выполнено». <strong>Отправленные резюме за последние 30 дней</strong>, <strong>Отправленные резюме по месяцам</strong> и <strong>Отправленные резюме за всё время, по дням</strong> показывают, сколько резюме вы отправили. Если резюме не отправляли, вместо графика появляется короткая заметка.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Откуда берутся цифры</v-card-title>
+            <v-card-text>
+                Измените статус вакансии или отметьте её резюме как отправленное на странице <a href=""/ru-ua/vacancies"">«Вакансии»</a> — и графики обновятся. Новые вакансии приходят из ваших <a href=""/ru-ua/sources"">источников</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Есть вопросы?</v-card-title>
+            <v-card-text>
+                Что-то не работает? <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""dashboard"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: О графиках</div>
+    </div>
+</div>";Панель · Vacancy Grabber;панель, статистика, отправленные резюме, Vacancy Grabber;Ваши вакансии по статусам и отправленные резюме: за последние 30 дней, по месяцам и за всё время.;Ваш поиск работы в цифрах;Вакансии по статусам и отправленные резюме во времени.;;;0;;;
+vacancies;1;Вакансии;;;"<p class=""text-body-1 mb-4"">
+    Каждая вакансия, которую нашёл граббер, с вашим статусом, заметками и учётом резюме.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>Как найти вакансию</v-card-title>
+            <v-card-text>
+                Откройте фильтры, чтобы сузить список по группам <strong>Вакансия</strong> (статус, источник, компания, просмотрено), <strong>Создано</strong> (даты), <strong>Резюме</strong> (отправлено или нет, и когда) и <strong>Дедлайн</strong>. Клик по названию компании показывает только её вакансии. Новые вакансии приходят из ваших <a href=""/ru-ua/sources"">источников</a>.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Работа с вакансией</v-card-title>
+            <v-card-text>
+                Переключатель отмечает вакансию как просмотренную. Кнопки под ней добавляют детали, заметки о вакансии и о компании, показывают заметки, меняют <strong>Статус</strong> и позволяют редактировать или удалить вакансию. Вакансию можно и создать самому кнопкой <strong>Создать</strong>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Есть вопросы?</v-card-title>
+            <v-card-text>
+                Что-то не работает? <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""vacancies"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Работа с вакансиями</div>
+    </div>
+</div>";Вакансии · Vacancy Grabber;вакансии, Djinni, DOU, отклики, Vacancy Grabber;Находите, фильтруйте и отслеживайте вакансии, собранные граббером: статус, заметки, резюме и дедлайн.;Ваши вакансии в одном месте;Фильтруйте вакансии, добавляйте заметки и отслеживайте каждый отклик.;;;0;;;
+sources;1;Источники;;;"<p class=""text-body-1 mb-4"">
+    Источник — это один поиск на поддерживаемом сайте с вакансиями. Граббер читает его и сохраняет найденные вакансии.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>Добавьте источник</v-card-title>
+            <v-card-text>
+                Нажмите <strong>Создать</strong>, введите <strong>Название источника</strong>, выберите <strong>Обработчик</strong> для сайта с вакансиями (Djinni или DOU) и введите <strong>URL</strong> результатов вашего поиска.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Соберите вакансии</v-card-title>
+            <v-card-text>
+                <strong>Собрать</strong> сразу читает источник после вашего подтверждения и сообщает, сколько вакансий создано и обновлено. Активные источники также собираются по расписанию; <strong>Деактивировать</strong> исключает источник из него. В списке видно, когда источник собирали в последний раз. Каждый запуск попадает в <a href=""/ru-ua/grab-logs"">журналы сбора</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Есть вопросы?</v-card-title>
+            <v-card-text>
+                Что-то не работает? <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""sources"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Источники и сбор</div>
+    </div>
+</div>";Источники · Vacancy Grabber;источники, Djinni, DOU, сбор, Vacancy Grabber;Добавляйте поиски Djinni и DOU, собирайте их сразу и включайте или выключайте.;Ваши поиски Djinni и DOU;Добавьте поиск, соберите его сейчас или оставьте на расписание.;;;0;;;
+notes;1;Заметки;;;"<p class=""text-body-1 mb-4"">
+    Ваши заметки в одном списке, каждая с компанией, к которой она относится.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>Как найти заметку</v-card-title>
+            <v-card-text>
+                Отфильтруйте список по компании. Заметка показывает свою компанию; <strong>Вакансии</strong> открывает вакансии этой компании, а <strong>Заметки о компании</strong> — её заметки.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Как написать заметку</v-card-title>
+            <v-card-text>
+                Заметки добавляют на странице <a href=""/ru-ua/vacancies"">«Вакансии»</a> — о вакансии или её компании, и на странице <a href=""/ru-ua/companies"">«Компании»</a> — о компании.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Есть вопросы?</v-card-title>
+            <v-card-text>
+                Что-то не работает? <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""notes"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Заметки</div>
+    </div>
+</div>";Заметки · Vacancy Grabber;заметки, компании, вакансии, Vacancy Grabber;Ваши заметки о вакансиях и компаниях в одном списке, каждая с компанией.;Ваши заметки в одном списке;Каждая заметка вместе с компанией, к которой она относится.;;;0;;;
+companies;1;Компании;;;"<p class=""text-body-1 mb-4"">
+    Каждая компания, которую нашёл граббер, с вашими заметками о ней.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>Что можно сделать</v-card-title>
+            <v-card-text>
+                Название компании открывает её страницу на сайте с вакансиями. <strong>Вакансии</strong> показывает только её вакансии, а <strong>Все заметки</strong> — список её заметок на странице заметок. <strong>Добавить заметку о компании</strong> добавляет заметку, а <strong>Заметки</strong> открывает заметки компании прямо из списка, чтобы прочитать, изменить или удалить их.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Откуда берутся компании</v-card-title>
+            <v-card-text>
+                Граббер создаёт компании вместе с их вакансиями. <a href=""/ru-ua/grab-logs"">Журналы сбора</a> считают, сколько создал каждый запуск.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Есть вопросы?</v-card-title>
+            <v-card-text>
+                Что-то не работает? <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""companies"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Компании</div>
+    </div>
+</div>";Компании · Vacancy Grabber;компании, работодатели, заметки, Vacancy Grabber;Компании, стоящие за вашими вакансиями, и ваши заметки о них.;Компании за вашими вакансиями;Каждая компания, которую нашёл граббер, с вашими заметками.;;;0;;;
+grab-logs;1;Журналы сбора;;;"<p class=""text-body-1 mb-4"">
+    Одна запись на каждый сбор: когда он выполнялся и что изменил.
+</p>
+
+<v-row>
+    <v-col cols=""12"" md=""8"">
+        <v-card variant=""tonal"">
+            <v-card-title>Как читать журнал</v-card-title>
+            <v-card-text>
+                Каждая запись показывает, когда выполнялся сбор, и три счётчика: <strong>Создано компаний</strong>, <strong>Создано вакансий</strong> и <strong>Обновлено вакансий</strong>. Список можно фильтровать по источнику и дате.
+            </v-card-text>
+        </v-card>
+
+        <v-card class=""mt-4"" variant=""outlined"">
+            <v-card-title>Просмотр результата</v-card-title>
+            <v-card-text>
+                <strong>Все непросмотренные вакансии</strong> открывает <a href=""/ru-ua/vacancies"">вакансии</a>, которые вы ещё не просматривали. <strong>Посмотреть собранные вакансии</strong> открывает непросмотренные вакансии, созданные в день этого журнала.
+            </v-card-text>
+        </v-card>
+    </v-col>
+    <v-col cols=""12"" md=""4"">
+        <v-card variant=""outlined"">
+            <v-card-title>Есть вопросы?</v-card-title>
+            <v-card-text>
+                Что-то не работает? <a href=""/ru-ua/contact-us"">Напишите нам</a>.
+            </v-card-text>
+        </v-card>
+    </v-col>
+</v-row>";"<div class=""cms-embed faq"" contenteditable=""false"" data-cms-embed-id=""faq"" data-faq-slug=""grab-logs"" data-site-label=""Vacancy Grabber"">
+    <div class=""cms-embed-label"">FAQs</div>
+    <div class=""cms-embed-help"">FAQ Embed Content
+        <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
+        <div data-help-param-id=""faq-slug"">FAQs: Журналы сбора</div>
+    </div>
+</div>";Журналы сбора · Vacancy Grabber;журналы сбора, история сбора, Vacancy Grabber;Что сделал каждый сбор: созданные компании и вакансии, обновлённые вакансии.;Что сделал каждый сбор;Компании и вакансии, созданные или обновлённые каждым сбором.;;;0;;;

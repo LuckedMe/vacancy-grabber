@@ -1,6 +1,6 @@
 ---
 name: fix-cms-pages
-description: Use when the pages of the external CMS have to be listed, drafted, checked, updated or translated - "which pages does the CMS need", "fix the pages", "add a page", "update the page /auth/login", "translate the pages", after a feature, route, limit, account flow or text changed. One page or all pages.
+description: Use when the pages or FAQs of the external CMS have to be listed, drafted, checked, updated, translated or prepared for the CSV import - "which pages does the CMS need", "fix the pages", "add a page", "update the page /auth/login", "fix the FAQs", "translate the pages", "prepare the CMS import file", after a feature, route, limit, account flow or text changed. One page or all pages.
 ---
 
 # fix-cms-pages
@@ -12,6 +12,10 @@ Keep the CMS pages in step with what the application does, in every language of 
 | The list of pages (index) | `docs/pages/README.md` |
 | The source draft of a page, `DEFAULT_LOCALE` (`en_GB`) | `docs/pages/en_GB/<slug>.md` (the homepage is `homepage.md`) |
 | A translation | `docs/pages/<locale>/<slug>.md`, same file name |
+| The list of FAQs (index) | `docs/faq/README.md` (one row per page; the FAQ slug is the slug of its page) |
+| A FAQ draft | `docs/faq/<locale>/<slug>.md`, `en_GB` is the source, same rules as for pages |
+| Import files | `docs/pages/_import/import_pages_<locale>.csv`, `docs/faq/_import/import_faq_<locale>.csv` (generated, never edited by hand) |
+| The CMS importer (read only) | `/home/vitaly/workspace/www/nastiksot-vps/cms-admin.local`: `src/Service/Page/PageCsv.php`, `src/Service/Faq/FaqItemCsv.php`, `src/MessageHandler/Command/Site/ImportSiteFaqItemsHandler.php`; `/add-dir` it only if the importer itself has to change |
 
 ## 1. Pick the scope and the action
 
@@ -20,6 +24,7 @@ Run the status first; it reads the index, `LOCALES` and git, and changes nothing
 ```bash
 python3 .claude/skills/fix-cms-pages/scripts/pages.py                  # all pages, per language: ok / missing / stale
 python3 .claude/skills/fix-cms-pages/scripts/pages.py <slug or /uri>   # one page, e.g. auth-login or /auth/login
+python3 .claude/skills/fix-cms-pages/scripts/pages.py --faq [slug or /uri]   # the same for the FAQ drafts
 ```
 
 | Request | Scope | Action |
@@ -27,8 +32,10 @@ python3 .claude/skills/fix-cms-pages/scripts/pages.py <slug or /uri>   # one pag
 | fix, update, check, list the pages; no page named | all pages | **action-1** |
 | create or update **one** page | a single page | **action-2** (new) or **action-3** (existing) |
 | translate the pages | all pages or one | **action-4** |
+| list, check, create, update or translate the FAQs | all FAQs, or one page's | **action-5** |
+| prepare the CMS import file | all pages / FAQs, or one | **action-6** |
 
-**A single page needs a slug or a URI.** If the request names none, ask for it and wait; do not pick one. Accept either form: the script resolves `/auth/login` to `auth-login` and `/` to `homepage`. The script exit code 1 means the page is not in the index: it is a new page (action-2) or a typo, say which. When only one page is asked for, touch only that page's files in every language and only its row of the index.
+**A single page (or FAQ) needs a slug or a URI.** If the request names none, ask for it and wait; do not pick one. Accept either form: the script resolves `/auth/login` to `auth-login` and `/` to `homepage`. The script exit code 1 means the page is not in the index: it is a new page (action-2) or a typo, say which. When only one page is asked for, touch only that page's files in every language and only its row of the index.
 
 ## 2. Collect the facts (every action)
 
@@ -72,6 +79,27 @@ Every claim in a draft ("you get a message", "once an hour", a button's target) 
 
 Languages are `LOCALES` of `.env` without `DEFAULT_LOCALE`. A page needs translating when the script shows `missing` or `stale` for a language, or when you just changed its `en_GB` draft. Translate with the rules of step 3 of the `fix-translations` skill (what stays, what is translated, glossary, meta limits, and the language prefix of the links: `/uk-ua/auth/login` in a `uk_UA` draft); do not repeat them here. Words the application shows on screen (button and menu names) are copied from `translations/web.<locale>.yaml`, so the page and the screen agree. `en_GB` is the source: never change it to suit a translation.
 
+## action-5: FAQs
+
+A FAQ belongs to a page of the index and its **slug is the slug of the page**. The page shows it through the FAQ embed (the template is `FAQ_EMBED` in `export_csv.py`) in its `sub_content` field, never in `content`. The draft format is [docs/faq/en_GB/vacancies.md](../../../docs/faq/en_GB/vacancies.md): `# FAQ: <title>`, a field table (`page`, `slug`, `title`), then one `## <question>` with an `html` block (`p`, `ul`, `a`, `strong`; no Vuetify tags) per question.
+
+1. Run `pages.py --faq` (all) or `pages.py --faq <slug or /uri>` (one; ask for the slug or URI if none was named).
+2. Missing `en_GB` draft: write 3 to 5 questions that users really ask on that screen. Every answer needs code or a draft behind it (see the facts table of `docs/faq/README.md`); a claim you cannot confirm is left out or marked `<!-- TODO -->` and reported. The page draft holds no FAQ tag; add the row to `docs/faq/README.md`.
+3. Existing draft: check each answer against the facts, keep what is still true.
+4. Translate what changed as in action-4 (names of buttons and screens from `translations/web.<locale>.yaml`).
+5. A page that only a link opens (`auth-reset-password`) and the `article-*` pages get no FAQ.
+
+## action-6: CSV import files
+
+The CMS imports one language per file; the format and the rules are in the "Importing" sections of `docs/pages/README.md` and `docs/faq/README.md`.
+
+1. Make sure the drafts are final (actions 1 to 5) and `pages.py` shows nothing `stale` or `missing`.
+2. Pages: `python3 .claude/skills/fix-cms-pages/scripts/export_csv.py pages [slug or /uri]` writes `docs/pages/_import/import_pages_<locale>.csv`. A page with a FAQ draft in that language gets the FAQ embed in `sub_content`. Read the warnings (sitemap values) and report them.
+3. FAQs: `python3 .claude/skills/fix-cms-pages/scripts/export_csv.py faq [slug or /uri]` writes `docs/faq/_import/import_faq_<locale>.csv`: columns `slug, faq_title, position, active, question, answer` (no `id`): `slug` = page slug, one row per question, `position` from 1. The importer finds the FAQ by `slug` and the question by `position`, and creates what is missing only from the `en_GB` file.
+4. A validation error stops the script and writes nothing: fix the draft, never the CSV.
+5. Tell the user the import order: the FAQs first (`en_GB`, then `uk_UA`, `ru_UA`), then the pages in the same order; the homepage flag and `og_image` stay manual.
+6. If the importer of the CMS has to change, ask for `/add-dir /home/vitaly/workspace/www/nastiksot-vps/cms-admin.local`, and do not commit there.
+
 ## Index format
 
 | Page | Slug | URL | Access | Purpose | Draft | Translations |
@@ -94,6 +122,8 @@ Use `superpowers:verification-before-completion`:
 ```bash
 python3 .claude/skills/fix-cms-pages/scripts/pages.py     # nothing stale or missing for the pages you worked on
 python3 .claude/skills/fix-translations/scripts/check.py  # section D: same structure in every language, meta lengths, no "{{"
+python3 .claude/skills/fix-cms-pages/scripts/pages.py --faq  # the same for the FAQ drafts
+python3 -m unittest discover -s .claude/skills/fix-cms-pages/scripts -p 'test_*.py'   # the scripts themselves
 ```
 
-Every slug from the code is in the index, every link in the index and the drafts resolves, no `{{` in any `html` block. Report what changed per page and language, the missing pages and the open TODOs, and remind the user that the CMS has to be edited by hand (each translation entered as that language's version of the same slug) and its cache cleared (README, "CMS content cache"). Commit and push only when the user asks.
+When a draft changed, rebuild the import files (action-6) so they match. Every slug from the code is in the index, every link in the index and the drafts resolves, no `{{` in any `html` block. Report what changed per page and language, the missing pages and the open TODOs, and remind the user that the CMS has to be edited by hand (each translation entered as that language's version of the same slug) and its cache cleared (README, "CMS content cache"). Commit and push only when the user asks.

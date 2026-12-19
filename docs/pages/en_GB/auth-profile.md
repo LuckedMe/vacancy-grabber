@@ -67,8 +67,6 @@ The page at `/auth/profile`: the user's name, email, language and Telegram setti
 
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-auth-profile"></faq>
 ```
 
 ## Notes for editors
@@ -76,4 +74,4 @@ The page at `/auth/profile`: the user's name, email, language and Telegram setti
 - The CMS slug is `auth-profile`, with a hyphen. `/auth/profile` is the address of the screen, not a slug.
 - `<auth-profile-form></auth-profile-form>` is the form. If the content lacks it, or the page does not exist, the application shows the form itself.
 - Only logged-in users see this page.
-- `<faq faq-id="TODO-auth-profile"></faq>` shows the FAQ of [docs/faq/en_GB/auth-profile.md](../../faq/en_GB/auth-profile.md): create it in the CMS and replace `TODO-auth-profile` with its id before publishing.
+- The FAQ of this page ([docs/faq/en_GB/auth-profile.md](../../faq/en_GB/auth-profile.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `auth-profile` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `auth-profile`.

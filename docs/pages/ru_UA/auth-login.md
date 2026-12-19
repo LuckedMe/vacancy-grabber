@@ -66,8 +66,6 @@
 
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-auth-login"></faq>
 ```
 
 ## Notes for editors
@@ -75,4 +73,4 @@
 - Slug в CMS — `auth-login`, через дефис. `/auth/login` — это адрес экрана, а не slug.
 - `<auth-login-form></auth-login-form>` — это форма. Ссылка «Забыли пароль?» является частью контента, а не формы: оставьте её. Если в контенте нет тега или страницы не существует, приложение само показывает форму со ссылками, так что никто не окажется заблокированным.
 - Посетитель, который уже вошёл, никогда не видит эту страницу: приложение перенаправляет его на главную.
-- `<faq faq-id="TODO-auth-login"></faq>` показывает FAQ из [docs/faq/ru_UA/auth-login.md](../../faq/ru_UA/auth-login.md): создайте его в CMS и замените `TODO-auth-login` на его id перед публикацией.
+- FAQ этой страницы ([docs/faq/ru_UA/auth-login.md](../../faq/ru_UA/auth-login.md)) не входит в контент: импорт CSV кладёт встроенный FAQ со slug `auth-login` в поле `sub_content`. Вручную добавьте встроенный блок FAQs в редакторе `sub_content` и выберите FAQ `auth-login`.

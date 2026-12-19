@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | page | `auth-profile` |
-| CMS FAQ id | TODO: fill in after creating it in the CMS |
+| slug | `auth-profile` |
 | title | Профіль і Telegram |
 
 ## Як підключити Telegram?

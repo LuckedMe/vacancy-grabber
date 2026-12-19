@@ -1,0 +1,58 @@
+﻿slug;faq_title;position;active;question;answer
+homepage;Common questions;1;1;Is it free?;<p>Yes, signing up is free. An administrator approves every new account before you can log in.</p>
+homepage;Common questions;2;1;Which job boards are supported?;"<p>Djinni and DOU. If you need another one, <a href=""/contact-us"">tell us</a>.</p>"
+homepage;Common questions;3;1;How often are vacancies updated?;<p>Active sources are grabbed every day, from 08:00 to 20:00. You can also grab a source yourself at any time, up to 2 grabs in 15 minutes.</p>
+homepage;Common questions;4;1;Do I need Telegram?;<p>No. The web application works without it. Telegram gives you reports about new vacancies and is the way to reset a forgotten password yourself.</p>
+homepage;Common questions;5;1;Can others see my data?;<p>Other users cannot see your sources, statuses and notes. The administrators of the service can, to run and support it.</p>
+homepage;Common questions;6;1;Can I try it without signing up?;"<p>Yes. <a href=""/auth/login"">Log in</a> with <strong>demo@example.com</strong> and the password <strong>demo</strong>. The account is shared by all visitors and recreated every night, so do not enter anything private.</p>"
+about-us;About Vacancy Grabber;1;1;Which job boards does it support?;<p>Djinni and DOU. You add your own search pages as sources, and the grabber brings the vacancies to you.</p>
+about-us;About Vacancy Grabber;2;1;Can other users see my vacancies and notes?;<p>No. Other users cannot see your sources, statuses and notes. The administrators of the service can, to run and support it.</p>
+about-us;About Vacancy Grabber;3;1;Why does an administrator approve my account?;<p>Every new account is approved by an administrator. It keeps the service small, fast and free of spam.</p>
+about-us;About Vacancy Grabber;4;1;Can I try it without signing up?;"<p>Yes. <a href=""/auth/login"">Log in</a> with the demo account <strong>demo@example.com</strong> / <strong>demo</strong>. It is recreated every night, so do not keep anything important in it.</p>"
+contact-us;Before you write;1;1;How soon will you answer?;<p>Your message goes to the team in Telegram. We cannot promise a time.</p>
+contact-us;Before you write;2;1;Can you add another job board?;<p>Today Djinni and DOU are supported. Write which board you need and send a link to it.</p>
+contact-us;Before you write;3;1;Do I need Telegram to contact you?;<p>No. Your name, email and message are enough. The Telegram username is optional.</p>
+contact-us;Before you write;4;1;My account is still not approved;<p>Send the message with the same email you signed up with, so we can find your account.</p>
+sitemap;Sitemap;1;1;Why is a page missing from the sitemap?;<p>The sitemap lists the pages that are indexed and have a title. A hidden page is left out.</p>
+sitemap;Sitemap;2;1;Where are my vacancies and sources?;"<p>The pages you see after logging in, such as Vacancies and Sources, are not in the sitemap. <a href=""/auth/login"">Log in</a> to open them.</p>"
+auth-login;Trouble logging in;1;1;My account is not active;"<p>An administrator has not approved it yet. Try again later or <a href=""/contact-us"">contact us</a>.</p>"
+auth-login;Trouble logging in;2;1;I forgot my password;"<p><a href=""/auth/forgot-password"">Ask for a reset link</a>. It is sent to Telegram, so it works only if you pressed <strong>Connect Telegram</strong> on your profile before. Otherwise <a href=""/contact-us"">contact us</a>.</p>"
+auth-login;Trouble logging in;3;1;What is the demo account, and is it private?;<p><strong>demo@example.com</strong> with the password <strong>demo</strong> shows how the service works. Everyone can use it, and it is recreated every night: do not enter anything private.</p>
+auth-register;About signing up;1;1;Why can't I log in right after signing up?;"<p>A new account is not active yet: an administrator has to approve it. Until then you see ""Your account is not active"".</p>"
+auth-register;About signing up;2;1;Will I be told when I'm approved?;"<p>No message is sent. Try to log in a bit later, or <a href=""/contact-us"">contact us</a> if you have been waiting too long.</p>"
+auth-register;About signing up;3;1;What password can I use?;<p>At least 8 characters. Enter it twice, exactly the same: spaces count.</p>
+auth-register;About signing up;4;1;Why is there a check that I am human?;<p>It keeps automated sign-ups away. If it does not load, reload the page.</p>
+auth-register;About signing up;5;1;"I see ""Too many sign-ups from your address""";<p>A limited number of sign-ups is accepted from one network address. Wait an hour and try again.</p>
+auth-forgot-password;Password reset;1;1;Why did no message arrive?;<p>A link is sent only to an active account with Telegram connected, and at most 3 times an hour. The page answers the same whether or not the account exists.</p>
+auth-forgot-password;Password reset;2;1;How long does the link work?;"<p>For 30 minutes, and only once. After that, <a href=""/auth/forgot-password"">ask for a new one</a>.</p>"
+auth-forgot-password;Password reset;3;1;The page says the link is incomplete or no longer valid;"<p>Open it from the Telegram message itself and check that the whole address was copied. If it is old or already used, <a href=""/auth/forgot-password"">ask for a new one</a>.</p>"
+auth-forgot-password;Password reset;4;1;I never connected Telegram;"<p>Then we cannot send you a link. <a href=""/contact-us"">Contact us</a> and an administrator will set a new password.</p>"
+auth-profile;Profile and Telegram;1;1;How do I connect Telegram?;<p>Press <strong>Connect Telegram</strong>, then <strong>Open Telegram</strong>, press Start in the bot and reload this page. Switch <strong>Notifications</strong> on and press <strong>Save</strong> to get reports after scheduled grabs.</p>
+auth-profile;Profile and Telegram;2;1;The connect link stopped working;<p>The link works once, for 15 minutes. Press <strong>Connect Telegram</strong> again to get a new one.</p>
+auth-profile;Profile and Telegram;3;1;How do I change my email?;<p>Enter the new email and your <strong>Current password</strong>, then press <strong>Save</strong>. You are logged out and log in with the new email.</p>
+auth-profile;Profile and Telegram;4;1;What can I do in the bot?;<p><strong>/grab</strong> or <strong>Get Updates</strong> grabs your active sources, <strong>Status</strong> shows your account and settings, and the notification buttons switch reports on and off. <strong>/contact</strong> lets you share your phone number.</p>
+auth-profile;Profile and Telegram;5;1;How do I change the language?;<p>Choose <strong>Language</strong> on this page and press <strong>Save</strong>. The site and the Telegram messages use it.</p>
+dashboard;About the charts;1;1;Why is a chart empty?;<p>The resume charts stay empty until you mark at least one resume as sent. The chart of the last 30 days also needs one in that period.</p>
+dashboard;About the charts;2;1;What do the resume charts count?;<p>The resumes you marked as sent, by their sent date: day by day for the last 30 days, month by month, and every day since your first vacancy.</p>
+dashboard;About the charts;3;1;How do I update the numbers?;"<p>Change the status of a vacancy or mark its resume as sent on the <a href=""/vacancies"">Vacancies</a> page, then open the dashboard again.</p>"
+vacancies;Working with vacancies;1;1;What do the statuses mean?;<p><strong>Pending</strong>, <strong>In Progress</strong> and <strong>Done</strong> are your own marks of how far you are with a vacancy. The dashboard counts vacancies by them.</p>
+vacancies;Working with vacancies;2;1;How do I record that I sent my resume?;<p>Use the switch in the <strong>Resume Sent At</strong> column, or set the date in <strong>Add Details</strong>. It appears on your dashboard.</p>
+vacancies;Working with vacancies;3;1;Why did a note about a changed vacancy appear?;<p>The title, salary or description changed on the job board. The grabber saved the old and new value in a note and marked the vacancy as not viewed.</p>
+vacancies;Working with vacancies;4;1;Vacancy note or company note?;<p>A vacancy note is about one opening, for example an interview. A company note is about the employer and is shown on all of its vacancies.</p>
+vacancies;Working with vacancies;5;1;Can I add a vacancy by hand?;<p>Yes, press <strong>Create</strong>. It is useful for openings you found elsewhere.</p>
+sources;Sources and grabbing;1;1;Which URL do I paste?;<p>Search on Djinni or DOU with your filters and copy the whole address of the results page, including the part after the question mark. Choose the handler of the same job board.</p>
+sources;Sources and grabbing;2;1;When are sources grabbed?;<p>Active sources are grabbed every day from 08:00 to 20:00. A report comes to Telegram when something is new or changed and notifications are on.</p>
+sources;Sources and grabbing;3;1;Why is Grab refused?;<p>You can start 2 grabs in 15 minutes, from the website and the Telegram bot together. Wait for the time shown in the message.</p>
+sources;Sources and grabbing;4;1;How do I pause a source?;<p>Press <strong>Deactivate</strong>. It is left out of scheduled grabs until you press <strong>Activate</strong>.</p>
+sources;Sources and grabbing;5;1;Grab found nothing new;<p>The vacancies of this search are already in your list and have not changed. Widen the filters on the job board if you expect more.</p>
+notes;Notes;1;1;Where do I add a note?;"<p>On the <a href=""/vacancies"">Vacancies</a> page, about a vacancy or its company, and on the <a href=""/companies"">Companies</a> page, about a company.</p>"
+notes;Notes;2;1;Vacancy note or company note?;<p>A vacancy note is about one opening, for example an interview. A company note is about the employer and is shown on all of its vacancies.</p>
+notes;Notes;3;1;How do I see the notes of one company?;<p>Filter the list by company. <strong>Vacancies</strong> opens that company's vacancies and <strong>Company Notes</strong> its notes.</p>
+notes;Notes;4;1;Why did a note appear that I did not write?;<p>The title, salary or description of a vacancy changed on the job board. The grabber saved the old and new value in a note and marked the vacancy as not viewed.</p>
+companies;Companies;1;1;Where do companies come from?;"<p>The grabber creates a company together with its vacancies. The <a href=""/grab-logs"">grab logs</a> count how many companies each run created.</p>"
+companies;Companies;2;1;How do I see the vacancies of one company?;<p>Click <strong>Vacancies</strong> in its row: it shows only that company's vacancies.</p>
+companies;Companies;3;1;How do I add and read notes about a company?;<p><strong>Add Company Note</strong> adds a note. <strong>Notes</strong> opens the company's notes right from the list, to read, edit or delete them, and <strong>All Notes</strong> lists them on the Notes page.</p>
+companies;Companies;4;1;What does the company name open?;<p>Its page on the job board.</p>
+grab-logs;Grab logs;1;1;What do the counters mean?;<p><strong>Company Created</strong> and <strong>Vacancy Created</strong> count what the run added, <strong>Vacancy Updated</strong> counts existing vacancies that it changed.</p>
+grab-logs;Grab logs;2;1;How do I open what a grab found?;<p><strong>All Not Viewed Vacancies</strong> opens the vacancies you have not viewed yet. <strong>See Grabbed Vacancies</strong> opens the not viewed vacancies created on the day of that log.</p>
+grab-logs;Grab logs;3;1;When are sources grabbed?;<p>Active sources are grabbed every day from 08:00 to 20:00. You can also grab by hand: 2 grabs per 15 minutes, on the site and in the Telegram bot together.</p>

@@ -52,8 +52,6 @@
         </v-card>
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-sources"></faq>
 ```
 
 ## Notes for editors
@@ -61,4 +59,4 @@
 - Slug у CMS — `sources`. `/sources` — це адреса екрана, а не slug.
 - Сам екран надає застосунок. Ця сторінка лише додає довідковий текст під ним, тож не робіть його довгим.
 - Цю сторінку бачать лише користувачі, які увійшли, тому вона не індексується й не потрапляє до sitemap.
-- `<faq faq-id="TODO-sources"></faq>` показує FAQ з [docs/faq/uk_UA/sources.md](../../faq/uk_UA/sources.md): створіть його в CMS і замініть `TODO-sources` на його id перед публікацією.
+- FAQ цієї сторінки ([docs/faq/uk_UA/sources.md](../../faq/uk_UA/sources.md)) не входить до контенту: імпорт CSV кладе вбудований FAQ зі slug `sources` у поле `sub_content`. Вручну додайте вбудований блок FAQs у редакторі `sub_content` і виберіть FAQ `sources`.

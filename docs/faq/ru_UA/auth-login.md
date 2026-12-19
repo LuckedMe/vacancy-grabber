@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | page | `auth-login` |
-| CMS FAQ id | TODO: fill in after creating it in the CMS |
+| slug | `auth-login` |
 | title | Не получается войти |
 
 ## Моя учётная запись не активна

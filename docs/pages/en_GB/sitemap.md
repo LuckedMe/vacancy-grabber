@@ -34,3 +34,4 @@ The page at `/sitemap`: every page of the site as a tree.
 
 - The tree is the CMS sitemap. A page shows up when it is `indexed` and has a title; its place in the tree follows the CMS. A hidden page is left out, its visible children move up.
 - Pages that need a login are listed for guests too while they are `indexed`.
+- The FAQ of this page ([docs/faq/en_GB/sitemap.md](../../faq/en_GB/sitemap.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `sitemap` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `sitemap`.

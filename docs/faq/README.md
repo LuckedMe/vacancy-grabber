@@ -1,27 +1,42 @@
 # FAQs for the CMS pages
 
-Drafts of the FAQs to create in the CMS by hand. A page shows one with `<faq faq-id="…"></faq>`; the drafts in [docs/pages](../pages/README.md) already hold the tag with a `TODO-<slug>` id.
+Drafts of the FAQs of the CMS pages. **The slug of a FAQ is the slug of its page.** A page shows its FAQ through the FAQ embed in its `sub_content` field; the page CSV import fills it (see [docs/pages](../pages/README.md)).
 
-| Page | en_GB | uk_UA | ru_UA | CMS FAQ id |
+| Page | en_GB | uk_UA | ru_UA | FAQ slug |
 |---|---|---|---|---|
-| Homepage | [homepage](en_GB/homepage.md) | [homepage](uk_UA/homepage.md) | [homepage](ru_UA/homepage.md) | TODO |
-| Sign up | [auth-register](en_GB/auth-register.md) | [auth-register](uk_UA/auth-register.md) | [auth-register](ru_UA/auth-register.md) | TODO |
-| Log in | [auth-login](en_GB/auth-login.md) | [auth-login](uk_UA/auth-login.md) | [auth-login](ru_UA/auth-login.md) | TODO |
-| Forgot password | [auth-forgot-password](en_GB/auth-forgot-password.md) | [auth-forgot-password](uk_UA/auth-forgot-password.md) | [auth-forgot-password](ru_UA/auth-forgot-password.md) | TODO |
-| Profile | [auth-profile](en_GB/auth-profile.md) | [auth-profile](uk_UA/auth-profile.md) | [auth-profile](ru_UA/auth-profile.md) | TODO |
-| Contact us | [contact-us](en_GB/contact-us.md) | [contact-us](uk_UA/contact-us.md) | [contact-us](ru_UA/contact-us.md) | TODO |
-| Vacancies | [vacancies](en_GB/vacancies.md) | [vacancies](uk_UA/vacancies.md) | [vacancies](ru_UA/vacancies.md) | TODO |
-| Sources | [sources](en_GB/sources.md) | [sources](uk_UA/sources.md) | [sources](ru_UA/sources.md) | TODO |
-| Dashboard | [dashboard](en_GB/dashboard.md) | [dashboard](uk_UA/dashboard.md) | [dashboard](ru_UA/dashboard.md) | TODO |
+| Homepage | [homepage](en_GB/homepage.md) | [homepage](uk_UA/homepage.md) | [homepage](ru_UA/homepage.md) | `homepage` |
+| Sign up | [auth-register](en_GB/auth-register.md) | [auth-register](uk_UA/auth-register.md) | [auth-register](ru_UA/auth-register.md) | `auth-register` |
+| Log in | [auth-login](en_GB/auth-login.md) | [auth-login](uk_UA/auth-login.md) | [auth-login](ru_UA/auth-login.md) | `auth-login` |
+| Forgot password | [auth-forgot-password](en_GB/auth-forgot-password.md) | [auth-forgot-password](uk_UA/auth-forgot-password.md) | [auth-forgot-password](ru_UA/auth-forgot-password.md) | `auth-forgot-password` |
+| Profile | [auth-profile](en_GB/auth-profile.md) | [auth-profile](uk_UA/auth-profile.md) | [auth-profile](ru_UA/auth-profile.md) | `auth-profile` |
+| Contact us | [contact-us](en_GB/contact-us.md) | [contact-us](uk_UA/contact-us.md) | [contact-us](ru_UA/contact-us.md) | `contact-us` |
+| Vacancies | [vacancies](en_GB/vacancies.md) | [vacancies](uk_UA/vacancies.md) | [vacancies](ru_UA/vacancies.md) | `vacancies` |
+| Sources | [sources](en_GB/sources.md) | [sources](uk_UA/sources.md) | [sources](ru_UA/sources.md) | `sources` |
+| Dashboard | [dashboard](en_GB/dashboard.md) | [dashboard](uk_UA/dashboard.md) | [dashboard](ru_UA/dashboard.md) | `dashboard` |
+| About us | [about-us](en_GB/about-us.md) | [about-us](uk_UA/about-us.md) | [about-us](ru_UA/about-us.md) | `about-us` |
+| Sitemap | [sitemap](en_GB/sitemap.md) | [sitemap](uk_UA/sitemap.md) | [sitemap](ru_UA/sitemap.md) | `sitemap` |
+| Notes | [notes](en_GB/notes.md) | [notes](uk_UA/notes.md) | [notes](ru_UA/notes.md) | `notes` |
+| Companies | [companies](en_GB/companies.md) | [companies](uk_UA/companies.md) | [companies](ru_UA/companies.md) | `companies` |
+| Grab logs | [grab-logs](en_GB/grab-logs.md) | [grab-logs](uk_UA/grab-logs.md) | [grab-logs](ru_UA/grab-logs.md) | `grab-logs` |
 
 ## Entering a FAQ
 
-1. The live site must be deployed with the FAQ feature (`/api/cms/faqs/<id>`); without it the tag shows nothing.
-2. In the CMS create a FAQ with the `title`, and one item per question: the question is its title, the HTML block its content. Enter each language as that language version of the same FAQ.
-3. Replace `TODO-<slug>` in the page content with the id of the FAQ (letters, digits, `-` and `_`, at most 64), and write the id in the table above.
-4. Save the page, open its source in the CMS and check that the editor kept the `<faq>` tag and its `faq-id`.
+By CSV import (below), or by hand: in the CMS create a FAQ with the `slug` of its page and the `title` of the draft, and one item per question (the question is its title, the HTML block its content); enter each language as that language version of the same FAQ. Put the FAQ embed of the CMS editor, with this FAQ selected, into the `sub_content` of the page.
 
 Answers are plain HTML (`p`, `ul`, `a`, `strong`): they are printed with `v-html`, so Vuetify tags and components do not work in them.
+
+## Importing
+
+The CMS imports FAQ items from a CSV file: `slug;faq_title;position;active;question;answer`, one file per language (no `id` column). A row is found by `slug` (the slug of the page) and `position`; the FAQ and the question are created when they do not exist, but only from the `en_GB` file, and updated when they do. In another language a missing FAQ or question is an error, so import `en_GB` first. Two questions of a FAQ at one position are an error. Nothing is deleted.
+
+```bash
+python3 .claude/skills/fix-cms-pages/scripts/export_csv.py faq              # all FAQs, a file per language
+python3 .claude/skills/fix-cms-pages/scripts/export_csv.py faq /vacancies   # one FAQ
+```
+
+1. The files are `_import/import_faq_<locale>.csv`; they are checked first (the same questions in every language, a question up to 255 characters, no `{{`); one error and nothing is written.
+2. Import before the pages. In the FAQ list pick the language (`?tl=`) and use **Import CSV** with `;` / `"` as the delimiter and enclosure. Import `en_GB` first: it creates the FAQs and items, `uk_UA` and `ru_UA` add their texts to them.
+3. Import the pages next ([docs/pages](../pages/README.md)): their `sub_content` holds the FAQ embed of the FAQ with the same slug. Clear the CMS cache afterwards.
 
 ## Facts in the answers
 

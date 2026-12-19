@@ -88,8 +88,6 @@
 
     </v-col>
 </v-row>
-
-<faq faq-id="TODO-auth-register"></faq>
 ```
 
 ## Notes for editors
@@ -100,4 +98,4 @@
 - Реєстрацій, що пройшли перевірку, дозволено не більше 5 на годину з однієї IP-адреси.
 - Застосунок не надсилає новому користувачеві повідомлення про схвалення. Змініть крок 2, якщо це зміниться.
 - Для звітів про збір у профілі також має бути ввімкнено сповіщення.
-- `<faq faq-id="TODO-auth-register"></faq>` показує FAQ з [docs/faq/uk_UA/auth-register.md](../../faq/uk_UA/auth-register.md): створіть його в CMS і замініть `TODO-auth-register` на його id перед публікацією.
+- FAQ цієї сторінки ([docs/faq/uk_UA/auth-register.md](../../faq/uk_UA/auth-register.md)) не входить до контенту: імпорт CSV кладе вбудований FAQ зі slug `auth-register` у поле `sub_content`. Вручну додайте вбудований блок FAQs у редакторі `sub_content` і виберіть FAQ `auth-register`.
