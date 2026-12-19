@@ -69,63 +69,71 @@
             </div>
 
             <v-card-actions class="mb-5 flex-wrap" style="position: relative; left: -10px;">
-                <v-btn
-                    :text="t('VACANCY.ADD_DETAILS')"
-                    :prepend-icon="mdiNotePlus"
-                    variant="tonal"
-                    color="primary"
-                    @click.prevent="handleDialogActivator('details', entry)"
-                >
-                </v-btn>
 
-                <v-btn
-                    :text="t('VACANCY.STATUS_BUTTON', {status: statusText(entry.status)})"
-                    :prepend-icon="mdiFormSelect"
-                    variant="tonal"
-                    color="primary"
-                    @click.prevent="handleDialogActivator('status', entry)"
-                >
-                </v-btn>
+                <!-- Wrap as a pair; in the stacked layout they always take their own line -->
+                <div class="d-flex ga-2" :class="{'w-100': stacked}">
+                    <v-btn
+                        :text="t('VACANCY.ADD_DETAILS')"
+                        :prepend-icon="mdiNotePlus"
+                        variant="tonal"
+                        color="primary"
+                        @click.prevent="handleDialogActivator('details', entry)"
+                    >
+                    </v-btn>
 
-                <v-btn
-                    :text="t('VACANCY.ADD_VACANCY_NOTE')"
-                    :prepend-icon="mdiNotePlus"
-                    variant="tonal"
-                    color="primary"
-                    @click.prevent="handleDialogActivator('noteVacancyCreate', entry)"
-                >
-                </v-btn>
+                    <v-btn
+                        :text="t('VACANCY.STATUS_BUTTON', {status: statusText(entry.status)})"
+                        :prepend-icon="mdiFormSelect"
+                        variant="tonal"
+                        color="primary"
+                        @click.prevent="handleDialogActivator('status', entry)"
+                    >
+                    </v-btn>
+                </div>
 
-                <v-btn
-                    :disabled="!entry.notesCount"
-                    :text="t('VACANCY.VACANCY_NOTES_COUNT', {count: (entry.notesCount ?? 0)})"
-                    :prepend-icon="mdiViewList"
-                    variant="tonal"
-                    color="primary"
-                    @click.prevent="handleDialogActivator('noteVacancyList', entry)"
-                >
-                </v-btn>
+                <!-- Wrap as a pair; in the stacked layout they always take their own line -->
+                <div class="d-flex ga-2" :class="{'w-100': stacked}">
+                    <v-btn
+                        :text="t('VACANCY.ADD_VACANCY_NOTE')"
+                        :prepend-icon="mdiNotePlus"
+                        variant="tonal"
+                        color="primary"
+                        @click.prevent="handleDialogActivator('noteVacancyCreate', entry)"
+                    >
+                    </v-btn>
 
-                <v-btn
-                    v-if="entry.companyId"
-                    :text="t('VACANCY.ADD_COMPANY_NOTE')"
-                    :prepend-icon="mdiNotePlus"
-                    variant="tonal"
-                    color="primary"
-                    @click.prevent="handleDialogActivator('noteCompanyCreate', entry)"
-                >
-                </v-btn>
+                    <v-btn
+                        :disabled="!entry.notesCount"
+                        :text="t('VACANCY.VACANCY_NOTES_COUNT', {count: (entry.notesCount ?? 0)})"
+                        :prepend-icon="mdiViewList"
+                        variant="tonal"
+                        color="primary"
+                        @click.prevent="handleDialogActivator('noteVacancyList', entry)"
+                    >
+                    </v-btn>
+                </div>
 
-                <v-btn
-                    v-if="entry.companyId"
-                    :disabled="!entry.companyNotesCount"
-                    :text="t('VACANCY.COMPANY_NOTES_COUNT', {count: (entry.companyNotesCount ?? 0)})"
-                    :prepend-icon="mdiViewList"
-                    variant="tonal"
-                    color="primary"
-                    @click.prevent="handleDialogActivator('noteCompanyList', entry)"
-                >
-                </v-btn>
+                <!-- Wrap as a pair; in the stacked layout they always take their own line -->
+                <div v-if="entry.companyId" class="d-flex ga-2" :class="{'w-100': stacked}">
+                    <v-btn
+                        :text="t('VACANCY.ADD_COMPANY_NOTE')"
+                        :prepend-icon="mdiNotePlus"
+                        variant="tonal"
+                        color="primary"
+                        @click.prevent="handleDialogActivator('noteCompanyCreate', entry)"
+                    >
+                    </v-btn>
+
+                    <v-btn
+                        :disabled="!entry.companyNotesCount"
+                        :text="t('VACANCY.COMPANY_NOTES_COUNT', {count: (entry.companyNotesCount ?? 0)})"
+                        :prepend-icon="mdiViewList"
+                        variant="tonal"
+                        color="primary"
+                        @click.prevent="handleDialogActivator('noteCompanyList', entry)"
+                    >
+                    </v-btn>
+                </div>
 
                 <!-- Edit and Delete wrap as a pair; in the stacked layout they always take their own line -->
                 <div class="d-flex ga-2" :class="{'w-100': stacked}">

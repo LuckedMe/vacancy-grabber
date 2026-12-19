@@ -47,7 +47,7 @@
 
             <slot name="actions"></slot>
 
-            <span class="text-medium-emphasis">{{ t('LIST.TOTAL_ROWS', {total}) }}</span>
+            <strong class="text-medium-emphasis">{{ t('LIST.TOTAL_ROWS', {total}) }}</strong>
         </div>
 
         <div v-if="chips.length || values.query" class="d-flex flex-wrap align-center ga-2 mt-3">
