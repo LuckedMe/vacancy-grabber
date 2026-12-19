@@ -25,6 +25,11 @@
         },
     });
 
+    const counts = computed((): number[] => [
+        props.vacancyStatusDashboard?.totalPending ?? 0,
+        props.vacancyStatusDashboard?.totalInProgress ?? 0,
+    ]);
+
     const chartOptions = computed((): ApexOptions => {
         return {
 
@@ -47,28 +52,13 @@
             },
             // title: {align: 'left', text: 'title' },
             xaxis: {
+                // The count is part of the category text, not added by a labels.formatter:
+                // vue3-apexcharts copies the options with JSON.parse(JSON.stringify()) on every
+                // update, which drops functions, so a formatter never sees the reloaded data.
                 categories: [
-                    t('DASHBOARD.PENDING'),
-                    t('DASHBOARD.IN_PROGRESS'),
+                    `${t('DASHBOARD.PENDING')}: ${counts.value[0]}`,
+                    `${t('DASHBOARD.IN_PROGRESS')}: ${counts.value[1]}`,
                 ],
-                labels: {
-                    formatter: (label: string, param, opts?: { i?: number, w?: object }) => {
-
-                        const index = opts?.i;
-                        const w = opts?.w as { config?: { series?: { data?: [], name?: string, group?: string }[] } }; // ApexCharts
-
-                        if (index !== undefined && index >= 0
-                            // a count of 0 is shown too
-                            && (w?.config?.series?.[0]?.data?.[index] ?? null) !== null
-                        ) {
-                            const total = w?.config?.series?.[0]?.data?.[index] ?? 0;
-
-                            return `${label}: ${total}`;
-                        }
-
-                        return label;
-                    },
-                },
             },
         };
     });
@@ -76,10 +66,7 @@
     const series = computed(() => [
         {
             name: t('DASHBOARD.VACANCIES'),
-            data: [
-                props.vacancyStatusDashboard?.totalPending,
-                props.vacancyStatusDashboard?.totalInProgress,
-            ],
+            data: counts.value,
         },
     ]);
 
