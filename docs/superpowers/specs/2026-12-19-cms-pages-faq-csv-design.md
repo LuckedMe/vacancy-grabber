@@ -4,7 +4,7 @@
 The skill keeps the CMS page drafts in step with the app. A person then copies them into the external CMS by hand. Two things are missing: the FAQ drafts are not managed by the skill, and nothing can be imported in bulk. The CMS (`cms-admin.local`) already has CSV import for pages and FAQ items, so the skill should write files it accepts.
 
 ## Goals
-- The skill also lists the possible FAQs for the existing pages (`docs/faq/<locale>/<slug>.md`, the index in `docs/faq/README.md`), checks them against the code, and translates them like pages.
+- The skill also lists the possible FAQs for the existing pages (`docs/cms-faq/<locale>/<slug>.md`, the index in `docs/cms-faq/README.md`), checks them against the code, and translates them like pages.
 - One page or all pages: the slug or URI is asked for when a single page is wanted; the same for a FAQ.
 - It writes CSV import files, one per locale in `LOCALES`, from the drafts.
 - Stale and missing detection covers FAQs too (status script).
@@ -27,9 +27,9 @@ The skill keeps the CMS page drafts in step with the app. A person then copies t
 FAQ ids (superseded: the CMS now matches by `slug` + `position`, so no ids and no CMS export are needed; chosen with you at the time): create each FAQ once by hand in the CMS with empty question items, export the FAQ items CSV from the CMS, and give it to the skill. The skill matches rows to the drafts by `faq_title` and question order, fills the answers for each locale, and writes the import files. Later changes are a plain CSV round trip.
 
 ## Design
-- `scripts/pages.py` gets a `--faq` mode (same status table over `docs/faq`) and a `--csv` mode.
-- New `scripts/export_csv.py`: reads `docs/pages/<locale>/*.md` (the CMS fields table and the `html` block under `## content`) and writes `docs/pages/import/<locale>/pages.csv`. For FAQs it reads `docs/faq/<locale>/*.md` and the CMS export given as an argument, and writes `docs/faq/import/<locale>/faq-items.csv`. The slug or URI argument limits the file to one page.
-- The import folders are kept in git so they can be reviewed. `docs/pages/README.md` and `docs/faq/README.md` get an "Importing" section with the order of the steps and the cache clearing.
+- `scripts/pages.py` gets a `--faq` mode (same status table over `docs/cms-faq`) and a `--csv` mode.
+- New `scripts/export_csv.py`: reads `docs/cms-pages/<locale>/*.md` (the CMS fields table and the `html` block under `## content`) and writes `docs/cms-pages/import/<locale>/pages.csv`. For FAQs it reads `docs/cms-faq/<locale>/*.md` and the CMS export given as an argument, and writes `docs/cms-faq/import/<locale>/faq-items.csv`. The slug or URI argument limits the file to one page.
+- The import folders are kept in git so they can be reviewed. `docs/cms-pages/README.md` and `docs/cms-faq/README.md` get an "Importing" section with the order of the steps and the cache clearing.
 - `SKILL.md` gets: action-5 (FAQs: check, create, translate, one or all), action-6 (CSV: build, verify, import order), and an updated finish step. The skill asks for the slug or URI for a single page or FAQ.
 - Verification: the script checks every row against the importer rules before writing (columns, lengths, `meta_title` 60, `meta_description` 160, no `{{`, ids present), and `check.py` of `fix-translations` stays green.
 - Drafts that are missing now (FAQs for `about-us`, `sitemap`, `notes`, `companies`, `grab-logs`) are created in `en_GB` and translated, after the check against the code.

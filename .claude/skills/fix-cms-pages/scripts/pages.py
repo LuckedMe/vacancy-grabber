@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Lists the CMS pages of docs/pages/README.md with the state of every language draft (read-only).
+"""Lists the CMS pages of docs/cms-pages/README.md with the state of every language draft (read-only).
 
   python3 .claude/skills/fix-cms-pages/scripts/pages.py                    # all pages
   python3 .claude/skills/fix-cms-pages/scripts/pages.py <slug or /uri>     # one page: auth-login, /auth/login, /about-us
-  python3 .claude/skills/fix-cms-pages/scripts/pages.py --faq [slug or /uri]   # the same for docs/faq (the FAQ drafts)
+  python3 .claude/skills/fix-cms-pages/scripts/pages.py --faq [slug or /uri]   # the same for docs/cms-faq (the FAQ drafts)
 
 Per language: ok, missing, stale (the en_GB draft is newer than the translation: committed later, or changed and not yet
 committed). The languages are LOCALES of .env, the source is DEFAULT_LOCALE.
@@ -32,7 +32,7 @@ def changed(path):
 
 args = [a for a in sys.argv[1:] if a != '--faq']
 faq = '--faq' in sys.argv[1:]
-folder = 'docs/faq' if faq else 'docs/pages'
+folder = 'docs/cms-faq' if faq else 'docs/cms-pages'
 default, targets = locales()
 rows = page_index()
 
@@ -42,7 +42,7 @@ if wanted:
     rows = [r for r in rows if wanted in (r['slug'], r['url'])
             or (r['slug'] == 'homepage' and wanted == '/')]
     if not rows:
-        print(f'"{wanted}" is not in docs/pages/README.md: a new page (ask the user for its purpose), or a typo')
+        print(f'"{wanted}" is not in docs/cms-pages/README.md: a new page (ask the user for its purpose), or a typo')
         sys.exit(1)
 
 print(f'source {default}, languages {targets}\n')

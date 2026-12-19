@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Builds the CSV import files of the CMS (cms-admin) from the drafts.
 
-  export_csv.py pages [slug or /uri]                          # docs/pages/_import/import_pages_<locale>.csv
-  export_csv.py faq [slug or /uri]                            # docs/faq/_import/import_faq_<locale>.csv
+  export_csv.py pages [slug or /uri]                          # docs/cms-import/pages_<locale>.csv
+  export_csv.py faq [slug or /uri]                            # docs/cms-import/faq_<locale>.csv
 
 The format is the one of the CMS importer: UTF-8 with BOM, ";" delimiter, '"' enclosure, 1/0 booleans, one language
 per file. A FAQ has the slug of its page. Every file is checked before anything is written; one error means no file. Exit code 1 on an error.
@@ -16,7 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import drafts  # noqa: E402
 
-IMPORT_FILES = {'pages': 'import_pages_{locale}.csv', 'faq': 'import_faq_{locale}.csv'}  # in <docs folder>/_import/ (the CMS imports one language per file)
+IMPORT_DIR = 'docs/cms-import'
+IMPORT_FILES = {'pages': 'pages_{locale}.csv', 'faq': 'faq_{locale}.csv'}  # the CMS imports one language per file
 BOM = '\ufeff'
 MAX_BYTES = 2 * 1024 * 1024
 PAGE_COLUMNS = ['slug', 'active', 'title', 'sub_title', 'description', 'content', 'sub_content', 'meta_title',
@@ -49,7 +50,7 @@ def resolve(wanted):
     for row in drafts.page_index():
         if wanted in (row['slug'], row['url']) or (row['slug'] == 'homepage' and wanted == '/'):
             return row['slug']
-    raise ExportError(f'"{wanted}" is not in docs/pages/README.md: a new page, or a typo')
+    raise ExportError(f'"{wanted}" is not in docs/cms-pages/README.md: a new page, or a typo')
 
 
 def slugs(wanted):
@@ -60,7 +61,7 @@ def slugs(wanted):
 
 def faq_embed(locale, name):
     """The FAQ embed of the CMS for the sub_content of a page, '' when the page has no FAQ draft in this language."""
-    path = drafts.ROOT / 'docs/faq' / locale / f'{name}.md'
+    path = drafts.ROOT / 'docs/cms-faq' / locale / f'{name}.md'
     if not path.exists():
         return ''
     title = drafts.parse_faq(path)['title']
@@ -81,7 +82,7 @@ def render(columns, rows):
 def build_pages_csv(locale, slug=None):
     rows, errors, warnings = [], [], []
     for name in slugs(slug):
-        path = drafts.ROOT / 'docs/pages' / locale / f'{name}.md'
+        path = drafts.ROOT / 'docs/cms-pages' / locale / f'{name}.md'
         if not path.exists():
             warnings.append(f'{locale}/{name}: no draft, skipped')
             continue
@@ -120,17 +121,17 @@ def build_faq_csv(locale, slug=None):
     default, _ = drafts.locales()
     rows, errors, warnings = [], [], []
     for name in slugs(slug):
-        if not (drafts.ROOT / 'docs/faq' / default / f'{name}.md').exists():
+        if not (drafts.ROOT / 'docs/cms-faq' / default / f'{name}.md').exists():
             if slug:
                 errors.append(f'{name}: no {default} FAQ draft')
             continue
-        path = drafts.ROOT / 'docs/faq' / locale / f'{name}.md'
+        path = drafts.ROOT / 'docs/cms-faq' / locale / f'{name}.md'
         if not path.exists():
             warnings.append(f'{locale}/{name}: no FAQ draft, skipped')
             continue
         try:
             faq = drafts.parse_faq(path)
-            count = len(drafts.parse_faq(drafts.ROOT / 'docs/faq' / default / f'{name}.md')['items'])
+            count = len(drafts.parse_faq(drafts.ROOT / 'docs/cms-faq' / default / f'{name}.md')['items'])
         except ValueError as error:
             errors.append(str(error))
             continue
@@ -163,7 +164,6 @@ def main(argv):
     except ExportError as error:
         print('\n'.join(f'ERROR {e}' for e in error.errors))
         return 1
-    folder = 'docs/pages' if kind == 'pages' else 'docs/faq'
     name = IMPORT_FILES[kind]
     for locale, (text, warnings) in built.items():
         for warning in warnings:
@@ -172,7 +172,7 @@ def main(argv):
         if count < 1:
             print(f'{locale}: nothing to write')
             continue
-        target = drafts.ROOT / folder / '_import' / name.format(locale=locale)
+        target = drafts.ROOT / IMPORT_DIR / name.format(locale=locale)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding='utf-8', newline='')
         print(f'{target.relative_to(drafts.ROOT)}: {count} rows')

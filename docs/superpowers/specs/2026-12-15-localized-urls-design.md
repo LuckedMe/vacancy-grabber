@@ -90,7 +90,7 @@ call the router and follow the current language.
 **SEO.** The layout adds `<link rel="alternate" hreflang="uk-UA">` for each language, an `x-default` for English, and
 a canonical link, built from `_canonical_route` and its parameters for each `_locale`.
 
-**Text and docs.** The uk and ru drafts in `docs/pages/` get `/uk-ua/...` and `/ru-ua/...` links; `fix-translations`
+**Text and docs.** The uk and ru drafts in `docs/cms-pages/` get `/uk-ua/...` and `/ru-ua/...` links; `fix-translations`
 (`check.py` section D, SKILL.md step 3) and `fix-cms-pages` expect the prefix; README ("Languages", "Add a language")
 describes URLs and how to add a language. The CMS entries are made by hand by the editor (same as now).
 

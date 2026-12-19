@@ -283,7 +283,7 @@ The CMS pages served by `CmsController` (`/about-us`, `/contact-us`, `/sitemap`,
 
 The burger button opens a drawer with the CMS **main navigation** as a tree, followed by the application's own links. The top bar shows the CMS page's `title`, and the heading above the content is its `subTitle` (a page without one has no heading; an article shows its `title` in both places). Menu items that lead to `/dashboard`, `/sources` or `/grab-logs` are hidden from visitors who are not logged in.
 
-Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages (one folder per language, `en_GB` first) and the authoring rules are in [docs/pages/](docs/pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones. Drafts of the FAQs that these pages show are in [docs/faq/](docs/faq/README.md).
+Page content is compiled as a Vue template in the browser, so Vuetify tags work in it. Drafts of the public pages (one folder per language, `en_GB` first) and the authoring rules are in [docs/cms-pages/](docs/cms-pages/README.md). The drafts are entered into the CMS by hand: editing a file there does not change the site. The project skill `/fix-cms-pages` checks them against the code and adds new ones. Drafts of the FAQs that these pages show are in [docs/cms-faq/](docs/cms-faq/README.md).
 
 ### Code blocks
 
@@ -308,11 +308,11 @@ A CMS page places a component with its tag; the components live in `assets/js/co
 | `<auth-profile-form>` | `/auth/profile` |
 | `<contact-us-form>` | `/contact-us` |
 
-On the five `/auth/...` screens the application shows the form itself when the CMS page is missing or has no tag, so a CMS mistake cannot lock anyone out. `/contact-us` has no such fallback. The drafts `docs/pages/en_GB/auth-*.md` and `contact-us.md` contain each form's embed block.
+On the five `/auth/...` screens the application shows the form itself when the CMS page is missing or has no tag, so a CMS mistake cannot lock anyone out. `/contact-us` has no such fallback. The drafts `docs/cms-pages/en_GB/auth-*.md` and `contact-us.md` contain each form's embed block.
 
 ### Sitemap
 
-The CMS page `sitemap` places `<sitemap></sitemap>` in its content; the draft [docs/pages/en_GB/sitemap.md](docs/pages/en_GB/sitemap.md) contains the embed block. It shows the CMS sitemap as a tree of links in the visitor's language, read from the public `GET /api/cms/sitemap` (route `api.cms.sitemap`).
+The CMS page `sitemap` places `<sitemap></sitemap>` in its content; the draft [docs/cms-pages/en_GB/sitemap.md](docs/cms-pages/en_GB/sitemap.md) contains the embed block. It shows the CMS sitemap as a tree of links in the visitor's language, read from the public `GET /api/cms/sitemap` (route `api.cms.sitemap`).
 
 - A sitemap entry has no title in the CMS answer, so titles come from the CMS page list, matched by slug.
 - Only `indexed` entries with a title are shown; the visible children of a left out entry take its place.
@@ -639,8 +639,8 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/telegram-notifications.md](docs/telegram-notifications.md) | bot token, chat IDs, async sending |
 | [docs/telegram-webhook.md](docs/telegram-webhook.md) | Telegram webhook and bot commands |
 | [docs/crontab.md](docs/crontab.md) | crontab on the server: the cron scripts, install, logs and troubleshooting |
-| [docs/pages/](docs/pages/README.md) | drafts and authoring rules of the CMS pages |
-| [docs/faq/](docs/faq/README.md) | drafts of the CMS FAQs, and the facts their answers depend on |
+| [docs/cms-pages/](docs/cms-pages/README.md) | drafts and authoring rules of the CMS pages |
+| [docs/cms-faq/](docs/cms-faq/README.md) | drafts of the CMS FAQs, and the facts their answers depend on |
 | [docs/deploy.md](docs/deploy.md) | production deploy |
 | [docs/download-live-dump.md](docs/download-live-dump.md) | downloading the live database and loading it locally |
 | [docs/migrations-style.md](docs/migrations-style.md) | formatting Doctrine migrations with `/fix-migrations` |

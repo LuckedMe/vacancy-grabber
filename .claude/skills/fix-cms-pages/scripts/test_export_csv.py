@@ -71,15 +71,15 @@ class Base(unittest.TestCase):
         self.old = drafts.ROOT
         drafts.ROOT = self.tmp
         (self.tmp / '.env').write_text("DEFAULT_LOCALE=en_GB\nLOCALES='[\"en_GB\",\"uk_UA\"]'\n")
-        (self.tmp / 'docs/pages').mkdir(parents=True)
-        (self.tmp / 'docs/pages/README.md').write_text(INDEX)
-        (self.tmp / 'docs/faq').mkdir(parents=True)
+        (self.tmp / 'docs/cms-pages').mkdir(parents=True)
+        (self.tmp / 'docs/cms-pages/README.md').write_text(INDEX)
+        (self.tmp / 'docs/cms-faq').mkdir(parents=True)
 
     def tearDown(self):
         drafts.ROOT = self.old
 
     def put(self, folder, locale, slug, text):
-        path = self.tmp / 'docs' / folder / locale / f'{slug}.md'
+        path = self.tmp / 'docs' / f'cms-{folder}' / locale / f'{slug}.md'
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding='utf-8')
 
@@ -169,7 +169,7 @@ class PagesCsvTest(Base):
     def test_faq_cli_writes_into_the_locale_folder_of_the_faqs(self):
         self.put('faq', 'en_GB', 'auth-login', FAQ % {'slug': 'auth-login'})
         self.assertEqual(0, export_csv.main(['faq']))
-        self.assertTrue((self.tmp / 'docs/faq/_import/import_faq_en_GB.csv').exists())
+        self.assertTrue((self.tmp / 'docs/cms-import/faq_en_GB.csv').exists())
 
     def test_unknown_slug_exits_1(self):
         self.assertEqual(1, export_csv.main(['pages', '/nope']))
@@ -177,8 +177,8 @@ class PagesCsvTest(Base):
     def test_cli_writes_a_file_per_locale_and_skips_missing_drafts(self):
         self.put('pages', 'en_GB', 'auth-login', page('auth-login'))
         self.assertEqual(0, export_csv.main(['pages']))
-        self.assertTrue((self.tmp / 'docs/pages/_import/import_pages_en_GB.csv').exists())
-        self.assertFalse((self.tmp / 'docs/pages/_import/import_pages_uk_UA.csv').exists())
+        self.assertTrue((self.tmp / 'docs/cms-import/pages_en_GB.csv').exists())
+        self.assertFalse((self.tmp / 'docs/cms-import/pages_uk_UA.csv').exists())
 
 
 class FaqCsvTest(Base):
@@ -200,7 +200,7 @@ class FaqCsvTest(Base):
 
     def test_question_count_differing_from_the_source_is_an_error(self):
         self.setup_faq()
-        path = self.tmp / 'docs/faq/uk_UA/auth-login.md'
+        path = self.tmp / 'docs/cms-faq/uk_UA/auth-login.md'
         path.write_text(path.read_text().split('## Q2?')[0])
         with self.assertRaises(export_csv.ExportError) as ctx:
             export_csv.build_faq_csv('uk_UA')
@@ -218,7 +218,7 @@ class FaqCsvTest(Base):
 
     def test_a_language_without_a_draft_is_skipped_with_a_warning(self):
         self.setup_faq()
-        (self.tmp / 'docs/faq/uk_UA/auth-login.md').unlink()
+        (self.tmp / 'docs/cms-faq/uk_UA/auth-login.md').unlink()
         text, warnings = export_csv.build_faq_csv('uk_UA')
         self.assertEqual(1, len(self.rows(text)))
         self.assertTrue(any('auth-login' in w for w in warnings))

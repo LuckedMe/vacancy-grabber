@@ -26,9 +26,9 @@ def locales():
 
 
 def page_index():
-    """The rows of docs/pages/README.md: dicts with page, slug, url, access, purpose."""
+    """The rows of docs/cms-pages/README.md: dicts with page, slug, url, access, purpose."""
     rows = []
-    for line in (ROOT / 'docs/pages/README.md').read_text().splitlines():
+    for line in (ROOT / 'docs/cms-pages/README.md').read_text().splitlines():
         cells = [c.strip() for c in line.strip().strip('|').split('|')]
         if len(cells) >= 6 and re.match(r'^`[a-z0-9*-]+`', cells[1]) and cells[0] != 'Page':
             rows.append({'page': cells[0], 'slug': re.sub(r'[` ]|\(.*', '', cells[1]), 'url': cells[2].strip('`'),

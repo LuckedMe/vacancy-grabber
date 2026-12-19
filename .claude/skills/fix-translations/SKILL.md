@@ -1,6 +1,6 @@
 ---
 name: fix-translations
-description: Use when the texts of the project have to be translated into the languages of LOCALES or checked - a language was added to LOCALES, a text in translations/*.en_GB.yaml or in docs/pages/en_GB changed, a page or screen got new texts, "translate the pages", "translate the app texts", "which translations are missing", "is every translation key used".
+description: Use when the texts of the project have to be translated into the languages of LOCALES or checked - a language was added to LOCALES, a text in translations/*.en_GB.yaml or in docs/cms-pages/en_GB changed, a page or screen got new texts, "translate the pages", "translate the app texts", "which translations are missing", "is every translation key used".
 ---
 
 # fix-translations
@@ -10,7 +10,7 @@ Bring every language of `LOCALES` (`.env`) to the state of the default language 
 | What | Source | Result |
 |---|---|---|
 | App texts | `translations/<domain>.en_GB.yaml` (`web`, `messages`, `security`, `telegram`, `validators`) | `translations/<domain>.<locale>.yaml` |
-| CMS page drafts | `docs/pages/en_GB/<slug>.md` | `docs/pages/<locale>/<slug>.md` |
+| CMS page drafts | `docs/cms-pages/en_GB/<slug>.md` | `docs/cms-pages/<locale>/<slug>.md` |
 
 Not translated here: the admin interface stays English (`src/**/Resources/translations/admin-messages.*`), except the language names under `LOCALE.<locale>` of `admin-messages.en_GB.yaml`, which a new language needs. The CMS content itself is entered in the CMS by hand from the drafts. How languages work: README, section "Languages".
 
@@ -28,7 +28,7 @@ It reads `LOCALES`, changes nothing and exits 1 when something must be fixed. Re
 | A, B1-B4 | a file, key, placeholder or plural form is missing or wrong in a language | translate or fix in the language file |
 | B5 | a value equals the source | fine for brand names and codes (`Telegram`, `externalId:`); otherwise untranslated |
 | C | source texts that are new, changed or removed since the ref | translate the new and changed ones again, delete removed keys in every language |
-| D | a draft is missing in `docs/pages/<locale>/`, or its structure differs from the source | translate or repair the draft |
+| D | a draft is missing in `docs/cms-pages/<locale>/`, or its structure differs from the source | translate or repair the draft |
 | E1, E1b, E3 | code uses a key that no file defines (the screen would show the key) | add the key to the **source** file first, then translate |
 | E2 | a web key no code mentions | report to the user; do not delete without asking, a key built at runtime looks unused |
 | E4 | hardcoded text in a Vue template | move it to `web.en_GB.yaml` with a `t('GROUP.KEY')` call (literal, so the guard test sees it), then translate |
@@ -51,13 +51,13 @@ Read the existing file of the target language first: its wording is the glossary
 
 ## 3. Translate the page drafts
 
-Copy `docs/pages/en_GB/<slug>.md` to `docs/pages/<locale>/<slug>.md` and translate in place:
+Copy `docs/cms-pages/en_GB/<slug>.md` to `docs/cms-pages/<locale>/<slug>.md` and translate in place:
 
 - Keep: the file name, the `slug`, `type`, `isHomepage`, `indexed`, `sitemap` rows, every HTML tag and attribute, the CMS embed blocks (`data-cms-embed-id`, their labels), Vuetify tags, the demo account, `<!-- TODO -->` comments.
 - Links: every site-relative link gets the prefix of the language of the draft, the locale in lowercase with `-`: `/auth/register` becomes `/uk-ua/auth/register` in `uk_UA` and `/ru-ua/auth/register` in `ru_UA`, `/` becomes `/uk-ua`. The address names the language, so a link without the prefix would switch the visitor back to English. `/auth/logout`, `/api` and `/admin` have no prefix. Section D of the check fails on a link that differs.
 - Translate: the title and intro lines of the draft, the values of `title`, `metaTitle` (up to 60 characters), `metaDescription` (up to 160), `metaKeywords`, `ogTitle`, `ogDescription`, and the visible text of `content`.
-- Never write `{{` or `}}` (see `docs/pages/README.md`, "Authoring rules"). Every claim stays true to the code: do not add a feature or a number the source does not have.
-- The index in `docs/pages/README.md` stays in English; it only needs a note when a language folder is added.
+- Never write `{{` or `}}` (see `docs/cms-pages/README.md`, "Authoring rules"). Every claim stays true to the code: do not add a feature or a number the source does not have.
+- The index in `docs/cms-pages/README.md` stays in English; it only needs a note when a language folder is added.
 
 ## 4. Verify
 

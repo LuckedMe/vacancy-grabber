@@ -125,8 +125,8 @@ if '--since' in sys.argv:
         lines += [f'{domain} {k}: removed' for k in old if k not in new]
     report(f'C. source texts changed since {ref}: translate again', lines)
 
-# D. docs/pages drafts
-pages = ROOT / 'docs/pages'
+# D. docs/cms-pages drafts
+pages = ROOT / 'docs/cms-pages'
 src_pages = {p.name: p for p in (pages / default).glob('*.md')}
 lines = []
 
@@ -161,8 +161,8 @@ def facts(text, locale=None):
 for locale in targets:
     folder = pages / locale
     have = {p.name: p for p in folder.glob('*.md')} if folder.exists() else {}
-    lines += [f'{locale}: missing docs/pages/{locale}/{n}' for n in sorted(set(src_pages) - set(have))]
-    lines += [f'{locale}: docs/pages/{locale}/{n} has no {default} source' for n in sorted(set(have) - set(src_pages))]
+    lines += [f'{locale}: missing docs/cms-pages/{locale}/{n}' for n in sorted(set(src_pages) - set(have))]
+    lines += [f'{locale}: docs/cms-pages/{locale}/{n} has no {default} source' for n in sorted(set(have) - set(src_pages))]
     for name in sorted(set(src_pages) & set(have)):
         a, b = src_pages[name].read_text(), have[name].read_text()
         for what, left in facts(a, locale).items():
@@ -174,7 +174,7 @@ for locale in targets:
             m = re.search(rf'^\| {field} \| (.*) \|$', b, re.M)
             if m and len(m.group(1)) > limit:
                 lines.append(f'{locale}/{name}: {field} is {len(m.group(1))} characters, limit {limit}')
-report('D. docs/pages drafts per language', lines, True)
+report('D. docs/cms-pages drafts per language', lines, True)
 
 # E. use of translations in the code
 web = load('web', default)

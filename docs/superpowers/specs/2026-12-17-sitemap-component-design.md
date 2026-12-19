@@ -19,7 +19,7 @@ The CMS sitemap entries, as the bundle reads them, have no title.
 - Only `indexed` entries, nested as the CMS tree. The indexed children of a hidden entry move up to its place. An entry without a title is left out, handled the same way.
 - Links are web addresses of the visitor's language; `homepage` is `/`, `auth-*` pages use their own screens.
 - A CMS that does not answer gives 502 from the API; the block then shows nothing.
-- Page drafts `docs/pages/{en_GB,uk_UA,ru_UA}/sitemap.md` and the tables in `docs/pages/README.md`.
+- Page drafts `docs/cms-pages/{en_GB,uk_UA,ru_UA}/sitemap.md` and the tables in `docs/cms-pages/README.md`.
 
 ## Non-goals
 

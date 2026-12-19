@@ -9,12 +9,12 @@ Keep the CMS pages in step with what the application does, in every language of 
 
 | What | Where |
 |---|---|
-| The list of pages (index) | `docs/pages/README.md` |
-| The source draft of a page, `DEFAULT_LOCALE` (`en_GB`) | `docs/pages/en_GB/<slug>.md` (the homepage is `homepage.md`) |
-| A translation | `docs/pages/<locale>/<slug>.md`, same file name |
-| The list of FAQs (index) | `docs/faq/README.md` (one row per page; the FAQ slug is the slug of its page) |
-| A FAQ draft | `docs/faq/<locale>/<slug>.md`, `en_GB` is the source, same rules as for pages |
-| Import files | `docs/pages/_import/import_pages_<locale>.csv`, `docs/faq/_import/import_faq_<locale>.csv` (generated, never edited by hand) |
+| The list of pages (index) | `docs/cms-pages/README.md` |
+| The source draft of a page, `DEFAULT_LOCALE` (`en_GB`) | `docs/cms-pages/en_GB/<slug>.md` (the homepage is `homepage.md`) |
+| A translation | `docs/cms-pages/<locale>/<slug>.md`, same file name |
+| The list of FAQs (index) | `docs/cms-faq/README.md` (one row per page; the FAQ slug is the slug of its page) |
+| A FAQ draft | `docs/cms-faq/<locale>/<slug>.md`, `en_GB` is the source, same rules as for pages |
+| Import files | `docs/cms-import/pages_<locale>.csv`, `docs/cms-import/faq_<locale>.csv` (generated, never edited by hand) |
 | The CMS importer (read only) | `/home/vitaly/workspace/www/nastiksot-vps/cms-admin.local`: `src/Service/Page/PageCsv.php`, `src/Service/Faq/FaqItemCsv.php`, `src/MessageHandler/Command/Site/ImportSiteFaqItemsHandler.php`; `/add-dir` it only if the importer itself has to change |
 
 ## 1. Pick the scope and the action
@@ -64,9 +64,9 @@ Every claim in a draft ("you get a message", "once an hour", a button's target) 
 
 ## action-2: create a page
 
-1. Get the slug or URI (see step 1). Stop and say so if `docs/pages/en_GB/<slug>.md` exists (that is action-3), or the slug is a route of the app that asks for no CMS page.
+1. Get the slug or URI (see step 1). Stop and say so if `docs/cms-pages/en_GB/<slug>.md` exists (that is action-3), or the slug is a route of the app that asks for no CMS page.
 2. If the purpose of the page is not clear from the slug and the code, use `superpowers:brainstorming` to ask.
-3. Write `docs/pages/en_GB/<slug>.md` in the draft format and add its index row.
+3. Write `docs/cms-pages/en_GB/<slug>.md` in the draft format and add its index row.
 4. Translate it (action-4).
 
 ## action-3: update one page
@@ -81,21 +81,21 @@ Languages are `LOCALES` of `.env` without `DEFAULT_LOCALE`. A page needs transla
 
 ## action-5: FAQs
 
-A FAQ belongs to a page of the index and its **slug is the slug of the page**. The page shows it through the FAQ embed (the template is `FAQ_EMBED` in `export_csv.py`) in its `sub_content` field, never in `content`. The draft format is [docs/faq/en_GB/vacancies.md](../../../docs/faq/en_GB/vacancies.md): `# FAQ: <title>`, a field table (`page`, `slug`, `title`), then one `## <question>` with an `html` block (`p`, `ul`, `a`, `strong`; no Vuetify tags) per question.
+A FAQ belongs to a page of the index and its **slug is the slug of the page**. The page shows it through the FAQ embed (the template is `FAQ_EMBED` in `export_csv.py`) in its `sub_content` field, never in `content`. The draft format is [docs/cms-faq/en_GB/vacancies.md](../../../docs/cms-faq/en_GB/vacancies.md): `# FAQ: <title>`, a field table (`page`, `slug`, `title`), then one `## <question>` with an `html` block (`p`, `ul`, `a`, `strong`; no Vuetify tags) per question.
 
 1. Run `pages.py --faq` (all) or `pages.py --faq <slug or /uri>` (one; ask for the slug or URI if none was named).
-2. Missing `en_GB` draft: write 3 to 5 questions that users really ask on that screen. Every answer needs code or a draft behind it (see the facts table of `docs/faq/README.md`); a claim you cannot confirm is left out or marked `<!-- TODO -->` and reported. The page draft holds no FAQ tag; add the row to `docs/faq/README.md`.
+2. Missing `en_GB` draft: write 3 to 5 questions that users really ask on that screen. Every answer needs code or a draft behind it (see the facts table of `docs/cms-faq/README.md`); a claim you cannot confirm is left out or marked `<!-- TODO -->` and reported. The page draft holds no FAQ tag; add the row to `docs/cms-faq/README.md`.
 3. Existing draft: check each answer against the facts, keep what is still true.
 4. Translate what changed as in action-4 (names of buttons and screens from `translations/web.<locale>.yaml`).
 5. A page that only a link opens (`auth-reset-password`) and the `article-*` pages get no FAQ.
 
 ## action-6: CSV import files
 
-The CMS imports one language per file; the format and the rules are in the "Importing" sections of `docs/pages/README.md` and `docs/faq/README.md`.
+The CMS imports one language per file; the format and the rules are in the "Importing" sections of `docs/cms-pages/README.md` and `docs/cms-faq/README.md`.
 
 1. Make sure the drafts are final (actions 1 to 5) and `pages.py` shows nothing `stale` or `missing`.
-2. Pages: `python3 .claude/skills/fix-cms-pages/scripts/export_csv.py pages [slug or /uri]` writes `docs/pages/_import/import_pages_<locale>.csv`. A page with a FAQ draft in that language gets the FAQ embed in `sub_content`. Read the warnings (sitemap values) and report them.
-3. FAQs: `python3 .claude/skills/fix-cms-pages/scripts/export_csv.py faq [slug or /uri]` writes `docs/faq/_import/import_faq_<locale>.csv`: columns `slug, faq_title, position, active, question, answer` (no `id`): `slug` = page slug, one row per question, `position` from 1. The importer finds the FAQ by `slug` and the question by `position`, and creates what is missing only from the `en_GB` file.
+2. Pages: `python3 .claude/skills/fix-cms-pages/scripts/export_csv.py pages [slug or /uri]` writes `docs/cms-import/pages_<locale>.csv`. A page with a FAQ draft in that language gets the FAQ embed in `sub_content`. Read the warnings (sitemap values) and report them.
+3. FAQs: `python3 .claude/skills/fix-cms-pages/scripts/export_csv.py faq [slug or /uri]` writes `docs/cms-import/faq_<locale>.csv`: columns `slug, faq_title, position, active, question, answer` (no `id`): `slug` = page slug, one row per question, `position` from 1. The importer finds the FAQ by `slug` and the question by `position`, and creates what is missing only from the `en_GB` file.
 4. A validation error stops the script and writes nothing: fix the draft, never the CSV.
 5. Tell the user the import order: the FAQs first (`en_GB`, then `uk_UA`, `ru_UA`), then the pages in the same order; the homepage flag and `og_image` stay manual.
 6. If the importer of the CMS has to change, ask for `/add-dir /home/vitaly/workspace/www/nastiksot-vps/cms-admin.local`, and do not commit there.
@@ -109,11 +109,11 @@ The CMS imports one language per file; the format and the rules are in the "Impo
 
 ## Draft format
 
-Follow [docs/pages/en_GB/about-us.md](../../../docs/pages/en_GB/about-us.md): `# Title`, one paragraph saying what the page is for, `## CMS fields` (slug, type, isHomepage, title, metaTitle up to 60 characters, metaDescription up to 160, metaKeywords, ogTitle, ogDescription, ogImage, indexed, sitemap, sources), `## content` with one `html` block, `## Notes for editors`.
+Follow [docs/cms-pages/en_GB/about-us.md](../../../docs/cms-pages/en_GB/about-us.md): `# Title`, one paragraph saying what the page is for, `## CMS fields` (slug, type, isHomepage, title, metaTitle up to 60 characters, metaDescription up to 160, metaKeywords, ogTitle, ogDescription, ogImage, indexed, sitemap, sources), `## content` with one `html` block, `## Notes for editors`.
 
 - Login-only pages: `indexed` is `false`.
 - App pages (`vacancies`, `auth-profile`, ...): a short help text, because it sits under the application's own screen.
-- Content rules (no `{{ }}`, Vuetify tags, site-relative links) are in [docs/pages/README.md](../../../docs/pages/README.md).
+- Content rules (no `{{ }}`, Vuetify tags, site-relative links) are in [docs/cms-pages/README.md](../../../docs/cms-pages/README.md).
 
 ## Finish
 
