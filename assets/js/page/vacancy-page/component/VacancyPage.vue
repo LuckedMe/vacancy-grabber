@@ -160,6 +160,8 @@
             <v-switch
                 v-if="!entry.resumeSentAt"
                 :model-value="false"
+                :hide-details="stacked"
+                :density="stacked ? 'compact' : 'default'"
                 :loading="loading"
                 :true-icon="mdiCheck"
                 :false-icon="mdiClose"
@@ -472,6 +474,29 @@
     // negative offset of the table (padding cannot be negative, so it is a margin)
     .vacancy-table {
         margin-left: -15px;
+    }
+
+    // stacked layout: a lower "resume sent" cell (cell padding, row min-height, switch height)
+    .vacancy-table .v-data-table__tr--mobile > .vacancy-cell-resume_sent_at {
+        min-height: 0;
+        padding-top: 4px;
+        padding-bottom: 4px;
+
+        .v-input {
+            --v-input-control-height: 32px;
+            --v-input-padding-top: 0;
+        }
+
+        .v-switch {
+            margin-block: -4px;
+        }
+    }
+
+    // stacked layout: a lower "created_at" cell (cell padding, row min-height, switch height)
+    .vacancy-table .v-data-table__tr--mobile > .vacancy-cell-created_at {
+        min-height: 0;
+        padding-top: 4px;
+        padding-bottom: 40px;
     }
 
     // stacked layout: the description and the buttons take the whole width under their label
