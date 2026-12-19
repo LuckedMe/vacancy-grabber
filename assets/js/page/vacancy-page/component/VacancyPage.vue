@@ -29,7 +29,7 @@
             <div :class="{'d-flex flex-wrap align-center ga-2': !stacked}">
                 <v-switch
                     v-model="entry.viewed"
-                    :class="{'flex-grow-0': !stacked, 'mr-5': true}"
+                    :class="{'flex-grow-0': !stacked, 'mr-5': true, 'vacancy-viewed-switch': true}"
                     :hide-details="!stacked"
                     :loading="loading"
                     :true-icon="mdiCheck"
@@ -460,6 +460,11 @@
     .v-data-table__tbody td {
         padding-top: 20px;
         vertical-align: top;
+    }
+
+    // offset of the "viewed" switch; the right gap stays mr-5
+    .vacancy-table .vacancy-viewed-switch {
+        margin-left: 5px;
     }
 
     // negative offset of the table (padding cannot be negative, so it is a margin)
