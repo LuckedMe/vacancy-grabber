@@ -25,7 +25,7 @@
         item-value="id"
         @update:options="onTableOptionsUpdated"
     >
-        <template #item.description="{ item: entry }">
+        <template #item.description="{ item: entry, index }">
             <div :class="{'d-flex flex-wrap align-center ga-2': !stacked}">
                 <v-switch
                     v-model="entry.viewed"
@@ -36,7 +36,7 @@
                     :false-icon="mdiClose"
                     color="success"
                     size="x-large"
-                    @update:model-value="handleDialogActivator('viewed', entry)"
+                    @update:model-value="handleDialogActivator('viewed', vacancyPageStore.items[index])"
                 ></v-switch>
 
                 <span v-if="entry.companyName">
@@ -460,6 +460,11 @@
     .v-data-table__tbody td {
         padding-top: 20px;
         vertical-align: top;
+    }
+
+    // negative offset of the table (padding cannot be negative, so it is a margin)
+    .vacancy-table {
+        margin-left: -15px;
     }
 
     // stacked layout: the description and the buttons take the whole width under their label
