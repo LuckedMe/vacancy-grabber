@@ -464,6 +464,8 @@
 
     // offset of the "viewed" switch; the right gap stays mr-5
     .vacancy-table .vacancy-viewed-switch {
+        margin-top: -10px;
+        margin-bottom: -10px;
         margin-left: 5px;
     }
 
