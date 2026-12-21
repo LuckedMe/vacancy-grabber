@@ -104,23 +104,24 @@ the input field (Button 1 and Button 2 in the first row, Button 3 in the second)
 method matches the text and replies "You pressed Button N"; any other message is passed on (`continue()`).
 `/keyboard_hide` removes the keyboard (`ReplyKeyboardRemove`; the command is not published to the menu).
 
-## /contact_us and the "Contact Us" button
+## The "Contact Us" button
 
-`src/Presentation/User/Telegram/ContactUsCommandController.php`: `/contact_us` replies with the contact text (the `TEXT`
-constant, placeholder: put the real contact details there). The **Contact Us** button of the `/start` keyboard is a
-reply keyboard button, so it only sends its text as a message; a bot cannot send a command in the user's name. The same
-controller therefore matches that text (`#[OnEvent(Event\TextMessage::class)]`) and runs the same method, so the button
-and the command give the same answer. `StartCommandController::pressed()` passes this button on with `continue()`.
+`src/Presentation/User/Telegram/ContactUsCommandController.php` has no command, only the **Contact Us** button of the
+`/start` keyboard. It is a reply keyboard button, so it only sends its text as a message; a bot cannot open a link from
+it. The controller therefore matches that text (`#[OnEvent(Event\Message::class)]`, in every language), deletes the
+pressed message and replies with the link to the `/contact-us` page of the site (`CONTACT_US.REPLY`), in the language of
+the linked user (the default language when the chat is not linked). Other messages are passed on with `continue()`.
+`StartCommandController::pressed()` does not know this button and passes it on too.
 
 ## /start keyboard buttons
 
-`StartCommandController` shows **Status**, **Enable/Disable notifications** (depends on `telegram_notifications_enabled`),
-**Contact Us** and **Cancel**. Every pressed button deletes the user's message from the chat. Enable/Disable saves the
+`StartCommandController` shows **Get Updates** (answered by `GrabCommandController`), **Status**, **Enable/Disable notifications** (depends on `telegram_notifications_enabled`),
+**Share my phone** / **Update my phone** (linked users), **Contact Us** and **Cancel**. Every pressed button deletes the user's message from the chat. Enable/Disable saves the
 setting, confirms and redraws the keyboard; **Status** replies with the linked account, whether notifications are
 enabled and the shared phone (or "not shared"), or says the chat is not linked; Contact Us is answered by `ContactUsCommandController`; **Cancel** replies
 "Menu closed" and shrinks the keyboard to a single **Start** button; **Start** (like `/start`) shows the full menu again.
 
-Publish the commands to the bot menu button: `bin/console telegram:button:update` (done for `/start` and `/share_phone`).
+Publish the commands to the bot menu button: `bin/console telegram:button:update` (only `/start` is published; `/grab` and `/share_phone` have `publish: false` and work when typed or through their buttons).
 
 `app:telegram:link-users` needs `getUpdates`, so it does not work while the webhook is active; use the profile link.
 
