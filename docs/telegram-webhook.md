@@ -55,7 +55,7 @@ bin/console telegram:polling:start    # alternative, no public URL needed
 `src/Presentation/User/Telegram/StartCommandController.php` (`#[OnCommand('/start')]`, autowired like any class in `src/`):
 
 - `/start <code>` in a private chat: links the chat to the account that issued the code with **Connect Telegram** on
-  `/auth/profile` (`t.me/<bot>?start=<code>`). The code works once and expires after 15 minutes; the chat is removed
+  `/auth/profile` (`telegram.me/<bot>?start=<code>`). The code works once and expires after 15 minutes; the chat is removed
   from any other account.
 - plain `/start`: only shows the menu. A matching Telegram username no longer links anything, because a username typed
   on the profile page proves nothing.

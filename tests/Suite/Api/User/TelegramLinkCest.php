@@ -93,7 +93,7 @@ class TelegramLinkCest
         $I->loginAsUser($email);
         $I->assertJsonRequest(url: '/api/profile/telegram-link', method: 'POST', expectedCode: HttpCode::OK);
         $url = $I->grabDataFromResponseByJsonPath('$.url')[0];
-        $I->assertTrue(str_starts_with($url, 'https://t.me/test_bot?start='), $url);
+        $I->assertTrue(str_starts_with($url, 'https://telegram.me/test_bot?start='), $url);
         $code = explode('?start=', $url)[1];
         $I->assertSame(32, strlen($code));
 

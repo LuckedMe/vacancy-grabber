@@ -5,7 +5,7 @@ unviewed vacancies) to their Telegram chat. This needs a bot token and a chat ID
 
 ## 1. Get TELEGRAM_API_TOKEN
 
-1. Open Telegram and start a chat with [@BotFather](https://t.me/BotFather) (check the official verified account).
+1. Open Telegram and start a chat with [@BotFather](https://telegram.me/BotFather) (check the official verified account).
 2. Send `/newbot`.
 3. Enter a display name for the bot (e.g. `Vacancy Grabber`).
 4. Enter a unique username that ends with `bot` (e.g. `my_vacancy_grabber_bot`).
@@ -32,7 +32,7 @@ The ways below are for an admin.
 2. The user sends any message to the bot.
 3. Open `https://api.telegram.org/bot<TELEGRAM_API_TOKEN>/getUpdates` in a browser (or use `curl`).
 4. Find `message.chat.id` in the JSON response. This number is the chat ID.
-   Alternatively, the user can message [@userinfobot](https://t.me/userinfobot), which replies with their ID.
+   Alternatively, the user can message [@userinfobot](https://telegram.me/userinfobot), which replies with their ID.
 5. In the admin panel, edit the user and fill in **Telegram chat ID**.
 
 For a group chat, add the bot to the group, send a message there, and read `chat.id` from `getUpdates`
@@ -42,7 +42,7 @@ For a group chat, add the bot to the group, send a message there, and read `chat
 
 A user has two Telegram fields in the admin:
 
-- **Telegram username** - `@username` or `https://t.me/username`. Used only to find the chat ID.
+- **Telegram username** - `@username` or `https://telegram.me/username`. Used only to find the chat ID.
 - **Telegram chat ID** - the chat the notifications are sent to.
 
 Fill in the username, ask the user to press **Start** in the bot once, then run:

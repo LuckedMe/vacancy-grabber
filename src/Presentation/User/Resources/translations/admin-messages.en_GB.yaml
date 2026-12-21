@@ -52,7 +52,7 @@ USER_ENTITY:
         EMAIL_CONFIRMED: ''
         FIRST_NAME: ''
         LAST_NAME: ''
-        TELEGRAM_USERNAME: '@username or https://t.me/username; used to find the chat ID'
+        TELEGRAM_USERNAME: '@username or https://telegram.me/username; used to find the chat ID'
         TELEGRAM_CHAT_ID: 'Notifications are sent to this chat. Filled automatically or manually'
         TELEGRAM_PHONE: 'Shared by the user through a Telegram bot'
         TELEGRAM_NOTIFICATIONS_ENABLED: 'Set "No" to stop sending vacancy reports to the Telegram chat of this user.'

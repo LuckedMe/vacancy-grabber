@@ -53,7 +53,7 @@ final class SendContactMessageHandlerTest extends Unit
 
     public function testTelegramUsernameIsShownAsAMention(): void
     {
-        foreach (['ann_lee', '@ann_lee', 'https://t.me/ann_lee', 't.me/ann_lee'] as $typed) {
+        foreach (['ann_lee', '@ann_lee', 'https://t.me/ann_lee', 't.me/ann_lee', 'https://telegram.me/ann_lee'] as $typed) {
             $this->handle(['1'], telegramUsername: $typed);
 
             self::assertStringContainsString("From: Ann Lee <ann@example.com>\nTelegram: @ann_lee\n\nHello", $this->sent['1'], $typed);

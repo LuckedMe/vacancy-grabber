@@ -67,7 +67,7 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
             return '';
         }
 
-        $username = (string) preg_replace('~^(@|(https?://)?t\.me/)~i', '', $username);
+        $username = (string) preg_replace('~^(@|(https?://)?(t|telegram)\.me/)~i', '', $username);
 
         return $this->translator->trans(id: 'CONTACT_US.TELEGRAM_LINE', parameters: ['%username%' => $username], domain: 'telegram', locale: $locale);
     }

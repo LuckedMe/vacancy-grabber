@@ -32,6 +32,6 @@ final readonly class TelegramBotDeepLink implements TelegramBotLink
             }
         }
 
-        return $username !== '' ? sprintf('https://t.me/%s?start=%s', $username, $code) : null;
+        return $username !== '' ? sprintf('https://telegram.me/%s?start=%s', $username, $code) : null;
     }
 }

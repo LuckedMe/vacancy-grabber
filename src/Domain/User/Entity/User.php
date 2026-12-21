@@ -336,7 +336,7 @@ class User extends AbstractEntity
     }
 
     /**
-     * @return string the one-time code for "t.me/<bot>?start=<code>"; only its hash is kept
+     * @return string the one-time code for "telegram.me/<bot>?start=<code>"; only its hash is kept
      */
     public function issueTelegramLinkCode(DateTimeImmutable $now): string
     {

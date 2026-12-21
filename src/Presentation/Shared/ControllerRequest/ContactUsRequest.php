@@ -30,9 +30,9 @@ final readonly class ContactUsRequest implements ControllerRequestInterface
         #[Assert\Length(max: 2000)]
         public ?string $message = null,
 
-        // optional: "name", "@name" or a "t.me/name" link
+        // optional: "name", "@name" or a "t.me/name" or "telegram.me/name" link
         #[TrimModifier]
-        #[Assert\Regex(pattern: '~^(@|(https?://)?t\.me/)?[a-z0-9_]{4,32}$~iD', message: 'CONTACT.TELEGRAM_USERNAME_INVALID')]
+        #[Assert\Regex(pattern: '~^(@|(https?://)?(t|telegram)\.me/)?[a-z0-9_]{4,32}$~iD', message: 'CONTACT.TELEGRAM_USERNAME_INVALID')]
         #[SerializedName('telegram_username')]
         public ?string $telegramUsername = null,
 
