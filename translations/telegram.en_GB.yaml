@@ -19,6 +19,7 @@ BUTTON:
     SHARE_PHONE: '📱 Share my phone'
     UPDATE_PHONE: '📱 Update my phone'
     CONTACT_US: '✉️ Contact Us'
+    OPEN_PROFILE: '👤 Open profile'
 
 # used by several commands
 COMMON:
@@ -27,15 +28,15 @@ COMMON:
 
 START:
     CONNECTED: 'Your account is connected.'
-    LINK_EXPIRED: 'This link has expired or was already used. Press "Connect Telegram" on your profile page again.'
-    HOW_TO_CONNECT: 'To connect your account, press "Connect Telegram" on your profile page.'
+    LINK_EXPIRED: "This link has expired or was already used. Press \"Connect Telegram\" on your profile page again:\n%link%"
+    HOW_TO_CONNECT: "To connect your account, press \"Connect Telegram\" on your profile page:\n%link%"
     MENU_CLOSED: 'Menu closed. Press "Start" to open it again.'
 
 STATUS:
     SUMMARY: "Account: %account%\nNotifications about new vacancies: %notifications%\nPhone: %phone%"
     ENABLED: '🟢 enabled'
     DISABLED: '🔴 disabled'
-    PHONE_NOT_SHARED: 'not shared (send /share_phone)'
+    PHONE_NOT_SHARED: 'not shared (press "Share my phone" below)'
 
 NOTIFICATIONS:
     ENABLED: '🟢 Notifications Enabled.'

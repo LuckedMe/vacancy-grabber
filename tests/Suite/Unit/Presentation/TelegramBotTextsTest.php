@@ -50,8 +50,18 @@ final class TelegramBotTextsTest extends Unit
     {
         $start = $this->start(null);
 
-        $this->assertReply("To connect your account, press \"Connect Telegram\" on your profile page.\n\n" . self::MENU, $start($this->message('/start')));
-        $this->assertReply('This link has expired or was already used. Press "Connect Telegram" on your profile page again.', $start($this->message('/start'), 'code'));
+        $this->assertReply("To connect your account, press \"Connect Telegram\" on your profile page:\nhttps://example.com/auth/profile", $start($this->message('/start')));
+        // the button that opens the profile page, in the language of the user (the default one for an unlinked chat)
+        $markup = new ReflectionProperty($start($this->message('/start')), 'replyMarkup')->getValue($start($this->message('/start')));
+        $this->assertInstanceOf(Type\InlineKeyboardMarkup::class, $markup);
+        $this->assertSame('👤 Open profile', $markup->inlineKeyboard[0][0]->text);
+        $this->assertSame('https://example.com/auth/profile', $markup->inlineKeyboard[0][0]->url);
+
+        $this->assertReply("This link has expired or was already used. Press \"Connect Telegram\" on your profile page again:\nhttps://example.com/auth/profile", $start($this->message('/start'), 'code'));
+        $expired = new ReflectionProperty($start($this->message('/start'), 'code'), 'replyMarkup')->getValue($start($this->message('/start'), 'code'));
+        $this->assertInstanceOf(Type\InlineKeyboardMarkup::class, $expired);
+        $this->assertSame('https://example.com/auth/profile', $expired->inlineKeyboard[0][0]->url);
+
         $this->assertReply("Your account is connected.\n\n" . self::MENU, $this->start($this->user(), linked: true)($this->message('/start'), 'code'));
         $this->assertReply(self::MENU, $this->start($this->user())($this->message('/start')));
     }
@@ -60,7 +70,7 @@ final class TelegramBotTextsTest extends Unit
     {
         $user = $this->user();
 
-        $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['✉️ Contact Us', '🚫 Cancel']], $this->buttons($this->start(null)->buildKeyboard(null)));
+        $this->assertSame([['✉️ Contact Us', '🚫 Cancel']], $this->buttons($this->start(null)->buildKeyboard(null)));
         $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['🔴 Enable notifications', '📱 Share my phone'], ['✉️ Contact Us', '🚫 Cancel']], $this->buttons($this->start($user)->buildKeyboard($user)));
 
         $user->changeTelegramNotificationsEnabled(true);
@@ -75,7 +85,7 @@ final class TelegramBotTextsTest extends Unit
 
         $this->assertReply(self::UNLINKED, $unlinked->pressed($this->message('⚙️ Status')));
         $this->assertReply(self::UNLINKED, $unlinked->pressed($this->message('🔴 Enable notifications')));
-        $this->assertReply("To connect your account, press \"Connect Telegram\" on your profile page.\n\n" . self::MENU, $unlinked->pressed($this->message('▶️ Start')));
+        $this->assertReply("To connect your account, press \"Connect Telegram\" on your profile page:\nhttps://example.com/auth/profile", $unlinked->pressed($this->message('▶️ Start')));
 
         $cancel = $unlinked->pressed($this->message('🚫 Cancel'));
         $this->assertReply('Menu closed. Press "Start" to open it again.', $cancel);
@@ -84,7 +94,7 @@ final class TelegramBotTextsTest extends Unit
         $user  = $this->user();
         $start = $this->start($user);
 
-        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (send /share_phone)", $start->pressed($this->message('⚙️ Status')));
+        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)", $start->pressed($this->message('⚙️ Status')));
         $this->assertReply('🟢 Notifications Enabled.', $start->pressed($this->message('🔴 Enable notifications')));
 
         $user->changeTelegramPhone('380501112233');
@@ -159,7 +169,7 @@ final class TelegramBotTextsTest extends Unit
         $this->assertReply('UK grab started', $this->grab($ukrainian, [$this->source()])->pressed($this->message('UK get updates')));
 
         // a chat that is not linked, or not yet, is answered in the default language
-        $this->assertReply("To connect your account, press \"Connect Telegram\" on your profile page.\n\n" . self::MENU, $this->start(null)($this->message('/start')));
+        $this->assertReply("To connect your account, press \"Connect Telegram\" on your profile page:\nhttps://example.com/auth/profile", $this->start(null)($this->message('/start')));
     }
 
     public function testAKeyboardSentBeforeALanguageChangeStillWorks(): void
@@ -202,7 +212,7 @@ final class TelegramBotTextsTest extends Unit
         $messageBus = $this->createStub(MessageBus::class);
         $messageBus->method('handleCommand')->willReturn($linked);
 
-        $controller         = new StartCommandController($this->users($user), $this->botApi(), $messageBus, $this->translator(), $this->supportedLocales());
+        $controller         = new StartCommandController($this->users($user), $this->botApi(), $messageBus, new LocalizedSiteUrl('https://example.com/', new LocalePathPrefix($this->supportedLocales())), $this->translator(), $this->supportedLocales());
         $controller->chatId = 1;
 
         return $controller;

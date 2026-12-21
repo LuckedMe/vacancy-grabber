@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\User\Telegram;
 
 use App\Application\Shared\Bus\MessageBus;
+use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Application\Shared\Locale\SupportedLocales;
 use App\Application\User\Message\Command\LinkTelegramChatCommand;
 use App\Domain\User\Entity\User;
@@ -39,6 +40,7 @@ final class StartCommandController extends TelegramCommand
     private const string BUTTON_DISABLE_NOTIFICATIONS = 'BUTTON.DISABLE_NOTIFICATIONS';
     public const string BUTTON_GRAB                   = 'BUTTON.GET_UPDATES';
     public const string BUTTON_CONTACT_US             = 'BUTTON.CONTACT_US';
+    private const string BUTTON_OPEN_PROFILE          = 'BUTTON.OPEN_PROFILE';
 
     private const array BUTTONS = [
         self::BUTTON_START,
@@ -52,6 +54,7 @@ final class StartCommandController extends TelegramCommand
         private readonly UserRepository $userRepository,
         private readonly BotApi $botApi,
         private readonly MessageBus $messageBus,
+        private readonly LocalizedSiteUrl $siteUrl,
         private readonly TranslatorInterface $translator,
         private readonly SupportedLocales $supportedLocales,
     ) {
@@ -71,19 +74,30 @@ final class StartCommandController extends TelegramCommand
         $user = $this->userRepository->findOneByTelegramChatId($chatId);
         $this->speak($user);
 
-        $text = $this->text('COMMON.MENU');
+        $text    = $this->text('COMMON.MENU');
+        $profile = $this->siteUrl->to('/auth/profile', $this->locale ?? $this->supportedLocales->default());
 
         if ($linked !== null) {
             $text = $linked
                 ? $this->text('START.CONNECTED') . "\n\n" . $text
-                : $this->text('START.LINK_EXPIRED');
+                : $this->text('START.LINK_EXPIRED', ['%link%' => $profile]);
         }
+
+        $markup = $this->buildKeyboard($user);
 
         if ($code === '' && $user === null) {
-            $text = $this->text('START.HOW_TO_CONNECT') . "\n\n" . $text;
+            $text = $this->text('START.HOW_TO_CONNECT', ['%link%' => $profile]);
         }
 
-        return $this->reply($text, replyMarkup: $this->buildKeyboard($user));
+        // an expired link or a chat that is not linked: a button opens the profile page, where "Connect Telegram" is.
+        // A message has one keyboard, so the inline button replaces the menu here (/start shows it again once linked).
+        if ($linked === false || ($code === '' && $user === null)) {
+            $markup = new Type\InlineKeyboardMarkup(inlineKeyboard: [[
+                new Type\InlineKeyboardButton(text: $this->text(self::BUTTON_OPEN_PROFILE), url: $profile),
+            ]]);
+        }
+
+        return $this->reply($text, replyMarkup: $markup);
     }
 
     /**
@@ -102,8 +116,7 @@ final class StartCommandController extends TelegramCommand
         $buttonGrab    = new Type\KeyboardButton(text: $this->text(self::BUTTON_GRAB));
         $buttonContact = new Type\KeyboardButton(text: $this->text(self::BUTTON_CONTACT_US));
 
-        $keyboard   = [];
-        $keyboard[] = [$buttonGrab, $buttonStatus];
+        $keyboard = [];
 
         if ($user !== null) {
             // a request_contact button: one tap shares the phone number (or a new one), see SharePhoneCommandController
@@ -114,6 +127,7 @@ final class StartCommandController extends TelegramCommand
                 requestContact: true,
             );
 
+            $keyboard[] = [$buttonGrab, $buttonStatus];
             $keyboard[] = $user->isTelegramNotificationsEnabled()
                 ? [$buttonDisable, $buttonContactShare]
                 : [$buttonEnable, $buttonContactShare];

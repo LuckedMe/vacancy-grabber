@@ -28,6 +28,10 @@ final readonly class LinkTelegramChatHandler implements CommandHandlerInterface
             return false;
         }
 
+        // the bot's long polling process keeps its entities between updates: the code was issued by the web app in
+        // another process, so the loaded user may still hold an older (empty or expired) code
+        $this->userRepository->refresh($user);
+
         $previousOwners = $this->userRepository->findAllByTelegramChatId($command->chatId);
 
         if (!$user->linkTelegramByCode($command->code, $command->chatId, new DateTimeImmutable())) {
