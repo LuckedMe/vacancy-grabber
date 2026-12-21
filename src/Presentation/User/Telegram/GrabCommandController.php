@@ -50,7 +50,7 @@ final class GrabCommandController extends TelegramCommand
     ) {
     }
 
-    #[OnCommand(command: '/grab', description: 'COMMAND.GRAB', publish: true)]
+    #[OnCommand(command: '/grab', description: 'COMMAND.GRAB', publish: false)]
     public function __invoke(Type\Message $message): Method
     {
         return $this->grab($message);

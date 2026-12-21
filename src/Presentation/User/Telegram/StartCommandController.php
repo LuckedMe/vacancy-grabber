@@ -38,6 +38,7 @@ final class StartCommandController extends TelegramCommand
     private const string BUTTON_ENABLE_NOTIFICATIONS  = 'BUTTON.ENABLE_NOTIFICATIONS';
     private const string BUTTON_DISABLE_NOTIFICATIONS = 'BUTTON.DISABLE_NOTIFICATIONS';
     public const string BUTTON_GRAB                   = 'BUTTON.GET_UPDATES';
+    public const string BUTTON_CONTACT_US             = 'BUTTON.CONTACT_US';
 
     private const array BUTTONS = [
         self::BUTTON_START,
@@ -99,6 +100,7 @@ final class StartCommandController extends TelegramCommand
         $buttonEnable  = new Type\KeyboardButton(text: $this->text(self::BUTTON_ENABLE_NOTIFICATIONS));
         $buttonDisable = new Type\KeyboardButton(text: $this->text(self::BUTTON_DISABLE_NOTIFICATIONS));
         $buttonGrab    = new Type\KeyboardButton(text: $this->text(self::BUTTON_GRAB));
+        $buttonContact = new Type\KeyboardButton(text: $this->text(self::BUTTON_CONTACT_US));
 
         $keyboard   = [];
         $keyboard[] = [$buttonGrab, $buttonStatus];
@@ -117,7 +119,7 @@ final class StartCommandController extends TelegramCommand
                 : [$buttonEnable, $buttonContactShare];
         }
 
-        $keyboard[] = [$buttonCancel];
+        $keyboard[] = [$buttonContact, $buttonCancel];
 
         return new Type\ReplyKeyboardMarkup(
             keyboard: $keyboard,

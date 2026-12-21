@@ -13,8 +13,9 @@ use App\Domain\Source\Repository\SourceRepository;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
 use App\Presentation\User\Telegram\CommandDescriptionTranslator;
-use App\Presentation\User\Telegram\SharePhoneCommandController;
+use App\Presentation\User\Telegram\ContactUsCommandController;
 use App\Presentation\User\Telegram\GrabCommandController;
+use App\Presentation\User\Telegram\SharePhoneCommandController;
 use App\Presentation\User\Telegram\StartCommandController;
 use App\Tests\Support\Traits\TranslatorTrait;
 use Codeception\Test\Unit;
@@ -59,13 +60,13 @@ final class TelegramBotTextsTest extends Unit
     {
         $user = $this->user();
 
-        $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['🚫 Cancel']], $this->buttons($this->start(null)->buildKeyboard(null)));
-        $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['🔴 Enable notifications', '📱 Share my phone'], ['🚫 Cancel']], $this->buttons($this->start($user)->buildKeyboard($user)));
+        $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['✉️ Contact Us', '🚫 Cancel']], $this->buttons($this->start(null)->buildKeyboard(null)));
+        $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['🔴 Enable notifications', '📱 Share my phone'], ['✉️ Contact Us', '🚫 Cancel']], $this->buttons($this->start($user)->buildKeyboard($user)));
 
         $user->changeTelegramNotificationsEnabled(true);
         $user->changeTelegramPhone('380501112233');
 
-        $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['🟢 Disable notifications', '📱 Update my phone'], ['🚫 Cancel']], $this->buttons($this->start($user)->buildKeyboard($user)));
+        $this->assertSame([['🔍 Get Updates', '⚙️ Status'], ['🟢 Disable notifications', '📱 Update my phone'], ['✉️ Contact Us', '🚫 Cancel']], $this->buttons($this->start($user)->buildKeyboard($user)));
     }
 
     public function testPressedButtons(): void
@@ -114,6 +115,17 @@ final class TelegramBotTextsTest extends Unit
         $this->assertSame([['📱 Update my phone']], $this->buttons(new ReflectionProperty($request, 'replyMarkup')->getValue($request)));
     }
 
+    public function testContactUsButton(): void
+    {
+        $this->assertReply("Write to us with the form on the site:\nhttps://example.com/contact-us", $this->contactUs(null)->pressed($this->message('✉️ Contact Us')));
+
+        $user = $this->user();
+        $user->changeLocale('uk_UA');
+        $this->assertReply("Write to us with the form on the site:\nhttps://example.com/uk-ua/contact-us", $this->contactUs($user)->pressed($this->message('✉️ Contact Us')));
+
+        $this->assertInstanceOf(EventCallbackReturn::class, $this->contactUs($user)->pressed($this->message('hello')));
+    }
+
     public function testTheLinkToTheSourcesIsInTheLanguageOfTheUser(): void
     {
         foreach (['uk_UA' => 'https://example.com/uk-ua/sources', 'ru_UA' => 'https://example.com/ru-ua/sources', 'en_GB' => 'https://example.com/sources'] as $locale => $link) {
@@ -143,7 +155,7 @@ final class TelegramBotTextsTest extends Unit
         $ukrainian->changeLocale('uk_UA');
 
         $this->assertReply('UK menu', $this->start($ukrainian)($this->message('/start')));
-        $this->assertSame([['UK get updates', '⚙️ Status'], ['🔴 Enable notifications', '📱 Share my phone'], ['🚫 Cancel']], $this->buttons($this->start($ukrainian)->buildKeyboard($ukrainian)));
+        $this->assertSame([['UK get updates', '⚙️ Status'], ['🔴 Enable notifications', '📱 Share my phone'], ['✉️ Contact Us', '🚫 Cancel']], $this->buttons($this->start($ukrainian)->buildKeyboard($ukrainian)));
         $this->assertReply('UK grab started', $this->grab($ukrainian, [$this->source()])->pressed($this->message('UK get updates')));
 
         // a chat that is not linked, or not yet, is answered in the default language
@@ -179,8 +191,8 @@ final class TelegramBotTextsTest extends Unit
         }
 
         $this->assertSame([
-            '/start'   => 'Start communications with the Vacancy Grabber bot',
-            '/grab'    => 'Get Updates',
+            '/start'       => 'Start communications with the Vacancy Grabber bot',
+            '/grab'        => 'Get Updates',
             '/share_phone' => 'Share your phone number',
         ], $descriptions);
     }
@@ -191,6 +203,20 @@ final class TelegramBotTextsTest extends Unit
         $messageBus->method('handleCommand')->willReturn($linked);
 
         $controller         = new StartCommandController($this->users($user), $this->botApi(), $messageBus, $this->translator(), $this->supportedLocales());
+        $controller->chatId = 1;
+
+        return $controller;
+    }
+
+    private function contactUs(?User $user): ContactUsCommandController
+    {
+        $controller = new ContactUsCommandController(
+            $this->users($user),
+            $this->botApi(),
+            new LocalizedSiteUrl('https://example.com/', new LocalePathPrefix($this->supportedLocales())),
+            $this->translator(),
+            $this->supportedLocales(),
+        );
         $controller->chatId = 1;
 
         return $controller;

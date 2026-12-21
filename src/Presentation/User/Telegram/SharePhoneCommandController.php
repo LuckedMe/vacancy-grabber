@@ -36,7 +36,7 @@ final class SharePhoneCommandController extends TelegramCommand
     ) {
     }
 
-    #[OnCommand(command: '/share_phone', description: 'COMMAND.SHARE_PHONE', publish: true)]
+    #[OnCommand(command: '/share_phone', description: 'COMMAND.SHARE_PHONE', publish: false)]
     public function request(Type\Message $message): Method
     {
         $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);

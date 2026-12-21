@@ -17,6 +17,7 @@ BUTTON:
     GET_UPDATES: '🔍 Отримати оновлення'
     SHARE_PHONE: '📱 Поділитися телефоном'
     UPDATE_PHONE: '📱 Оновити телефон'
+    CONTACT_US: '✉️ Зв’язатися з нами'
 
 # використовується в кількох командах
 COMMON:
@@ -73,5 +74,6 @@ SIGN_UP: "Нова реєстрація очікує схвалення: %email%
 
 # адміністраторам і наглядачам; %telegram% — це TELEGRAM_LINE або порожньо
 CONTACT_US:
+    REPLY: "Напишіть нам через форму на сайті:\n%link%"
     MESSAGE: "Повідомлення з форми зв’язку\nВід: %name% <%email%>\n%telegram%\n%message%"
     TELEGRAM_LINE: "Telegram: @%username%\n"

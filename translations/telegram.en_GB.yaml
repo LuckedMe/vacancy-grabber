@@ -18,6 +18,7 @@ BUTTON:
     GET_UPDATES: '🔍 Get Updates'
     SHARE_PHONE: '📱 Share my phone'
     UPDATE_PHONE: '📱 Update my phone'
+    CONTACT_US: '✉️ Contact Us'
 
 # used by several commands
 COMMON:
@@ -74,5 +75,6 @@ SIGN_UP: "New sign-up waiting for approval: %email%\n%link%"
 
 # to the admins and supervisors; %telegram% is the TELEGRAM_LINE, or empty
 CONTACT_US:
+    REPLY: "Write to us with the form on the site:\n%link%"
     MESSAGE: "Contact us message\nFrom: %name% <%email%>\n%telegram%\n%message%"
     TELEGRAM_LINE: "Telegram: @%username%\n"
