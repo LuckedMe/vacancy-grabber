@@ -13,6 +13,7 @@ contact-us;Before you write;1;1;How soon will you answer?;<p>Your message goes t
 contact-us;Before you write;2;1;Can you add another job board?;<p>Today Djinni and DOU are supported. Write which board you need and send a link to it.</p>
 contact-us;Before you write;3;1;Do I need Telegram to contact you?;<p>No. Your name, email and message are enough. The Telegram username is optional.</p>
 contact-us;Before you write;4;1;My account is still not approved;<p>Send the message with the same email you signed up with, so we can find your account.</p>
+contact-us;Before you write;5;1;Where will I read your answer?;<p>Write with the email of your account and connect Telegram on your profile page (<strong>Connect Telegram</strong>): our answer then comes to you in the Vacancy Grabber bot, in the same chat as your grab reports. Otherwise we write to the email or the Telegram username you left.</p>
 sitemap;Sitemap;1;1;Why is a page missing from the sitemap?;<p>The sitemap lists the pages that are indexed and have a title. A hidden page is left out.</p>
 sitemap;Sitemap;2;1;Where are my vacancies and sources?;"<p>The pages you see after logging in, such as Vacancies and Sources, are not in the sitemap. <a href=""/auth/login"">Log in</a> to open them.</p>"
 auth-login;Trouble logging in;1;1;My account is not active;"<p>An administrator has not approved it yet. Try again later or <a href=""/contact-us"">contact us</a>.</p>"

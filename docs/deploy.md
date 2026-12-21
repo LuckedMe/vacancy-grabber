@@ -215,6 +215,20 @@ cd /home/dad/workspace/www/vacancy-grabber && git pull && make prod-up && make p
 | A new CLI command to run on a schedule | add a script to `bin/crontab/` and a crontab line on the server, see `docs/crontab.md` |
 | `.docker/mysql/config/mysqld.cnf` | `make prod-up`, then `docker compose ... restart mysql` |
 
+## Release notes: stored Contact Us messages and conversations
+
+The release that stores contact messages in the database (`user_conversations`, `user_messages`; design:
+`docs/superpowers/specs/2026-12-21-user-messages-design.md`) needs only the standard steps and no new variables
+(the conversation link in the Telegram text uses the existing `DEFAULT_URI`). Know before you deploy:
+
+1. **`Version20261221190000` cannot be reversed.** It converts the earlier `user_message_replies` rows into messages
+   and drops that table, and its `down()` throws. The script backs the database up first because the release has
+   migrations; to go back, restore that backup together with the previous commit.
+2. After the deploy the admin has **Contact Us Messages** (Conversations, All Messages) and a **Messages** column in
+   the user lists. The roles `ROLE_ADMIN_USER_CONVERSATION_ALL` and `ROLE_ADMIN_USER_MESSAGE_ALL` come with `ROLE_ADMIN`.
+3. The `contact-us` page and its FAQ drafts changed (the answer arrives in the bot): import them into the CMS and
+   clear its cache, see "Release notes: CMS pages and menu".
+
 ## Release notes: Telegram bot (notifications, webhook, menu)
 
 The release that adds the Telegram bot (`luzrain/telegram-bot-bundle`, docs: `docs/telegram-notifications.md`,

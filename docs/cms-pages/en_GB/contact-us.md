@@ -1,6 +1,6 @@
 # Contact us
 
-The page at `/contact-us` with the contact form. Messages go to the admins and supervisors in Telegram and are saved in the CMS.
+The page at `/contact-us` with the contact form. Messages go to the admins and supervisors in Telegram and are saved in the application and in the CMS.
 
 ## CMS fields
 
@@ -46,7 +46,7 @@ The page at `/contact-us` with the contact form. Messages go to the admins and s
             <v-card-text>
                 <p class="mb-2">Your message goes straight to the team in Telegram, so we usually see it quickly.</p>
                 <p class="mb-2">If you are logged in, your name, email and Telegram username are filled in for you.</p>
-                <p>We answer by email or Telegram, whichever you leave us.</p>
+                <p>We answer by email or Telegram, whichever you leave us. If you write with the email of your account and have connected Telegram, our answer comes to you in the Vacancy Grabber bot.</p>
             </v-card-text>
         </v-card>
 

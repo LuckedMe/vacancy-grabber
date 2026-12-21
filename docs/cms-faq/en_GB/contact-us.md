@@ -29,3 +29,9 @@
 ```html
 <p>Send the message with the same email you signed up with, so we can find your account.</p>
 ```
+
+## Where will I read your answer?
+
+```html
+<p>Write with the email of your account and connect Telegram on your profile page (<strong>Connect Telegram</strong>): our answer then comes to you in the Vacancy Grabber bot, in the same chat as your grab reports. Otherwise we write to the email or the Telegram username you left.</p>
+```
