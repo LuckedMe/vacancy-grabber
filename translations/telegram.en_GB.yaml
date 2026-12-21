@@ -20,6 +20,7 @@ BUTTON:
     UPDATE_PHONE: '📱 Update my phone'
     CONTACT_US: '✉️ Contact Us'
     OPEN_PROFILE: '👤 Open profile'
+    OPEN_VACANCIES: '💼 Open vacancies'
 
 # used by several commands
 COMMON:
@@ -33,10 +34,12 @@ START:
     MENU_CLOSED: 'Menu closed. Press "Start" to open it again.'
 
 STATUS:
-    SUMMARY: "Account: %account%\nNotifications about new vacancies: %notifications%\nPhone: %phone%"
+    SUMMARY: "Account: %account%\nNotifications about new vacancies: %notifications%\nPhone: %phone%\n\nSources:\n%sources%"
     ENABLED: '🟢 enabled'
     DISABLED: '🔴 disabled'
     PHONE_NOT_SHARED: 'not shared (press "Share my phone" below)'
+    NO_SOURCES: 'none yet, add them here: %link%'
+    SOURCES_MORE: '…and %count% more: %link%'
 
 NOTIFICATIONS:
     ENABLED: '🟢 Notifications Enabled.'

@@ -8,6 +8,8 @@ use App\Application\Shared\Bus\MessageBus;
 use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Application\Shared\Locale\SupportedLocales;
 use App\Application\User\Message\Command\LinkTelegramChatCommand;
+use App\Domain\Source\Entity\Source;
+use App\Domain\Source\Repository\SourceRepository;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
 use Luzrain\TelegramBotApi\BotApi;
@@ -23,6 +25,9 @@ use Luzrain\TelegramBotBundle\TelegramCommand;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function array_find;
+use function count;
+use function implode;
+use function mb_strlen;
 
 /**
  * "/start <code>" (the "Connect Telegram" link of the profile page) links the chat to the account that issued the code,
@@ -41,6 +46,10 @@ final class StartCommandController extends TelegramCommand
     public const string BUTTON_GRAB                   = 'BUTTON.GET_UPDATES';
     public const string BUTTON_CONTACT_US             = 'BUTTON.CONTACT_US';
     private const string BUTTON_OPEN_PROFILE          = 'BUTTON.OPEN_PROFILE';
+    private const string BUTTON_OPEN_VACANCIES        = 'BUTTON.OPEN_VACANCIES';
+
+    // Telegram rejects a message over 4096 characters; the rest is left for the lines around the list
+    private const int SOURCES_MAX_LENGTH = 3500;
 
     private const array BUTTONS = [
         self::BUTTON_START,
@@ -57,6 +66,7 @@ final class StartCommandController extends TelegramCommand
         private readonly LocalizedSiteUrl $siteUrl,
         private readonly TranslatorInterface $translator,
         private readonly SupportedLocales $supportedLocales,
+        private readonly SourceRepository $sourceRepository,
     ) {
     }
 
@@ -74,27 +84,24 @@ final class StartCommandController extends TelegramCommand
         $user = $this->userRepository->findOneByTelegramChatId($chatId);
         $this->speak($user);
 
-        $text    = $this->text('COMMON.MENU');
-        $profile = $this->siteUrl->to('/auth/profile', $this->locale ?? $this->supportedLocales->default());
+        $text = $this->text('COMMON.MENU');
 
         if ($linked !== null) {
             $text = $linked
                 ? $this->text('START.CONNECTED') . "\n\n" . $text
-                : $this->text('START.LINK_EXPIRED', ['%link%' => $profile]);
+                : $this->text('START.LINK_EXPIRED', ['%link%' => $this->profileUrl()]);
         }
 
         $markup = $this->buildKeyboard($user);
 
         if ($code === '' && $user === null) {
-            $text = $this->text('START.HOW_TO_CONNECT', ['%link%' => $profile]);
+            $text = $this->text('START.HOW_TO_CONNECT', ['%link%' => $this->profileUrl()]);
         }
 
         // an expired link or a chat that is not linked: a button opens the profile page, where "Connect Telegram" is.
         // A message has one keyboard, so the inline button replaces the menu here (/start shows it again once linked).
         if ($linked === false || ($code === '' && $user === null)) {
-            $markup = new Type\InlineKeyboardMarkup(inlineKeyboard: [[
-                new Type\InlineKeyboardButton(text: $this->text(self::BUTTON_OPEN_PROFILE), url: $profile),
-            ]]);
+            $markup = $this->profileButton();
         }
 
         return $this->reply($text, replyMarkup: $markup);
@@ -142,6 +149,87 @@ final class StartCommandController extends TelegramCommand
             // fit the keyboard height to the number of rows
             resizeKeyboard: true,
         );
+    }
+
+    /**
+     * The account settings and the sources of the user; the addresses must not turn into a preview card.
+     */
+    private function status(User $user): Method|EventCallbackReturn
+    {
+        if ($this->chatId === null) {
+            return $this->stop();
+        }
+
+        return new Method\SendMessage(
+            chatId: $this->chatId,
+            text: $this->text('STATUS.SUMMARY', [
+                '%account%'       => (string) $user,
+                '%notifications%' => $this->text($user->isTelegramNotificationsEnabled() ? 'STATUS.ENABLED' : 'STATUS.DISABLED'),
+                '%phone%'         => $user->getTelegramPhone() ?? $this->text('STATUS.PHONE_NOT_SHARED'),
+                '%sources%'       => $this->sourceList($user),
+            ]),
+            linkPreviewOptions: new Type\LinkPreviewOptions(isDisabled: true),
+            replyMarkup: $this->statusButtons(),
+        );
+    }
+
+    private function profileUrl(): string
+    {
+        return $this->siteUrl->to('/auth/profile', $this->locale ?? $this->supportedLocales->default());
+    }
+
+    private function profileButton(): Type\InlineKeyboardMarkup
+    {
+        return new Type\InlineKeyboardMarkup(inlineKeyboard: [[
+            new Type\InlineKeyboardButton(text: $this->text(self::BUTTON_OPEN_PROFILE), url: $this->profileUrl()),
+        ]]);
+    }
+
+    private function statusButtons(): Type\InlineKeyboardMarkup
+    {
+        $vacancies = $this->siteUrl->to('/vacancies', $this->locale ?? $this->supportedLocales->default());
+
+        // one row: the buttons are shown side by side
+        return new Type\InlineKeyboardMarkup(inlineKeyboard: [[
+            ...$this->profileButton()->inlineKeyboard[0],
+            new Type\InlineKeyboardButton(text: $this->text(self::BUTTON_OPEN_VACANCIES), url: $vacancies),
+        ]]);
+    }
+
+    private function sourceList(User $user): string
+    {
+        $link    = $this->siteUrl->to('/sources', $this->locale ?? $this->supportedLocales->default());
+        $sources = $this->sourceRepository->findAllSortByName($user->getId());
+
+        if ($sources === []) {
+            return $this->text('STATUS.NO_SOURCES', ['%link%' => $link]);
+        }
+
+        $lines  = [];
+        $length = 0;
+
+        foreach ($sources as $source) {
+            $line = $this->sourceLine($source);
+            $length += mb_strlen($line) + 1;
+
+            if ($length > self::SOURCES_MAX_LENGTH) {
+                $lines[] = $this->text('STATUS.SOURCES_MORE', ['%count%' => count($sources) - count($lines), '%link%' => $link]);
+
+                break;
+            }
+
+            $lines[] = $line;
+        }
+
+        return implode("\n", $lines);
+    }
+
+    private function sourceLine(Source $source): string
+    {
+        $line = ($source->isActive() ? '🟢 ' : '🔴 ') . $source->getName();
+        $url  = $source->getUrl();
+
+        return $url === null ? $line : $line . "\n" . $url;
     }
 
     private function deleteMessage(Type\Message $message): void
@@ -200,14 +288,7 @@ final class StartCommandController extends TelegramCommand
                 return $this->reply($this->text('COMMON.NOT_LINKED'));
             }
 
-            return $this->reply(
-                $this->text('STATUS.SUMMARY', [
-                    '%account%'       => (string) $user,
-                    '%notifications%' => $this->text($user->isTelegramNotificationsEnabled() ? 'STATUS.ENABLED' : 'STATUS.DISABLED'),
-                    '%phone%'         => $user->getTelegramPhone() ?? $this->text('STATUS.PHONE_NOT_SHARED'),
-                ]),
-                replyMarkup: $this->buildKeyboard($user),
-            );
+            return $this->status($user);
         }
 
         if ($button === self::BUTTON_CANCEL) {

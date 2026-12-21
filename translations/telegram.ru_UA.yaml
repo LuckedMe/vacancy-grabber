@@ -19,6 +19,7 @@ BUTTON:
     UPDATE_PHONE: '📱 Обновить телефон'
     CONTACT_US: '✉️ Связаться с нами'
     OPEN_PROFILE: '👤 Открыть профиль'
+    OPEN_VACANCIES: '💼 Открыть вакансии'
 
 # используется в нескольких командах
 COMMON:
@@ -32,10 +33,12 @@ START:
     MENU_CLOSED: 'Меню закрыто. Нажмите «Старт», чтобы открыть его снова.'
 
 STATUS:
-    SUMMARY: "Учётная запись: %account%\nУведомления о новых вакансиях: %notifications%\nТелефон: %phone%"
+    SUMMARY: "Учётная запись: %account%\nУведомления о новых вакансиях: %notifications%\nТелефон: %phone%\n\nИсточники:\n%sources%"
     ENABLED: '🟢 включены'
     DISABLED: '🔴 выключены'
     PHONE_NOT_SHARED: 'не указан (нажмите «Поделиться телефоном» ниже)'
+    NO_SOURCES: 'пока нет, добавьте их здесь: %link%'
+    SOURCES_MORE: '…и ещё %count%: %link%'
 
 NOTIFICATIONS:
     ENABLED: '🟢 Уведомления включены.'

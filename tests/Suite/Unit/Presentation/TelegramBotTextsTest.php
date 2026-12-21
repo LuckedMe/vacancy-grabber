@@ -34,7 +34,11 @@ use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Component\Uid\Uuid;
 
+use function array_fill;
 use function array_map;
+use function mb_strlen;
+use function str_repeat;
+use function substr_count;
 
 /**
  * Every text the bot sends, word for word: the wording lives in translations/telegram.en_GB.yaml.
@@ -94,12 +98,46 @@ final class TelegramBotTextsTest extends Unit
         $user  = $this->user();
         $start = $this->start($user);
 
-        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)", $start->pressed($this->message('⚙️ Status')));
+        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)\n\nSources:\nnone yet, add them here: https://example.com/sources", $start->pressed($this->message('⚙️ Status')));
         $this->assertReply('🟢 Notifications Enabled.', $start->pressed($this->message('🔴 Enable notifications')));
 
         $user->changeTelegramPhone('380501112233');
-        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🟢 enabled\nPhone: 380501112233", $start->pressed($this->message('⚙️ Status')));
+        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🟢 enabled\nPhone: 380501112233\n\nSources:\nnone yet, add them here: https://example.com/sources", $start->pressed($this->message('⚙️ Status')));
         $this->assertReply('🔴 Notifications Disabled.', $start->pressed($this->message('🟢 Disable notifications')));
+    }
+
+    public function testStatusListsTheSourcesWithTheirUrls(): void
+    {
+        $user    = $this->user();
+        $active  = Source::create($user, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'));
+        $stopped = Source::create($user, 'Djinni', Url::fromString('https://djinni.co/jobs/'), active: false);
+        $noUrl   = Source::create($user, 'Manual', null);
+
+        $reply = $this->start($user, sources: [$stopped, $active, $noUrl])->pressed($this->message('⚙️ Status'));
+
+        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)\n\nSources:\n🔴 Djinni\nhttps://djinni.co/jobs/\n🟢 Dou\nhttps://jobs.dou.ua/vacancies/\n🟢 Manual", $reply);
+        // the button under the message opens the profile page
+        $markup = new ReflectionProperty($reply, 'replyMarkup')->getValue($reply);
+        $this->assertInstanceOf(Type\InlineKeyboardMarkup::class, $markup);
+        $this->assertSame('👤 Open profile', $markup->inlineKeyboard[0][0]->text);
+        $this->assertSame('https://example.com/auth/profile', $markup->inlineKeyboard[0][0]->url);
+        $this->assertSame('💼 Open vacancies', $markup->inlineKeyboard[0][1]->text);
+        $this->assertSame('https://example.com/vacancies', $markup->inlineKeyboard[0][1]->url);
+        // no preview card of the first address under the message
+        $this->assertTrue(new ReflectionProperty($reply, 'linkPreviewOptions')->getValue($reply)->isDisabled);
+    }
+
+    public function testALongListOfSourcesFitsInOneMessage(): void
+    {
+        $user   = $this->user();
+        $source = Source::create($user, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/?search=' . str_repeat('a', 200)));
+        $reply  = $this->start($user, sources: array_fill(0, 40, $source))->pressed($this->message('⚙️ Status'));
+        $text   = new ReflectionProperty($reply, 'text')->getValue($reply);
+        $listed = substr_count($text, '🟢 Dou');
+
+        $this->assertLessThanOrEqual(4096, mb_strlen($text));
+        $this->assertGreaterThan(0, $listed);
+        $this->assertStringEndsWith('…and ' . (40 - $listed) . ' more: https://example.com/sources', $text);
     }
 
     public function testContact(): void
@@ -207,12 +245,18 @@ final class TelegramBotTextsTest extends Unit
         ], $descriptions);
     }
 
-    private function start(?User $user, bool $linked = false): StartCommandController
+    /**
+     * @param list<Source> $sources
+     */
+    private function start(?User $user, bool $linked = false, array $sources = []): StartCommandController
     {
+        $sourceRepository = $this->createStub(SourceRepository::class);
+        $sourceRepository->method('findAllSortByName')->willReturn($sources);
+
         $messageBus = $this->createStub(MessageBus::class);
         $messageBus->method('handleCommand')->willReturn($linked);
 
-        $controller         = new StartCommandController($this->users($user), $this->botApi(), $messageBus, new LocalizedSiteUrl('https://example.com/', new LocalePathPrefix($this->supportedLocales())), $this->translator(), $this->supportedLocales());
+        $controller         = new StartCommandController($this->users($user), $this->botApi(), $messageBus, new LocalizedSiteUrl('https://example.com/', new LocalePathPrefix($this->supportedLocales())), $this->translator(), $this->supportedLocales(), $sourceRepository);
         $controller->chatId = 1;
 
         return $controller;
