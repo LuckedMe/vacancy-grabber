@@ -62,8 +62,8 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
             $this->fail('CONTACT.TOO_MANY');
         }
 
-        $user         = $command->userId !== null ? $this->userRepository->findOneById($command->userId) : null;
-        $conversation = $user !== null ? $this->userConversationRepository->findOneByUserId($command->userId) : null;
+        $user         = $this->userRepository->findOneByIdentifier($command->email);
+        $conversation = $user !== null ? $this->userConversationRepository->findOneByUserId($user->getId()) : null;
         $conversation ??= UserConversation::open($user, $command->name, $command->email, $command->telegramUsername);
         $message = $conversation->receive($command->message, $command->name, $command->email, $command->telegramUsername, new DateTimeImmutable());
         $this->userConversationRepository->save($conversation);

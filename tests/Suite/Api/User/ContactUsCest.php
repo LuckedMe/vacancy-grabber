@@ -143,21 +143,19 @@ class ContactUsCest
         $I->assertCount(2, $I->grabEntitiesFromRepository(UserConversation::class, ['email' => 'visitor@example.com']));
     }
 
-    public function loggedInMessageIsLinkedToTheUser(ApiTester $I): void
+    public function messageWithTheEmailOfAnAccountIsLinkedToThatUser(ApiTester $I): void
     {
         UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
         $user = UserFactory::createUser(['email' => 'me@example.com']);
 
-        $I->assertJsonRequest(url: '/api/auth/login', method: 'POST', expectedCode: HttpCode::OK, data: ['username' => 'me@example.com', 'password' => 'password']);
-        $I->amBearerAuthenticated($I->grabDataFromResponseByJsonPath('$.token')[0]);
+        // no login needed: the user is found by the email of the form
+        $this->send($I, ['email' => 'me@example.com'], HttpCode::CREATED);
 
-        $this->send($I, ['email' => 'typed-other@example.com'], HttpCode::CREATED);
-
-        $stored = $I->grabEntityFromRepository(UserConversation::class, ['email' => 'typed-other@example.com']);
+        $stored = $I->grabEntityFromRepository(UserConversation::class, ['email' => 'me@example.com']);
         $I->assertSame((string) $user->getId(), (string) $stored->getUser()?->getId());
     }
 
-    public function aLoggedInUserWritingAgainKeepsOneConversation(ApiTester $I): void
+    public function aLoggedInUserWhoTypesAnotherEmailIsNotLinked(ApiTester $I): void
     {
         UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
         UserFactory::createUser(['email' => 'me@example.com']);
@@ -165,10 +163,21 @@ class ContactUsCest
         $I->assertJsonRequest(url: '/api/auth/login', method: 'POST', expectedCode: HttpCode::OK, data: ['username' => 'me@example.com', 'password' => 'password']);
         $I->amBearerAuthenticated($I->grabDataFromResponseByJsonPath('$.token')[0]);
 
-        $this->send($I, ['message' => 'First'], HttpCode::CREATED);
-        $this->send($I, ['message' => 'Second', 'name' => 'Ann Newer'], HttpCode::CREATED);
+        $this->send($I, ['email' => 'typed-other@example.com'], HttpCode::CREATED);
 
-        $conversations = $I->grabEntitiesFromRepository(UserConversation::class, ['email' => 'ann@example.com']);
+        $stored = $I->grabEntityFromRepository(UserConversation::class, ['email' => 'typed-other@example.com']);
+        $I->assertNull($stored->getUser());
+    }
+
+    public function anAccountWritingAgainKeepsOneConversation(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+        UserFactory::createUser(['email' => 'me@example.com']);
+
+        $this->send($I, ['email' => 'me@example.com', 'message' => 'First'], HttpCode::CREATED);
+        $this->send($I, ['email' => 'me@example.com', 'message' => 'Second', 'name' => 'Ann Newer'], HttpCode::CREATED);
+
+        $conversations = $I->grabEntitiesFromRepository(UserConversation::class, ['email' => 'me@example.com']);
         $I->assertCount(1, $conversations);
         $I->assertSame(2, $conversations[0]->countIncoming());
         $I->assertSame('Ann Newer', $conversations[0]->getName());

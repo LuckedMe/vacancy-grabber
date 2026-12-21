@@ -24,7 +24,7 @@ Contact Us messages are kept in the app's own database, so admins can see every 
 
 ## Design (calls made, change any of them)
 
-- **Link to the user:** the logged-in user (the `api` firewall is stateless JWT and covers `/api/cms`, so `#[CurrentUser]` works on the public route); otherwise null.
+- **Link to the user:** the account whose email is the email typed in the form (`findOneByIdentifier($command->email)`), logged in or not; otherwise null. (Step 1 used the logged-in user from the JWT; changed on request.)
 - **Saved even when delivery fails.** After the captcha and the rate limit pass, the message is saved, then Telegram is tried. `deliveredToAdmins` records the result; the visitor still gets today's error when nobody received it. The CMS copy is posted only after a successful Telegram send, as before.
 - **Reply** needs a user with a linked chat (`telegramChatId`); `telegram_notifications_enabled` is ignored. Without it the admin sees why and the stored email / Telegram username. Every attempt is stored as a `UserMessageReply` with status `sent` or `failed`.
 - **Admin:** list (date, user, name, email, Telegram, excerpt, delivered, replies), filters (user, email, delivered, date), "Messages" link on the user screens that opens the list filtered by that user.
@@ -64,6 +64,10 @@ The **Messages** column of the admin user lists shows **Start conversation** for
 ## Step 6: deleting (2026-12-21)
 
 Conversations and single messages can be deleted (Sonata's `delete` route with its confirmation page and CSRF token, role `..._ALL`): from `/admin/user-conversation/list`, `/admin/user-message/list` and, per message, from the thread. A conversation goes with its messages (database cascade); a message goes alone: `UserConversation::forget()` runs before the row is removed and moves `last_message_at` back to the newest message that is left, an answer that was about the deleted message keeps its text and loses the link (`reply_to` is set to null by the database). Nothing is sent to the user. Both lists keep Sonata's batch actions (checkboxes, batch "Delete"); the message list has its own controller because the batch delete skips the admin's `preRemove`, so it makes each conversation forget the selected messages first.
+
+## Step 7: the user is found by the form's email
+
+`ContactUsController` no longer reads the signed-in user. `SendContactMessageHandler` looks the user up with `UserRepository::findOneByIdentifier($command->email)`. Consequence to know: the form is public, so anybody who types the email of an account is added to that account's conversation (and an admin's answer goes to that account's Telegram chat); a logged-in user who types another email is a visitor.
 
 ## Left to the builder
 

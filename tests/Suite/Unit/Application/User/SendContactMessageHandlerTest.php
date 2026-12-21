@@ -70,7 +70,7 @@ final class SendContactMessageHandlerTest extends Unit
         $existing->receive('Earlier', 'Ann', 'old@example.com', null, new DateTimeImmutable('2026-12-20 10:00:00'));
         $this->persisted($existing);
 
-        $this->handle(['1'], senderId: Uuid::v7(), sender: $user, existing: $existing);
+        $this->handle(['1'], sender: $user, existing: $existing);
 
         self::assertStringContainsString($this->link($existing), $this->sent['1']);
         self::assertSame($existing, $this->saved[0]);
@@ -152,14 +152,14 @@ final class SendContactMessageHandlerTest extends Unit
     {
         $user = new User();
 
-        $this->handle(['1'], senderId: Uuid::v7(), sender: $user);
+        $this->handle(['1'], sender: $user);
 
         self::assertSame($user, $this->saved[0]->getUser());
     }
 
-    public function testUnknownUserIdStoresNullUser(): void
+    public function testAnEmailOfNoAccountStoresNullUser(): void
     {
-        $this->handle(['1'], senderId: Uuid::v7(), sender: null);
+        $this->handle(['1'], sender: null);
 
         self::assertNotEmpty($this->saved);
         self::assertNull($this->saved[0]->getUser());
@@ -171,7 +171,7 @@ final class SendContactMessageHandlerTest extends Unit
         $existing = UserConversation::open($user, 'Ann', 'old@example.com', null);
         $existing->receive('Earlier', 'Ann', 'old@example.com', null, new DateTimeImmutable('2026-12-20 10:00:00'));
 
-        $this->handle(['1'], senderId: Uuid::v7(), sender: $user, existing: $existing);
+        $this->handle(['1'], sender: $user, existing: $existing);
 
         self::assertSame($existing, $this->saved[0]);
         self::assertCount(2, $existing->getMessages());
@@ -216,7 +216,7 @@ final class SendContactMessageHandlerTest extends Unit
         }
     }
 
-    private function handle(array $chatIds, array $failing = [], bool $enabled = true, bool $captchaOk = true, ?string $telegramUsername = null, ?Uuid $senderId = null, ?User $sender = null, int $limit = 1, ?InMemoryStorage $limiterStorage = null, ?string $ip = null, bool $reset = true, ?UserConversation $existing = null): bool
+    private function handle(array $chatIds, array $failing = [], bool $enabled = true, bool $captchaOk = true, ?string $telegramUsername = null, ?User $sender = null, int $limit = 1, ?InMemoryStorage $limiterStorage = null, ?string $ip = null, bool $reset = true, ?UserConversation $existing = null): bool
     {
         if ($reset) {
             $this->saved  = [];
@@ -232,9 +232,14 @@ final class SendContactMessageHandlerTest extends Unit
             return $user;
         }, $chatIds);
 
+        // a stored user has its id
+        if ($sender !== null && $sender->getId() === null) {
+            (new ReflectionProperty(AbstractEntity::class, 'id'))->setValue($sender, Uuid::v7());
+        }
+
         $repository = $this->createStub(UserRepository::class);
         $repository->method('findAllAdminsWithTelegramChat')->willReturn($admins);
-        $repository->method('findOneById')->willReturn($sender);
+        $repository->method('findOneByIdentifier')->willReturnCallback(static fn (string $identifier): ?User => $identifier === 'ann@example.com' ? $sender : null);
 
         $conversations = $this->createStub(UserConversationRepository::class);
         $conversations->method('findOneByUserId')->willReturn($existing);
@@ -287,7 +292,6 @@ final class SendContactMessageHandlerTest extends Unit
             'token',
             $ip ?? '203.0.113.' . random_int(1, 254),
             $telegramUsername,
-            $senderId,
         ));
     }
 

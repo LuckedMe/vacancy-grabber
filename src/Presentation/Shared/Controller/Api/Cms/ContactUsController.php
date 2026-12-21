@@ -7,7 +7,6 @@ namespace App\Presentation\Shared\Controller\Api\Cms;
 use App\Application\Exception\Validation\ValidationFailedException;
 use App\Application\Shared\Bus\MessageBus;
 use App\Application\User\Message\Command\SendContactMessageCommand;
-use App\Infrastructure\Security\SecurityUser;
 use App\Presentation\Shared\ApiDocTag;
 use App\Presentation\Shared\ControllerRequest\ContactUsRequest;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -17,7 +16,6 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class ContactUsController extends AbstractController
@@ -40,8 +38,6 @@ final class ContactUsController extends AbstractController
         Request $httpRequest,
         MessageBus $messageBus,
         TranslatorInterface $translator,
-        #[CurrentUser]
-        ?SecurityUser $user = null,
     ): JsonResponse {
         $delivered = $messageBus->handleCommand(new SendContactMessageCommand(
             name: (string) $request->name,
@@ -50,7 +46,6 @@ final class ContactUsController extends AbstractController
             captchaToken: (string) $request->captchaToken,
             ip: $httpRequest->getClientIp(),
             telegramUsername: $request->telegramUsername,
-            userId: $user?->getId(),
         ));
 
         // the message is stored by now: failing inside the handler would roll the storing back
