@@ -42,16 +42,20 @@
                     :rules="formRules.password"
                     :label="t('COMMON.PASSWORD')"
                     name="password"
-                    type="password"
+                    :type="passwordVisible ? 'text' : 'password'"
                     autocomplete="new-password"
+                    :append-inner-icon="passwordVisible ? mdiEyeOff : mdiEye"
+                    @click:append-inner="passwordVisible = !passwordVisible"
                 ></v-text-field>
                 <v-text-field
                     v-model="formData.passwordRepeat"
                     :rules="formRules.passwordRepeat"
                     :label="t('COMMON.REPEAT_PASSWORD')"
                     name="password_repeat"
-                    type="password"
+                    :type="passwordRepeatVisible ? 'text' : 'password'"
                     autocomplete="new-password"
+                    :append-inner-icon="passwordRepeatVisible ? mdiEyeOff : mdiEye"
+                    @click:append-inner="passwordRepeatVisible = !passwordRepeatVisible"
                 ></v-text-field>
 
                 <div ref="captcha" class="mb-2"></div>
@@ -79,12 +83,16 @@
     import {loadTurnstile, Turnstile} from '../../../module/Turnstile';
     import handleApiResponse, {clearFormErrors, normalizeFormToRequest} from '../../../module/HandleApiResponse';
     import FormGlobalError from '../../../component/general/FormGlobalError.vue';
+    import {mdiEye, mdiEyeOff} from '@mdi/js';
 
     const {t} = useI18n();
     const registerPageStore = useRegisterPageStore();
     const form = useTemplateRef<{validate: () => Promise<{valid: boolean}>, resetValidation: () => void}>('form');
     const captcha = useTemplateRef<HTMLElement>('captcha');
     const registered = ref(false);
+    // each password field has its own show / hide switch
+    const passwordVisible = ref(false);
+    const passwordRepeatVisible = ref(false);
     const siteKey = ref(null as string | null);
 
     let turnstile: Turnstile | null = null;
