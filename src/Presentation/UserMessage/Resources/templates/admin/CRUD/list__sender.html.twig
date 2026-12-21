@@ -1,0 +1,15 @@
+{% extends '@SonataAdmin/CRUD/base_list_field.html.twig' %}
+{# @var \App\Domain\UserMessage\Entity\UserConversation object #}
+
+{% block field %}
+    <div><a href="{{ admin.generateObjectUrl('show', object) }}"><strong>{{ object.name }}</strong></a></div>
+    <div>{{ object.email }}</div>
+    {% if object.telegramUsername %}
+        <div>@{{ object.telegramUsername }}</div>
+    {% endif %}
+    {% if object.user %}
+        <div><span class="label label-success">{{ 'USER_MESSAGE_ENTITY.LABEL.USER'|trans({}, 'admin-messages') }}</span> {{ object.user }}</div>
+    {% else %}
+        <div><span class="label label-default">{{ 'USER_MESSAGE_ENTITY.LABEL.NO_USER'|trans({}, 'admin-messages') }}</span></div>
+    {% endif %}
+{% endblock %}

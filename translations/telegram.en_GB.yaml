@@ -77,5 +77,10 @@ SIGN_UP: "New sign-up waiting for approval: %email%\n%link%"
 # to the admins and supervisors; %telegram% is the TELEGRAM_LINE, or empty
 CONTACT_US:
     REPLY: "Write to us with the form on the site:\n%link%"
-    MESSAGE: "Contact us message\nFrom: %name% <%email%>\n%telegram%\n%message%"
+    MESSAGE: "Contact us message\nFrom: %name% <%email%>\n%telegram%Conversation: %link%\n\n%message%"
     TELEGRAM_LINE: "Telegram: @%username%\n"
+
+# an admin's answer to a Contact Us message, sent to the user's linked chat; REPLY quotes the message chosen in "About the message" (%original% is its first line), REPLY_GENERAL is used when none was chosen
+USER_MESSAGE:
+    REPLY: "Reply to your message \"%original%\":\n\n%reply%"
+    REPLY_GENERAL: "Reply from support:\n\n%reply%"

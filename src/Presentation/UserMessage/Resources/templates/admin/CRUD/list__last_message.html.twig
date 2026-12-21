@@ -1,0 +1,9 @@
+{% extends '@SonataAdmin/CRUD/base_list_field.html.twig' %}
+{# @var \App\Domain\UserMessage\Entity\UserConversation object #}
+
+{% block field %}
+    {% set last = object.lastMessage %}
+    {% if last %}
+        {{ last.text|u.truncate(100, '…') }}
+    {% endif %}
+{% endblock %}

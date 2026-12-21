@@ -59,3 +59,10 @@ CONTACT:
 PASSWORD_RESET:
     TOO_MANY: 'Too many requests from your address, try again in an hour'
     INVALID_LINK: 'This link is no longer valid. Ask for a new one'
+
+USER_MESSAGE:
+    NOT_FOUND: 'Message not found'
+    TEXT_INVALID: 'Write a reply of up to 3500 characters'
+    NOT_ANSWERABLE: 'This message cannot be answered through Telegram: its sender has no linked chat'
+    USER_NOT_FOUND: 'User not found'
+    NO_CHAT: 'The user has not connected the Telegram bot, so the bot cannot write to them'

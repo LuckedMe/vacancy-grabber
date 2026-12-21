@@ -1,0 +1,64 @@
+{% extends '@SonataAdmin/CRUD/base_show_field.html.twig' %}
+{# @var \App\Domain\UserMessage\Entity\UserConversation object #}
+
+{% block field %}
+    {% set d = 'admin-messages' %}
+    {% set chosen = app.request.query.get('reply_to') %}
+
+    {% for message in object.messages %}
+        <div id="message-{{ message.id }}" style="margin-bottom: 12px; padding: 8px 12px; border-radius: 4px; {{ message.fromUser ? 'background: #f4f4f4;' : 'background: #e8f3fb; margin-left: 40px;' }}">
+            <div>
+                {% if message.fromUser %}
+                    <span class="label label-default">{{ 'USER_MESSAGE_ENTITY.DIRECTION.FROM_USER'|trans({}, d) }}</span>
+                {% else %}
+                    <span class="label label-info">{{ 'USER_MESSAGE_ENTITY.DIRECTION.TO_USER'|trans({}, d) }}</span>
+                    {% if message.admin %}{{ message.admin }}{% endif %}
+                {% endif %}
+                <span class="label {{ message.status.value in ['failed', 'saved'] ? 'label-danger' : 'label-success' }}">
+                    {{ ('USER_MESSAGE_ENTITY.STATUS.' ~ message.status.value|upper)|trans({}, d) }}
+                </span>
+                <small>{{ message.createdAt|date('Y-m-d H:i') }}</small>
+            </div>
+            {% if message.replyTo %}
+                <div class="text-muted"><small>{{ 'USER_MESSAGE_ENTITY.THREAD.IN_REPLY_TO'|trans({}, d) }}: {{ message.replyTo.text|u.truncate(80, '…') }}</small></div>
+            {% endif %}
+            <div style="white-space: pre-wrap">{{ message.text }}</div>
+            {% if message.error %}<div class="text-danger">{{ message.error }}</div>{% endif %}
+            {% if admin.hasAccess('delete') %}
+                <a href="{{ path('admin.user_message_delete', {id: message.id}) }}" class="text-danger">{{ 'USER_MESSAGE_ENTITY.THREAD.DELETE'|trans({}, d) }}</a>
+            {% endif %}
+            {% if message.fromUser and object.canBeAnswered %}
+                <a href="{{ admin.generateObjectUrl('show', object, {reply_to: message.id}) }}#reply-form">{{ 'USER_MESSAGE_ENTITY.THREAD.REPLY_TO_THIS'|trans({}, d) }}</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>{{ 'USER_MESSAGE_ENTITY.THREAD.EMPTY'|trans({}, d) }}</p>
+    {% endfor %}
+
+    <h4 id="reply-form">{{ 'USER_MESSAGE_ENTITY.REPLY.TITLE'|trans({}, d) }}</h4>
+    {% if object.canBeAnswered %}
+        <form method="post" action="{{ admin.generateObjectUrl('reply', object) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('user_message_reply') }}">
+            <div class="form-group">
+                <label for="in_reply_to">{{ 'USER_MESSAGE_ENTITY.REPLY.ABOUT'|trans({}, d) }}</label>
+                <select name="in_reply_to" id="in_reply_to" class="form-control">
+                    <option value="">{{ 'USER_MESSAGE_ENTITY.REPLY.ABOUT_NONE'|trans({}, d) }}</option>
+                    {% for message in object.messages %}
+                        {% if message.fromUser %}
+                            <option value="{{ message.id }}" {{ chosen == message.id ? 'selected' : '' }}>{{ message.createdAt|date('Y-m-d H:i') }}: {{ message.text|u.truncate(60, '…') }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <textarea name="text" class="form-control" rows="5" maxlength="3500" required
+                          placeholder="{{ 'USER_MESSAGE_ENTITY.REPLY.TEXT'|trans({}, d) }}"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">{{ 'USER_MESSAGE_ENTITY.REPLY.SEND'|trans({}, d) }}</button>
+        </form>
+    {% elseif object.user is null %}
+        <p class="text-warning">{{ 'USER_MESSAGE_ENTITY.REPLY.CANNOT_NO_USER'|trans({}, d) }}</p>
+    {% else %}
+        <p class="text-warning">{{ 'USER_MESSAGE_ENTITY.REPLY.CANNOT_NO_CHAT'|trans({}, d) }}</p>
+    {% endif %}
+{% endblock %}

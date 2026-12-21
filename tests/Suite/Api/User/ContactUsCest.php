@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Suite\Api\User;
 
+use App\Domain\UserMessage\Entity\UserConversation;
+use App\Domain\UserMessage\Entity\UserMessageStatus;
 use App\Tests\Factory\UserFactory;
 use App\Tests\Support\ApiTester;
 use App\Tests\Support\Fake\FakeTelegramSender;
@@ -11,6 +13,7 @@ use Codeception\Util\HttpCode;
 
 use function array_column;
 use function array_merge;
+use function preg_match;
 use function random_int;
 use function str_repeat;
 
@@ -37,10 +40,29 @@ class ContactUsCest
         $I->assertContains('222', $chats);
         $I->assertNotContains('333', $chats);
         $I->assertNotContains('444', $chats);
-        $I->assertSame(
-            "Contact us message\nFrom: Ann Lee <ann@example.com>\n\nHello <b>there</b>\nSecond line",
+        $stored = $I->grabEntityFromRepository(UserConversation::class, ['email' => 'ann@example.com']);
+        // the host is DEFAULT_URI of the environment
+        $I->assertMatchesRegularExpression(
+            '~^Contact us message\nFrom: Ann Lee <ann@example.com>\nConversation: https?://[^/\s]+/admin/user-conversation/' . $stored->getId() . "/show\n\nHello <b>there</b>\nSecond line\$~",
             FakeTelegramSender::$sent[0]['text'],
         );
+    }
+
+    public function linkOpensTheConversationInTheAdmin(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+        UserFactory::createAdmin(['email' => 'reader@example.com']);
+
+        $this->send($I, ['message' => 'Please call me back'], HttpCode::CREATED);
+
+        $I->assertSame(1, preg_match('~Conversation: https?://[^/\s]+(/admin/user-conversation/[^/\s]+/show)~', FakeTelegramSender::$sent[0]['text'], $matches));
+
+        $I->haveHttpHeader('Content-Type', 'application/x-www-form-urlencoded');
+        $I->sendPost('/admin/login-check', ['_username' => 'reader@example.com', '_password' => 'password']);
+        $I->sendGet($matches[1]);
+
+        $I->seeResponseCodeIs(HttpCode::OK);
+        $I->seeResponseContains('Please call me back');
     }
 
     public function telegramUsernameIsSentWhenGiven(ApiTester $I): void
@@ -94,6 +116,70 @@ class ContactUsCest
         $this->send($I, [], HttpCode::UNPROCESSABLE_ENTITY);
 
         $I->seeResponseContains('could not be sent');
+        // the message stays for the admins
+        $stored = $I->grabEntityFromRepository(UserConversation::class, ['email' => 'ann@example.com']);
+        $I->assertSame(UserMessageStatus::Saved, $stored->getMessages()[0]->getStatus());
+    }
+
+    public function anonymousMessageIsStoredWithoutUser(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+
+        $this->send($I, ['email' => 'visitor@example.com'], HttpCode::CREATED);
+
+        $stored = $I->grabEntityFromRepository(UserConversation::class, ['email' => 'visitor@example.com']);
+        $I->assertNull($stored->getUser());
+        $I->assertSame(UserMessageStatus::Delivered, $stored->getMessages()[0]->getStatus());
+        $I->assertSame("Hello <b>there</b>\nSecond line", $stored->getMessages()[0]->getText());
+    }
+
+    public function everyMessageOfAVisitorOpensItsOwnConversation(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+
+        $this->send($I, ['email' => 'visitor@example.com'], HttpCode::CREATED);
+        $this->send($I, ['email' => 'visitor@example.com'], HttpCode::CREATED);
+
+        $I->assertCount(2, $I->grabEntitiesFromRepository(UserConversation::class, ['email' => 'visitor@example.com']));
+    }
+
+    public function loggedInMessageIsLinkedToTheUser(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+        $user = UserFactory::createUser(['email' => 'me@example.com']);
+
+        $I->assertJsonRequest(url: '/api/auth/login', method: 'POST', expectedCode: HttpCode::OK, data: ['username' => 'me@example.com', 'password' => 'password']);
+        $I->amBearerAuthenticated($I->grabDataFromResponseByJsonPath('$.token')[0]);
+
+        $this->send($I, ['email' => 'typed-other@example.com'], HttpCode::CREATED);
+
+        $stored = $I->grabEntityFromRepository(UserConversation::class, ['email' => 'typed-other@example.com']);
+        $I->assertSame((string) $user->getId(), (string) $stored->getUser()?->getId());
+    }
+
+    public function aLoggedInUserWritingAgainKeepsOneConversation(ApiTester $I): void
+    {
+        UserFactory::createUser(['roles' => ['ROLE_ADMIN'], 'telegramChatId' => '111']);
+        UserFactory::createUser(['email' => 'me@example.com']);
+
+        $I->assertJsonRequest(url: '/api/auth/login', method: 'POST', expectedCode: HttpCode::OK, data: ['username' => 'me@example.com', 'password' => 'password']);
+        $I->amBearerAuthenticated($I->grabDataFromResponseByJsonPath('$.token')[0]);
+
+        $this->send($I, ['message' => 'First'], HttpCode::CREATED);
+        $this->send($I, ['message' => 'Second', 'name' => 'Ann Newer'], HttpCode::CREATED);
+
+        $conversations = $I->grabEntitiesFromRepository(UserConversation::class, ['email' => 'ann@example.com']);
+        $I->assertCount(1, $conversations);
+        $I->assertSame(2, $conversations[0]->countIncoming());
+        $I->assertSame('Ann Newer', $conversations[0]->getName());
+        $I->assertSame('Second', $conversations[0]->getLastIncoming()?->getText());
+    }
+
+    public function captchaFailureStoresNothing(ApiTester $I): void
+    {
+        $this->send($I, ['captcha_token' => 'bot', 'email' => 'bot@example.com'], HttpCode::UNPROCESSABLE_ENTITY);
+
+        $I->dontSeeInRepository(UserConversation::class, ['email' => 'bot@example.com']);
     }
 
     public function sixteenthMessageWithinAnHourIsRefused(ApiTester $I): void

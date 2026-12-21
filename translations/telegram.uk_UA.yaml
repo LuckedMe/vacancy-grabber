@@ -76,5 +76,10 @@ SIGN_UP: "Нова реєстрація очікує схвалення: %email%
 # адміністраторам і наглядачам; %telegram% — це TELEGRAM_LINE або порожньо
 CONTACT_US:
     REPLY: "Напишіть нам через форму на сайті:\n%link%"
-    MESSAGE: "Повідомлення з форми зв’язку\nВід: %name% <%email%>\n%telegram%\n%message%"
+    MESSAGE: "Повідомлення з форми зв’язку\nВід: %name% <%email%>\n%telegram%Розмова: %link%\n\n%message%"
     TELEGRAM_LINE: "Telegram: @%username%\n"
+
+# an admin's answer to a Contact Us message, sent to the user's linked chat; REPLY quotes the message chosen in "About the message" (%original% is its first line), REPLY_GENERAL is used when none was chosen
+USER_MESSAGE:
+    REPLY: "Відповідь на ваше повідомлення «%original%»:\n\n%reply%"
+    REPLY_GENERAL: "Відповідь від підтримки:\n\n%reply%"

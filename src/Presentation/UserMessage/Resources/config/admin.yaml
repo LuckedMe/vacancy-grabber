@@ -1,0 +1,31 @@
+services:
+    _defaults:
+        public: true
+        autowire: true
+        autoconfigure: true
+
+    admin.user_conversation:
+        class: 'App\Presentation\UserMessage\Admin\UserConversationAdmin'
+        calls:
+            - [ setBaseRouteName,       ['admin.user_conversation'] ]
+            - [ setBaseRoutePattern,    ['user-conversation'] ]
+        tags:
+            - name: sonata.admin
+              model_class: 'App\Domain\UserMessage\Entity\UserConversation'
+              controller: 'App\Presentation\UserMessage\Controller\Admin\UserConversationAdminCrudController'
+              manager_type: orm
+              group: MENU_GROUP.USER_MESSAGE
+              label: MENU.USER_CONVERSATION
+
+    admin.user_message:
+        class: 'App\Presentation\UserMessage\Admin\UserMessageAdmin'
+        calls:
+            - [ setBaseRouteName,       ['admin.user_message'] ]
+            - [ setBaseRoutePattern,    ['user-message'] ]
+        tags:
+            - name: sonata.admin
+              model_class: 'App\Domain\UserMessage\Entity\UserMessage'
+              controller: 'App\Presentation\UserMessage\Controller\Admin\UserMessageAdminCrudController'
+              manager_type: orm
+              group: MENU_GROUP.USER_MESSAGE
+              label: MENU.USER_MESSAGE

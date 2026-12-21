@@ -6,6 +6,7 @@ namespace App\Domain\User\Entity;
 
 use App\Domain\Shared\AbstractEntity;
 use App\Domain\User\PasswordHasher;
+use App\Domain\UserMessage\Entity\UserConversation;
 use DateTimeImmutable;
 
 use function array_filter;
@@ -69,6 +70,9 @@ class User extends AbstractEntity
 
     private ?DateTimeImmutable $passwordResetTokenExpiresAt = null;
 
+    /** The Contact Us conversation of this user, if they wrote one. */
+    private ?UserConversation $conversation = null;
+
     /**
      * @param list<UserRole|string> $roles
      */
@@ -105,6 +109,11 @@ class User extends AbstractEntity
         ];
 
         return implode(' ', array_filter($labels));
+    }
+
+    public function getConversation(): ?UserConversation
+    {
+        return $this->conversation;
     }
 
     public function getEmail(): ?string

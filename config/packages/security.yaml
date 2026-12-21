@@ -17,6 +17,8 @@ security:
             - ROLE_ADMIN_USER_ALL_ALL
             - ROLE_ADMIN_USER_ADMIN_ALL
             - ROLE_ADMIN_USER_REGULAR_ALL
+            - ROLE_ADMIN_USER_CONVERSATION_ALL
+            - ROLE_ADMIN_USER_MESSAGE_ALL
 
         ROLE_SUPERVISOR:
             - ROLE_ADMIN
