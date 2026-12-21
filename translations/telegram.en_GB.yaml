@@ -20,7 +20,9 @@ BUTTON:
     UPDATE_PHONE: '📱 Update my phone'
     CONTACT_US: '✉️ Contact Us'
     OPEN_PROFILE: '👤 Open profile'
-    OPEN_VACANCIES: '💼 Open vacancies'
+    VACANCIES: '💼 Vacancies'
+    SOURCES: '🔗 Sources'
+    DASHBOARD: '📊 Dashboard'
 
 # used by several commands
 COMMON:

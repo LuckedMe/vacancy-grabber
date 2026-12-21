@@ -34,6 +34,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Component\Uid\Uuid;
 
+use function array_column;
 use function array_fill;
 use function array_map;
 use function mb_strlen;
@@ -116,13 +117,15 @@ final class TelegramBotTextsTest extends Unit
         $reply = $this->start($user, sources: [$stopped, $active, $noUrl])->pressed($this->message('⚙️ Status'));
 
         $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)\n\nSources:\n🔴 Djinni\nhttps://djinni.co/jobs/\n🟢 Dou\nhttps://jobs.dou.ua/vacancies/\n🟢 Manual", $reply);
-        // the button under the message opens the profile page
+        // the buttons under the message, all in one row
         $markup = new ReflectionProperty($reply, 'replyMarkup')->getValue($reply);
         $this->assertInstanceOf(Type\InlineKeyboardMarkup::class, $markup);
-        $this->assertSame('👤 Open profile', $markup->inlineKeyboard[0][0]->text);
-        $this->assertSame('https://example.com/auth/profile', $markup->inlineKeyboard[0][0]->url);
-        $this->assertSame('💼 Open vacancies', $markup->inlineKeyboard[0][1]->text);
-        $this->assertSame('https://example.com/vacancies', $markup->inlineKeyboard[0][1]->url);
+        $this->assertCount(1, $markup->inlineKeyboard);
+        $this->assertSame([
+            '💼 Vacancies' => 'https://example.com/vacancies',
+            '🔗 Sources'   => 'https://example.com/sources',
+            '📊 Dashboard' => 'https://example.com/dashboard',
+        ], array_column(array_map(static fn (Type\InlineKeyboardButton $button): array => [$button->text, $button->url], $markup->inlineKeyboard[0]), 1, 0));
         // no preview card of the first address under the message
         $this->assertTrue(new ReflectionProperty($reply, 'linkPreviewOptions')->getValue($reply)->isDisabled);
     }

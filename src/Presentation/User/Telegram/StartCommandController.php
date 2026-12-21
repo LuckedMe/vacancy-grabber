@@ -46,7 +46,13 @@ final class StartCommandController extends TelegramCommand
     public const string BUTTON_GRAB                   = 'BUTTON.GET_UPDATES';
     public const string BUTTON_CONTACT_US             = 'BUTTON.CONTACT_US';
     private const string BUTTON_OPEN_PROFILE          = 'BUTTON.OPEN_PROFILE';
-    private const string BUTTON_OPEN_VACANCIES        = 'BUTTON.OPEN_VACANCIES';
+
+    // the buttons under the status message: label key => page. Short labels, the three share one row
+    private const array STATUS_LINKS = [
+        'BUTTON.VACANCIES' => '/vacancies',
+        'BUTTON.SOURCES'   => '/sources',
+        'BUTTON.DASHBOARD' => '/dashboard',
+    ];
 
     // Telegram rejects a message over 4096 characters; the rest is left for the lines around the list
     private const int SOURCES_MAX_LENGTH = 3500;
@@ -187,13 +193,15 @@ final class StartCommandController extends TelegramCommand
 
     private function statusButtons(): Type\InlineKeyboardMarkup
     {
-        $vacancies = $this->siteUrl->to('/vacancies', $this->locale ?? $this->supportedLocales->default());
+        $buttons = [];
+
+        foreach (self::STATUS_LINKS as $label => $path) {
+            $url       = $this->siteUrl->to($path, $this->locale ?? $this->supportedLocales->default());
+            $buttons[] = new Type\InlineKeyboardButton(text: $this->text($label), url: $url);
+        }
 
         // one row: the buttons are shown side by side
-        return new Type\InlineKeyboardMarkup(inlineKeyboard: [[
-            ...$this->profileButton()->inlineKeyboard[0],
-            new Type\InlineKeyboardButton(text: $this->text(self::BUTTON_OPEN_VACANCIES), url: $vacancies),
-        ]]);
+        return new Type\InlineKeyboardMarkup(inlineKeyboard: [$buttons]);
     }
 
     private function sourceList(User $user): string

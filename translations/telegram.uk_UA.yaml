@@ -19,7 +19,9 @@ BUTTON:
     UPDATE_PHONE: '📱 Оновити телефон'
     CONTACT_US: '✉️ Зв’язатися з нами'
     OPEN_PROFILE: '👤 Відкрити профіль'
-    OPEN_VACANCIES: '💼 Відкрити вакансії'
+    VACANCIES: '💼 Вакансії'
+    SOURCES: '🔗 Джерела'
+    DASHBOARD: '📊 Дашборд'
 
 # використовується в кількох командах
 COMMON:
