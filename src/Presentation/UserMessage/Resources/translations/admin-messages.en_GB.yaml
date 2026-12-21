@@ -1,0 +1,53 @@
+MENU_GROUP:
+    USER_MESSAGE: 'Messages'
+
+MENU:
+    USER_CONVERSATION: 'Conversations'
+    USER_MESSAGE: 'All Messages'
+
+USER_MESSAGE_ENTITY:
+    SECTION:
+        MAIN: 'Conversation'
+        THREAD: 'Messages'
+    LABEL:
+        USER: 'User'
+        NO_USER: 'Not a registered user'
+        NAME: 'Name'
+        EMAIL: 'Email'
+        TELEGRAM_USERNAME: 'Telegram'
+        MESSAGE: 'Message'
+        LAST_MESSAGE_AT: 'Last Message'
+        LAST_MESSAGE: 'Last message'
+        INCOMING_COUNT: 'From user'
+        OUTGOING_COUNT: 'To user'
+        SENDER: 'Sender (user, name, email, Telegram)'
+        SUMMARY: 'Conversation, direction, status'
+        CONVERSATION: 'Conversation'
+        DIRECTION: 'Direction'
+        STATUS: 'Status'
+    DIRECTION:
+        FROM_USER: 'From user'
+        TO_USER: 'To user'
+    STATUS:
+        SAVED: 'Saved, no admin has it'
+        DELIVERED: 'Reached the admins'
+        SENT: 'Sent'
+        FAILED: 'Failed'
+    THREAD:
+        EMPTY: 'No messages'
+        REPLY_TO_THIS: 'Reply to this'
+        DELETE: 'Delete'
+        IN_REPLY_TO: 'In reply to'
+    REPLY:
+        TITLE: 'Answer through the Telegram bot'
+        TEXT: 'Your answer'
+        ABOUT: 'About the message'
+        ABOUT_NONE: 'No particular message'
+        SEND: 'Send'
+        CANNOT_NO_USER: 'The sender is not a registered user, so the bot cannot write to them. Answer by hand using the email or the Telegram username above.'
+        CANNOT_NO_CHAT: 'The sender has not connected the Telegram bot, so the bot cannot write to them. Answer by hand using the email or the Telegram username above.'
+        SENT: 'The answer was sent'
+        FAILED: 'The answer could not be sent: %error%'
+        CSRF: 'The form has expired, please try again'
+    USER_LINK: 'Conversation (%count%)'
+    START: 'Start conversation'

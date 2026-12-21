@@ -1,0 +1,18 @@
+{% extends '@SonataAdmin/CRUD/base_list_field.html.twig' %}
+{# @var \App\Domain\User\Entity\User object #}
+
+{% block field %}
+    {% set conversation = object.conversation %}
+    {% if conversation %}
+        <a href="{{ path('admin.user_conversation_show', {id: conversation.id}) }}">
+            {{ 'USER_MESSAGE_ENTITY.USER_LINK'|trans({'%count%': conversation.messages|length}, 'admin-messages') }}
+        </a>
+    {% elseif object.telegramChatId %}
+        {# The list is inside the batch-actions form of Sonata and a form cannot be nested: the button posts to the
+           start route itself (formaction), taking only its own user_id and the token. A button, not a link, because it creates the conversation. #}
+        <input type="hidden" name="_token" value="{{ csrf_token('user_conversation_start') }}">
+        <button type="submit" class="btn btn-xs btn-default" formaction="{{ path('admin.user_conversation_start') }}" formmethod="post" name="user_id" value="{{ object.id }}">{{ 'USER_MESSAGE_ENTITY.START'|trans({}, 'admin-messages') }}</button>
+    {% else %}
+        &mdash;
+    {% endif %}
+{% endblock %}

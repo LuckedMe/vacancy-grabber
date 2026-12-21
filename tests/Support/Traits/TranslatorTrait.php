@@ -25,7 +25,7 @@ trait TranslatorTrait
         'GRAB.STARTED'             => 'UK grab started',
         'PASSWORD_RESET'           => 'UK reset %link%',
         'SIGN_UP'                  => 'UK sign-up %email% %link%',
-        'CONTACT_US.MESSAGE'       => "UK contact %name% <%email%>\n%telegram%\n%message%",
+        'CONTACT_US.MESSAGE'       => "UK contact %name% <%email%>\n%telegram%UK conversation %link%\n\n%message%",
         'CONTACT_US.TELEGRAM_LINE' => "UK telegram @%username%\n",
         'GRAB_REPORT.DONE'         => 'UK grab %source% %created% %updated% %link%',
         'GRAB_REPORT.NO_UPDATES'   => 'UK none %source%',

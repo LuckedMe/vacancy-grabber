@@ -5,3 +5,4 @@ imports:
     - { resource: ../src/Presentation/GrabLog/Resources/config/admin.yaml }
     - { resource: ../src/Presentation/Vacancy/Resources/config/admin.yaml }
     - { resource: ../src/Presentation/User/Resources/config/admin.yaml }
+    - { resource: ../src/Presentation/UserMessage/Resources/config/admin.yaml }

@@ -19,10 +19,13 @@ use App\Application\User\Message\Command\SendPasswordResetLinkCommand;
 use App\Application\User\MessageHandler\Command\NotifyAdminsOfSignUpHandler;
 use App\Application\User\MessageHandler\Command\SendContactMessageHandler;
 use App\Application\User\MessageHandler\Command\SendPasswordResetLinkHandler;
+use App\Domain\Shared\AbstractEntity;
 use App\Domain\Shared\ValueObject\Url;
 use App\Domain\Source\Entity\Source;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
+use App\Domain\UserMessage\Entity\UserConversation;
+use App\Domain\UserMessage\Repository\UserConversationRepository;
 use App\Infrastructure\Telegram\TelegramNotifier;
 use App\Presentation\Source\Command\GrabAllSourcesConsoleCommand;
 use App\Tests\Support\Traits\TranslatorTrait;
@@ -49,6 +52,8 @@ use function preg_replace;
 final class TelegramMessagesTest extends Unit
 {
     use TranslatorTrait;
+
+    private const string CONVERSATION_ID = '0198a2f4-1d3e-7c1a-9b2d-3f4e5a6b7c8d';
 
     /** @var list<string> */
     private array $sent = [];
@@ -85,13 +90,13 @@ final class TelegramMessagesTest extends Unit
         $captcha = $this->createStub(CaptchaVerifier::class);
         $captcha->method('verify')->willReturn(true);
 
-        $handler = new SendContactMessageHandler($this->translator(), $captcha, $this->admins(), $this->sender(), new NullLogger(), $this->limiter(), $this->createStub(MessageBus::class));
+        $handler = new SendContactMessageHandler($this->translator(), $captcha, $this->admins(), $this->sender(), new NullLogger(), $this->limiter(), $this->createStub(MessageBus::class), $this->conversations(), 'https://example.test/');
         $handler(new SendContactMessageCommand('Ann', 'ann@example.com', 'Hi %email%', 'token', '203.0.113.1', '@ann_lee'));
         $handler(new SendContactMessageCommand('Ann', 'ann@example.com', 'Hi', 'token', '203.0.113.1', null));
 
         $this->assertSame([
-            "Contact us message\nFrom: Ann <ann@example.com>\nTelegram: @ann_lee\n\nHi %email%",
-            "Contact us message\nFrom: Ann <ann@example.com>\n\nHi",
+            "Contact us message\nFrom: Ann <ann@example.com>\nTelegram: @ann_lee\nConversation: https://example.test/admin/user-conversation/" . self::CONVERSATION_ID . "/show\n\nHi %email%",
+            "Contact us message\nFrom: Ann <ann@example.com>\nConversation: https://example.test/admin/user-conversation/" . self::CONVERSATION_ID . "/show\n\nHi",
         ], $this->sent);
     }
 
@@ -153,15 +158,15 @@ final class TelegramMessagesTest extends Unit
 
         $captcha = $this->createStub(CaptchaVerifier::class);
         $captcha->method('verify')->willReturn(true);
-        (new SendContactMessageHandler($this->translator(), $captcha, $users, $this->sender(), new NullLogger(), $this->limiter(), $this->createStub(MessageBus::class)))(
+        (new SendContactMessageHandler($this->translator(), $captcha, $users, $this->sender(), new NullLogger(), $this->limiter(), $this->createStub(MessageBus::class), $this->conversations(), 'https://example.test/'))(
             new SendContactMessageCommand('Ann', 'ann@example.com', 'Hi', 'token', '203.0.113.1', '@ann_lee'),
         );
 
         $this->assertSame([
             "New sign-up waiting for approval: new@example.com\nhttps://example.com/admin/user-regular/list?filter%5Bemail%5D%5Bvalue%5D=new%40example.com",
             'UK sign-up new@example.com https://example.com/admin/user-regular/list?filter%5Bemail%5D%5Bvalue%5D=new%40example.com',
-            "Contact us message\nFrom: Ann <ann@example.com>\nTelegram: @ann_lee\n\nHi",
-            "UK contact Ann <ann@example.com>\nUK telegram @ann_lee\n\nHi",
+            "Contact us message\nFrom: Ann <ann@example.com>\nTelegram: @ann_lee\nConversation: https://example.test/admin/user-conversation/" . self::CONVERSATION_ID . "/show\n\nHi",
+            "UK contact Ann <ann@example.com>\nUK telegram @ann_lee\nUK conversation https://example.test/admin/user-conversation/" . self::CONVERSATION_ID . "/show\n\nHi",
         ], $this->sent);
     }
 
@@ -272,6 +277,19 @@ final class TelegramMessagesTest extends Unit
         $users->method('findAllAdminsWithTelegramChat')->willReturn([$admin]);
 
         return $users;
+    }
+
+    /**
+     * Stores like the database: the id of a new conversation is assigned on the save.
+     */
+    private function conversations(): UserConversationRepository
+    {
+        $conversations = $this->createStub(UserConversationRepository::class);
+        $conversations->method('save')->willReturnCallback(static function (UserConversation $conversation): void {
+            (new ReflectionProperty(AbstractEntity::class, 'id'))->setValue($conversation, Uuid::fromString(self::CONVERSATION_ID));
+        });
+
+        return $conversations;
     }
 
     private function limiter(): RateLimiterFactory

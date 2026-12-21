@@ -269,6 +269,11 @@ abstract class AbstractUserAdmin extends AbstractAdmin
             );
         }
 
+        $this->configureListFieldText($list, 'messages-virtual', 'USER_ENTITY.LABEL.MESSAGES', [
+            'virtual_field' => true,
+            'template'      => '@user_templates/admin/CRUD/list__messages.html.twig',
+        ]);
+
         $this->configureListFieldActive($list);
         $this->configureListFieldChangedAt($list);
         $this->configureListFieldActions($list);

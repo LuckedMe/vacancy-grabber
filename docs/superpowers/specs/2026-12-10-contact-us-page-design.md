@@ -9,7 +9,7 @@ Anyone, logged in or not, can send a message from the site. Admins and superviso
 1. Save each message, list it in admin, and notify by Telegram. Nothing gets lost; needs a table and an admin page.
 2. **Telegram only (chosen by the user).** Much less code; a message exists only in the Telegram chats.
 
-Later the CMS took over the storage part of approach 1: each message is also posted to the CMS, which keeps it. The app itself still stores nothing.
+Later the CMS took over the storage part of approach 1: each message is also posted to the CMS, which keeps it. Since 2026-12-21 the app stores each message too.
 
 ## Design
 
@@ -27,6 +27,7 @@ Later the CMS took over the storage part of approach 1: each message is also pos
   Contact us message
   From: <name> <<email>>
   Telegram: @<username>      (only when given)
+  Conversation: <DEFAULT_URI>/admin/user-conversation/<id>/show
 
   <message>
   ```
@@ -37,7 +38,7 @@ Later the CMS took over the storage part of approach 1: each message is also pos
 
 ## Non-goals
 
-No storage in the app's own database, no admin page, no email, no reply from inside the app.
+No email. (Storage, an admin page and replies were added later, see [user messages](2026-12-21-user-messages-design.md).)
 
 ## History
 
@@ -48,3 +49,4 @@ No storage in the app's own database, no admin page, no email, no reply from ins
 ## Left to the builder
 
 Wording of labels and errors, tests, README line.
+- 2026-12-21: messages are stored before Telegram, in one conversation per logged-in user, with an admin thread and replies through the bot: [user messages design](2026-12-21-user-messages-design.md).

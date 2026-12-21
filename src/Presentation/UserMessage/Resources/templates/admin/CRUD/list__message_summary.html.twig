@@ -1,0 +1,19 @@
+{% extends '@SonataAdmin/CRUD/base_list_field.html.twig' %}
+{# @var \App\Domain\UserMessage\Entity\UserMessage object #}
+
+{% block field %}
+    {% set d = 'admin-messages' %}
+    <div>
+        <a href="{{ path('admin.user_conversation_show', {id: object.conversation.id}) }}">{{ object.conversation }}</a>
+    </div>
+    <div>
+        {% if object.fromUser %}
+            <span class="label label-default">{{ 'USER_MESSAGE_ENTITY.DIRECTION.FROM_USER'|trans({}, d) }}</span>
+        {% else %}
+            <span class="label label-info">{{ 'USER_MESSAGE_ENTITY.DIRECTION.TO_USER'|trans({}, d) }}</span>
+        {% endif %}
+        <span class="label {{ object.status.value in ['failed', 'saved'] ? 'label-danger' : 'label-success' }}">
+            {{ ('USER_MESSAGE_ENTITY.STATUS.' ~ object.status.value|upper)|trans({}, d) }}
+        </span>
+    </div>
+{% endblock %}

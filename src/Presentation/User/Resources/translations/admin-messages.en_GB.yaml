@@ -39,6 +39,7 @@ USER_ENTITY:
         TELEGRAM_CHAT_ID: 'Telegram Chat ID'
         TELEGRAM_PHONE: 'Telegram Phone'
         TELEGRAM_NOTIFICATIONS_ENABLED: 'Telegram notifications Allowed'
+        MESSAGES: 'Messages'
         PASSWORD: 'Password'
         PASSWORD_REPEAT: 'Password repeat'
         ROLES: 'Role'

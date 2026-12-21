@@ -8,4 +8,5 @@ imports:
     - { resource: ../../Note/Resources/config/services.yaml }
     - { resource: ../../Source/Resources/config/services.yaml }
     - { resource: ../../User/Resources/config/services.yaml }
+    - { resource: ../../UserMessage/Resources/config/services.yaml }
     - { resource: ../../Vacancy/Resources/config/services.yaml }

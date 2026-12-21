@@ -12,6 +12,9 @@ use App\Application\Telegram\TelegramSender;
 use App\Application\User\Message\Command\PostContactCommand;
 use App\Application\User\Message\Command\SendContactMessageCommand;
 use App\Domain\User\Repository\UserRepository;
+use App\Domain\UserMessage\Entity\UserConversation;
+use App\Domain\UserMessage\Repository\UserConversationRepository;
+use DateTimeImmutable;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -19,10 +22,15 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function preg_replace;
+use function rtrim;
+use function sprintf;
 
 /**
- * The message is sent while the visitor waits, so they learn when it reached nobody.
+ * The message is saved first, then sent while the visitor waits, so they learn when it reached nobody.
  * A delivered message is then posted to the CMS by the worker.
+ *
+ * A failed delivery is returned, not thrown: the command bus rolls a thrown handler back, and the saved message
+ * must stay for the admins. A refused captcha or limit throws, as nothing is saved yet.
  */
 final readonly class SendContactMessageHandler implements CommandHandlerInterface
 {
@@ -35,10 +43,16 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
         #[Autowire(service: 'limiter.contact_us')]
         private RateLimiterFactoryInterface $contactUsLimiter,
         private MessageBus $messageBus,
+        private UserConversationRepository $userConversationRepository,
+        #[Autowire('%env(DEFAULT_URI)%')]
+        private string $defaultUri,
     ) {
     }
 
-    public function __invoke(SendContactMessageCommand $command): void
+    /**
+     * @return bool whether at least one admin or supervisor got the message
+     */
+    public function __invoke(SendContactMessageCommand $command): bool
     {
         if (!$this->captchaVerifier->verify($command->captchaToken, $command->ip)) {
             $this->fail('CONTACT.CAPTCHA_FAILED');
@@ -48,14 +62,25 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
             $this->fail('CONTACT.TOO_MANY');
         }
 
-        if (!$this->send($command)) {
-            $this->fail('CONTACT.NOT_SENT');
+        $user         = $command->userId !== null ? $this->userRepository->findOneById($command->userId) : null;
+        $conversation = $user !== null ? $this->userConversationRepository->findOneByUserId($command->userId) : null;
+        $conversation ??= UserConversation::open($user, $command->name, $command->email, $command->telegramUsername);
+        $message = $conversation->receive($command->message, $command->name, $command->email, $command->telegramUsername, new DateTimeImmutable());
+        $this->userConversationRepository->save($conversation);
+
+        if (!$this->send($command, $this->conversationLink($conversation))) {
+            return false;
         }
+
+        $message->markDelivered();
+        $this->userConversationRepository->save($conversation);
 
         $this->messageBus->handleCommand(
             new PostContactCommand($command->name, $command->email, $command->message, $command->telegramUsername),
             dispatchAfterCurrentBus: true,
         );
+
+        return true;
     }
 
     /**
@@ -75,7 +100,15 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
     /**
      * @return bool whether at least one admin or supervisor got the message
      */
-    private function send(SendContactMessageCommand $command): bool
+    /**
+     * Where an admin reads the whole conversation and answers; the id exists once the conversation is saved.
+     */
+    private function conversationLink(UserConversation $conversation): string
+    {
+        return sprintf('%s/admin/user-conversation/%s/show', rtrim($this->defaultUri, '/'), $conversation->getId());
+    }
+
+    private function send(SendContactMessageCommand $command, string $link): bool
     {
         if (!$this->telegramSender->isEnabled()) {
             $this->logger->warning('A contact message was not sent: the Telegram bot is not configured');
@@ -93,6 +126,7 @@ final readonly class SendContactMessageHandler implements CommandHandlerInterfac
                     '%name%'     => $command->name,
                     '%email%'    => $command->email,
                     '%telegram%' => $this->telegramLine($command->telegramUsername, $locale),
+                    '%link%'     => $link,
                     '%message%'  => $command->message,
                 ],
                 domain: 'telegram',

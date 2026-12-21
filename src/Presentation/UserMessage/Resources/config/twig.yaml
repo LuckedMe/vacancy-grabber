@@ -1,0 +1,3 @@
+twig:
+    paths:
+        '%kernel.project_dir%/src/Presentation/UserMessage/Resources/templates': user_message_templates

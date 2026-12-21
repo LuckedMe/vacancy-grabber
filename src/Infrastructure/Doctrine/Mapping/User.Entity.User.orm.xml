@@ -95,5 +95,10 @@
             <gedmo:timestampable on="update"/>
         </field>
 
+        <one-to-one field="conversation"
+                    target-entity="App\Domain\UserMessage\Entity\UserConversation"
+                    mapped-by="user"
+        />
+
     </entity>
 </doctrine-mapping>

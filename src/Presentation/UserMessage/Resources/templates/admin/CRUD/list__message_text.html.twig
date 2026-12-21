@@ -1,0 +1,6 @@
+{% extends '@SonataAdmin/CRUD/base_list_field.html.twig' %}
+{# @var \App\Domain\UserMessage\Entity\UserMessage object #}
+
+{% block field %}
+    <a href="{{ path('admin.user_conversation_show', {id: object.conversation.id}) }}#message-{{ object.id }}">{{ object.text|u.truncate(120, '…') }}</a>
+{% endblock %}
