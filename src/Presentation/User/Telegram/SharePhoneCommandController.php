@@ -17,10 +17,10 @@ use Luzrain\TelegramBotBundle\TelegramCommand;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * "/contact" asks the user to share their phone number with the "Share my phone" button
+ * "/share_phone" asks the user to share their phone number with the "Share my phone" button
  * and saves the number on the user linked to the chat (see StartCommandController).
  */
-final class ContactCommandController extends TelegramCommand
+final class SharePhoneCommandController extends TelegramCommand
 {
     use TranslatesBotTexts;
 
@@ -36,14 +36,14 @@ final class ContactCommandController extends TelegramCommand
     ) {
     }
 
-    #[OnCommand(command: '/contact', description: 'COMMAND.CONTACT', publish: true)]
+    #[OnCommand(command: '/share_phone', description: 'COMMAND.SHARE_PHONE', publish: true)]
     public function request(Type\Message $message): Method
     {
         $user = $this->userRepository->findOneByTelegramChatId((string) $message->chat->id);
         $this->speak($user);
 
         if ($message->chat->type !== 'private') {
-            return $this->reply($this->text('CONTACT.PRIVATE_CHAT_ONLY'));
+            return $this->reply($this->text('SHARE_PHONE.PRIVATE_CHAT_ONLY'));
         }
 
         if ($user === null) {
@@ -54,8 +54,8 @@ final class ContactCommandController extends TelegramCommand
 
         return $this->reply(
             $phone === null
-                ? $this->text('CONTACT.ASK')
-                : $this->text('CONTACT.ASK_AGAIN', ['%phone%' => $phone]),
+                ? $this->text('SHARE_PHONE.ASK')
+                : $this->text('SHARE_PHONE.ASK_AGAIN', ['%phone%' => $phone]),
             replyMarkup: new Type\ReplyKeyboardMarkup(
                 keyboard: [[new Type\KeyboardButton(
                     text: $this->text($phone === null ? self::BUTTON_SHARE : self::BUTTON_SHARE_NEW),
@@ -81,7 +81,7 @@ final class ContactCommandController extends TelegramCommand
 
         // only the user's own contact is accepted, not a forwarded one
         if ($contact->userId === null || $contact->userId !== $message->from?->id) {
-            return $this->reply($this->text('CONTACT.NOT_OWN_NUMBER'), replyMarkup: new Type\ReplyKeyboardRemove());
+            return $this->reply($this->text('SHARE_PHONE.NOT_OWN_NUMBER'), replyMarkup: new Type\ReplyKeyboardRemove());
         }
 
         if ($user === null) {
@@ -98,13 +98,13 @@ final class ContactCommandController extends TelegramCommand
         $this->userRepository->save($user);
 
         $text = match (true) {
-            $previous === null                      => $this->text('CONTACT.SAVED', ['%phone%' => $contact->phoneNumber]),
-            $previous === $user->getTelegramPhone() => $this->text('CONTACT.UNCHANGED', ['%phone%' => $contact->phoneNumber]),
-            default                                 => $this->text('CONTACT.UPDATED', ['%phone%' => $contact->phoneNumber, '%previous%' => $previous]),
+            $previous === null                      => $this->text('SHARE_PHONE.SAVED', ['%phone%' => $contact->phoneNumber]),
+            $previous === $user->getTelegramPhone() => $this->text('SHARE_PHONE.UNCHANGED', ['%phone%' => $contact->phoneNumber]),
+            default                                 => $this->text('SHARE_PHONE.UPDATED', ['%phone%' => $contact->phoneNumber, '%previous%' => $previous]),
         };
 
         if ($nameFilled) {
-            $text .= "\n" . $this->text('CONTACT.NAME_FILLED', ['%name%' => (string) $user->getFullName()]);
+            $text .= "\n" . $this->text('SHARE_PHONE.NAME_FILLED', ['%name%' => (string) $user->getFullName()]);
         }
 
         return $this->reply(

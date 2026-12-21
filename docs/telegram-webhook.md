@@ -63,11 +63,11 @@ bin/console telegram:polling:start    # alternative, no public URL needed
 The bot name in the link comes from `TELEGRAM_BOT_USERNAME`, or from Telegram (`getMe`) when it is empty.
 Apply the migration `Version20261210120000`.
 
-## /contact handler
+## /share_phone handler
 
-`src/Presentation/User/Telegram/ContactCommandController.php`:
+`src/Presentation/User/Telegram/SharePhoneCommandController.php`:
 
-1. `/contact` (private chat, chat already linked from the profile page) replies with a one-time keyboard button
+1. `/share_phone` (private chat, chat already linked from the profile page) replies with a one-time keyboard button
    **Share my phone** (`KeyboardButton(requestContact: true)`). Telegram asks the user to confirm sending.
 2. A second handler (`#[OnEvent(Event\Message::class)]`) catches messages with a `contact`. It accepts only the
    sender's own contact (`contact.user_id === from.id`), so a forwarded or typed contact is rejected.
@@ -75,7 +75,7 @@ Apply the migration `Version20261210120000`.
    as **Telegram phone**, editable). The bot confirms it and, in the same message, replaces the one-time keyboard with
    the `/start` menu (`StartCommandController::buildKeyboard()`), so the user lands in the main menu.
 
-Changing the number: sharing again overwrites it. `/contact` with a saved number shows it and a button
+Changing the number: sharing again overwrites it. `/share_phone` with a saved number shows it and a button
 **Update my phone**; the `/start` menu has the same one-tap `request_contact` button (**Share my phone** while the
 number is empty, **Update my phone** afterwards). The reply says whether the number was saved, updated
 ("updated: new (was old)") or was the same ("already saved, nothing changed").
@@ -120,7 +120,7 @@ setting, confirms and redraws the keyboard; **Status** replies with the linked a
 enabled and the shared phone (or "not shared"), or says the chat is not linked; Contact Us is answered by `ContactUsCommandController`; **Cancel** replies
 "Menu closed" and shrinks the keyboard to a single **Start** button; **Start** (like `/start`) shows the full menu again.
 
-Publish the commands to the bot menu button: `bin/console telegram:button:update` (done for `/start` and `/contact`).
+Publish the commands to the bot menu button: `bin/console telegram:button:update` (done for `/start` and `/share_phone`).
 
 `app:telegram:link-users` needs `getUpdates`, so it does not work while the webhook is active; use the profile link.
 

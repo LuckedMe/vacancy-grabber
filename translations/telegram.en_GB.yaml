@@ -6,7 +6,7 @@
 COMMAND:
     START: 'Start communications with the Vacancy Grabber bot'
     GRAB: 'Get Updates'
-    CONTACT: 'Share your phone number'
+    SHARE_PHONE: 'Share your phone number'
 
 # labels of the keyboard under the input field
 BUTTON:
@@ -34,7 +34,7 @@ STATUS:
     SUMMARY: "Account: %account%\nNotifications about new vacancies: %notifications%\nPhone: %phone%"
     ENABLED: '🟢 enabled'
     DISABLED: '🔴 disabled'
-    PHONE_NOT_SHARED: 'not shared (send /contact)'
+    PHONE_NOT_SHARED: 'not shared (send /share_phone)'
 
 NOTIFICATIONS:
     ENABLED: '🟢 Notifications Enabled.'
@@ -46,7 +46,7 @@ GRAB:
     STARTED: '🔍 We will report when the grab process is finished.'
     PARTLY_STARTED: '🔍 Grabbing started for %queued% source(s), %failed% could not be queued. We will report when the grab process is finished.'
 
-CONTACT:
+SHARE_PHONE:
     PRIVATE_CHAT_ONLY: 'Please write to me in a private chat.'
     ASK: 'Press the button below to share your phone number.'
     ASK_AGAIN: 'Your phone number is %phone%. To change it, press the button below and share the new one.'

@@ -52,7 +52,7 @@ PROFILE:
     TELEGRAM_USERNAME: 'Имя пользователя'
     NOTIFICATIONS: 'Уведомления'
     PHONE: 'Телефон: {phone}'
-    PHONE_NOT_SHARED: 'не указан (отправьте /contact боту)'
+    PHONE_NOT_SHARED: 'не указан (отправьте /share_phone боту)'
     CHAT: 'Чат: {state}'
     CHAT_LINKED: 'привязан'
     CHAT_NOT_LINKED: 'не привязан'

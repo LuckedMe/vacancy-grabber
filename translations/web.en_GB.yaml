@@ -52,7 +52,7 @@ PROFILE:
     TELEGRAM_USERNAME: 'Username'
     NOTIFICATIONS: 'Notifications'
     PHONE: 'Phone: {phone}'
-    PHONE_NOT_SHARED: 'not shared (send /contact to the bot)'
+    PHONE_NOT_SHARED: 'not shared (send /share_phone to the bot)'
     CHAT: 'Chat: {state}'
     CHAT_LINKED: 'linked'
     CHAT_NOT_LINKED: 'not linked'

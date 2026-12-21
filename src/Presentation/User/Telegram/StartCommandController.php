@@ -104,11 +104,11 @@ final class StartCommandController extends TelegramCommand
         $keyboard[] = [$buttonGrab, $buttonStatus];
 
         if ($user !== null) {
-            // a request_contact button: one tap shares the phone number (or a new one), see ContactCommandController
+            // a request_contact button: one tap shares the phone number (or a new one), see SharePhoneCommandController
             $buttonContactShare = new Type\KeyboardButton(
                 text: $this->text($user->getTelegramPhone() === null
-                          ? ContactCommandController::BUTTON_SHARE
-                          : ContactCommandController::BUTTON_SHARE_NEW),
+                          ? SharePhoneCommandController::BUTTON_SHARE
+                          : SharePhoneCommandController::BUTTON_SHARE_NEW),
                 requestContact: true,
             );
 

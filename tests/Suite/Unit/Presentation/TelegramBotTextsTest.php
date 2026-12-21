@@ -13,7 +13,7 @@ use App\Domain\Source\Repository\SourceRepository;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
 use App\Presentation\User\Telegram\CommandDescriptionTranslator;
-use App\Presentation\User\Telegram\ContactCommandController;
+use App\Presentation\User\Telegram\SharePhoneCommandController;
 use App\Presentation\User\Telegram\GrabCommandController;
 use App\Presentation\User\Telegram\StartCommandController;
 use App\Tests\Support\Traits\TranslatorTrait;
@@ -83,7 +83,7 @@ final class TelegramBotTextsTest extends Unit
         $user  = $this->user();
         $start = $this->start($user);
 
-        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (send /contact)", $start->pressed($this->message('⚙️ Status')));
+        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (send /share_phone)", $start->pressed($this->message('⚙️ Status')));
         $this->assertReply('🟢 Notifications Enabled.', $start->pressed($this->message('🔴 Enable notifications')));
 
         $user->changeTelegramPhone('380501112233');
@@ -93,15 +93,15 @@ final class TelegramBotTextsTest extends Unit
 
     public function testContact(): void
     {
-        $this->assertReply('Please write to me in a private chat.', $this->contact(null)->request($this->message('/contact', 'group')));
-        $this->assertReply(self::UNLINKED, $this->contact(null)->request($this->message('/contact')));
-        $this->assertReply(self::UNLINKED, $this->contact(null)->receive($this->shared('380501112233')));
-        $this->assertReply('Please share your own phone number with the button.', $this->contact(null)->receive($this->shared('380501112233', ownerId: 999)));
+        $this->assertReply('Please write to me in a private chat.', $this->sharePhone(null)->request($this->message('/share_phone', 'group')));
+        $this->assertReply(self::UNLINKED, $this->sharePhone(null)->request($this->message('/share_phone')));
+        $this->assertReply(self::UNLINKED, $this->sharePhone(null)->receive($this->shared('380501112233')));
+        $this->assertReply('Please share your own phone number with the button.', $this->sharePhone(null)->receive($this->shared('380501112233', ownerId: 999)));
 
         $user    = $this->user();
-        $contact = $this->contact($user);
+        $contact = $this->sharePhone($user);
 
-        $request = $contact->request($this->message('/contact'));
+        $request = $contact->request($this->message('/share_phone'));
         $this->assertReply('Press the button below to share your phone number.', $request);
         $this->assertSame([['📱 Share my phone']], $this->buttons(new ReflectionProperty($request, 'replyMarkup')->getValue($request)));
 
@@ -109,7 +109,7 @@ final class TelegramBotTextsTest extends Unit
         $this->assertReply("Your phone number 380501112233 is already saved, nothing changed.\n\n" . self::MENU, $contact->receive($this->shared('380501112233')));
         $this->assertReply("Done! Your phone number is updated: 380509998877 (was 380501112233).\n\n" . self::MENU, $contact->receive($this->shared('380509998877')));
 
-        $request = $contact->request($this->message('/contact'));
+        $request = $contact->request($this->message('/share_phone'));
         $this->assertReply('Your phone number is 380509998877. To change it, press the button below and share the new one.', $request);
         $this->assertSame([['📱 Update my phone']], $this->buttons(new ReflectionProperty($request, 'replyMarkup')->getValue($request)));
     }
@@ -169,7 +169,7 @@ final class TelegramBotTextsTest extends Unit
         $translate    = new CommandDescriptionTranslator($this->translator());
         $descriptions = [];
 
-        foreach ([StartCommandController::class, GrabCommandController::class, ContactCommandController::class] as $controller) {
+        foreach ([StartCommandController::class, GrabCommandController::class, SharePhoneCommandController::class] as $controller) {
             foreach (new ReflectionClass($controller)->getMethods() as $method) {
                 foreach ($method->getAttributes(OnCommand::class) as $attribute) {
                     $command                         = $attribute->newInstance();
@@ -181,7 +181,7 @@ final class TelegramBotTextsTest extends Unit
         $this->assertSame([
             '/start'   => 'Start communications with the Vacancy Grabber bot',
             '/grab'    => 'Get Updates',
-            '/contact' => 'Share your phone number',
+            '/share_phone' => 'Share your phone number',
         ], $descriptions);
     }
 
@@ -196,9 +196,9 @@ final class TelegramBotTextsTest extends Unit
         return $controller;
     }
 
-    private function contact(?User $user): ContactCommandController
+    private function sharePhone(?User $user): SharePhoneCommandController
     {
-        $controller         = new ContactCommandController($this->users($user), $this->start($user), $this->translator(), $this->supportedLocales());
+        $controller         = new SharePhoneCommandController($this->users($user), $this->start($user), $this->translator(), $this->supportedLocales());
         $controller->chatId = 1;
 
         return $controller;

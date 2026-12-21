@@ -27,7 +27,7 @@
 ## What can I do in the bot?
 
 ```html
-<p><strong>/grab</strong> or <strong>Get Updates</strong> grabs your active sources, <strong>Status</strong> shows your account and settings, and the notification buttons switch reports on and off. <strong>/contact</strong> lets you share your phone number.</p>
+<p><strong>/grab</strong> or <strong>Get Updates</strong> grabs your active sources, <strong>Status</strong> shows your account and settings, and the notification buttons switch reports on and off. <strong>/share_phone</strong> lets you share your phone number.</p>
 ```
 
 ## How do I change the language?
