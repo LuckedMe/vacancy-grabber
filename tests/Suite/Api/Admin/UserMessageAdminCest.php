@@ -203,7 +203,7 @@ class UserMessageAdminCest
         $I->seeResponseContains('The answer was sent');
         $I->assertSame(['777'], array_column(FakeTelegramSender::$sent, 'chatId'));
         $I->assertStringContainsString('We are on it', FakeTelegramSender::$sent[0]['text']);
-        $I->assertSame("Reply from support:\n\nWe are on it", FakeTelegramSender::$sent[0]['text']);
+        $I->assertSame("Message from support:\n\nWe are on it", FakeTelegramSender::$sent[0]['text']);
 
         $stored = $I->grabEntityFromRepository(UserConversation::class, ['email' => 'mine@example.com']);
         $I->assertSame(1, $stored->countOutgoing());

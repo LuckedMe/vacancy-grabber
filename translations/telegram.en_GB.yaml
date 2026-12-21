@@ -83,4 +83,4 @@ CONTACT_US:
 # an admin's answer to a Contact Us message, sent to the user's linked chat; REPLY quotes the message chosen in "About the message" (%original% is its first line), REPLY_GENERAL is used when none was chosen
 USER_MESSAGE:
     REPLY: "Reply to your message \"%original%\":\n\n%reply%"
-    REPLY_GENERAL: "Reply from support:\n\n%reply%"
+    REPLY_GENERAL: "Message from support:\n\n%reply%"

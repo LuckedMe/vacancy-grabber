@@ -58,7 +58,7 @@ final class ReplyToConversationHandlerTest extends Unit
 
         $this->handle($conversation, 'Thanks');
 
-        self::assertSame("Reply from support:\n\nThanks", $this->sent['42']);
+        self::assertSame("Message from support:\n\nThanks", $this->sent['42']);
         self::assertNull($conversation->getMessages()[2]->getReplyTo());
     }
 
@@ -81,7 +81,7 @@ final class ReplyToConversationHandlerTest extends Unit
 
         $this->handle($conversation, 'Thanks', inReplyTo: Uuid::v7());
 
-        self::assertSame("Reply from support:\n\nThanks", $this->sent['42']);
+        self::assertSame("Message from support:\n\nThanks", $this->sent['42']);
         self::assertNull($conversation->getMessages()[2]->getReplyTo());
     }
 
@@ -92,7 +92,7 @@ final class ReplyToConversationHandlerTest extends Unit
 
         $this->handle($conversation, 'Thanks', inReplyTo: Uuid::v7());
 
-        self::assertSame("Reply from support:\n\nThanks", $this->sent['42']);
+        self::assertSame("Message from support:\n\nThanks", $this->sent['42']);
         self::assertNull($conversation->getMessages()[3]->getReplyTo());
     }
 
@@ -103,7 +103,7 @@ final class ReplyToConversationHandlerTest extends Unit
 
         $this->handle($conversation, 'Thanks', inReplyTo: Uuid::v7());
 
-        self::assertSame("Reply from support:\n\nThanks", $this->sent['42']);
+        self::assertSame("Message from support:\n\nThanks", $this->sent['42']);
         self::assertNull($conversation->getMessages()[2]->getReplyTo());
     }
 
