@@ -1,6 +1,6 @@
 # DDD structure check result
 
-Date: 2026-12-17 · Branch: main · Commit: 51f293c
+Date: 2026-12-24 · Branch: main · Commit: 33cd56e
 Command: `bash .claude/skills/ddd-structure/scripts/check.sh` · Exit code: 0
 
 ## Summary
@@ -35,7 +35,8 @@ The structure is clean for every rule the script checks. The points below come f
 
 1. `Application/Exception/Validation/ValidationFailedException.php` imports HttpFoundation `Response` for the 422 code. The exception would be free of HTTP if the API layer chose the status, but this is a small point.
 2. Application DTOs carry OpenApi, Nelmio and Serializer attributes. They describe the API output from inside Application. Moving them would mean separate response classes in Presentation, which is probably not worth it.
-3. The CMS client bundle is used by `Infrastructure/Cms` (contacts, FAQ, site menu, locale) and by Presentation (web controllers, Twig). Both are allowed. A `PageProvider` port was considered and left out: the controllers only hand the page to Twig.
+3. Application injects `Symfony\Bundle\SecurityBundle\Security` in Company, Dashboard, GrabLog, Note, Source and Vacancy (30 imports) to reach the current user, and uses `#[Autowire]` in 9 classes. Both are allowed outside Domain. A current-user port would make those handlers testable without the bundle.
+4. The CMS client bundle is used by `Infrastructure/Cms` (contacts, FAQ, site menu, locale) and by Presentation (web controllers, Twig). Both are allowed. A `PageProvider` port was considered and left out: the controllers only hand the page to Twig.
 
 What the check does not cover:
 
