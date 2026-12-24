@@ -102,7 +102,7 @@ export default function createApp(components: object = {}, mount = '#app') {
                         }
                     }
 
-                    const delay = (ms, value) => new Promise(resolve => setTimeout(() => resolve(value), ms));
+                    //const delay = (ms, value) => new Promise(resolve => setTimeout(() => resolve(value), ms));
 
                     Promise
                         .all([
