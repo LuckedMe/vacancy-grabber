@@ -27,17 +27,20 @@
     >
         <template #item.name="{ item: entry, index }">
             <div :class="{'d-flex align-center ga-4': !stacked}">
-                <v-switch
-                    v-model="entry.active"
-                    class="flex-grow-0"
-                    hide-details
-                    :loading="loading"
-                    :true-icon="mdiCheck"
-                    :false-icon="mdiClose"
-                    color="success"
-                    size="x-large"
-                    @update:model-value="handleDialogActivator('active', sourcePageStore.items[index])"
-                ></v-switch>
+                <div class="d-flex align-center flex-shrink-0" :class="{'mb-1': stacked}">
+                    <span class="mr-2">{{ t('SOURCE.ACTIVE') }}</span>
+                    <v-switch
+                        v-model="entry.active"
+                        class="flex-grow-0"
+                        hide-details
+                        :loading="loading"
+                        :true-icon="mdiCheck"
+                        :false-icon="mdiClose"
+                        color="success"
+                        size="x-large"
+                        @update:model-value="handleDialogActivator('active', sourcePageStore.items[index])"
+                    ></v-switch>
+                </div>
 
                 <div class="source-link">
                     <div>
@@ -282,5 +285,12 @@
                 min-width: 0;
             }
         }
+    }
+
+    // stacked layout: a lower "created_at" cell (cell padding, row min-height), with room before the next source
+    .source-table .v-data-table__tr--mobile > .source-cell-created_at {
+        min-height: 0;
+        padding-top: 4px;
+        padding-bottom: 40px;
     }
 </style>
