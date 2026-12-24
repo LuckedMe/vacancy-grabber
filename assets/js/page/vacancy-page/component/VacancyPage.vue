@@ -349,7 +349,7 @@
 
     const headers = computed(() => [
         {title: t('VACANCY.COLUMN_DESCRIPTION'), key: 'description', sortable: vacancyPageStore.hasSortBy('description')},
-        {title: t('VACANCY.RESUME_SENT_AT'), key: 'resume_sent_at', sortable: vacancyPageStore.hasSortBy('resume_sent_at'), width: '100px'},
+        {title: t('VACANCY.RESUME_SENT_AT'), key: 'resume_sent_at', sortable: vacancyPageStore.hasSortBy('resume_sent_at')},
         {title: t('COMMON.CREATED_AT'), key: 'created_at', sortable: vacancyPageStore.hasSortBy('created_at'), width: '150px'},
     ]);
 
