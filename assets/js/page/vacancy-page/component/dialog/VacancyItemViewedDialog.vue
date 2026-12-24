@@ -3,13 +3,14 @@
         v-if="dialog"
         v-model:dialog="dialog"
         leave-open
-        :title="(item?.viewed ? t('VACANCY.MARK_VIEWED_TITLE') : t('VACANCY.MARK_NOT_VIEWED_TITLE')) + ': ' + item?.title"
+        :title="(item?.viewed ? t('VACANCY.MARK_NOT_VIEWED_TITLE') : t('VACANCY.MARK_VIEWED_TITLE'))"
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
         @keyup.enter="onConfirmed"
     >
         <template #text>
+            <div v-if="item?.title" class="mb-5">{{ item?.title }}</div>
             {{ item?.viewed ? t('VACANCY.MARK_NOT_VIEWED_ASK') : t('VACANCY.MARK_VIEWED_ASK') }}
         </template>
     </app-confirm-dialog>
