@@ -48,12 +48,13 @@
                     ({{ entry.sourceName }})
                 </span>
 
-                <span v-if="entry.externalId">
-                    {{ t('VACANCY.EXTERNAL_ID_LABEL') }} <strong>{{ entry.externalId }}</strong>
-                </span>
-
-                <span v-if="entry.salary">
-                    {{ t('VACANCY.SALARY_LABEL') }} <strong>{{ entry.salary }}</strong>
+                <span v-if="entry.externalId || entry.salary" :class="{'d-block': stacked}">
+                    <template v-if="entry.externalId">
+                        {{ t('VACANCY.EXTERNAL_ID_LABEL') }} <strong class="mr-2">{{ entry.externalId }}</strong>
+                    </template>
+                    <template v-if="entry.salary">
+                        {{ t('VACANCY.SALARY_LABEL') }} <strong class="mr-2">{{ entry.salary }}</strong>
+                    </template>
                 </span>
             </div>
 
@@ -69,9 +70,8 @@
             </div>
 
             <v-card-actions class="mb-5 flex-wrap" style="position: relative; left: -10px;">
-
                 <!-- Wrap as a pair; in the stacked layout they always take their own line -->
-                <div class="d-flex ga-2" :class="{'w-100': stacked}">
+                <div class="d-flex flex-wrap ga-2" :class="{'w-100': stacked}">
                     <v-btn
                         :text="t('VACANCY.ADD_DETAILS')"
                         :prepend-icon="mdiNotePlus"
@@ -92,7 +92,7 @@
                 </div>
 
                 <!-- Wrap as a pair; in the stacked layout they always take their own line -->
-                <div class="d-flex ga-2" :class="{'w-100': stacked}">
+                <div class="d-flex flex-wrap ga-2" :class="{'w-100': stacked}">
                     <v-btn
                         :text="t('VACANCY.ADD_VACANCY_NOTE')"
                         :prepend-icon="mdiNotePlus"
@@ -114,7 +114,7 @@
                 </div>
 
                 <!-- Wrap as a pair; in the stacked layout they always take their own line -->
-                <div v-if="entry.companyId" class="d-flex ga-2" :class="{'w-100': stacked}">
+                <div v-if="entry.companyId" class="d-flex flex-wrap ga-2" :class="{'w-100': stacked}">
                     <v-btn
                         :text="t('VACANCY.ADD_COMPANY_NOTE')"
                         :prepend-icon="mdiNotePlus"
@@ -136,7 +136,7 @@
                 </div>
 
                 <!-- Edit and Delete wrap as a pair; in the stacked layout they always take their own line -->
-                <div class="d-flex ga-2" :class="{'w-100': stacked}">
+                <div class="d-flex flex-wrap ga-2" :class="{'w-100': stacked}">
                     <v-btn
                         :text="t('COMMON.EDIT')"
                         color="primary"
