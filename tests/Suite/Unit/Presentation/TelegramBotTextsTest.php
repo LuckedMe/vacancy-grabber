@@ -99,11 +99,11 @@ final class TelegramBotTextsTest extends Unit
         $user  = $this->user();
         $start = $this->start($user);
 
-        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)\n\nSources:\nnone yet, add them here: https://example.com/sources", $start->pressed($this->message('⚙️ Status')));
+        $this->assertReply("Account: {$user}\nProfile: https://example.com/auth/profile\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)\n\nSources:\nnone yet, add them here: https://example.com/sources", $start->pressed($this->message('⚙️ Status')));
         $this->assertReply('🟢 Notifications Enabled.', $start->pressed($this->message('🔴 Enable notifications')));
 
         $user->changeTelegramPhone('380501112233');
-        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🟢 enabled\nPhone: 380501112233\n\nSources:\nnone yet, add them here: https://example.com/sources", $start->pressed($this->message('⚙️ Status')));
+        $this->assertReply("Account: {$user}\nProfile: https://example.com/auth/profile\nNotifications about new vacancies: 🟢 enabled\nPhone: 380501112233\n\nSources:\nnone yet, add them here: https://example.com/sources", $start->pressed($this->message('⚙️ Status')));
         $this->assertReply('🔴 Notifications Disabled.', $start->pressed($this->message('🟢 Disable notifications')));
     }
 
@@ -116,7 +116,7 @@ final class TelegramBotTextsTest extends Unit
 
         $reply = $this->start($user, sources: [$stopped, $active, $noUrl])->pressed($this->message('⚙️ Status'));
 
-        $this->assertReply("Account: {$user}\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)\n\nSources:\n🔴 Djinni\nhttps://djinni.co/jobs/\n🟢 Dou\nhttps://jobs.dou.ua/vacancies/\n🟢 Manual", $reply);
+        $this->assertReply("Account: {$user}\nProfile: https://example.com/auth/profile\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)\n\nSources:\n🔴 Djinni\nhttps://djinni.co/jobs/\n🟢 Dou\nhttps://jobs.dou.ua/vacancies/\n🟢 Manual", $reply);
         // the buttons under the message, all in one row
         $markup = new ReflectionProperty($reply, 'replyMarkup')->getValue($reply);
         $this->assertInstanceOf(Type\InlineKeyboardMarkup::class, $markup);

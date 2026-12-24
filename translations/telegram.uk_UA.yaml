@@ -35,7 +35,7 @@ START:
     MENU_CLOSED: 'Меню закрито. Натисніть «Старт», щоб відкрити його знову.'
 
 STATUS:
-    SUMMARY: "Обліковий запис: %account%\nСповіщення про нові вакансії: %notifications%\nТелефон: %phone%\n\nДжерела:\n%sources%"
+    SUMMARY: "Обліковий запис: %account%\nПрофіль: %profile%\nСповіщення про нові вакансії: %notifications%\nТелефон: %phone%\n\nДжерела:\n%sources%"
     ENABLED: '🟢 увімкнено'
     DISABLED: '🔴 вимкнено'
     PHONE_NOT_SHARED: 'не надано (натисніть «Поділитися телефоном» нижче)'

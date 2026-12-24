@@ -170,6 +170,7 @@ final class StartCommandController extends TelegramCommand
             chatId: $this->chatId,
             text: $this->text('STATUS.SUMMARY', [
                 '%account%'       => (string) $user,
+                '%profile%'       => $this->profileUrl(),
                 '%notifications%' => $this->text($user->isTelegramNotificationsEnabled() ? 'STATUS.ENABLED' : 'STATUS.DISABLED'),
                 '%phone%'         => $user->getTelegramPhone() ?? $this->text('STATUS.PHONE_NOT_SHARED'),
                 '%sources%'       => $this->sourceList($user),

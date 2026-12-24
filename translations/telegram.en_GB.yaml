@@ -36,7 +36,7 @@ START:
     MENU_CLOSED: 'Menu closed. Press "Start" to open it again.'
 
 STATUS:
-    SUMMARY: "Account: %account%\nNotifications about new vacancies: %notifications%\nPhone: %phone%\n\nSources:\n%sources%"
+    SUMMARY: "Account: %account%\nProfile: %profile%\nNotifications about new vacancies: %notifications%\nPhone: %phone%\n\nSources:\n%sources%"
     ENABLED: '🟢 enabled'
     DISABLED: '🔴 disabled'
     PHONE_NOT_SHARED: 'not shared (press "Share my phone" below)'
