@@ -472,9 +472,11 @@
         margin-left: 5px;
     }
 
-    // negative offset of the table (padding cannot be negative, so it is a margin)
+    // negative offset of the table, the same on both sides (padding cannot be negative, so it is a margin)
     .vacancy-table {
-        margin-left: -15px;
+        margin-inline: -15px;
+        width: auto;
+        max-width: none;
     }
 
     // stacked layout: a lower "resume sent" cell (cell padding, row min-height, switch height)
