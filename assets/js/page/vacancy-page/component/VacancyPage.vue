@@ -27,17 +27,20 @@
     >
         <template #item.description="{ item: entry, index }">
             <div :class="{'d-flex flex-wrap align-center ga-2': !stacked}">
-                <v-switch
-                    v-model="entry.viewed"
-                    :class="{'flex-grow-0': !stacked, 'mr-5': true, 'vacancy-viewed-switch': true}"
-                    :hide-details="!stacked"
-                    :loading="loading"
-                    :true-icon="mdiCheck"
-                    :false-icon="mdiClose"
-                    color="success"
-                    size="x-large"
-                    @update:model-value="handleDialogActivator('viewed', vacancyPageStore.items[index])"
-                ></v-switch>
+                <div class="d-flex align-center" :class="{'mb-1': stacked}">
+                    <span class="mr-2">{{ t('VACANCY.VIEWED_LABEL') }}</span>
+                    <v-switch
+                        v-model="entry.viewed"
+                        :class="{'flex-grow-0': !stacked, 'mr-5': true, 'vacancy-viewed-switch': true}"
+                        hide-details
+                        :loading="loading"
+                        :true-icon="mdiCheck"
+                        :false-icon="mdiClose"
+                        color="success"
+                        size="x-large"
+                        @update:model-value="handleDialogActivator('viewed', vacancyPageStore.items[index])"
+                    ></v-switch>
+                </div>
 
                 <span v-if="entry.companyName">
                     <strong><a :href="'/vacancies?company=' + entry.companyId">{{ entry.companyName }}</a></strong>
@@ -65,9 +68,7 @@
                 <strong v-else>{{ entry.title }}</strong>
             </div>
 
-            <div>
-                <app-html :html="entry.description" :max-width="null"></app-html>
-            </div>
+            <app-html class="text-justify" :html="entry.description" :max-width="null"></app-html>
 
             <v-card-actions class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <!-- Wrap as a pair; in the stacked layout they always take their own line -->
