@@ -72,6 +72,13 @@ final readonly class VacancyInfoDTO
             'vacancy_collection',
             'vacancy_info',
         ])]
+        #[SerializedName('source_url')]
+        public ?string $sourceUrl,
+
+        #[Groups([
+            'vacancy_collection',
+            'vacancy_info',
+        ])]
         #[SerializedName('company_id')]
         public ?Uuid $companyId,
 

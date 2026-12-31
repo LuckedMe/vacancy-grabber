@@ -10,6 +10,7 @@ export default class VacancyInfo {
         public readonly salary: string | null = null,
         public readonly sourceId: string | null = null,
         public readonly sourceName: string | null = null,
+        public readonly sourceUrl: string | null = null,
         public readonly companyId: string | null = null,
         public readonly companyName: string | null = null,
         public readonly companyNotesCount: number | null = 0,

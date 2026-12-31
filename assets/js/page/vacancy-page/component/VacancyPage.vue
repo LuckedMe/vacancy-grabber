@@ -47,8 +47,13 @@
                 </span>
                 <span v-else>{{ t('VACANCY.NO_COMPANY') }}</span>
 
-                <span v-if="entry.sourceName">
-                    ({{ entry.sourceName }})
+                <span v-if="entry.sourceName || entry.sourceUrl">
+                    <template v-if="entry.sourceUrl">
+                        (<a :href="entry.sourceUrl" target="_blank">{{ entry.sourceName ?? entry.sourceUrl }}</a>)
+                    </template>
+                    <template v-else>
+                        ({{ entry.sourceName }})
+                    </template>
                 </span>
 
                 <span v-if="entry.externalId || entry.salary" :class="{'d-block': stacked}">
