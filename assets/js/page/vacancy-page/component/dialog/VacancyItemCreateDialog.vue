@@ -8,7 +8,7 @@
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
-        @keyup.enter="onConfirmed"
+        @keyup.enter.prevent
     >
         <template #text>
             <vacancy-item-form

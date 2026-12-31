@@ -7,7 +7,7 @@
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
-        @keyup.enter="onConfirmed"
+        @keyup.enter.prevent
     >
         <template #text>
             <div v-if="item?.title" class="mb-5">{{ item?.title }}</div>

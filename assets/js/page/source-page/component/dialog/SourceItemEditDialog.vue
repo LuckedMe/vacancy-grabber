@@ -9,7 +9,7 @@
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
-        @keyup.enter="onConfirmed"
+        @keyup.enter.prevent
     >
         <template #text>
             <source-details-form

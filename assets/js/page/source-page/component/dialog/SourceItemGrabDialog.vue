@@ -8,7 +8,7 @@
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
-        @keyup.enter="onConfirmed"
+        @keyup.enter.prevent
     >
         <template #text>
             {{ t('SOURCE.GRAB_TEXT', {name: item.name}) }}

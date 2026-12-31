@@ -7,7 +7,7 @@
         @confirmed="onConfirmed"
         @canceled="onCanceled"
         @keyup.esc="onCanceled"
-        @keyup.enter="onConfirmed"
+        @keyup.enter.prevent
     ></app-confirm-dialog>
 </template>
 
