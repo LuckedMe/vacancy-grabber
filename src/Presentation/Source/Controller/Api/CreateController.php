@@ -50,7 +50,7 @@ final class CreateController extends AbstractController
         $dto = $messageBus->handleCommand(
             new CreateSourceCommand(
                 userId: $user->getId(),
-                grabber: SourceGrabber::from($request->grabber),
+                grabber: $request->grabber ? SourceGrabber::from($request->grabber) : null,
                 name: $request->name,
                 url: $request->url,
                 active: $request->active,

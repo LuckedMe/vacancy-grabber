@@ -85,7 +85,7 @@ final class EntityFieldMap
                 'name'    => static fn (Source $s, ?string $value) => $s->rename($value),
                 'url'     => static fn (Source $s, ?string $value) => $s->changeUrl(Url::fromNullable($value)),
                 'active'  => static fn (Source $s, mixed $value) => $s->changeActive((bool) $value),
-                'grabber' => static fn (Source $s, mixed $value) => $value ? $s->useGrabber($value) : null,
+                'grabber' => static fn (Source $s, mixed $value) => $s->useGrabber($value),
                 'user'    => static fn (Source $s, ?User $value) => $s->assignTo($value),
             ],
             Company::class => [

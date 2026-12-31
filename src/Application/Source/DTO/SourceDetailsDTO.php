@@ -24,7 +24,7 @@ final readonly class SourceDetailsDTO
         #[Groups([
             'source_details',
         ])]
-        public SourceGrabber $grabber,
+        public ?SourceGrabber $grabber,
 
         #[Groups([
             'source_details',

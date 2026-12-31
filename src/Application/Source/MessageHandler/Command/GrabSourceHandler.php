@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\Source\MessageHandler\Command;
 
 use App\Application\Exception\Security\AccessDeniedException;
+use App\Application\Exception\Validation\ValidationFailedException;
 use App\Application\Security\Voter\SourceVoter;
 use App\Application\Shared\Bus\CommandHandlerInterface;
 use App\Application\Shared\Bus\MessageBus;
@@ -56,6 +57,13 @@ final readonly class GrabSourceHandler implements CommandHandlerInterface
 
         if (!$this->security->isGranted(SourceVoter::GRAB, [$command->userId, $source])) {
             throw new AccessDeniedException($this->translator->trans(id: 'SECURITY.ACCESS_DENIED', domain: 'security'));
+        }
+
+        if (!$source->isGrabbable()) {
+            [$path, $id] = $source->getGrabber() === null ? ['grabber', 'SOURCE.NO_GRABBER'] : ['url', 'SOURCE.NO_URL'];
+            $message     = $this->translator->trans(id: $id, domain: 'validators');
+
+            throw ValidationFailedException::fromArray([['message' => $message, 'path' => $path]], $message);
         }
 
         // update the vacancies changed on the source before the new ones are imported

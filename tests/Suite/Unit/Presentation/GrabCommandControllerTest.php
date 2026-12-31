@@ -9,6 +9,7 @@ use App\Application\Shared\Locale\LocalePathPrefix;
 use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Domain\Shared\ValueObject\Url;
 use App\Domain\Source\Entity\Source;
+use App\Domain\Source\Entity\SourceGrabber;
 use App\Domain\Source\Repository\SourceRepository;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
@@ -54,9 +55,18 @@ final class GrabCommandControllerTest extends Unit
         self::assertStringContainsString('You have no active sources to grab.', $this->grab($controller));
     }
 
+    public function testSourceWithoutGrabberIsNotQueued(): void
+    {
+        $withoutGrabber = $this->withId(Source::create(null, 'Manual', Url::fromString('https://example.com'), grabber: null));
+
+        $this->grab($this->controller([$this->source(), $withoutGrabber]));
+
+        self::assertSame(1, $this->queued);
+    }
+
     private function source(): Source
     {
-        return $this->withId(Source::create(null, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/')));
+        return $this->withId(Source::create(null, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'), grabber: SourceGrabber::Dou));
     }
 
     /**

@@ -22,7 +22,7 @@ class Source extends AbstractEntity
 
     private ?User $user = null;
 
-    private SourceGrabber $grabber = SourceGrabber::Dou;
+    private ?SourceGrabber $grabber = null;
 
     /** @var Collection<int, Vacancy> */
     private Collection $vacancies;
@@ -41,7 +41,7 @@ class Source extends AbstractEntity
         ?string $name,
         ?Url $url,
         bool $active = true,
-        SourceGrabber $grabber = SourceGrabber::Dou,
+        ?SourceGrabber $grabber = null,
     ): self {
         $source          = new self();
         $source->user    = $owner;
@@ -98,12 +98,20 @@ class Source extends AbstractEntity
         $active ? $this->activate() : $this->deactivate();
     }
 
-    public function getGrabber(): SourceGrabber
+    public function getGrabber(): ?SourceGrabber
     {
         return $this->grabber;
     }
 
-    public function useGrabber(SourceGrabber $grabber): void
+    /**
+     * Vacancies of a source without a grabber or a URL are never grabbed.
+     */
+    public function isGrabbable(): bool
+    {
+        return $this->grabber !== null && $this->url !== null;
+    }
+
+    public function useGrabber(?SourceGrabber $grabber): void
     {
         $this->grabber = $grabber;
     }

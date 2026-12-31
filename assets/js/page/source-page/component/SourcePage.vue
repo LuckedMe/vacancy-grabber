@@ -54,7 +54,7 @@
 
             <v-card-actions class="mb-5 flex-wrap" style="position: relative; left: -10px;">
                 <v-btn
-                    :disabled="!entry.active"
+                    :disabled="!entry.active || !entry.grabber || !entry.url"
                     :text="t('SOURCE.GRAB')"
                     :prepend-icon="mdiDownload"
                     color="secondary"

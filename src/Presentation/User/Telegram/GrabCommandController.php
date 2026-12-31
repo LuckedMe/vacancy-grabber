@@ -80,7 +80,7 @@ final class GrabCommandController extends TelegramCommand
 
         $sources = array_filter(
             $this->sourceRepository->findAllSortByName($user->getId()),
-            static fn (Source $source): bool => $source->isActive() && $source->getUrl() !== null,
+            static fn (Source $source): bool => $source->isActive() && $source->isGrabbable(),
         );
 
         if ($sources === []) {

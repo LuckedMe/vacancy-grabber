@@ -57,6 +57,7 @@ class SourceDoctrineRepository extends ServiceEntityRepository implements Source
         return $qb
             ->join('q.user', 'u')
             ->andWhere($qb->expr()->isNotNull('q.user'))
+            ->andWhere($qb->expr()->isNotNull('q.grabber'))
             ->getQuery()
             ->getResult();
     }

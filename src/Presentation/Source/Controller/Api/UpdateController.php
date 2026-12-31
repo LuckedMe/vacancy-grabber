@@ -58,7 +58,7 @@ final class UpdateController extends AbstractController
             new UpdateSourceCommand(
                 userId: $user->getId(),
                 sourceId: $id,
-                grabber: SourceGrabber::from($request->grabber),
+                grabber: $request->grabber ? SourceGrabber::from($request->grabber) : null,
                 name: $request->name,
                 url: $request->url,
                 active: $request->active,

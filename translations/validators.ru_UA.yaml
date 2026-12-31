@@ -27,6 +27,8 @@ NOTE:
 
 
 SOURCE:
+    NO_URL: 'У источника не указан URL'
+    NO_GRABBER: 'У источника не выбран обработчик'
     NOT_FOUND: 'Источник не найден'
 
 VACANCY:

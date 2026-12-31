@@ -9,6 +9,7 @@ use App\Application\Shared\Locale\LocalePathPrefix;
 use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Domain\Shared\ValueObject\Url;
 use App\Domain\Source\Entity\Source;
+use App\Domain\Source\Entity\SourceGrabber;
 use App\Domain\Source\Repository\SourceRepository;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
@@ -110,8 +111,8 @@ final class TelegramBotTextsTest extends Unit
     public function testStatusListsTheSourcesWithTheirUrls(): void
     {
         $user    = $this->user();
-        $active  = Source::create($user, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'));
-        $stopped = Source::create($user, 'Djinni', Url::fromString('https://djinni.co/jobs/'), active: false);
+        $active  = Source::create($user, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'), grabber: SourceGrabber::Dou);
+        $stopped = Source::create($user, 'Djinni', Url::fromString('https://djinni.co/jobs/'), active: false, grabber: SourceGrabber::Djinni);
         $noUrl   = Source::create($user, 'Manual', null);
 
         $reply = $this->start($user, sources: [$stopped, $active, $noUrl])->pressed($this->message('⚙️ Status'));
@@ -133,7 +134,7 @@ final class TelegramBotTextsTest extends Unit
     public function testALongListOfSourcesFitsInOneMessage(): void
     {
         $user   = $this->user();
-        $source = Source::create($user, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/?search=' . str_repeat('a', 200)));
+        $source = Source::create($user, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/?search=' . str_repeat('a', 200)), grabber: SourceGrabber::Dou);
         $reply  = $this->start($user, sources: array_fill(0, 40, $source))->pressed($this->message('⚙️ Status'));
         $text   = new ReflectionProperty($reply, 'text')->getValue($reply);
         $listed = substr_count($text, '🟢 Dou');
@@ -315,7 +316,7 @@ final class TelegramBotTextsTest extends Unit
 
     private function source(): Source
     {
-        $source = Source::create(null, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'));
+        $source = Source::create(null, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'), grabber: SourceGrabber::Dou);
         new ReflectionProperty($source, 'id')->setValue($source, Uuid::v7());
 
         return $source;

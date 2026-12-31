@@ -40,7 +40,7 @@ export default class SourceInfoFactory implements FactoryInterface<SourceInfo> {
 
         return new SourceInfo(
             data.id,
-            data.grabber as string, // the API always sends the grabber of a source
+            data.grabber as string | null,
             data.name as string | null,
             data.url as string | null,
             data.active as boolean | true,

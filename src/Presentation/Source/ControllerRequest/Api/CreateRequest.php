@@ -14,7 +14,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 final readonly class CreateRequest implements ControllerRequestInterface
 {
     public function __construct(
-        #[Assert\NotBlank]
         #[EnumValues(SourceGrabber::class)]
         public ?string $grabber = null,
 
@@ -26,7 +25,6 @@ final readonly class CreateRequest implements ControllerRequestInterface
 
         #[TrimModifier]
         #[StripTagsModifier]
-        #[Assert\NotBlank]
         #[Assert\Url]
         #[Assert\Length(max: 255)]
         public ?string $url,

@@ -68,9 +68,10 @@ final readonly class PatchSourceHandler implements CommandHandlerInterface
         foreach ($command->properties as $property) {
             $property = u($property)->camel()->toString();
             match ($property) {
-                'name'   => $source->rename($command->name),
-                'url'    => $source->changeUrl(Url::fromNullable($command->url)),
-                'active' => $source->changeActive((bool) $command->active),
+                'grabber' => $source->useGrabber($command->grabber),
+                'name'    => $source->rename($command->name),
+                'url'     => $source->changeUrl(Url::fromNullable($command->url)),
+                'active'  => $source->changeActive((bool) $command->active),
             };
             $doSave = true;
         }

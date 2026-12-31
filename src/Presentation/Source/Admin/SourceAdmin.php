@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\Source\Admin;
 
 use App\Domain\Source\Entity\Source;
+use App\Domain\Source\Entity\SourceGrabber;
 use App\Presentation\Shared\Admin\AbstractAdmin;
 use App\Presentation\Shared\AdminTrait\ConfigureAdminFullTrait;
 use App\Presentation\User\Admin\Traits\ConfigureFilterAutocompleteUserTrait;
@@ -14,6 +15,7 @@ use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
+use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Url;
@@ -84,7 +86,11 @@ class SourceAdmin extends AbstractAdmin
         $this->configureFormFieldActive($form);
 
         $form
-            ->add('grabber', null, ['label' => 'SOURCE_ENTITY.LABEL.GRABBER'])
+            ->add('grabber', EnumType::class, [
+                'label'    => 'SOURCE_ENTITY.LABEL.GRABBER',
+                'class'    => SourceGrabber::class,
+                'required' => false,
+            ])
             ->add(
                 'name',
                 TextType::class,
@@ -100,7 +106,7 @@ class SourceAdmin extends AbstractAdmin
                 [
                     'label'       => $this->trans('SOURCE_ENTITY.LABEL.URL'),
                     'required'    => false,
-                    'constraints' => [new NotBlank(), new Url()],
+                    'constraints' => [new Url()],
                 ],
             );
 

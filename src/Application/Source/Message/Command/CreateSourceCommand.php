@@ -13,7 +13,7 @@ final readonly class CreateSourceCommand
 {
     public function __construct(
         public Uuid $userId,
-        public SourceGrabber $grabber,
+        public ?SourceGrabber $grabber,
         public ?string $name,
         public ?string $url,
         public ?bool $active,

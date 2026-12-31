@@ -14,7 +14,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 final readonly class UpdateRequest implements ControllerRequestInterface
 {
     public function __construct(
-        #[Assert\NotBlank]
         #[EnumValues(SourceGrabber::class)]
         public ?string $grabber = null,
 

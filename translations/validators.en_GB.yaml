@@ -27,6 +27,8 @@ NOTE:
 
 
 SOURCE:
+    NO_URL: 'The source has no URL'
+    NO_GRABBER: 'The source has no grabber'
     NOT_FOUND: 'Source not found'
 
 VACANCY:

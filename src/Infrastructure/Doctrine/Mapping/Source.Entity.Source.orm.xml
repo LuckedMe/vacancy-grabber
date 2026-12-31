@@ -37,12 +37,8 @@
             </options>
         </field>
 
-        <field name="grabber" column="grabber" type="string" length="255" nullable="false"
-               enum-type="App\Domain\Source\Entity\SourceGrabber">
-            <options>
-                <option name="default">dou</option>
-            </options>
-        </field>
+        <field name="grabber" column="grabber" type="string" length="255" nullable="true"
+               enum-type="App\Domain\Source\Entity\SourceGrabber" />
 
         <field name="createdAt" type="datetime_immutable" precision="6" nullable="true">
             <gedmo:timestampable on="create"/>

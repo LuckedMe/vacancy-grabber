@@ -26,7 +26,7 @@ final readonly class SourceInfoDTO
             'source_collection',
             'source_info',
         ])]
-        public SourceGrabber $grabber,
+        public ?SourceGrabber $grabber,
 
         #[Groups([
             'source_collection',

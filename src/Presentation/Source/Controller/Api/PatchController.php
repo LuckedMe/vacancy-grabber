@@ -7,6 +7,7 @@ namespace App\Presentation\Source\Controller\Api;
 use App\Application\Shared\Bus\MessageBus;
 use App\Application\Source\DTO\SourceDetailsDTO;
 use App\Application\Source\Message\Command\PatchSourceCommand;
+use App\Domain\Source\Entity\SourceGrabber;
 use App\Infrastructure\Security\SecurityUser;
 use App\Presentation\Shared\ApiDocTag;
 use App\Presentation\Shared\Util;
@@ -58,11 +59,12 @@ final class PatchController extends AbstractController
             userId: $user->getId(),
             sourceId: $id,
             properties: $request->properties,
+            grabber: $request->grabber ? SourceGrabber::from($request->grabber) : null,
             name: $request->name,
             url: $request->url,
             active: Util::normalizeBool($request->active),
         ));
 
-        return $this->json(data: $dto, context: ['groups' => ['vacancy_details']]);
+        return $this->json(data: $dto, context: ['groups' => ['source_details']]);
     }
 }
