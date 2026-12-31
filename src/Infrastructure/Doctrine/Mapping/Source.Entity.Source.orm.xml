@@ -14,6 +14,7 @@
     >
         <unique-constraints>
             <unique-constraint name="uniq_id" columns="id"/>
+            <unique-constraint name="uniq_user_id_name" columns="user_id,name"/>
         </unique-constraints>
 
         <indexes>

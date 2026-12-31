@@ -16,6 +16,8 @@ use Symfony\Component\Uid\Uuid;
  */
 interface SourceRepository extends FindOneById, FindOneByIdAndUserId
 {
+    public function findOneByUserIdAndName(Uuid $userId, string $name): ?Source;
+
     public function save(Source $source): void;
 
     public function remove(Source $source): void;

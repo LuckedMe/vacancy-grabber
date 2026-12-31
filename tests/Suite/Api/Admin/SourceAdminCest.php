@@ -7,6 +7,7 @@ namespace App\Tests\Suite\Api\Admin;
 use App\Domain\Source\Entity\Source;
 use App\Domain\Source\Entity\SourceGrabber;
 use App\Domain\Source\Repository\SourceRepository;
+use App\Domain\User\Repository\UserRepository;
 use App\Tests\Factory\UserFactory;
 use App\Tests\Support\ApiTester;
 use Codeception\Util\HttpCode;
@@ -50,6 +51,22 @@ class SourceAdminCest
         $I->sendGet('/admin/source/list', ['filter' => ['name' => ['value' => $name]]]);
         $I->seeResponseContains($name);
         $I->dontSeeResponseContains('/admin/source/' . $source->getId() . '/grab');
+    }
+
+    public function nameIsUniquePerUser(ApiTester $I): void
+    {
+        $email = faker()->unique()->email();
+        UserFactory::createAdmin(['email' => $email]);
+        $owner = $I->grabService(UserRepository::class)->findOneBy(['email' => $email]);
+        $name  = 'Taken ' . uniqid();
+        $I->grabService(SourceRepository::class)->save(Source::create($owner, $name, null));
+        $I->haveHttpHeader('Content-Type', 'application/x-www-form-urlencoded');
+        $I->sendPost('/admin/login-check', ['_username' => $email, '_password' => 'password']);
+
+        $this->submit($I, '/admin/source/create', ['name' => $name, 'user' => (string) $owner->getId()]);
+
+        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseContains('You already have a source with this name');
     }
 
     /**

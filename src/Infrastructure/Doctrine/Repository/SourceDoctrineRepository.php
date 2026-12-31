@@ -42,6 +42,11 @@ class SourceDoctrineRepository extends ServiceEntityRepository implements Source
         parent::__construct($registry, Source::class);
     }
 
+    public function findOneByUserIdAndName(Uuid $userId, string $name): ?Source
+    {
+        return $this->findOneBy(['user' => $userId, 'name' => $name]);
+    }
+
     public function findAllSortByName(?Uuid $userId = null): array
     {
         return $this

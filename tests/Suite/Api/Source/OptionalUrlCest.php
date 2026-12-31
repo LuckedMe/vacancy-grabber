@@ -24,11 +24,11 @@ class OptionalUrlCest
         $I->assertJsonRequest(url: '/api/sources', method: 'POST', data: ['url' => ''] + $data, expectedCode: HttpCode::CREATED);
         $I->seeResponseContainsJson(['url' => null]);
 
-        $I->assertJsonRequest(url: '/api/sources', method: 'POST', data: $data, expectedCode: HttpCode::CREATED);
+        $I->assertJsonRequest(url: '/api/sources', method: 'POST', data: ['name' => 'No url at all'] + $data, expectedCode: HttpCode::CREATED);
         $I->seeResponseContainsJson(['url' => null]);
         $id = json_decode($I->grabResponse(), true)['id'];
 
-        $I->assertJsonRequest(url: '/api/sources/' . $id, method: 'PUT', data: $data, expectedCode: HttpCode::OK);
+        $I->assertJsonRequest(url: '/api/sources/' . $id, method: 'PUT', data: ['name' => 'No url at all'] + $data, expectedCode: HttpCode::OK);
         $I->seeResponseContainsJson(['url' => null]);
     }
 }

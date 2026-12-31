@@ -10,6 +10,7 @@ use App\Application\Shared\Bus\CommandHandlerInterface;
 use App\Application\Source\DTO\SourceDetailsDTO;
 use App\Application\Source\DTOFactory\SourceDetailsDTOFactory;
 use App\Application\Source\Message\Command\UpdateSourceCommand;
+use App\Application\Source\Validation\UniqueSourceName;
 use App\Domain\Shared\Exception\EntityNotFoundException;
 use App\Domain\Shared\ValueObject\Url;
 use App\Domain\Source\Repository\SourceRepository;
@@ -23,6 +24,7 @@ final readonly class UpdateSourceHandler implements CommandHandlerInterface
         private TranslatorInterface $translator,
         private SourceRepository $sourceRepository,
         private SourceDetailsDTOFactory $sourceDetailsDTOFactory,
+        private UniqueSourceName $uniqueSourceName,
     ) {
     }
 
@@ -35,6 +37,8 @@ final readonly class UpdateSourceHandler implements CommandHandlerInterface
         if (!$this->security->isGranted(SourceVoter::UPDATE, [$command->userId, $source])) {
             throw new AccessDeniedException($this->translator->trans(id: 'SECURITY.ACCESS_DENIED', domain: 'security'));
         }
+
+        $this->uniqueSourceName->assert($source->getUser()?->getId(), $command->name, $source->getId());
 
         $source->rename($command->name);
         $source->changeUrl(Url::fromNullable($command->url));

@@ -27,6 +27,7 @@ NOTE:
 
 
 SOURCE:
+    NAME_TAKEN: 'You already have a source with this name'
     NO_URL: 'The source has no URL'
     NO_GRABBER: 'The source has no grabber'
     NOT_FOUND: 'Source not found'

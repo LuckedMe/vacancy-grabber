@@ -11,6 +11,7 @@ use App\Application\Shared\Bus\CommandHandlerInterface;
 use App\Application\Source\DTO\SourceDetailsDTO;
 use App\Application\Source\DTOFactory\SourceDetailsDTOFactory;
 use App\Application\Source\Message\Command\PatchSourceCommand;
+use App\Application\Source\Validation\UniqueSourceName;
 use App\Domain\Shared\Exception\EntityNotFoundException;
 use App\Domain\Shared\ValueObject\Url;
 use App\Domain\Source\Repository\SourceRepository;
@@ -19,6 +20,7 @@ use Symfony\Component\Validator\Constraints\Count;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+use function in_array;
 use function Symfony\Component\String\u;
 
 final readonly class PatchSourceHandler implements CommandHandlerInterface
@@ -29,6 +31,7 @@ final readonly class PatchSourceHandler implements CommandHandlerInterface
         private ValidatorInterface $validator,
         private SourceRepository $sourceRepository,
         private SourceDetailsDTOFactory $sourceDetailsDTOFactory,
+        private UniqueSourceName $uniqueSourceName,
     ) {
     }
 
@@ -62,6 +65,10 @@ final readonly class PatchSourceHandler implements CommandHandlerInterface
                     'path'    => $property,
                 ]]);
             }
+        }
+
+        if (in_array('name', $command->properties, true)) {
+            $this->uniqueSourceName->assert($source->getUser()?->getId(), $command->name, $source->getId());
         }
 
         // save
