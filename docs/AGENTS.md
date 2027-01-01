@@ -139,6 +139,7 @@ Framework APIs change between versions. Look things up in the project:
 | `/fix-frontend-view` | check and fix the Vue screens at phone, tablet and desktop width |
 | `/fix-dockerfile` | check the production `Dockerfile` and prod compose |
 | `/fix-deploy` | maintain `bin/deploy.sh` and `docs/deploy.md` |
+| `/grab-laravel-ukraine-database` | grab Laravel Ukraine on a local copy of live, and upload it back only after the user confirms |
 | `docs/superpowers/specs/`, `docs/superpowers/plans/` | design notes and implementation plans of features |
 
 Commit only when asked.

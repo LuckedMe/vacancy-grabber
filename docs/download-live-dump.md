@@ -87,6 +87,10 @@ The test database is not touched.
 bin/download-live-dump.sh --file var/storage/dump-database/local-before-import-<date>_<time>.sql.gz
 ```
 
+## Upload back to live
+
+This script only downloads. The one case that goes the other way is Laravel Ukraine, which the live server can not grab: the skill [`/grab-laravel-ukraine-database`](../.claude/skills/grab-laravel-ukraine-database/SKILL.md) grabs on a fresh copy of live and can then replace the live database with the local one.
+
 ## Care with live data
 
 - A dump holds real users' emails, password hashes and Telegram names. `var/` is ignored by git and by Docker builds. Do not copy the files elsewhere, and delete them when you are done: the script never removes old dumps.

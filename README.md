@@ -52,7 +52,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU, Laravel Ukraine
 
 ## Features
 
-- **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni, DOU or Laravel Ukraine); the grabber imports new vacancies and updates the ones that changed on the site. For Laravel Ukraine the description is the short summary from the list, not the full text. Grabs started by users are [rate limited](#grab-limit). A source may also be saved without a grabber or a URL; it is then never grabbed.
+- **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni, DOU or Laravel Ukraine); the grabber imports new vacancies and updates the ones that changed on the site. For Laravel Ukraine the description is the short summary from the list, not the full text. Grabs started by users are [rate limited](#grab-limit). A source may also be saved without a grabber or a URL; it is then never grabbed. The live server can not grab Laravel Ukraine, see [Laravel Ukraine](#laravel-ukraine).
 - **Vacancy tracking**: statuses, resume sent date, deadline, companies, grab log per run. The vacancy list names each vacancy's source and links to the source's URL.
 - **Notes** on a vacancy, or on a company so that they show at each of its vacancies, see [Notes](#notes).
 - **Dashboards** with vacancy status and resume statistics.
@@ -63,7 +63,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU, Laravel Ukraine
 - **Sitemap**: the CMS page `/sitemap` shows the site's pages as a tree, see [Sitemap](#sitemap).
 - **FAQs**: a CMS page shows the FAQ with its own slug as expandable questions, see [FAQ blocks](#faq-blocks).
 - **Contact us**: a form embedded in the CMS page `/contact-us` that stores the message in the database, sends it to admins and supervisors in Telegram and saves a copy in the CMS.
-- **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook. Its **Status** button shows the linked account and its sources.
+- **Telegram**: reports of the scheduled grabs and of the grabs started in the bot, including failed ones, and a bot (`/start`, `/grab`, ...) working through a webhook. Its **Status** button shows the linked account and its sources.
 - **Scheduled jobs** by cron (grabbing through the day, a nightly demo account reset) and **async processing** by a Symfony Messenger worker.
 
 ## Tech stack
@@ -228,7 +228,9 @@ On <https://vacancy-grabber.local/vacancies> each vacancy has **Add Vacancy Note
 
 In the web app, open <https://vacancy-grabber.local/sources>, add a source (choose **Djinni**, **DOU** or **Laravel Ukraine** and paste the search URL) and grab it.
 
-A source name must be unique among your sources. The grabber and the URL are optional: a source without one of them has its grab button disabled, is skipped by `app:source:grab-all` and the bot's `/grab`, and a direct grab request is refused.
+A source name must be unique among your sources. The grabber and the URL are optional: a source without one of them has its grab button disabled, is skipped by `app:source:grab-all` and the bot's `/grab`, and a direct grab request is refused. An inactive source is skipped by both as well, and a regular user can not grab it.
+
+A source may have a description of up to 5000 characters, shown under it in the list. HTML tags are removed from it.
 
 In the admin:
 
@@ -253,6 +255,22 @@ A user may start 2 grabs in 15 minutes (`RATE_LIMIT_GRAB_MAX_REQUESTS`, `RATE_LI
 - in Telegram one `/grab` queues all active sources and counts once; with no active sources it does not count.
 
 Grabs from the admin and the console are not limited.
+
+#### Laravel Ukraine
+
+laravelukraine.com refuses the requests of the live server (HTTP 403). For that reason:
+
+- a migration deactivated the existing Laravel Ukraine sources, and the web app does not let you switch such a source on (the API and the admin do not enforce this);
+- the grabber waits 10 seconds after each page it requests (at most 20 pages), so one grab takes a while;
+- new vacancies are grabbed on a developer machine, on a copy of the live database, with the project skill [`/grab-laravel-ukraine-database`](.claude/skills/grab-laravel-ukraine-database/SKILL.md):
+
+```bash
+bash .claude/skills/grab-laravel-ukraine-database/scripts/grab.sh              # new live dump, import, grab
+bash .claude/skills/grab-laravel-ukraine-database/scripts/upload.sh --check    # is an upload to live possible?
+bash .claude/skills/grab-laravel-ukraine-database/scripts/upload.sh            # asks, then replaces the LIVE database
+```
+
+`grab.sh` replaces your local database. `upload.sh` replaces the **whole live database** with the local one; it refuses when live changed since the dump. Read the skill before running either.
 
 ## Accounts
 
@@ -440,7 +458,7 @@ bin/download-live-dump.sh --help       # all options
 
 An import replaces the local database (saved first as `local-before-import-*.sql.gz` in the same folder), empties the message queue and runs the migrations. Accounts and passwords are then those of production. The dump holds real users' data: keep it on your machine and delete it when you are done. If your `.env.local` has a real Telegram bot token, a local grab can message real users.
 
-Details: [docs/download-live-dump.md](docs/download-live-dump.md).
+Details: [docs/download-live-dump.md](docs/download-live-dump.md). The only way back to live is the upload of [Laravel Ukraine](#laravel-ukraine) grabs.
 
 ### Frontend layout check
 
@@ -565,11 +583,19 @@ It is also available as the Claude Code skill `/ddd-structure`; the last result 
 
 ## Telegram notifications
 
-After a grab, a user gets a report in Telegram: how many vacancies were created and updated, with a link to the unviewed ones.
+A report says how many vacancies were created and updated, with a link to the unviewed ones. Who gets one:
+
+| Grab started by | Report |
+|---|---|
+| cron (`app:source:grab-all`) | one per user, only when something changed and the user allows notifications |
+| the bot (`/grab`, **Get Updates**) | the reply lists the queued sources; then one report per source, also when nothing changed or the grab failed |
+| web app, API or admin | none |
+
+A site that refuses the request (401, 403, 404, 410) is reported at once and the grab is not retried; any other failure of a bot grab is reported after the last retry.
 
 1. Create a bot with [@BotFather](https://telegram.me/BotFather) and put the token into `.env.local` as `TELEGRAM_API_TOKEN` (empty = notifications are skipped).
 2. Give every user a chat ID: the user presses **Connect Telegram** on `/auth/profile`; or, without a webhook, enter a Telegram username in the admin, have the user press Start in the bot and run `bin/console app:telegram:link-users`.
-3. Enable **Allow Telegram notifications** on the user in the admin (off by default).
+3. Enable **Allow Telegram notifications** on the user in the admin (off by default), for the reports of the scheduled grabs.
 
 Messages are sent **asynchronously**: `SendTelegramNotificationAsyncCommand($chatId, $message)` goes to the `queue_standard_priority` transport and is delivered by the `worker`. A failed delivery is retried 5 times with growing delays, then moved to the `failed` transport (`bin/console messenger:failed:show`). The bot also answers `/start`, `/grab` and other commands through a webhook.
 
@@ -645,7 +671,8 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | `/sitemap` misses a page, or a new title | the page is not `indexed` or has no title, or the old list is cached: [clear the cache](#cms-content-cache) |
 | `/contact-us` shows the page text but no form | the CMS page content lacks `<contact-us-form></contact-us-form>` |
 | Images of CMS articles are broken | known limitation: the CMS sends paths such as `/images/article/...` that exist only on the CMS host; the related-article cards hide such an image, the article page shows it broken |
-| No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and notifications flag, and that the `worker` is running |
+| No Telegram report | check `TELEGRAM_API_TOKEN`, the user's chat ID and, for scheduled grabs, the notifications flag, and that the `worker` is running; web and admin grabs send none |
+| "Grab failed ... The site refused the request", or the **Active** switch of a Laravel Ukraine source is disabled | the site refuses the live server, see [Laravel Ukraine](#laravel-ukraine) |
 | A scheduled job does not run | check the crontab line (every hour), `TIMEZONE` in `.env.prod.local` and the log in `var/log/crontab/`, see [docs/crontab.md](docs/crontab.md#troubleshooting) |
 
 ## Documentation
