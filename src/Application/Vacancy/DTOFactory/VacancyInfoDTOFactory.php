@@ -25,7 +25,7 @@ final readonly class VacancyInfoDTOFactory
             salary: $entity->getSalary()?->toString(),
             sourceId: $entity->getSource()?->getId(),
             sourceName: $entity->getSource()?->getName(),
-            sourceUrl: $entity->getSource()?->getUrl()->toString(),
+            sourceUrl: $entity->getSource()?->getUrl()?->toString(),
             companyId: $entity->getCompany()?->getId(),
             companyName: $entity->getCompany()?->getName(),
             companyNotesCount: $context[self::CONTEXT_COMPANY_NOTES_COUNT] ?? 0,
