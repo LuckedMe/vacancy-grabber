@@ -108,16 +108,17 @@ final class TelegramBotTextsTest extends Unit
         $this->assertReply('🔴 Notifications Disabled.', $start->pressed($this->message('🟢 Disable notifications')));
     }
 
-    public function testStatusListsTheSourcesWithTheirUrls(): void
+    public function testStatusListsOnlyTheSourcesThatCanBeGrabbed(): void
     {
         $user    = $this->user();
         $active  = Source::create($user, 'Dou', Url::fromString('https://jobs.dou.ua/vacancies/'), grabber: SourceGrabber::Dou);
         $stopped = Source::create($user, 'Djinni', Url::fromString('https://djinni.co/jobs/'), active: false, grabber: SourceGrabber::Djinni);
-        $noUrl   = Source::create($user, 'Manual', null);
+        $noUrl   = Source::create($user, 'No url', null, grabber: SourceGrabber::Dou);
+        $manual  = Source::create($user, 'Manual', Url::fromString('https://example.com/jobs'));
 
-        $reply = $this->start($user, sources: [$stopped, $active, $noUrl])->pressed($this->message('⚙️ Status'));
+        $reply = $this->start($user, sources: [$stopped, $active, $noUrl, $manual])->pressed($this->message('⚙️ Status'));
 
-        $this->assertReply("Account: {$user}\nProfile: https://example.com/auth/profile\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)\n\nSources:\n🔴 Djinni\nhttps://djinni.co/jobs/\n🟢 Dou\nhttps://jobs.dou.ua/vacancies/\n🟢 Manual", $reply);
+        $this->assertReply("Account: {$user}\nProfile: https://example.com/auth/profile\nNotifications about new vacancies: 🔴 disabled\nPhone: not shared (press \"Share my phone\" below)\n\nSources:\n🟢 Dou\nhttps://jobs.dou.ua/vacancies/", $reply);
         // the buttons under the message, all in one row
         $markup = new ReflectionProperty($reply, 'replyMarkup')->getValue($reply);
         $this->assertInstanceOf(Type\InlineKeyboardMarkup::class, $markup);
@@ -129,6 +130,19 @@ final class TelegramBotTextsTest extends Unit
         ], array_column(array_map(static fn (Type\InlineKeyboardButton $button): array => [$button->text, $button->url], $markup->inlineKeyboard[0]), 1, 0));
         // no preview card of the first address under the message
         $this->assertTrue(new ReflectionProperty($reply, 'linkPreviewOptions')->getValue($reply)->isDisabled);
+    }
+
+    public function testStatusSaysWhenNoSourceCanBeGrabbed(): void
+    {
+        $user   = $this->user();
+        $manual = Source::create($user, 'Manual', null);
+
+        $reply = $this->start($user, sources: [$manual])->pressed($this->message('⚙️ Status'));
+
+        $this->assertStringEndsWith(
+            "Sources:\nYou have no active sources to grab. \nAdd your own sources here: \nhttps://example.com/sources",
+            new ReflectionProperty($reply, 'text')->getValue($reply),
+        );
     }
 
     public function testALongListOfSourcesFitsInOneMessage(): void

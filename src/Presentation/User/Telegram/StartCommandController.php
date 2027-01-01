@@ -24,7 +24,9 @@ use Luzrain\TelegramBotBundle\Attribute\OnEvent;
 use Luzrain\TelegramBotBundle\TelegramCommand;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+use function array_filter;
 use function array_find;
+use function array_values;
 use function count;
 use function implode;
 use function mb_strlen;
@@ -158,7 +160,7 @@ final class StartCommandController extends TelegramCommand
     }
 
     /**
-     * The account settings and the sources of the user; the addresses must not turn into a preview card.
+     * The account settings and the sources "/grab" would take; the addresses must not turn into a preview card.
      */
     private function status(User $user): Method|EventCallbackReturn
     {
@@ -214,6 +216,16 @@ final class StartCommandController extends TelegramCommand
             return $this->text('STATUS.NO_SOURCES', ['%link%' => $link]);
         }
 
+        // the same sources as "/grab" takes
+        $sources = array_values(array_filter(
+            $sources,
+            static fn (Source $source): bool => $source->isActive() && $source->isGrabbable(),
+        ));
+
+        if ($sources === []) {
+            return $this->text('GRAB.NO_ACTIVE_SOURCES', ['%link%' => $link]);
+        }
+
         $lines  = [];
         $length = 0;
 
@@ -235,10 +247,7 @@ final class StartCommandController extends TelegramCommand
 
     private function sourceLine(Source $source): string
     {
-        $line = ($source->isActive() ? '🟢 ' : '🔴 ') . $source->getName();
-        $url  = $source->getUrl();
-
-        return $url === null ? $line : $line . "\n" . $url;
+        return '🟢 ' . $source->getName() . "\n" . $source->getUrl();
     }
 
     private function deleteMessage(Type\Message $message): void
