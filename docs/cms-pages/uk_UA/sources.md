@@ -11,9 +11,9 @@
 | isHomepage | `false` |
 | title | Джерела |
 | metaTitle | Джерела · Vacancy Grabber |
-| metaDescription | Додавайте пошуки Djinni, DOU і Laravel Ukraine, збирайте їх одразу та вмикайте чи вимикайте. |
-| metaKeywords | джерела, Djinni, DOU, Laravel Ukraine, збір, Vacancy Grabber |
-| ogTitle | Ваші пошуки Djinni, DOU і Laravel Ukraine |
+| metaDescription | Додавайте пошуки Djinni і DOU, збирайте їх одразу та вмикайте чи вимикайте. |
+| metaKeywords | джерела, Djinni, DOU, збір, Vacancy Grabber |
+| ogTitle | Ваші пошуки Djinni і DOU |
 | ogDescription | Додайте пошук, зберіть його зараз або залиште на розклад. |
 | ogImage | empty |
 | indexed | `false` |
@@ -32,14 +32,14 @@
         <v-card variant="tonal">
             <v-card-title>Додайте джерело</v-card-title>
             <v-card-text>
-                Натисніть <strong>Створити</strong>, введіть <strong>Назва джерела</strong>, оберіть <strong>Обробник</strong> для сайту з вакансіями (Djinni, DOU або Laravel Ukraine) і введіть <strong>URL</strong> результатів вашого пошуку.
+                Натисніть <strong>Створити</strong>, введіть <strong>Назва джерела</strong>, оберіть <strong>Обробник</strong> для сайту з вакансіями (Djinni або DOU) і введіть <strong>URL</strong> результатів вашого пошуку. Laravel Ukraine зараз недоступний: сайт відхиляє наші запити.
             </v-card-text>
         </v-card>
 
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Зберіть вакансії</v-card-title>
             <v-card-text>
-                <strong>Зібрати</strong> одразу читає джерело після вашого підтвердження й повідомляє, скільки вакансій створено й оновлено. Активні джерела також збираються за розкладом; <strong>Деактивувати</strong> виключає джерело з нього. У списку видно, коли джерело збирали востаннє. Кожен запуск потрапляє до <a href="/uk-ua/grab-logs">журналів збору</a>.
+                <strong>Зібрати</strong> одразу читає джерело після вашого підтвердження й повідомляє, скільки вакансій створено й оновлено. Активні джерела також збираються за розкладом; вимкнений перемикач <strong>Активне</strong> виключає джерело з нього. У списку видно, коли джерело збирали востаннє. Кожен запуск потрапляє до <a href="/uk-ua/grab-logs">журналів збору</a>.
             </v-card-text>
         </v-card>
     </v-col>

@@ -11,7 +11,7 @@ The page at `/about-us`: why Vacancy Grabber exists, what it does and how it tre
 | isHomepage | `false` |
 | title | About Vacancy Grabber |
 | metaTitle | About Vacancy Grabber |
-| metaDescription | Why Vacancy Grabber exists: one place to collect Djinni, DOU and Laravel Ukraine vacancies and keep track of every application. |
+| metaDescription | Why Vacancy Grabber exists: one place to collect Djinni and DOU vacancies and keep track of every application. |
 | metaKeywords | about, Vacancy Grabber, job search tool, vacancy tracker |
 | ogTitle | About Vacancy Grabber |
 | ogDescription | One place to collect vacancies and keep track of every application. |
@@ -37,7 +37,7 @@ The page at `/about-us`: why Vacancy Grabber exists, what it does and how it tre
 
 <h2 class="text-h4 mb-4">What it does</h2>
 <v-list class="mb-8" lines="two">
-    <v-list-item title="Collects vacancies" subtitle="From your Djinni, DOU and Laravel Ukraine searches, on a schedule or on demand."></v-list-item>
+    <v-list-item title="Collects vacancies" subtitle="From your Djinni and DOU searches, on a schedule or on demand."></v-list-item>
     <v-list-item title="Tracks applications" subtitle="Status, viewed flag, resume sent date, deadline and notes for every vacancy."></v-list-item>
     <v-list-item title="Remembers companies" subtitle="Notes on a company are shown on all its vacancies."></v-list-item>
     <v-list-item title="Shows your progress" subtitle="A dashboard with vacancy statuses and resumes sent per day and month."></v-list-item>

@@ -15,7 +15,7 @@
 ## Can you add another job board?
 
 ```html
-<p>Today Djinni, DOU and Laravel Ukraine are supported. Write which board you need and send a link to it.</p>
+<p>Today Djinni and DOU are supported. Write which board you need and send a link to it.</p>
 ```
 
 ## Do I need Telegram to contact you?

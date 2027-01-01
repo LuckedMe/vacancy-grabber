@@ -12,7 +12,7 @@ The page at `/vacancies`: the help text under the vacancy list. Only logged-in u
 | title | Vacancies |
 | metaTitle | Vacancies · Vacancy Grabber |
 | metaDescription | Find, filter and track the vacancies the grabber found: status, notes, resume and deadline. |
-| metaKeywords | vacancies, Djinni, DOU, Laravel Ukraine, applications, Vacancy Grabber |
+| metaKeywords | vacancies, Djinni, DOU, applications, Vacancy Grabber |
 | ogTitle | Your vacancies in one place |
 | ogDescription | Filter vacancies, add notes and track every application. |
 | ogImage | empty |

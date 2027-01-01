@@ -2,7 +2,7 @@
 homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=""lg"" color=""info"" variant=""flat"">
     <h1 class=""text-h3 font-weight-bold mb-4"">Stop refreshing job boards</h1>
     <p class=""text-h6 mb-6 mx-auto"" style=""max-width: 720px;"">
-        Vacancy Grabber collects new vacancies from Djinni, DOU and Laravel Ukraine for you,
+        Vacancy Grabber collects new vacancies from Djinni and DOU for you,
         keeps track of where you sent your resume and tells you in Telegram when something new appears.
     </p>
     <v-btn color=""primary"" size=""large"" class=""ma-2"" style=""border: 1px solid white;"" href=""/auth/register"">Sign up</v-btn>
@@ -19,7 +19,7 @@ homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=
         <v-card class=""h-100"" variant=""outlined"">
             <v-card-title>1. Add a source</v-card-title>
             <v-card-text>
-                Run a search on Djinni, DOU or Laravel Ukraine with your filters (technology, level, remote)
+                Run a search on Djinni or DOU with your filters (technology, level, remote)
                 and paste its URL into Vacancy Grabber. One account can have as many sources as you need.
             </v-card-text>
         </v-card>
@@ -49,7 +49,7 @@ homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=
     <v-col cols=""12"" sm=""6"" md=""4"">
         <v-card class=""h-100"" variant=""tonal"">
             <v-card-title>Sources and grabbing</v-card-title>
-            <v-card-text>Djinni, DOU and Laravel Ukraine searches imported automatically, with a grab log for every run.</v-card-text>
+            <v-card-text>Djinni and DOU searches imported automatically, with a grab log for every run.</v-card-text>
         </v-card>
     </v-col>
     <v-col cols=""12"" sm=""6"" md=""4"">
@@ -85,7 +85,7 @@ homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=
 </v-row>
 
 <v-alert class=""mt-12"" type=""info"" variant=""tonal"" title=""Supported job boards"">
-    Djinni, DOU and Laravel Ukraine. Want another one? <a href=""/contact-us"">Tell us</a>.
+    Djinni and DOU. Want another one? <a href=""/contact-us"">Tell us</a>.
 </v-alert>
 
 <v-sheet class=""text-center py-10 mt-12"" rounded=""lg"" variant=""outlined"">
@@ -102,7 +102,7 @@ homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: Common questions</div>
     </div>
-</div>";Vacancy Grabber: track IT vacancies in one place;vacancy tracker, job search, Djinni, DOU, Laravel Ukraine, IT jobs, resume tracking, Telegram job alerts;Collect vacancies from Djinni, DOU and Laravel Ukraine, track statuses, resumes and deadlines, and get Telegram reports about new jobs.;Vacancy Grabber: your job search in one place;Add a Djinni, DOU or Laravel Ukraine search once. New vacancies come to you, with statuses, notes and Telegram reports.;;;1;monthly;1.0;
+</div>";Vacancy Grabber: track IT vacancies in one place;vacancy tracker, job search, Djinni, DOU, IT jobs, resume tracking, Telegram job alerts;Collect vacancies from Djinni and DOU, track statuses, resumes and deadlines, and get Telegram reports about new jobs.;Vacancy Grabber: your job search in one place;Add a Djinni or DOU search once. New vacancies come to you, with statuses, notes and Telegram reports.;;;1;monthly;1.0;
 about-us;1;About Vacancy Grabber;;;"<h2 class=""text-h4 mb-4"">Why we built it</h2>
 <p class=""text-body-1 mb-4"">
     Looking for a job means checking several job boards every day, opening the same vacancies again
@@ -117,7 +117,7 @@ about-us;1;About Vacancy Grabber;;;"<h2 class=""text-h4 mb-4"">Why we built it</
 
 <h2 class=""text-h4 mb-4"">What it does</h2>
 <v-list class=""mb-8"" lines=""two"">
-    <v-list-item title=""Collects vacancies"" subtitle=""From your Djinni, DOU and Laravel Ukraine searches, on a schedule or on demand.""></v-list-item>
+    <v-list-item title=""Collects vacancies"" subtitle=""From your Djinni and DOU searches, on a schedule or on demand.""></v-list-item>
     <v-list-item title=""Tracks applications"" subtitle=""Status, viewed flag, resume sent date, deadline and notes for every vacancy.""></v-list-item>
     <v-list-item title=""Remembers companies"" subtitle=""Notes on a company are shown on all its vacancies.""></v-list-item>
     <v-list-item title=""Shows your progress"" subtitle=""A dashboard with vacancy statuses and resumes sent per day and month.""></v-list-item>
@@ -168,7 +168,7 @@ about-us;1;About Vacancy Grabber;;;"<h2 class=""text-h4 mb-4"">Why we built it</
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: About Vacancy Grabber</div>
     </div>
-</div>";About Vacancy Grabber;about, Vacancy Grabber, job search tool, vacancy tracker;Why Vacancy Grabber exists: one place to collect Djinni, DOU and Laravel Ukraine vacancies and keep track of every application.;About Vacancy Grabber;One place to collect vacancies and keep track of every application.;;;1;yearly;0.5;
+</div>";About Vacancy Grabber;about, Vacancy Grabber, job search tool, vacancy tracker;Why Vacancy Grabber exists: one place to collect Djinni and DOU vacancies and keep track of every application.;About Vacancy Grabber;One place to collect vacancies and keep track of every application.;;;1;yearly;0.5;
 contact-us;1;Contact us;;;"<p class=""text-body-1 mb-4"">
     Have a question, waiting for your account to be approved, found a bug,
     or want Vacancy Grabber to support another job board? Write to us.
@@ -272,7 +272,7 @@ auth-login;1;Log in;;;"<p class=""text-body-1 mb-4"">
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: Trouble logging in</div>
     </div>
-</div>";Log in · Vacancy Grabber;log in, sign in, Vacancy Grabber, account;Log in to Vacancy Grabber to see your new Djinni, DOU and Laravel Ukraine vacancies and track your applications.;Log in to Vacancy Grabber;Your Djinni, DOU and Laravel Ukraine vacancies and every application in one place.;;;1;yearly;0.5;
+</div>";Log in · Vacancy Grabber;log in, sign in, Vacancy Grabber, account;Log in to Vacancy Grabber to see your new Djinni and DOU vacancies and track your applications.;Log in to Vacancy Grabber;Your Djinni and DOU vacancies and every application in one place.;;;1;yearly;0.5;
 auth-register;1;Sign up;;;"<v-row class=""mt-2"">
     <v-col cols=""12"" md=""4"">
         <v-card class=""h-100"" variant=""tonal"">
@@ -343,7 +343,7 @@ auth-register;1;Sign up;;;"<v-row class=""mt-2"">
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: About signing up</div>
     </div>
-</div>";Sign up · Vacancy Grabber;sign up, register, Vacancy Grabber, account;Create a Vacancy Grabber account to collect Djinni, DOU and Laravel Ukraine vacancies and track your applications.;Create your Vacancy Grabber account;Collect Djinni, DOU and Laravel Ukraine vacancies and keep track of every application.;;;1;yearly;0.5;
+</div>";Sign up · Vacancy Grabber;sign up, register, Vacancy Grabber, account;Create a Vacancy Grabber account to collect Djinni and DOU vacancies and track your applications.;Create your Vacancy Grabber account;Collect Djinni and DOU vacancies and keep track of every application.;;;1;yearly;0.5;
 auth-forgot-password;1;Forgot password;;;"<p class=""text-body-1 mb-4"">
     We will send a link to set a new password to your Telegram.
 </p>
@@ -547,7 +547,7 @@ vacancies;1;Vacancies;;;"<p class=""text-body-1 mb-4"">
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: Working with vacancies</div>
     </div>
-</div>";Vacancies · Vacancy Grabber;vacancies, Djinni, DOU, Laravel Ukraine, applications, Vacancy Grabber;Find, filter and track the vacancies the grabber found: status, notes, resume and deadline.;Your vacancies in one place;Filter vacancies, add notes and track every application.;;;0;;;
+</div>";Vacancies · Vacancy Grabber;vacancies, Djinni, DOU, applications, Vacancy Grabber;Find, filter and track the vacancies the grabber found: status, notes, resume and deadline.;Your vacancies in one place;Filter vacancies, add notes and track every application.;;;0;;;
 sources;1;Sources;;;"<p class=""text-body-1 mb-4"">
     A source is one search on a supported job board. The grabber reads it and saves the vacancies it finds.
 </p>
@@ -557,14 +557,14 @@ sources;1;Sources;;;"<p class=""text-body-1 mb-4"">
         <v-card variant=""tonal"">
             <v-card-title>Add a source</v-card-title>
             <v-card-text>
-                Press <strong>Create</strong>, enter a <strong>Source Name</strong>, choose the <strong>Handler</strong> for the job board (Djinni, DOU or Laravel Ukraine) and enter the <strong>URL</strong> of your search results.
+                Press <strong>Create</strong>, enter a <strong>Source Name</strong>, choose the <strong>Handler</strong> for the job board (Djinni or DOU) and enter the <strong>URL</strong> of your search results. Laravel Ukraine is not available at the moment: the site refuses our requests.
             </v-card-text>
         </v-card>
 
         <v-card class=""mt-4"" variant=""outlined"">
             <v-card-title>Grab it</v-card-title>
             <v-card-text>
-                <strong>Grab</strong> reads a source right away, after you confirm, and tells you how many vacancies were created and updated. Active sources are also grabbed on a schedule; <strong>Deactivate</strong> takes a source out of it. The list shows when each source was grabbed last. Every run appears in the <a href=""/grab-logs"">grab logs</a>.
+                <strong>Grab</strong> reads a source right away, after you confirm, and tells you how many vacancies were created and updated. Active sources are also grabbed on a schedule; switching <strong>Active</strong> off takes a source out of it. The list shows when each source was grabbed last. Every run appears in the <a href=""/grab-logs"">grab logs</a>.
             </v-card-text>
         </v-card>
     </v-col>
@@ -582,7 +582,7 @@ sources;1;Sources;;;"<p class=""text-body-1 mb-4"">
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: Sources and grabbing</div>
     </div>
-</div>";Sources · Vacancy Grabber;sources, Djinni, DOU, Laravel Ukraine, grab, Vacancy Grabber;Add Djinni, DOU and Laravel Ukraine searches, grab them right away and switch them on or off.;Your Djinni, DOU and Laravel Ukraine searches;Add a search, grab it now or let it run on a schedule.;;;0;;;
+</div>";Sources · Vacancy Grabber;sources, Djinni, DOU, grab, Vacancy Grabber;Add Djinni and DOU searches, grab them right away and switch them on or off.;Your Djinni and DOU searches;Add a search, grab it now or let it run on a schedule.;;;0;;;
 notes;1;Notes;;;"<p class=""text-body-1 mb-4"">
     Your notes in one list, each with the company it belongs to.
 </p>

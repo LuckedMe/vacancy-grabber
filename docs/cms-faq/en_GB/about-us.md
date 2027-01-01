@@ -9,7 +9,7 @@
 ## Which job boards does it support?
 
 ```html
-<p>Djinni, DOU and Laravel Ukraine. You add your own search pages as sources, and the grabber brings the vacancies to you.</p>
+<p>Djinni and DOU. You add your own search pages as sources, and the grabber brings the vacancies to you.</p>
 ```
 
 ## Can other users see my vacancies and notes?

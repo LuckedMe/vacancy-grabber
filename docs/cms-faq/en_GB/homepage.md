@@ -15,7 +15,7 @@
 ## Which job boards are supported?
 
 ```html
-<p>Djinni, DOU and Laravel Ukraine. If you need another one, <a href="/contact-us">tell us</a>.</p>
+<p>Djinni and DOU. If you need another one, <a href="/contact-us">tell us</a>.</p>
 ```
 
 ## How often are vacancies updated?

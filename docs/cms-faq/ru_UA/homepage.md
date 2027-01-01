@@ -15,7 +15,7 @@
 ## Какие сайты вакансий поддерживаются?
 
 ```html
-<p>Djinni, DOU и Laravel Ukraine. Нужен другой? <a href="/ru-ua/contact-us">Напишите нам</a>.</p>
+<p>Djinni и DOU. Нужен другой? <a href="/ru-ua/contact-us">Напишите нам</a>.</p>
 ```
 
 ## Как часто обновляются вакансии?

@@ -47,6 +47,7 @@ Recheck the answers when one of these changes, or when the server overrides it (
 | Hourly grabs from 08:00 to 20:00; demo account recreated every night | [docs/crontab.md](../crontab.md) |
 | Demo account `demo@example.com` / `demo` | `app-dev:create-demo-user` command |
 | 2 grabs per 15 minutes per user (web and bot) | `RATE_LIMIT_GRAB_*` in `.env` |
+| Laravel Ukraine can not be grabbed: the site refuses the server, its sources are inactive | `migrations/2027/Version20270101194029.php`, `isActivationLocked` in `assets/js/page/source-page/types/itemsGrabberOptions.ts` |
 | Password of at least 8 characters | `RegisterRequest`, `ResetPasswordRequest` |
 | Reset link: 30 minutes, once, 3 per hour; Telegram connect link: 15 minutes, once | `User` entity, `config/packages/rate_limiter.yaml` |
 | Sign-up limit per address, one hour window | `config/packages/rate_limiter.yaml` |

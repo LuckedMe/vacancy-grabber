@@ -11,10 +11,10 @@
 | isHomepage | `false` |
 | title | Реєстрація |
 | metaTitle | Реєстрація · Vacancy Grabber |
-| metaDescription | Створіть акаунт Vacancy Grabber, щоб збирати вакансії Djinni, DOU і Laravel Ukraine та відстежувати свої відгуки. |
+| metaDescription | Створіть акаунт Vacancy Grabber, щоб збирати вакансії Djinni і DOU та відстежувати свої відгуки. |
 | metaKeywords | реєстрація, зареєструватися, Vacancy Grabber, акаунт |
 | ogTitle | Створіть свій акаунт Vacancy Grabber |
-| ogDescription | Збирайте вакансії Djinni, DOU і Laravel Ukraine та ведіть облік кожного відгуку. |
+| ogDescription | Збирайте вакансії Djinni і DOU та ведіть облік кожного відгуку. |
 | ogImage | empty |
 | indexed | `true` |
 | sitemap | change frequency: yearly, priority: 0.5 |

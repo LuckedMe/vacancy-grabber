@@ -11,10 +11,10 @@ The page at `/auth/register`: what to fill in, that an administrator approves th
 | isHomepage | `false` |
 | title | Sign up |
 | metaTitle | Sign up · Vacancy Grabber |
-| metaDescription | Create a Vacancy Grabber account to collect Djinni, DOU and Laravel Ukraine vacancies and track your applications. |
+| metaDescription | Create a Vacancy Grabber account to collect Djinni and DOU vacancies and track your applications. |
 | metaKeywords | sign up, register, Vacancy Grabber, account |
 | ogTitle | Create your Vacancy Grabber account |
-| ogDescription | Collect Djinni, DOU and Laravel Ukraine vacancies and keep track of every application. |
+| ogDescription | Collect Djinni and DOU vacancies and keep track of every application. |
 | ogImage | empty |
 | indexed | `true` |
 | sitemap | change frequency: yearly, priority: 0.5 |

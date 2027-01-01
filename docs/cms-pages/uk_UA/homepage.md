@@ -11,10 +11,10 @@
 | isHomepage | `true` |
 | title | Vacancy Grabber |
 | metaTitle | Vacancy Grabber: IT-вакансії в одному місці |
-| metaDescription | Збирайте вакансії з Djinni, DOU і Laravel Ukraine, відстежуйте статуси, резюме та дедлайни й отримуйте звіти в Telegram про нові вакансії. |
-| metaKeywords | трекер вакансій, пошук роботи, Djinni, DOU, Laravel Ukraine, IT-вакансії, облік резюме, сповіщення про вакансії в Telegram |
+| metaDescription | Збирайте вакансії з Djinni і DOU, відстежуйте статуси, резюме та дедлайни й отримуйте звіти в Telegram про нові вакансії. |
+| metaKeywords | трекер вакансій, пошук роботи, Djinni, DOU, IT-вакансії, облік резюме, сповіщення про вакансії в Telegram |
 | ogTitle | Vacancy Grabber: ваш пошук роботи в одному місці |
-| ogDescription | Додайте пошук Djinni, DOU або Laravel Ukraine один раз. Нові вакансії приходять до вас зі статусами, нотатками та звітами в Telegram. |
+| ogDescription | Додайте пошук Djinni або DOU один раз. Нові вакансії приходять до вас зі статусами, нотатками та звітами в Telegram. |
 | ogImage | <!-- TODO: 1200×630 image, for example a dashboard screenshot --> empty for now |
 | indexed | `true` |
 | sitemap | change frequency: monthly, priority: 1.0 |
@@ -26,7 +26,7 @@
 <v-sheet class="text-center py-10 px-4" rounded="lg" color="info" variant="flat">
     <h1 class="text-h3 font-weight-bold mb-4">Годі оновлювати сайти з вакансіями</h1>
     <p class="text-h6 mb-6 mx-auto" style="max-width: 720px;">
-        Vacancy Grabber збирає нові вакансії з Djinni, DOU і Laravel Ukraine за вас,
+        Vacancy Grabber збирає нові вакансії з Djinni і DOU за вас,
         веде облік того, куди ви надіслали резюме, і повідомляє в Telegram, коли з’являється щось нове.
     </p>
     <v-btn color="primary" size="large" class="ma-2" style="border: 1px solid white;" href="/uk-ua/auth/register">Зареєструватися</v-btn>
@@ -43,7 +43,7 @@
         <v-card class="h-100" variant="outlined">
             <v-card-title>1. Додайте джерело</v-card-title>
             <v-card-text>
-                Запустіть пошук на Djinni, DOU або Laravel Ukraine зі своїми фільтрами (технологія, рівень, віддалена робота)
+                Запустіть пошук на Djinni або DOU зі своїми фільтрами (технологія, рівень, віддалена робота)
                 і вставте його URL у Vacancy Grabber. В одному акаунті може бути стільки джерел, скільки потрібно.
             </v-card-text>
         </v-card>
@@ -73,7 +73,7 @@
     <v-col cols="12" sm="6" md="4">
         <v-card class="h-100" variant="tonal">
             <v-card-title>Джерела та збір</v-card-title>
-            <v-card-text>Пошуки Djinni, DOU і Laravel Ukraine імпортуються автоматично, а кожен запуск потрапляє в журнал збору.</v-card-text>
+            <v-card-text>Пошуки Djinni і DOU імпортуються автоматично, а кожен запуск потрапляє в журнал збору.</v-card-text>
         </v-card>
     </v-col>
     <v-col cols="12" sm="6" md="4">
@@ -109,7 +109,7 @@
 </v-row>
 
 <v-alert class="mt-12" type="info" variant="tonal" title="Підтримувані сайти з вакансіями">
-    Djinni, DOU і Laravel Ukraine. Потрібен ще якийсь? <a href="/uk-ua/contact-us">Напишіть нам</a>.
+    Djinni і DOU. Потрібен ще якийсь? <a href="/uk-ua/contact-us">Напишіть нам</a>.
 </v-alert>
 
 <v-sheet class="text-center py-10 mt-12" rounded="lg" variant="outlined">
@@ -126,6 +126,6 @@
 ## Notes for editors
 
 - Кнопка «Спробувати демо» відкриває сторінку входу; дані демо-акаунта показано під кнопками.
-- Тримайте список сайтів з вакансіями відповідним до грабберів (`Djinni`, `DOU`, `Laravel Ukraine`).
+- Тримайте список сайтів з вакансіями відповідним до грабберів (`Djinni`, `DOU`). `Laravel Ukraine` пропущено навмисно: сайт відхиляє запити сервера.
 - Застосунок не надсилає повідомлення, коли акаунт схвалено, тому не обіцяйте його.
 - FAQ цієї сторінки ([docs/cms-faq/uk_UA/homepage.md](../../cms-faq/uk_UA/homepage.md)) не входить до контенту: імпорт CSV кладе вбудований FAQ зі slug `homepage` у поле `sub_content`. Вручну додайте вбудований блок FAQs у редакторі `sub_content` і виберіть FAQ `homepage`.

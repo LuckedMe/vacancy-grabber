@@ -11,9 +11,9 @@
 | isHomepage | `false` |
 | title | Источники |
 | metaTitle | Источники · Vacancy Grabber |
-| metaDescription | Добавляйте поиски Djinni, DOU и Laravel Ukraine, собирайте их сразу и включайте или выключайте. |
-| metaKeywords | источники, Djinni, DOU, Laravel Ukraine, сбор, Vacancy Grabber |
-| ogTitle | Ваши поиски Djinni, DOU и Laravel Ukraine |
+| metaDescription | Добавляйте поиски Djinni и DOU, собирайте их сразу и включайте или выключайте. |
+| metaKeywords | источники, Djinni, DOU, сбор, Vacancy Grabber |
+| ogTitle | Ваши поиски Djinni и DOU |
 | ogDescription | Добавьте поиск, соберите его сейчас или оставьте на расписание. |
 | ogImage | empty |
 | indexed | `false` |
@@ -32,14 +32,14 @@
         <v-card variant="tonal">
             <v-card-title>Добавьте источник</v-card-title>
             <v-card-text>
-                Нажмите <strong>Создать</strong>, введите <strong>Название источника</strong>, выберите <strong>Обработчик</strong> для сайта с вакансиями (Djinni, DOU или Laravel Ukraine) и введите <strong>URL</strong> результатов вашего поиска.
+                Нажмите <strong>Создать</strong>, введите <strong>Название источника</strong>, выберите <strong>Обработчик</strong> для сайта с вакансиями (Djinni или DOU) и введите <strong>URL</strong> результатов вашего поиска. Laravel Ukraine сейчас недоступен: сайт отклоняет наши запросы.
             </v-card-text>
         </v-card>
 
         <v-card class="mt-4" variant="outlined">
             <v-card-title>Соберите вакансии</v-card-title>
             <v-card-text>
-                <strong>Собрать</strong> сразу читает источник после вашего подтверждения и сообщает, сколько вакансий создано и обновлено. Активные источники также собираются по расписанию; <strong>Деактивировать</strong> исключает источник из него. В списке видно, когда источник собирали в последний раз. Каждый запуск попадает в <a href="/ru-ua/grab-logs">журналы сбора</a>.
+                <strong>Собрать</strong> сразу читает источник после вашего подтверждения и сообщает, сколько вакансий создано и обновлено. Активные источники также собираются по расписанию; выключенный переключатель <strong>Активен</strong> исключает источник из него. В списке видно, когда источник собирали в последний раз. Каждый запуск попадает в <a href="/ru-ua/grab-logs">журналы сбора</a>.
             </v-card-text>
         </v-card>
     </v-col>

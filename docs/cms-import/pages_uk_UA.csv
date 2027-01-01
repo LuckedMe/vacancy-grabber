@@ -2,7 +2,7 @@
 homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=""lg"" color=""info"" variant=""flat"">
     <h1 class=""text-h3 font-weight-bold mb-4"">Годі оновлювати сайти з вакансіями</h1>
     <p class=""text-h6 mb-6 mx-auto"" style=""max-width: 720px;"">
-        Vacancy Grabber збирає нові вакансії з Djinni, DOU і Laravel Ukraine за вас,
+        Vacancy Grabber збирає нові вакансії з Djinni і DOU за вас,
         веде облік того, куди ви надіслали резюме, і повідомляє в Telegram, коли з’являється щось нове.
     </p>
     <v-btn color=""primary"" size=""large"" class=""ma-2"" style=""border: 1px solid white;"" href=""/uk-ua/auth/register"">Зареєструватися</v-btn>
@@ -19,7 +19,7 @@ homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=
         <v-card class=""h-100"" variant=""outlined"">
             <v-card-title>1. Додайте джерело</v-card-title>
             <v-card-text>
-                Запустіть пошук на Djinni, DOU або Laravel Ukraine зі своїми фільтрами (технологія, рівень, віддалена робота)
+                Запустіть пошук на Djinni або DOU зі своїми фільтрами (технологія, рівень, віддалена робота)
                 і вставте його URL у Vacancy Grabber. В одному акаунті може бути стільки джерел, скільки потрібно.
             </v-card-text>
         </v-card>
@@ -49,7 +49,7 @@ homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=
     <v-col cols=""12"" sm=""6"" md=""4"">
         <v-card class=""h-100"" variant=""tonal"">
             <v-card-title>Джерела та збір</v-card-title>
-            <v-card-text>Пошуки Djinni, DOU і Laravel Ukraine імпортуються автоматично, а кожен запуск потрапляє в журнал збору.</v-card-text>
+            <v-card-text>Пошуки Djinni і DOU імпортуються автоматично, а кожен запуск потрапляє в журнал збору.</v-card-text>
         </v-card>
     </v-col>
     <v-col cols=""12"" sm=""6"" md=""4"">
@@ -85,7 +85,7 @@ homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=
 </v-row>
 
 <v-alert class=""mt-12"" type=""info"" variant=""tonal"" title=""Підтримувані сайти з вакансіями"">
-    Djinni, DOU і Laravel Ukraine. Потрібен ще якийсь? <a href=""/uk-ua/contact-us"">Напишіть нам</a>.
+    Djinni і DOU. Потрібен ще якийсь? <a href=""/uk-ua/contact-us"">Напишіть нам</a>.
 </v-alert>
 
 <v-sheet class=""text-center py-10 mt-12"" rounded=""lg"" variant=""outlined"">
@@ -102,7 +102,7 @@ homepage;1;Vacancy Grabber;;;"<v-sheet class=""text-center py-10 px-4"" rounded=
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: Поширені запитання</div>
     </div>
-</div>";Vacancy Grabber: IT-вакансії в одному місці;трекер вакансій, пошук роботи, Djinni, DOU, Laravel Ukraine, IT-вакансії, облік резюме, сповіщення про вакансії в Telegram;Збирайте вакансії з Djinni, DOU і Laravel Ukraine, відстежуйте статуси, резюме та дедлайни й отримуйте звіти в Telegram про нові вакансії.;Vacancy Grabber: ваш пошук роботи в одному місці;Додайте пошук Djinni, DOU або Laravel Ukraine один раз. Нові вакансії приходять до вас зі статусами, нотатками та звітами в Telegram.;;;1;monthly;1.0;
+</div>";Vacancy Grabber: IT-вакансії в одному місці;трекер вакансій, пошук роботи, Djinni, DOU, IT-вакансії, облік резюме, сповіщення про вакансії в Telegram;Збирайте вакансії з Djinni і DOU, відстежуйте статуси, резюме та дедлайни й отримуйте звіти в Telegram про нові вакансії.;Vacancy Grabber: ваш пошук роботи в одному місці;Додайте пошук Djinni або DOU один раз. Нові вакансії приходять до вас зі статусами, нотатками та звітами в Telegram.;;;1;monthly;1.0;
 about-us;1;Про Vacancy Grabber;;;"<h2 class=""text-h4 mb-4"">Навіщо ми це створили</h2>
 <p class=""text-body-1 mb-4"">
     Пошук роботи означає щодня перевіряти кілька сайтів з вакансіями, знову відкривати ті самі оголошення
@@ -117,7 +117,7 @@ about-us;1;Про Vacancy Grabber;;;"<h2 class=""text-h4 mb-4"">Навіщо м�
 
 <h2 class=""text-h4 mb-4"">Що він робить</h2>
 <v-list class=""mb-8"" lines=""two"">
-    <v-list-item title=""Збирає вакансії"" subtitle=""З ваших пошуків Djinni, DOU і Laravel Ukraine, за розкладом або на вимогу.""></v-list-item>
+    <v-list-item title=""Збирає вакансії"" subtitle=""З ваших пошуків Djinni і DOU, за розкладом або на вимогу.""></v-list-item>
     <v-list-item title=""Веде облік відгуків"" subtitle=""Статус, позначка «переглянуто», дата надсилання резюме, дедлайн і нотатки для кожної вакансії.""></v-list-item>
     <v-list-item title=""Пам’ятає компанії"" subtitle=""Нотатки про компанію показуються в усіх її вакансіях.""></v-list-item>
     <v-list-item title=""Показує ваш прогрес"" subtitle=""Панель зі статусами вакансій і кількістю резюме за день та за місяць.""></v-list-item>
@@ -168,7 +168,7 @@ about-us;1;Про Vacancy Grabber;;;"<h2 class=""text-h4 mb-4"">Навіщо м�
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: Про Vacancy Grabber</div>
     </div>
-</div>";Про Vacancy Grabber;про нас, Vacancy Grabber, інструмент пошуку роботи, трекер вакансій;Навіщо існує Vacancy Grabber: одне місце, щоб збирати вакансії Djinni, DOU і Laravel Ukraine та вести облік кожного відгуку.;Про Vacancy Grabber;Одне місце, щоб збирати вакансії та вести облік кожного відгуку.;;;1;yearly;0.5;
+</div>";Про Vacancy Grabber;про нас, Vacancy Grabber, інструмент пошуку роботи, трекер вакансій;Навіщо існує Vacancy Grabber: одне місце, щоб збирати вакансії Djinni і DOU та вести облік кожного відгуку.;Про Vacancy Grabber;Одне місце, щоб збирати вакансії та вести облік кожного відгуку.;;;1;yearly;0.5;
 contact-us;1;Зв’язатися з нами;;;"<p class=""text-body-1 mb-4"">
     Маєте запитання, чекаєте на схвалення акаунта, знайшли помилку
     або хочете, щоб Vacancy Grabber підтримував ще один сайт з вакансіями? Напишіть нам.
@@ -272,7 +272,7 @@ auth-login;1;Вхід;;;"<p class=""text-body-1 mb-4"">
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: Не вдається увійти</div>
     </div>
-</div>";Вхід · Vacancy Grabber;вхід, увійти, Vacancy Grabber, акаунт;Увійдіть у Vacancy Grabber, щоб бачити нові вакансії Djinni, DOU і Laravel Ukraine та відстежувати свої відгуки.;Вхід у Vacancy Grabber;Ваші вакансії Djinni, DOU і Laravel Ukraine та кожен відгук в одному місці.;;;1;yearly;0.5;
+</div>";Вхід · Vacancy Grabber;вхід, увійти, Vacancy Grabber, акаунт;Увійдіть у Vacancy Grabber, щоб бачити нові вакансії Djinni і DOU та відстежувати свої відгуки.;Вхід у Vacancy Grabber;Ваші вакансії Djinni і DOU та кожен відгук в одному місці.;;;1;yearly;0.5;
 auth-register;1;Реєстрація;;;"<v-row class=""mt-2"">
     <v-col cols=""12"" md=""4"">
         <v-card class=""h-100"" variant=""tonal"">
@@ -343,7 +343,7 @@ auth-register;1;Реєстрація;;;"<v-row class=""mt-2"">
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: Про реєстрацію</div>
     </div>
-</div>";Реєстрація · Vacancy Grabber;реєстрація, зареєструватися, Vacancy Grabber, акаунт;Створіть акаунт Vacancy Grabber, щоб збирати вакансії Djinni, DOU і Laravel Ukraine та відстежувати свої відгуки.;Створіть свій акаунт Vacancy Grabber;Збирайте вакансії Djinni, DOU і Laravel Ukraine та ведіть облік кожного відгуку.;;;1;yearly;0.5;
+</div>";Реєстрація · Vacancy Grabber;реєстрація, зареєструватися, Vacancy Grabber, акаунт;Створіть акаунт Vacancy Grabber, щоб збирати вакансії Djinni і DOU та відстежувати свої відгуки.;Створіть свій акаунт Vacancy Grabber;Збирайте вакансії Djinni і DOU та ведіть облік кожного відгуку.;;;1;yearly;0.5;
 auth-forgot-password;1;Забули пароль;;;"<p class=""text-body-1 mb-4"">
     Ми надішлемо у ваш Telegram посилання, щоб встановити новий пароль.
 </p>
@@ -547,7 +547,7 @@ vacancies;1;Вакансії;;;"<p class=""text-body-1 mb-4"">
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: Робота з вакансіями</div>
     </div>
-</div>";Вакансії · Vacancy Grabber;вакансії, Djinni, DOU, Laravel Ukraine, відгуки, Vacancy Grabber;Знаходьте, фільтруйте й відстежуйте вакансії, зібрані граббером: статус, нотатки, резюме й дедлайн.;Ваші вакансії в одному місці;Фільтруйте вакансії, додавайте нотатки й відстежуйте кожен відгук.;;;0;;;
+</div>";Вакансії · Vacancy Grabber;вакансії, Djinni, DOU, відгуки, Vacancy Grabber;Знаходьте, фільтруйте й відстежуйте вакансії, зібрані граббером: статус, нотатки, резюме й дедлайн.;Ваші вакансії в одному місці;Фільтруйте вакансії, додавайте нотатки й відстежуйте кожен відгук.;;;0;;;
 sources;1;Джерела;;;"<p class=""text-body-1 mb-4"">
     Джерело — це один пошук на підтримуваному сайті з вакансіями. Граббер читає його й зберігає знайдені вакансії.
 </p>
@@ -557,14 +557,14 @@ sources;1;Джерела;;;"<p class=""text-body-1 mb-4"">
         <v-card variant=""tonal"">
             <v-card-title>Додайте джерело</v-card-title>
             <v-card-text>
-                Натисніть <strong>Створити</strong>, введіть <strong>Назва джерела</strong>, оберіть <strong>Обробник</strong> для сайту з вакансіями (Djinni, DOU або Laravel Ukraine) і введіть <strong>URL</strong> результатів вашого пошуку.
+                Натисніть <strong>Створити</strong>, введіть <strong>Назва джерела</strong>, оберіть <strong>Обробник</strong> для сайту з вакансіями (Djinni або DOU) і введіть <strong>URL</strong> результатів вашого пошуку. Laravel Ukraine зараз недоступний: сайт відхиляє наші запити.
             </v-card-text>
         </v-card>
 
         <v-card class=""mt-4"" variant=""outlined"">
             <v-card-title>Зберіть вакансії</v-card-title>
             <v-card-text>
-                <strong>Зібрати</strong> одразу читає джерело після вашого підтвердження й повідомляє, скільки вакансій створено й оновлено. Активні джерела також збираються за розкладом; <strong>Деактивувати</strong> виключає джерело з нього. У списку видно, коли джерело збирали востаннє. Кожен запуск потрапляє до <a href=""/uk-ua/grab-logs"">журналів збору</a>.
+                <strong>Зібрати</strong> одразу читає джерело після вашого підтвердження й повідомляє, скільки вакансій створено й оновлено. Активні джерела також збираються за розкладом; вимкнений перемикач <strong>Активне</strong> виключає джерело з нього. У списку видно, коли джерело збирали востаннє. Кожен запуск потрапляє до <a href=""/uk-ua/grab-logs"">журналів збору</a>.
             </v-card-text>
         </v-card>
     </v-col>
@@ -582,7 +582,7 @@ sources;1;Джерела;;;"<p class=""text-body-1 mb-4"">
         <div data-help-param-id=""site-label"">Site: Vacancy Grabber</div>
         <div data-help-param-id=""faq-slug"">FAQs: Джерела та збір</div>
     </div>
-</div>";Джерела · Vacancy Grabber;джерела, Djinni, DOU, Laravel Ukraine, збір, Vacancy Grabber;Додавайте пошуки Djinni, DOU і Laravel Ukraine, збирайте їх одразу та вмикайте чи вимикайте.;Ваші пошуки Djinni, DOU і Laravel Ukraine;Додайте пошук, зберіть його зараз або залиште на розклад.;;;0;;;
+</div>";Джерела · Vacancy Grabber;джерела, Djinni, DOU, збір, Vacancy Grabber;Додавайте пошуки Djinni і DOU, збирайте їх одразу та вмикайте чи вимикайте.;Ваші пошуки Djinni і DOU;Додайте пошук, зберіть його зараз або залиште на розклад.;;;0;;;
 notes;1;Нотатки;;;"<p class=""text-body-1 mb-4"">
     Ваші нотатки в одному списку, кожна з компанією, до якої вона належить.
 </p>

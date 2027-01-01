@@ -11,7 +11,7 @@
 | isHomepage | `false` |
 | title | Про Vacancy Grabber |
 | metaTitle | Про Vacancy Grabber |
-| metaDescription | Навіщо існує Vacancy Grabber: одне місце, щоб збирати вакансії Djinni, DOU і Laravel Ukraine та вести облік кожного відгуку. |
+| metaDescription | Навіщо існує Vacancy Grabber: одне місце, щоб збирати вакансії Djinni і DOU та вести облік кожного відгуку. |
 | metaKeywords | про нас, Vacancy Grabber, інструмент пошуку роботи, трекер вакансій |
 | ogTitle | Про Vacancy Grabber |
 | ogDescription | Одне місце, щоб збирати вакансії та вести облік кожного відгуку. |
@@ -37,7 +37,7 @@
 
 <h2 class="text-h4 mb-4">Що він робить</h2>
 <v-list class="mb-8" lines="two">
-    <v-list-item title="Збирає вакансії" subtitle="З ваших пошуків Djinni, DOU і Laravel Ukraine, за розкладом або на вимогу."></v-list-item>
+    <v-list-item title="Збирає вакансії" subtitle="З ваших пошуків Djinni і DOU, за розкладом або на вимогу."></v-list-item>
     <v-list-item title="Веде облік відгуків" subtitle="Статус, позначка «переглянуто», дата надсилання резюме, дедлайн і нотатки для кожної вакансії."></v-list-item>
     <v-list-item title="Пам’ятає компанії" subtitle="Нотатки про компанію показуються в усіх її вакансіях."></v-list-item>
     <v-list-item title="Показує ваш прогрес" subtitle="Панель зі статусами вакансій і кількістю резюме за день та за місяць."></v-list-item>
