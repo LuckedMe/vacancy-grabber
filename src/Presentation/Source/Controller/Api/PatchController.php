@@ -63,6 +63,7 @@ final class PatchController extends AbstractController
             name: $request->name,
             url: $request->url,
             active: Util::normalizeBool($request->active),
+            description: $request->description,
         ));
 
         return $this->json(data: $dto, context: ['groups' => ['source_details']]);

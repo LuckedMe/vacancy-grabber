@@ -39,6 +39,11 @@ final readonly class PatchRequest implements ControllerRequestInterface
 
         #[Assert\Type('bool')]
         public ?bool $active = null,
+
+        #[TrimModifier]
+        #[StripTagsModifier]
+        #[Assert\Length(max: 5000)]
+        public ?string $description = null,
     ) {
     }
 }

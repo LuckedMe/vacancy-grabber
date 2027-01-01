@@ -24,6 +24,8 @@ class Source extends AbstractEntity
 
     private ?SourceGrabber $grabber = null;
 
+    private ?string $description = null;
+
     /** @var Collection<int, Vacancy> */
     private Collection $vacancies;
 
@@ -42,13 +44,15 @@ class Source extends AbstractEntity
         ?Url $url,
         bool $active = true,
         ?SourceGrabber $grabber = null,
+        ?string $description = null,
     ): self {
-        $source          = new self();
-        $source->user    = $owner;
-        $source->name    = $name;
-        $source->url     = $url;
-        $source->active  = $active;
-        $source->grabber = $grabber;
+        $source              = new self();
+        $source->user        = $owner;
+        $source->name        = $name;
+        $source->url         = $url;
+        $source->active      = $active;
+        $source->grabber     = $grabber;
+        $source->description = $description;
 
         return $source;
     }
@@ -66,6 +70,16 @@ class Source extends AbstractEntity
     public function rename(?string $name): void
     {
         $this->name = $name;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function describe(?string $description): void
+    {
+        $this->description = $description;
     }
 
     public function getUrl(): ?Url

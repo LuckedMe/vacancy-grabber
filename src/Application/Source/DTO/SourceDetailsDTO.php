@@ -44,6 +44,11 @@ final readonly class SourceDetailsDTO
         #[Groups([
             'source_details',
         ])]
+        public ?string $description,
+
+        #[Groups([
+            'source_details',
+        ])]
         #[OA\Property(type: 'string', format: 'date-time')]
         public ?CarbonImmutable $lastGrabbedAt,
 

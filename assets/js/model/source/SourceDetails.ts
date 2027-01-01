@@ -10,6 +10,7 @@ export default class SourceDetails extends SourceInfo {
         public readonly active: boolean | null,
         public readonly lastGrabbedAt: Dayjs | null = null,
         public readonly createdAt: Dayjs | null = null,
+        public readonly description: string | null = null,
     ) {
         super(
             id,
@@ -19,6 +20,7 @@ export default class SourceDetails extends SourceInfo {
             active,
             lastGrabbedAt,
             createdAt,
+            description,
         );
     }
 }

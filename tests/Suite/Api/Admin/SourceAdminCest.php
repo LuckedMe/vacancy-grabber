@@ -53,6 +53,26 @@ class SourceAdminCest
         $I->dontSeeResponseContains('/admin/source/' . $source->getId() . '/grab');
     }
 
+    public function descriptionIsChangedInTheAdmin(ApiTester $I): void
+    {
+        $email = faker()->unique()->email();
+        UserFactory::createAdmin(['email' => $email]);
+        $I->haveHttpHeader('Content-Type', 'application/x-www-form-urlencoded');
+        $I->sendPost('/admin/login-check', ['_username' => $email, '_password' => 'password']);
+
+        $name = 'Described ' . uniqid();
+        $this->submit($I, '/admin/source/create', ['name' => $name, 'description' => 'Remote only']);
+        $source = $this->find($I, $name);
+        $I->assertSame('Remote only', $source->getDescription());
+
+        $html = "<b>Senior</b> only\n<img src=x onerror=alert(1)>Remote";
+        $this->submit($I, '/admin/source/' . $source->getId() . '/edit', ['description' => $html]);
+        $I->assertSame("Senior only\nRemote", str_replace("\r", '', (string) $this->find($I, $name)->getDescription()));
+
+        $this->submit($I, '/admin/source/' . $source->getId() . '/edit', ['description' => '']);
+        $I->assertNull($this->find($I, $name)->getDescription());
+    }
+
     public function laravelUkraineGrabberHasItsName(ApiTester $I): void
     {
         $email = faker()->unique()->email();

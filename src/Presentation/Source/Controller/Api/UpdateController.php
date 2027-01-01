@@ -62,6 +62,7 @@ final class UpdateController extends AbstractController
                 name: $request->name,
                 url: $request->url,
                 active: $request->active,
+                description: $request->description,
             ),
         );
 

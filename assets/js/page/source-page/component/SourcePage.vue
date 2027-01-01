@@ -34,6 +34,7 @@
                         class="flex-grow-0"
                         hide-details
                         :loading="loading"
+                        :disabled="isActivationLocked(entry.grabber)"
                         :true-icon="mdiCheck"
                         :false-icon="mdiClose"
                         color="success"
@@ -49,6 +50,7 @@
                     <div v-if="entry.url">
                         <a :href="entry.url" target="_blank">{{ entry.url }}</a>
                     </div>
+                    <app-html v-if="entry.description" class="text-medium-emphasis mt-1" :html="entry.description" :max-width="null"></app-html>
                 </div>
             </div>
 
@@ -137,6 +139,8 @@
     import {useSourcePageStore} from '../store';
     import {itemsPerPageOptions} from '../../../utils/itemsPerPageOptions';
     import SourcePageFilters from './SourcePageFilters.vue';
+    import {isActivationLocked} from '../types/itemsGrabberOptions';
+    import AppHtml from '../../../component/general/AppHtml.vue';
     import SourceItemActiveDialog from './dialog/SourceItemActiveDialog.vue';
     import SourceInfo from '../../../model/source/SourceInfo';
     import _cloneDeep from 'lodash/cloneDeep';

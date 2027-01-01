@@ -31,6 +31,11 @@ final readonly class CreateRequest implements ControllerRequestInterface
 
         #[Assert\Type('bool')]
         public ?bool $active,
+
+        #[TrimModifier]
+        #[StripTagsModifier]
+        #[Assert\Length(max: 5000)]
+        public ?string $description = null,
     ) {
     }
 }

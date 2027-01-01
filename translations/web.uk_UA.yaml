@@ -204,6 +204,7 @@ FILTER:
     DEADLINE_TO: 'Дедлайн до'
 
 SOURCE:
+    DESCRIPTION: 'Опис'
     ACTIVE: 'Активне'
     INACTIVE: 'Неактивне'
     GRAB: 'Зібрати'

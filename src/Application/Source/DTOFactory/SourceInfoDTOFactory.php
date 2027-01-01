@@ -18,6 +18,7 @@ final readonly class SourceInfoDTOFactory
             name: $entity->getName(),
             url: $entity->getUrl()?->toString(),
             active: $entity->isActive(),
+            description: $entity->getDescription(),
             lastGrabbedAt: $entity->getGrabLogs()->last() ? $entity->getGrabLogs()->last()->getCreatedAt() : null,
             createdAt: $entity->getCreatedAt(),
         );

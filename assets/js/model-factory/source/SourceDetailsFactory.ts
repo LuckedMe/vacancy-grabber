@@ -18,6 +18,7 @@ export const SourceDetailsSchema = YupObject({
     grabber: SourceDetailsValidator.text,
     name: SourceDetailsValidator.text,
     url: SourceDetailsValidator.url,
+    description: SourceDetailsValidator.text,
     active: SourceDetailsValidator.boolean,
     last_grabbed_at: SourceDetailsValidator.date,
     created_at: SourceDetailsValidator.date,
@@ -46,6 +47,7 @@ export default class SourceDetailsFactory implements FactoryInterface<SourceDeta
             data.active as boolean | true,
             data.last_grabbed_at ? dayjs(data.last_grabbed_at) : null,
             data.created_at ? dayjs(data.created_at) : null,
+            data.description as string | null,
         );
     }
 }

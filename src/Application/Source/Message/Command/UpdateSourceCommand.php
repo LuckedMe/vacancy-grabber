@@ -18,6 +18,7 @@ final readonly class UpdateSourceCommand
         public ?string $name,
         public ?string $url,
         public ?bool $active,
+        public ?string $description = null,
     ) {
     }
 }

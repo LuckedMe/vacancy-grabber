@@ -8,6 +8,7 @@ use App\Domain\Source\Entity\Source;
 use App\Domain\Source\Entity\SourceGrabber;
 use App\Presentation\Shared\Admin\AbstractAdmin;
 use App\Presentation\Shared\AdminTrait\ConfigureAdminFullTrait;
+use App\Presentation\Shared\ControllerRequestModifier\StripTagsModifier;
 use App\Presentation\User\Admin\Traits\ConfigureFilterAutocompleteUserTrait;
 use App\Presentation\User\Admin\Traits\ConfigureFormAutocompleteUserTrait;
 use App\Presentation\User\Admin\Traits\ConfigureListFieldUserTrait;
@@ -16,8 +17,11 @@ use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Url;
 
@@ -117,7 +121,23 @@ class SourceAdmin extends AbstractAdmin
                     'required'    => false,
                     'constraints' => [new Url()],
                 ],
+            )
+            ->add(
+                'description',
+                TextareaType::class,
+                [
+                    'label'       => $this->trans('SOURCE_ENTITY.LABEL.DESCRIPTION'),
+                    'required'    => false,
+                    'constraints' => [new Length(max: 5000)],
+                    'attr'        => ['rows' => 5],
+                ],
             );
+
+        // the web app shows the description as HTML: no tags from here either, as in the API
+        $form->get('description')->addModelTransformer(new CallbackTransformer(
+            static fn (?string $value) => $value,
+            static fn (?string $value) => (new StripTagsModifier())->modify($value),
+        ));
 
         $form->end();
     }

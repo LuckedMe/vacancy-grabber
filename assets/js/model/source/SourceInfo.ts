@@ -9,6 +9,7 @@ export default class SourceInfo {
         public readonly active: boolean | null,
         public readonly lastGrabbedAt: Dayjs | null = null,
         public readonly createdAt: Dayjs | null = null,
+        public readonly description: string | null = null,
     ) {
     }
 }

@@ -204,6 +204,7 @@ FILTER:
     DEADLINE_TO: 'Dead line to'
 
 SOURCE:
+    DESCRIPTION: 'Description'
     ACTIVE: 'Active'
     INACTIVE: 'In-Active'
     GRAB: 'Grab'

@@ -11,6 +11,7 @@ SOURCE_ENTITY:
         GRABBER: 'Grabber'
         NAME: 'Source Name'
         URL: 'URL'
+        DESCRIPTION: 'Description'
     ACTION:
         GRAB: 'Grab'
     MESSAGE:
