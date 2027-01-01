@@ -31,6 +31,6 @@ final readonly class TaggedGrabberProvider implements GrabberProvider
             static fn (Grabber $grabber) => $grabber->getGrabber() === $source->getGrabber()
         );
 
-        return $grabber ?? throw new InvalidArgumentException('Grabber not found');
+        return $grabber ? new RefusalAwareGrabber($grabber) : throw new InvalidArgumentException('Grabber not found');
     }
 }

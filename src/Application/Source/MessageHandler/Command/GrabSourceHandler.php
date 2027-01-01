@@ -13,15 +13,18 @@ use App\Application\Shared\Locale\LocalizedSiteUrl;
 use App\Application\Source\DTO\GrabSourceResultDTO;
 use App\Application\Source\Message\Command\GrabSourceAsyncCommand;
 use App\Application\Source\Message\Command\GrabSourceCommand;
+use App\Application\Source\Message\Command\ReportFailedGrabCommand;
 use App\Application\Telegram\Message\Command\SendTelegramNotificationAsyncCommand;
 use App\Domain\Shared\Exception\EntityNotFoundException;
 use App\Domain\Source\Entity\Source;
+use App\Domain\Source\Exception\SourceRefusedException;
 use App\Domain\Source\Grabber\GrabberProvider;
 use App\Domain\Source\Repository\SourceRepository;
 use App\Domain\Source\Service\VacancyImporter;
 use App\Domain\Source\Service\VacancySynchronizer;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Repository\UserRepository;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
@@ -38,6 +41,7 @@ final readonly class GrabSourceHandler implements CommandHandlerInterface
         private VacancySynchronizer $vacancySynchronizer,
         private MessageBus $messageBus,
         private LocalizedSiteUrl $siteUrl,
+        private LoggerInterface $logger,
     ) {
     }
 
@@ -67,7 +71,26 @@ final readonly class GrabSourceHandler implements CommandHandlerInterface
         }
 
         // update the vacancies changed on the source before the new ones are imported
-        $grabber  = $this->grabberProvider->forSource($source)->grab((string) $source->getUrl());
+        try {
+            $grabber = $this->grabberProvider->forSource($source)->grab((string) $source->getUrl());
+        } catch (SourceRefusedException $e) {
+            if (!$command instanceof GrabSourceAsyncCommand) {
+                throw $e;
+            }
+
+            // not retried: the site would refuse again
+            $this->logger->warning('The site refused the grab of a source', [
+                'source'    => (string) $command->sourceId,
+                'exception' => $e,
+            ]);
+            $this->messageBus->handleCommand(
+                new ReportFailedGrabCommand($command->userId, $command->sourceId, refused: true),
+                dispatchAfterCurrentBus: true,
+            );
+
+            return new GrabSourceResultDTO(vacanciesCreated: 0, vacanciesUpdated: 0);
+        }
+
         $synced   = $this->vacancySynchronizer->sync($source, $grabber, $command->userId);
         $imported = $this->vacancyImporter->import($owner, $source, $grabber, $synced->vacanciesUpdated);
 

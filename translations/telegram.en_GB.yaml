@@ -65,6 +65,12 @@ SHARE_PHONE:
 
 # sent to a user when vacancies are grabbed in the background or by cron
 GRAB_REPORT:
+    REFUSED: |-
+        Grab failed: %source%
+        The site refused the request
+    FAILED: |-
+        Grab failed: %source%
+        Please try again later
     NO_UPDATES: |-
         Grab finished: %source%
         No updates
