@@ -26,10 +26,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function array_filter;
 use function array_find;
+use function array_map;
 use function array_values;
-use function count;
-use function implode;
-use function mb_strlen;
 
 /**
  * "/start <code>" (the "Connect Telegram" link of the profile page) links the chat to the account that issued the code,
@@ -55,9 +53,6 @@ final class StartCommandController extends TelegramCommand
         'BUTTON.SOURCES'   => '/sources',
         'BUTTON.DASHBOARD' => '/dashboard',
     ];
-
-    // Telegram rejects a message over 4096 characters; the rest is left for the lines around the list
-    private const int SOURCES_MAX_LENGTH = 3500;
 
     private const array BUTTONS = [
         self::BUTTON_START,
@@ -226,23 +221,7 @@ final class StartCommandController extends TelegramCommand
             return $this->text('GRAB.NO_ACTIVE_SOURCES', ['%link%' => $link]);
         }
 
-        $lines  = [];
-        $length = 0;
-
-        foreach ($sources as $source) {
-            $line = $this->sourceLine($source);
-            $length += mb_strlen($line) + 1;
-
-            if ($length > self::SOURCES_MAX_LENGTH) {
-                $lines[] = $this->text('STATUS.SOURCES_MORE', ['%count%' => count($sources) - count($lines), '%link%' => $link]);
-
-                break;
-            }
-
-            $lines[] = $line;
-        }
-
-        return implode("\n", $lines);
+        return $this->sourceLines(array_map($this->sourceLine(...), $sources), $link);
     }
 
     private function sourceLine(Source $source): string

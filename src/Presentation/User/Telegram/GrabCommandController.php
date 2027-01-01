@@ -28,6 +28,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 
 use function array_filter;
+use function count;
 
 /**
  * "/grab" (the "Get Updates" button): grabs vacancies from the active sources of the user linked to the chat.
@@ -95,7 +96,8 @@ final class GrabCommandController extends TelegramCommand
             return $this->reply(TooManyRequestsMessage::for($this->translator, 'GRABS', $limit, $this->locale));
         }
 
-        $queued = $failed = 0;
+        $queued = [];
+        $failed = 0;
 
         foreach ($sources as $source) {
             try {
@@ -104,17 +106,19 @@ final class GrabCommandController extends TelegramCommand
                     new GrabSourceAsyncCommand(userId: $user->getId(), sourceId: $source->getId())
                 );
 
-                $queued++;
+                $queued[] = '🟢 ' . $source->getName();
             } catch (Throwable) {
                 $failed++;
             }
         }
 
-        return $this->reply(
-            $failed > 0
-                ? $this->text('GRAB.PARTLY_STARTED', ['%queued%' => $queued, '%failed%' => $failed])
-                : $this->text('GRAB.STARTED'),
-        );
+        if ($failed > 0) {
+            return $this->reply($this->text('GRAB.PARTLY_STARTED', ['%queued%' => count($queued), '%failed%' => $failed]));
+        }
+
+        $link = $this->siteUrl->to('/sources', $user->getLocale());
+
+        return $this->reply($this->text('GRAB.STARTED') . "\n\n" . $this->sourceLines($queued, $link));
     }
 
     private function deleteMessage(Type\Message $message): void

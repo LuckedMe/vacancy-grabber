@@ -211,8 +211,22 @@ final class TelegramBotTextsTest extends Unit
 
         $this->assertReply('This chat is not linked to an account yet. Send /start first.', $this->grab(null, [])($this->message('/grab')));
         $this->assertReply("You have no active sources to grab. \nAdd your own sources here: \nhttps://example.com/sources", $this->grab($this->user(), [])($this->message('/grab')));
-        $this->assertReply('🔍 We will report when the grab process is finished.', $this->grab($this->user(), [$source])->pressed($this->message('🔍 Get Updates')));
+        $this->assertReply("🔍 We will report when the grab process is finished.\n\n🟢 Dou", $this->grab($this->user(), [$source])->pressed($this->message('🔍 Get Updates')));
         $this->assertReply('🔍 Grabbing started for 0 source(s), 1 could not be queued. We will report when the grab process is finished.', $this->grab($this->user(), [$source], fails: true)($this->message('/grab')));
+    }
+
+    public function testALongListOfStartedSourcesFitsInOneMessage(): void
+    {
+        $user   = $this->user();
+        $source = Source::create($user, str_repeat('a', 200), Url::fromString('https://jobs.dou.ua/vacancies/'), grabber: SourceGrabber::Dou);
+        new ReflectionProperty($source, 'id')->setValue($source, Uuid::v7());
+        $reply  = $this->grab($user, array_fill(0, 40, $source))($this->message('/grab'));
+        $text   = new ReflectionProperty($reply, 'text')->getValue($reply);
+        $listed = substr_count($text, '🟢 ');
+
+        $this->assertLessThanOrEqual(4096, mb_strlen($text));
+        $this->assertGreaterThan(0, $listed);
+        $this->assertStringEndsWith('…and ' . (40 - $listed) . ' more: https://example.com/sources', $text);
     }
 
     public function testTheBotSpeaksTheLanguageOfTheLinkedUser(): void
@@ -222,7 +236,7 @@ final class TelegramBotTextsTest extends Unit
 
         $this->assertReply('UK menu', $this->start($ukrainian)($this->message('/start')));
         $this->assertSame([['UK get updates', '⚙️ Status'], ['🔴 Enable notifications', '📱 Share my phone'], ['✉️ Contact Us', '🚫 Cancel']], $this->buttons($this->start($ukrainian)->buildKeyboard($ukrainian)));
-        $this->assertReply('UK grab started', $this->grab($ukrainian, [$this->source()])->pressed($this->message('UK get updates')));
+        $this->assertReply("UK grab started\n\n🟢 Dou", $this->grab($ukrainian, [$this->source()])->pressed($this->message('UK get updates')));
 
         // a chat that is not linked, or not yet, is answered in the default language
         $this->assertReply("To connect your account, press \"Connect Telegram\" on your profile page:\nhttps://example.com/auth/profile", $this->start(null)($this->message('/start')));
@@ -236,7 +250,7 @@ final class TelegramBotTextsTest extends Unit
         // the buttons on the screen are English, the user reads Ukrainian now
         $this->assertReply('UK menu', $this->start($user)->pressed($this->message('▶️ Start')));
         $this->assertReply('UK menu', $this->start($user)->pressed($this->message('UK start')));
-        $this->assertReply('UK grab started', $this->grab($user, [$this->source()])->pressed($this->message('🔍 Get Updates')));
+        $this->assertReply("UK grab started\n\n🟢 Dou", $this->grab($user, [$this->source()])->pressed($this->message('🔍 Get Updates')));
 
         // text that is no button is not taken for one
         $this->assertInstanceOf(EventCallbackReturn::class, $this->start($user)->pressed($this->message('hello')));

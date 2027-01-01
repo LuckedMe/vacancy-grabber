@@ -122,7 +122,7 @@ the linked user (the default language when the chat is not linked). Other messag
 
 `StartCommandController` shows **Get Updates** (answered by `GrabCommandController`), **Status**, **Enable/Disable notifications** (depends on `telegram_notifications_enabled`),
 **Share my phone** / **Update my phone** (linked users), **Contact Us** and **Cancel**. Every pressed button deletes the user's message from the chat. Enable/Disable saves the
-setting, confirms and redraws the keyboard; **Status** replies with the linked account, the profile link, whether notifications are
+setting, confirms and redraws the keyboard; **Get Updates** replies with the names of the sources it queued; **Status** replies with the linked account, the profile link, whether notifications are
 enabled, the shared phone (or "not shared") and the list of the sources that can be grabbed (active, with a grabber and a URL), with **Vacancies**, **Sources** and **Dashboard** link buttons below, or says the chat is not linked; Contact Us is answered by `ContactUsCommandController`; **Cancel** replies
 "Menu closed" and shrinks the keyboard to a single **Start** button; **Start** (like `/start`) shows the full menu again.
 

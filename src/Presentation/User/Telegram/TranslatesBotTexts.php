@@ -6,6 +6,10 @@ namespace App\Presentation\User\Telegram;
 
 use App\Domain\User\Entity\User;
 
+use function count;
+use function implode;
+use function mb_strlen;
+
 /**
  * The bot's texts, from translations/telegram.<locale>.yaml, in the language of the user the chat is linked to
  * (the default language for a chat that is not linked).
@@ -15,6 +19,9 @@ use App\Domain\User\Entity\User;
  */
 trait TranslatesBotTexts
 {
+    // Telegram rejects a message over 4096 characters; the rest is left for the lines around a list of sources
+    private const int SOURCES_MAX_LENGTH = 3500;
+
     private ?string $locale = null;
 
     private function speak(?User $user): void
@@ -28,6 +35,31 @@ trait TranslatesBotTexts
     private function text(string $key, array $parameters = []): string
     {
         return $this->translator->trans(id: $key, parameters: $parameters, domain: 'telegram', locale: $this->locale ?? $this->supportedLocales->default());
+    }
+
+    /**
+     * The lines of a list of sources that fit in one message; the ones left out are counted, with a link to them all.
+     *
+     * @param list<string> $lines
+     */
+    private function sourceLines(array $lines, string $link): string
+    {
+        $fitting = [];
+        $length  = 0;
+
+        foreach ($lines as $line) {
+            $length += mb_strlen($line) + 1;
+
+            if ($length > self::SOURCES_MAX_LENGTH) {
+                $fitting[] = $this->text('STATUS.SOURCES_MORE', ['%count%' => count($lines) - count($fitting), '%link%' => $link]);
+
+                break;
+            }
+
+            $fitting[] = $line;
+        }
+
+        return implode("\n", $fitting);
     }
 
     /**
