@@ -22,7 +22,8 @@ use function str_starts_with;
  */
 class LaravelUkraineSourceGrabber extends AbstractSourceGrabber
 {
-    public const SourceGrabber GRABBER = SourceGrabber::LaravelUkraine;
+    public const int           GRAB_DELAY = 10;
+    public const SourceGrabber GRABBER    = SourceGrabber::LaravelUkraine;
 
     private const string COMPANY_URL = 'https://laravelukraine.com/companies/';
     private const string CARD        = 'article[data-track-kind="vacancy"][data-track-section="listing"]';
