@@ -10,6 +10,7 @@ enum SourceGrabber: string
 {
     use EnumValuesTrait;
 
-    case Dou    = 'dou';
-    case Djinni = 'djinni';
+    case Dou            = 'dou';
+    case Djinni         = 'djinni';
+    case LaravelUkraine = 'laravel-ukraine';
 }

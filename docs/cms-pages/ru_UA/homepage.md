@@ -10,11 +10,11 @@
 | type | page |
 | isHomepage | `true` |
 | title | Vacancy Grabber |
-| metaTitle | Vacancy Grabber: вакансии Djinni и DOU в одном месте |
-| metaDescription | Собирайте вакансии с Djinni и DOU, отслеживайте статусы, резюме и дедлайны и получайте отчёты в Telegram о новых вакансиях. |
-| metaKeywords | трекер вакансий, поиск работы, Djinni, DOU, IT-вакансии, учёт резюме, уведомления о вакансиях в Telegram |
+| metaTitle | Vacancy Grabber: IT-вакансии в одном месте |
+| metaDescription | Собирайте вакансии с Djinni, DOU и Laravel Ukraine, отслеживайте статусы, резюме и дедлайны и получайте отчёты в Telegram о новых вакансиях. |
+| metaKeywords | трекер вакансий, поиск работы, Djinni, DOU, Laravel Ukraine, IT-вакансии, учёт резюме, уведомления о вакансиях в Telegram |
 | ogTitle | Vacancy Grabber: ваш поиск работы в одном месте |
-| ogDescription | Добавьте поиск Djinni или DOU один раз. Новые вакансии приходят к вам со статусами, заметками и отчётами в Telegram. |
+| ogDescription | Добавьте поиск Djinni, DOU или Laravel Ukraine один раз. Новые вакансии приходят к вам со статусами, заметками и отчётами в Telegram. |
 | ogImage | <!-- TODO: 1200×630 image, for example a dashboard screenshot --> empty for now |
 | indexed | `true` |
 | sitemap | change frequency: monthly, priority: 1.0 |
@@ -26,7 +26,7 @@
 <v-sheet class="text-center py-10 px-4" rounded="lg" color="info" variant="flat">
     <h1 class="text-h3 font-weight-bold mb-4">Хватит обновлять сайты с вакансиями</h1>
     <p class="text-h6 mb-6 mx-auto" style="max-width: 720px;">
-        Vacancy Grabber собирает новые вакансии с Djinni и DOU за вас,
+        Vacancy Grabber собирает новые вакансии с Djinni, DOU и Laravel Ukraine за вас,
         ведёт учёт того, куда вы отправили резюме, и сообщает в Telegram, когда появляется что-то новое.
     </p>
     <v-btn color="primary" size="large" class="ma-2" style="border: 1px solid white;" href="/ru-ua/auth/register">Зарегистрироваться</v-btn>
@@ -43,7 +43,7 @@
         <v-card class="h-100" variant="outlined">
             <v-card-title>1. Добавьте источник</v-card-title>
             <v-card-text>
-                Запустите поиск на Djinni или DOU со своими фильтрами (технология, уровень, удалённая работа)
+                Запустите поиск на Djinni, DOU или Laravel Ukraine со своими фильтрами (технология, уровень, удалённая работа)
                 и вставьте его URL в Vacancy Grabber. В одном аккаунте может быть сколько угодно источников.
             </v-card-text>
         </v-card>
@@ -73,7 +73,7 @@
     <v-col cols="12" sm="6" md="4">
         <v-card class="h-100" variant="tonal">
             <v-card-title>Источники и сбор</v-card-title>
-            <v-card-text>Поиски Djinni и DOU импортируются автоматически, а каждый запуск попадает в журнал сбора.</v-card-text>
+            <v-card-text>Поиски Djinni, DOU и Laravel Ukraine импортируются автоматически, а каждый запуск попадает в журнал сбора.</v-card-text>
         </v-card>
     </v-col>
     <v-col cols="12" sm="6" md="4">
@@ -109,7 +109,7 @@
 </v-row>
 
 <v-alert class="mt-12" type="info" variant="tonal" title="Поддерживаемые сайты с вакансиями">
-    Djinni и DOU. Нужен ещё какой-то? <a href="/ru-ua/contact-us">Напишите нам</a>.
+    Djinni, DOU и Laravel Ukraine. Нужен ещё какой-то? <a href="/ru-ua/contact-us">Напишите нам</a>.
 </v-alert>
 
 <v-sheet class="text-center py-10 mt-12" rounded="lg" variant="outlined">
@@ -126,6 +126,6 @@
 ## Notes for editors
 
 - Кнопка «Попробовать демо» открывает страницу входа; данные демо-аккаунта показаны под кнопками.
-- Держите список сайтов с вакансиями в соответствии с грабберами (`Djinni`, `DOU`).
+- Держите список сайтов с вакансиями в соответствии с грабберами (`Djinni`, `DOU`, `Laravel Ukraine`).
 - Приложение не отправляет сообщение, когда аккаунт одобрен, поэтому не обещайте его.
 - FAQ этой страницы ([docs/cms-faq/ru_UA/homepage.md](../../cms-faq/ru_UA/homepage.md)) не входит в контент: импорт CSV кладёт встроенный FAQ со slug `homepage` в поле `sub_content`. Вручную добавьте встроенный блок FAQs в редакторе `sub_content` и выберите FAQ `homepage`.

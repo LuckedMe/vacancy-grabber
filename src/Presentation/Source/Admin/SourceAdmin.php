@@ -93,9 +93,12 @@ class SourceAdmin extends AbstractAdmin
 
         $form
             ->add('grabber', EnumType::class, [
-                'label'    => 'SOURCE_ENTITY.LABEL.GRABBER',
-                'class'    => SourceGrabber::class,
-                'required' => false,
+                'label'        => 'SOURCE_ENTITY.LABEL.GRABBER',
+                'class'        => SourceGrabber::class,
+                'required'     => false,
+                'choice_label' => static fn (SourceGrabber $grabber) => $grabber === SourceGrabber::LaravelUkraine
+                    ? 'Laravel Ukraine'
+                    : $grabber->name,
             ])
             ->add(
                 'name',

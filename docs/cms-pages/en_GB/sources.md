@@ -11,9 +11,9 @@ The page at `/sources`: the help text under the source list. Only logged-in user
 | isHomepage | `false` |
 | title | Sources |
 | metaTitle | Sources · Vacancy Grabber |
-| metaDescription | Add Djinni and DOU searches, grab them right away and switch them on or off. |
-| metaKeywords | sources, Djinni, DOU, grab, Vacancy Grabber |
-| ogTitle | Your Djinni and DOU searches |
+| metaDescription | Add Djinni, DOU and Laravel Ukraine searches, grab them right away and switch them on or off. |
+| metaKeywords | sources, Djinni, DOU, Laravel Ukraine, grab, Vacancy Grabber |
+| ogTitle | Your Djinni, DOU and Laravel Ukraine searches |
 | ogDescription | Add a search, grab it now or let it run on a schedule. |
 | ogImage | empty |
 | indexed | `false` |
@@ -32,7 +32,7 @@ The page at `/sources`: the help text under the source list. Only logged-in user
         <v-card variant="tonal">
             <v-card-title>Add a source</v-card-title>
             <v-card-text>
-                Press <strong>Create</strong>, enter a <strong>Source Name</strong>, choose the <strong>Handler</strong> for the job board (Djinni or DOU) and enter the <strong>URL</strong> of your search results.
+                Press <strong>Create</strong>, enter a <strong>Source Name</strong>, choose the <strong>Handler</strong> for the job board (Djinni, DOU or Laravel Ukraine) and enter the <strong>URL</strong> of your search results.
             </v-card-text>
         </v-card>
 

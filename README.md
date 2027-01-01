@@ -1,6 +1,6 @@
 # Vacancy Grabber
 
-Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up to date and helps you track your applications: status, resume sent date, deadline and notes on vacancies and companies. New and changed vacancies are reported to you in Telegram. Several people can use one installation: they sign up, and an admin approves them.
+Collects job vacancies from the sources you choose (Djinni, DOU, Laravel Ukraine), keeps them up to date and helps you track your applications: status, resume sent date, deadline and notes on vacancies and companies. New and changed vacancies are reported to you in Telegram. Several people can use one installation: they sign up, and an admin approves them.
 
 **Backend**<br>
 [![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)](https://www.php.net)
@@ -52,7 +52,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU), keeps them up 
 
 ## Features
 
-- **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni or DOU); the grabber imports new vacancies and updates the ones that changed on the site. Grabs started by users are [rate limited](#grab-limit).
+- **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni, DOU or Laravel Ukraine); the grabber imports new vacancies and updates the ones that changed on the site. For Laravel Ukraine the description is the short summary from the list, not the full text. Grabs started by users are [rate limited](#grab-limit).
 - **Vacancy tracking**: statuses, resume sent date, deadline, companies, grab log per run.
 - **Notes** on a vacancy, or on a company so that they show at each of its vacancies, see [Notes](#notes).
 - **Dashboards** with vacancy status and resume statistics.
@@ -226,7 +226,7 @@ On <https://vacancy-grabber.local/vacancies> each vacancy has **Add Vacancy Note
 
 ### Grab vacancies
 
-In the web app, open <https://vacancy-grabber.local/sources>, add a source (choose **Djinni** or **DOU** and paste the search URL) and grab it.
+In the web app, open <https://vacancy-grabber.local/sources>, add a source (choose **Djinni**, **DOU** or **Laravel Ukraine** and paste the search URL) and grab it.
 
 In the admin:
 
@@ -536,7 +536,7 @@ Presentation  ->  Infrastructure  ->  Application  ->  Domain
 |---|---|---|
 | Domain | `src/Domain/<Module>` | framework-free: entities, value objects, repository ports |
 | Application | `src/Application/<Module>` | use cases; depends on Domain and on **ports** only (for example `MessageBus`, `TelegramSender`, `CaptchaVerifier`) |
-| Infrastructure | `src/Infrastructure` | adapters implementing the ports: Doctrine repositories and XML mappings, Messenger, Telegram, Turnstile, source grabbers (`SourceGrabber`: Djinni, DOU) |
+| Infrastructure | `src/Infrastructure` | adapters implementing the ports: Doctrine repositories and XML mappings, Messenger, Telegram, Turnstile, source grabbers (`SourceGrabber`: Djinni, DOU, Laravel Ukraine) |
 | Presentation | `src/Presentation/<Module>` | REST controllers, Sonata admin, console commands, Telegram bot controllers |
 
 Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy; the Application layer also has Security (voters, CAPTCHA port) and Telegram. Code shared by modules, such as the CMS controllers and rate-limit listeners, is in `Shared`. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface`, `QueryHandlerInterface` or `EventHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.

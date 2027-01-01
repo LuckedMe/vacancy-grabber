@@ -10,11 +10,11 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
 | type | page |
 | isHomepage | `true` |
 | title | Vacancy Grabber |
-| metaTitle | Vacancy Grabber: track Djinni and DOU vacancies in one place |
-| metaDescription | Collect vacancies from Djinni and DOU, track statuses, resumes and deadlines, and get Telegram reports about new jobs. |
-| metaKeywords | vacancy tracker, job search, Djinni, DOU, IT jobs, resume tracking, Telegram job alerts |
+| metaTitle | Vacancy Grabber: track IT vacancies in one place |
+| metaDescription | Collect vacancies from Djinni, DOU and Laravel Ukraine, track statuses, resumes and deadlines, and get Telegram reports about new jobs. |
+| metaKeywords | vacancy tracker, job search, Djinni, DOU, Laravel Ukraine, IT jobs, resume tracking, Telegram job alerts |
 | ogTitle | Vacancy Grabber: your job search in one place |
-| ogDescription | Add a Djinni or DOU search once. New vacancies come to you, with statuses, notes and Telegram reports. |
+| ogDescription | Add a Djinni, DOU or Laravel Ukraine search once. New vacancies come to you, with statuses, notes and Telegram reports. |
 | ogImage | <!-- TODO: 1200×630 image, for example a dashboard screenshot --> empty for now |
 | indexed | `true` |
 | sitemap | change frequency: monthly, priority: 1.0 |
@@ -26,7 +26,7 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
 <v-sheet class="text-center py-10 px-4" rounded="lg" color="info" variant="flat">
     <h1 class="text-h3 font-weight-bold mb-4">Stop refreshing job boards</h1>
     <p class="text-h6 mb-6 mx-auto" style="max-width: 720px;">
-        Vacancy Grabber collects new vacancies from Djinni and DOU for you,
+        Vacancy Grabber collects new vacancies from Djinni, DOU and Laravel Ukraine for you,
         keeps track of where you sent your resume and tells you in Telegram when something new appears.
     </p>
     <v-btn color="primary" size="large" class="ma-2" style="border: 1px solid white;" href="/auth/register">Sign up</v-btn>
@@ -43,7 +43,7 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
         <v-card class="h-100" variant="outlined">
             <v-card-title>1. Add a source</v-card-title>
             <v-card-text>
-                Run a search on Djinni or DOU with your filters (technology, level, remote)
+                Run a search on Djinni, DOU or Laravel Ukraine with your filters (technology, level, remote)
                 and paste its URL into Vacancy Grabber. One account can have as many sources as you need.
             </v-card-text>
         </v-card>
@@ -73,7 +73,7 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
     <v-col cols="12" sm="6" md="4">
         <v-card class="h-100" variant="tonal">
             <v-card-title>Sources and grabbing</v-card-title>
-            <v-card-text>Djinni and DOU searches imported automatically, with a grab log for every run.</v-card-text>
+            <v-card-text>Djinni, DOU and Laravel Ukraine searches imported automatically, with a grab log for every run.</v-card-text>
         </v-card>
     </v-col>
     <v-col cols="12" sm="6" md="4">
@@ -109,7 +109,7 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
 </v-row>
 
 <v-alert class="mt-12" type="info" variant="tonal" title="Supported job boards">
-    Djinni and DOU. Want another one? <a href="/contact-us">Tell us</a>.
+    Djinni, DOU and Laravel Ukraine. Want another one? <a href="/contact-us">Tell us</a>.
 </v-alert>
 
 <v-sheet class="text-center py-10 mt-12" rounded="lg" variant="outlined">
@@ -126,6 +126,6 @@ The first page visitors see at `/`. It explains what Vacancy Grabber does in a f
 ## Notes for editors
 
 - The "Try the demo" button opens the login page; the demo credentials are shown under the buttons.
-- Keep the job boards list in step with the grabbers (`Djinni`, `DOU`).
+- Keep the job boards list in step with the grabbers (`Djinni`, `DOU`, `Laravel Ukraine`).
 - The application sends no message when an account is approved, so do not promise one.
 - The FAQ of this page ([docs/cms-faq/en_GB/homepage.md](../../cms-faq/en_GB/homepage.md)) is not part of the content: the CSV import puts the FAQ embed with the slug `homepage` into the `sub_content` field. By hand, add the FAQs embed in the editor of `sub_content` and pick the FAQ `homepage`.

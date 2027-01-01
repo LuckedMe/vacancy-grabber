@@ -12,7 +12,7 @@
 | title | Вакансії |
 | metaTitle | Вакансії · Vacancy Grabber |
 | metaDescription | Знаходьте, фільтруйте й відстежуйте вакансії, зібрані граббером: статус, нотатки, резюме й дедлайн. |
-| metaKeywords | вакансії, Djinni, DOU, відгуки, Vacancy Grabber |
+| metaKeywords | вакансії, Djinni, DOU, Laravel Ukraine, відгуки, Vacancy Grabber |
 | ogTitle | Ваші вакансії в одному місці |
 | ogDescription | Фільтруйте вакансії, додавайте нотатки й відстежуйте кожен відгук. |
 | ogImage | empty |

@@ -9,7 +9,7 @@
 ## Which URL do I paste?
 
 ```html
-<p>Search on Djinni or DOU with your filters and copy the whole address of the results page, including the part after the question mark. Choose the handler of the same job board.</p>
+<p>Search on Djinni, DOU or Laravel Ukraine with your filters and copy the whole address of the results page, including the part after the question mark. Choose the handler of the same job board.</p>
 ```
 
 ## When are sources grabbed?

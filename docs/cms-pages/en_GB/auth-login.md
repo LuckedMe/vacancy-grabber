@@ -11,10 +11,10 @@ The page at `/auth/login` with the login form, the demo account and the way to s
 | isHomepage | `false` |
 | title | Log in |
 | metaTitle | Log in · Vacancy Grabber |
-| metaDescription | Log in to Vacancy Grabber to see your new Djinni and DOU vacancies and track your applications. |
+| metaDescription | Log in to Vacancy Grabber to see your new Djinni, DOU and Laravel Ukraine vacancies and track your applications. |
 | metaKeywords | log in, sign in, Vacancy Grabber, account |
 | ogTitle | Log in to Vacancy Grabber |
-| ogDescription | Your Djinni and DOU vacancies and every application in one place. |
+| ogDescription | Your Djinni, DOU and Laravel Ukraine vacancies and every application in one place. |
 | ogImage | empty |
 | indexed | `true` |
 | sitemap | change frequency: yearly, priority: 0.5 |

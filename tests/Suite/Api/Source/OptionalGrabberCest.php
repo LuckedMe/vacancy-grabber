@@ -38,4 +38,21 @@ class OptionalGrabberCest
         $I->assertJsonRequest(url: '/api/sources/' . $id, method: 'PATCH', data: $patch, expectedCode: HttpCode::OK);
         $I->seeResponseContainsJson(['grabber' => null, 'name' => 'No grabber']);
     }
+
+    public function laravelUkraineGrabberIsAccepted(ApiTester $I): void
+    {
+        $email = faker()->unique()->email();
+        UserFactory::createUser(['email' => $email]);
+        $I->loginAsUser($email);
+
+        $data = [
+            'name'    => 'Laravel Ukraine',
+            'url'     => 'https://laravelukraine.com/jobs/tech-symfony',
+            'active'  => true,
+            'grabber' => 'laravel-ukraine',
+        ];
+
+        $I->assertJsonRequest(url: '/api/sources', method: 'POST', data: $data, expectedCode: HttpCode::CREATED);
+        $I->seeResponseContainsJson(['grabber' => 'laravel-ukraine']);
+    }
 }

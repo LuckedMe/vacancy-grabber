@@ -53,6 +53,18 @@ class SourceAdminCest
         $I->dontSeeResponseContains('/admin/source/' . $source->getId() . '/grab');
     }
 
+    public function laravelUkraineGrabberHasItsName(ApiTester $I): void
+    {
+        $email = faker()->unique()->email();
+        UserFactory::createAdmin(['email' => $email]);
+        $I->haveHttpHeader('Content-Type', 'application/x-www-form-urlencoded');
+        $I->sendPost('/admin/login-check', ['_username' => $email, '_password' => 'password']);
+
+        $I->sendGet('/admin/source/create');
+
+        $I->seeResponseContains('>Laravel Ukraine</option>');
+    }
+
     public function nameIsUniquePerUser(ApiTester $I): void
     {
         $email = faker()->unique()->email();

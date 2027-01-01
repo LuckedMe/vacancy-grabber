@@ -11,9 +11,9 @@
 | isHomepage | `false` |
 | title | Источники |
 | metaTitle | Источники · Vacancy Grabber |
-| metaDescription | Добавляйте поиски Djinni и DOU, собирайте их сразу и включайте или выключайте. |
-| metaKeywords | источники, Djinni, DOU, сбор, Vacancy Grabber |
-| ogTitle | Ваши поиски Djinni и DOU |
+| metaDescription | Добавляйте поиски Djinni, DOU и Laravel Ukraine, собирайте их сразу и включайте или выключайте. |
+| metaKeywords | источники, Djinni, DOU, Laravel Ukraine, сбор, Vacancy Grabber |
+| ogTitle | Ваши поиски Djinni, DOU и Laravel Ukraine |
 | ogDescription | Добавьте поиск, соберите его сейчас или оставьте на расписание. |
 | ogImage | empty |
 | indexed | `false` |
@@ -32,7 +32,7 @@
         <v-card variant="tonal">
             <v-card-title>Добавьте источник</v-card-title>
             <v-card-text>
-                Нажмите <strong>Создать</strong>, введите <strong>Название источника</strong>, выберите <strong>Обработчик</strong> для сайта с вакансиями (Djinni или DOU) и введите <strong>URL</strong> результатов вашего поиска.
+                Нажмите <strong>Создать</strong>, введите <strong>Название источника</strong>, выберите <strong>Обработчик</strong> для сайта с вакансиями (Djinni, DOU или Laravel Ukraine) и введите <strong>URL</strong> результатов вашего поиска.
             </v-card-text>
         </v-card>
 

@@ -11,7 +11,7 @@
 | isHomepage | `false` |
 | title | О Vacancy Grabber |
 | metaTitle | О Vacancy Grabber |
-| metaDescription | Зачем существует Vacancy Grabber: одно место, чтобы собирать вакансии Djinni и DOU и вести учёт каждого отклика. |
+| metaDescription | Зачем существует Vacancy Grabber: одно место, чтобы собирать вакансии Djinni, DOU и Laravel Ukraine и вести учёт каждого отклика. |
 | metaKeywords | о нас, Vacancy Grabber, инструмент поиска работы, трекер вакансий |
 | ogTitle | О Vacancy Grabber |
 | ogDescription | Одно место, чтобы собирать вакансии и вести учёт каждого отклика. |
@@ -37,7 +37,7 @@
 
 <h2 class="text-h4 mb-4">Что он делает</h2>
 <v-list class="mb-8" lines="two">
-    <v-list-item title="Собирает вакансии" subtitle="Из ваших поисков Djinni и DOU, по расписанию или по требованию."></v-list-item>
+    <v-list-item title="Собирает вакансии" subtitle="Из ваших поисков Djinni, DOU и Laravel Ukraine, по расписанию или по требованию."></v-list-item>
     <v-list-item title="Ведёт учёт откликов" subtitle="Статус, отметка «просмотрено», дата отправки резюме, дедлайн и заметки для каждой вакансии."></v-list-item>
     <v-list-item title="Помнит компании" subtitle="Заметки о компании показываются во всех её вакансиях."></v-list-item>
     <v-list-item title="Показывает ваш прогресс" subtitle="Панель со статусами вакансий и количеством резюме за день и за месяц."></v-list-item>

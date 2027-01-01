@@ -11,10 +11,10 @@
 | isHomepage | `false` |
 | title | Вхід |
 | metaTitle | Вхід · Vacancy Grabber |
-| metaDescription | Увійдіть у Vacancy Grabber, щоб бачити нові вакансії Djinni і DOU та відстежувати свої відгуки. |
+| metaDescription | Увійдіть у Vacancy Grabber, щоб бачити нові вакансії Djinni, DOU і Laravel Ukraine та відстежувати свої відгуки. |
 | metaKeywords | вхід, увійти, Vacancy Grabber, акаунт |
 | ogTitle | Вхід у Vacancy Grabber |
-| ogDescription | Ваші вакансії Djinni і DOU та кожен відгук в одному місці. |
+| ogDescription | Ваші вакансії Djinni, DOU і Laravel Ukraine та кожен відгук в одному місці. |
 | ogImage | empty |
 | indexed | `true` |
 | sitemap | change frequency: yearly, priority: 0.5 |
