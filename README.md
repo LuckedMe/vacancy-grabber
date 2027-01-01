@@ -52,8 +52,8 @@ Collects job vacancies from the sources you choose (Djinni, DOU, Laravel Ukraine
 
 ## Features
 
-- **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni, DOU or Laravel Ukraine); the grabber imports new vacancies and updates the ones that changed on the site. For Laravel Ukraine the description is the short summary from the list, not the full text. Grabs started by users are [rate limited](#grab-limit).
-- **Vacancy tracking**: statuses, resume sent date, deadline, companies, grab log per run.
+- **Grabbing by source URL**: each source is a search/list URL with its grabber (Djinni, DOU or Laravel Ukraine); the grabber imports new vacancies and updates the ones that changed on the site. For Laravel Ukraine the description is the short summary from the list, not the full text. Grabs started by users are [rate limited](#grab-limit). A source may also be saved without a grabber or a URL; it is then never grabbed.
+- **Vacancy tracking**: statuses, resume sent date, deadline, companies, grab log per run. The vacancy list names each vacancy's source and links to the source's URL.
 - **Notes** on a vacancy, or on a company so that they show at each of its vacancies, see [Notes](#notes).
 - **Dashboards** with vacancy status and resume statistics.
 - **Web app** (Vue 3) on top of a REST API secured with JWT, usable on phone, tablet and desktop, see [Lists](#lists), plus a **Sonata admin** at `/admin`.
@@ -63,7 +63,7 @@ Collects job vacancies from the sources you choose (Djinni, DOU, Laravel Ukraine
 - **Sitemap**: the CMS page `/sitemap` shows the site's pages as a tree, see [Sitemap](#sitemap).
 - **FAQs**: a CMS page shows the FAQ with its own slug as expandable questions, see [FAQ blocks](#faq-blocks).
 - **Contact us**: a form embedded in the CMS page `/contact-us` that stores the message in the database, sends it to admins and supervisors in Telegram and saves a copy in the CMS.
-- **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook.
+- **Telegram**: a report after every grab, and a bot (`/start`, `/grab`, ...) working through a webhook. Its **Status** button shows the linked account and its sources.
 - **Scheduled jobs** by cron (grabbing through the day, a nightly demo account reset) and **async processing** by a Symfony Messenger worker.
 
 ## Tech stack
@@ -228,10 +228,12 @@ On <https://vacancy-grabber.local/vacancies> each vacancy has **Add Vacancy Note
 
 In the web app, open <https://vacancy-grabber.local/sources>, add a source (choose **Djinni**, **DOU** or **Laravel Ukraine** and paste the search URL) and grab it.
 
+A source name must be unique among your sources. The grabber and the URL are optional: a source without one of them has its grab button disabled, is skipped by `app:source:grab-all` and the bot's `/grab`, and a direct grab request is refused.
+
 In the admin:
 
 1. Open [Vacancies ⇒ Sources](https://vacancy-grabber.local/admin/source/list) in the admin menu.
-2. Set the URL for each source you need.
+2. Set the grabber and the URL for each source you need; the **Grab** action appears only when both are set.
 3. Click the **Grab** action for the chosen sources.
 
 ![Vacancies ⇒ Sources list](./docs/images/admin-source-list.png)
@@ -539,7 +541,7 @@ Presentation  ->  Infrastructure  ->  Application  ->  Domain
 | Infrastructure | `src/Infrastructure` | adapters implementing the ports: Doctrine repositories and XML mappings, Messenger, Telegram, Turnstile, source grabbers (`SourceGrabber`: Djinni, DOU, Laravel Ukraine) |
 | Presentation | `src/Presentation/<Module>` | REST controllers, Sonata admin, console commands, Telegram bot controllers |
 
-Modules: Company, Dashboard, GrabLog, Note, Source, User, Vacancy; the Application layer also has Security (voters, CAPTCHA port) and Telegram. Code shared by modules, such as the CMS controllers and rate-limit listeners, is in `Shared`. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface`, `QueryHandlerInterface` or `EventHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.
+Modules: Company, Dashboard, GrabLog, Note, Source, User, UserMessage, Vacancy; the Application layer also has Security (voters, CAPTCHA port) and Telegram. Code shared by modules, such as the CMS controllers and rate-limit listeners, is in `Shared`. Commands, queries and events go through the `MessageBus` port; handlers implement `CommandHandlerInterface`, `QueryHandlerInterface` or `EventHandlerInterface`. Messages marked `*PriorityAsyncMessageInterface` are routed to the matching queue and consumed by the `worker`.
 
 ```text
 assets/       Vue + TypeScript: component/ (cms-embed/ has the components placed by CMS pages), page/ (one Webpack entry per page), helper/, module/
@@ -664,7 +666,7 @@ It pulls, rebuilds, migrates and registers the Telegram webhook. Options and the
 | [docs/dockerfile-check.md](docs/dockerfile-check.md) | checking the production Dockerfile with `/fix-dockerfile` |
 | [docs/ddd-structure-result.md](docs/ddd-structure-result.md) | result of the last DDD layer check |
 | [docs/frontend-view-result.md](docs/frontend-view-result.md) | result of the last frontend layout check |
-| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of features: account pages, contact page, stored contact messages and conversations, Telegram one-time link, company notes, list filters, page layouts, languages, FAQ blocks, the sitemap and the CMS page and FAQ import files |
+| [docs/superpowers/specs/](docs/superpowers/specs/) | design notes of features: account pages, contact page, stored contact messages and conversations, Telegram one-time link, company notes, list filters, page layouts, languages, FAQ blocks, the sitemap, the CMS page and FAQ import files and the Laravel Ukraine grabber |
 | [docs/superpowers/plans/](docs/superpowers/plans/) | implementation plans of those features |
 
 ## License

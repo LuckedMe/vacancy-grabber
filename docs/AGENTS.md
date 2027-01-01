@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Vacancy Grabber: a Symfony 8.2 / PHP 8.4 application that grabs job vacancies (Djinni, DOU), tracks applications and reports in Telegram. It has a REST API with JWT for a Vue 3 web app, Twig pages, a Sonata admin and CMS pages from `lucked-me/cms-client-bundle`. Read [README.md](../README.md) first: it has the setup, commands, configuration and troubleshooting. This file holds the rules for changing the code.
+Vacancy Grabber: a Symfony 8.2 / PHP 8.4 application that grabs job vacancies (Djinni, DOU, Laravel Ukraine), tracks applications and reports in Telegram. It has a REST API with JWT for a Vue 3 web app, Twig pages, a Sonata admin and CMS pages from `lucked-me/cms-client-bundle`. Read [README.md](../README.md) first: it has the setup, commands, configuration and troubleshooting. This file holds the rules for changing the code.
 
 The stack is decided: Doctrine ORM on MySQL, Twig pages plus a Vue / Vuetify / Pinia app, JWT for the API, Sonata for the admin, Messenger for async work, Codeception for tests. Do not ask which persistence or interface to use, and do not add a second one.
 
@@ -45,6 +45,10 @@ bash .claude/skills/ddd-structure/scripts/check.sh   # exit code 1 on violations
 - Handlers implement `CommandHandlerInterface`, `QueryHandlerInterface` or `EventHandlerInterface`; they are registered by autoconfiguration.
 - A message that must run in the worker implements `HighPriorityAsyncMessageInterface`, `StandardPriorityAsyncMessageInterface` or `LowPriorityAsyncMessageInterface`. To dispatch it only after the current handler succeeded, use `dispatchAfterCurrentBus: true`.
 - Business validation errors are thrown as `App\Application\Exception\Validation\ValidationFailedException`; the API turns them into 422 with field paths.
+
+### Source grabbers
+
+A job board is a class in `Infrastructure/SourceGrabber` that extends `AbstractSourceGrabber`; it is tagged automatically. To add one, also add its case to `Domain/Source/Entity/SourceGrabber`, its option to `assets/js/page/source-page/types/itemsGrabberOptions.ts` (the Vue dropdown does not read the enum) and, when the case name is not a readable label, a `choice_label` in `SourceAdmin`. Unit tests use `MockHttpClient` and a page sample in `tests/_data`. The grabber and the URL of a source are nullable.
 
 ## Presentation conventions
 

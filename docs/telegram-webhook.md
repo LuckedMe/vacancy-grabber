@@ -117,8 +117,8 @@ the linked user (the default language when the chat is not linked). Other messag
 
 `StartCommandController` shows **Get Updates** (answered by `GrabCommandController`), **Status**, **Enable/Disable notifications** (depends on `telegram_notifications_enabled`),
 **Share my phone** / **Update my phone** (linked users), **Contact Us** and **Cancel**. Every pressed button deletes the user's message from the chat. Enable/Disable saves the
-setting, confirms and redraws the keyboard; **Status** replies with the linked account, whether notifications are
-enabled and the shared phone (or "not shared"), or says the chat is not linked; Contact Us is answered by `ContactUsCommandController`; **Cancel** replies
+setting, confirms and redraws the keyboard; **Status** replies with the linked account, the profile link, whether notifications are
+enabled, the shared phone (or "not shared") and the list of sources (🟢 active, 🔴 inactive, with the URL when there is one), with **Vacancies**, **Sources** and **Dashboard** link buttons below, or says the chat is not linked; Contact Us is answered by `ContactUsCommandController`; **Cancel** replies
 "Menu closed" and shrinks the keyboard to a single **Start** button; **Start** (like `/start`) shows the full menu again.
 
 Publish the commands to the bot menu button: `bin/console telegram:button:update` (only `/start` is published; `/grab` and `/share_phone` have `publish: false` and work when typed or through their buttons).
