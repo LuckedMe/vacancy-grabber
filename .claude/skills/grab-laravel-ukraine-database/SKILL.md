@@ -1,9 +1,9 @@
 ---
-name: grab-laravel-ukraine
+name: grab-laravel-ukraine-database
 description: Use when Laravel Ukraine vacancies have to be grabbed or brought to live - "grab laravel-ukraine", "upload the local database to live", "run the Laravel Ukraine source", "get the new Laravel vacancies" - or when the live grab of laravelukraine.com fails with "The site refused the request" (HTTP 403).
 ---
 
-# grab-laravel-ukraine
+# grab-laravel-ukraine-database
 
 The live server cannot grab laravelukraine.com: the site refuses its requests with a 403. The grab runs on the
 local workspace instead, on a fresh copy of the live database.
@@ -15,8 +15,8 @@ Source URL: <https://laravelukraine.com/jobs/format-remote/employment-full-time/
 The dev stack must be up (`make docker-up`) and the VPS reachable over ssh.
 
 ```bash
-bash .claude/skills/grab-laravel-ukraine/scripts/grab.sh              # new live dump, import, grab
-bash .claude/skills/grab-laravel-ukraine/scripts/grab.sh --skip-dump  # grab again, keep the local database
+bash .claude/skills/grab-laravel-ukraine-database/scripts/grab.sh              # new live dump, import, grab
+bash .claude/skills/grab-laravel-ukraine-database/scripts/grab.sh --skip-dump  # grab again, keep the local database
 ```
 
 The script:
@@ -33,8 +33,8 @@ one above. Until the upload below, the grabbed vacancies exist in the local data
 ## Upload to live
 
 ```bash
-bash .claude/skills/grab-laravel-ukraine/scripts/upload.sh --check  # read only: is an upload possible?
-bash .claude/skills/grab-laravel-ukraine/scripts/upload.sh --yes    # replace the live database
+bash .claude/skills/grab-laravel-ukraine-database/scripts/upload.sh --check  # read only: is an upload possible?
+bash .claude/skills/grab-laravel-ukraine-database/scripts/upload.sh --yes    # replace the live database
 ```
 
 The upload **replaces the whole live database** with the local one. Run it right after `grab.sh` (without
